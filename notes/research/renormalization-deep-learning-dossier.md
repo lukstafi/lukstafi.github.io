@@ -552,3 +552,241 @@ The candidate threads named in the task, checked:
 - Eight web searches were run on 27 Nov 2026 for work since 2024 and for sceptical positions. They found the 2025 and 2026 preprints in §3.2, §3.5 and §3.6. They are not an exhaustive survey.
 - The site's essays were searched for renormalization, coarse-graining, information bottleneck, criticality, universality, scale invariance and power law, and the passages in §1 were read.
 - No subagents were used. All reading and all labels are from this one pass.
+
+---
+
+## 9. Philosophy of universality: literature check
+
+Added 27 Nov 2026, in a second pass by a separate session. It answers item 4 under "What would sink it" for T3 (§4.4) and question 5 of §7. The section is uncommitted. Nothing above this line was changed, so §4.3, §4.4 and §6 still carry the statements that this section corrects (listed in §9.6).
+
+Labels are those of the head of the file. Quotations are from preprints on PhilSci-Archive unless marked otherwise, extracted with `pdftotext` or, for Word files, `textutil`. None was compared with the journal version. Woodward's preprints are Word files with irregular spacing, and spacing and hyphenation inside quotations from them were regularized. §9.7 says how much of each source was read.
+
+**Result in brief.**
+
+1. That universality is the stability of large-scale behaviour under changes of microscopic detail, and that it accounts for the autonomy of higher-level descriptions, is Robert Batterman's thesis from 2000 on. By 2019 he states it in nearly the words of the admissibility clause: "This stability under perturbation is the key property of universality."
+2. That universality classes pick out real patterns was said by Ladyman and Ross in 2007: "by Batterman's argument universalities are real patterns" (ETMG p. 204).
+3. The interventionist statement exists too. James Woodward defines autonomy as irrelevance of lower-level variables conditional on upper-level ones, with the conditioning "understood in terms of interventionist counterfactuals", and names renormalization-group arguments as the physics that shows when and why it holds. Katie Robertson and Alexander Franklin build on him, and their 2024 paper makes screening-off the test for a real pattern.
+4. Not found: universality stated as a restriction on the map of a causal abstraction, its use against the triviality results (Newman, Putnam, Sutter et al.), the reading of irrelevant-operator decay as the tolerance of an approximate abstraction, or the application to networks retrained from another seed. The pieces are in separate papers, three of them by Woodward, and nobody read here has joined them.
+5. The strongest objection is Woodward's own. The variation across a universality class is variation "within a mathematical space of possible dynamics" and has no interventionist interpretation.
+
+### 9.1 What the structural-realism dossier has
+
+`structural-realism-variants-dossier.md` was searched for universality, renormalization, Batterman, multiple realizability and real patterns.
+
+- No entry for universality, renormalization or Batterman. "Multiple realization" occurs once, in a quotation from Esfeld and Sachse (line 370).
+- Real patterns are treated at length in its §1.4 and §2.5. Nothing there connects them to the renormalization group.
+- Its reading of ETMG (line 1375) covered pp. 199–203 and 226–228 and skipped pp. 204–205, where Ladyman and Ross discuss Batterman. Those pages were read for this section from the same PDF.
+- It has three neighbours of the admissibility clause: Williams's robustness criterion (its §1.3), List and Menzies's "realization-insensitive" relations (§3.6), and Woodward's "Explanatory Autonomy" (§3.6). The last was read there through a summarizing fetch for its treatment of proportionality. The half of the paper named in its title, conditional irrelevance, was not extracted. It is the half that matters here (§9.3).
+- It has no entry for Franklin, Robertson, or Franklin and Robertson's "Emerging into the Rainforest".
+
+### 9.2 Question 1: who has said that universality explains the stability of a higher-level description, and in what terms
+
+**Batterman: as an explanation, and a non-reductive one.**
+
+- "Multiple Realizability and Universality", *BJPS* 51 (2000): 115–145, [doi:10.1093/bjps/51.1.115](https://doi.org/10.1093/bjps/51.1.115) (Crossref). [C] The text was not reached. His own later summary of it: "In [2, 3] I've argued that one should think of this notion of universality as being the same as the philosophers' conception of multiple realizability—different systems with very different micro details exhibiting the same macroscopic behavior. Thus, if renormalization group arguments can explain universality, then they can provide explanations of how multiple realizability is possible." [P: the 2014 preprint below, §4; its references 2 and 3 are the 2000 paper and the 2002 book]
+- *The Devil in the Details* (OUP, 2002), [doi:10.1093/0195146476.001.0001](https://doi.org/10.1093/0195146476.001.0001) (Crossref gives the online date 2001). [C] Not opened. Known here through ETMG pp. 204–205 and through Reutlinger.
+- "Autonomy of Theories: An Explanatory Problem", *Noûs* 52 (2018): 858–873, [doi:10.1111/nous.12191](https://doi.org/10.1111/nous.12191) (Crossref). Read in its earlier deposit, "Reduction and Multiple Realizability" (2014), <https://philsci-archive.pitt.edu/11190/>. [P] The question he says reductionists miss: "(MR) How can systems that are heterogeneous at some (typically) micro-scale exhibit the same pattern of behavior at the macro-scale?" The answer "requires demonstrating that the micro details that genuinely distinguish the heterogeneous realizers of some macro-scale pattern of behavior are irrelevant for that behavior's occurrence." And: "In effect, this is a request for an account of the relative autonomy of the macro-scale pattern from the micro-scale details. After all, if the micro-scale details were relevant to the macro pattern, then the pattern would not persist as we change the micro details."
+- "Universality and RG Explanations", *Perspectives on Science* 27 (2019): 26–47, [doi:10.1162/posc_a_00298](https://doi.org/10.1162/posc_a_00298) (Crossref). Read in the preprint of August 2017, <https://philsci-archive.pitt.edu/13460/>. [P] Following Kadanoff, he defines a universality class by a perturbation parameter λ in the Hamiltonian: "The class of systems represented by their Hamiltonians between which such λ-transformations can take place without effecting [sic] the scaling behavior of the order parameter … is called a 'universality class.'" Then: "This stability under perturbation is the key property of universality." And of the renormalization group: "The Hamiltonians that flow to the same fixed point are exactly those between which the perturbative (λ) stability holds." The stability has an edge: "a perturbation from an Ising Hamiltonian to a Heisenberg Hamiltonian, will take us from one problem to another" (n. 10).
+- Batterman and Rice, "Minimal Model Explanations", *Philosophy of Science* 81 (2014): 349–376, [doi:10.1086/676677](https://doi.org/10.1086/676677) (Crossref). [S: Woodward 2018, who quotes pp. 349, 360 and 374] Minimal models "are explanatory because of a story about why a class of systems will all display the same large-scale behavior because the details that distinguish them are irrelevant." And: "We think it stretches the imagination to think of locality, conservation, and symmetry as causal factors that make a difference to the occurrence of certain patterns of fluid flow."
+- Green and Batterman, "Making Sense of Top-Down Causation: Universality and Functional Equivalence in Physics and Biology", preprint, <https://philsci-archive.pitt.edu/19003/>. The preprint says it is to appear in Voosholz and Gabriel (eds.), *Top-Down Causation and Emergence* (2021); the publisher was not confirmed. [P: abstract and one passage] "The explanatory autonomy of higher levels is justified by empirical demonstrations of conditional independence of upper-level behavior on many lower-level details (see also Woodward, forthcoming and this volume)." So Batterman has adopted Woodward's term.
+
+His terms are explanatory. The renormalization group answers a why-question about irrelevance, and he holds that the answer is neither causal nor a derivation from below. He does not state a criterion of reality, and he does not speak of interventions.
+
+**Ladyman and Ross: as ontology.** *Every Thing Must Go* (OUP, 2007), [doi:10.1093/acprof:oso/9780199276196.001.0001](https://doi.org/10.1093/acprof:oso/9780199276196.001.0001). [P: pp. 204–205, 237–238 and 264–265, from the author's PDF]
+
+- "Recent work by Batterman (2002) is also of direct interest here. Though he does not couch his position in terms of either scale relativity or real patterns, he can be seen as providing further PNC-compatible motivation for these ideas." (204)
+- "Thus, by Batterman's argument universalities are real patterns and his emergentism is ontological rather than merely epistemological." (204)
+- "Batterman's 'emergentism'—which we endorse, while considering its label semantically unwise—is a special case of scale relativity of ontology." (204)
+- Batterman doubted that the special sciences could be given such explanations, because their theories "are, in general, not yet sufficiently formalized (or formalizable) in an appropriate mathematical language". They reply: "We are more optimistic." (204–205, quoting Batterman 2002, p. 134)
+- On causes they go the other way from WDAT: emergence in Batterman's sense means "that there are real patterns that do not reduce to physical patterns taken, for explanatory purposes, as networks of causal relations" (264).
+
+**Others, in terms of robustness, autonomy and counterfactuals.**
+
+- Butterfield defines emergent behaviour as "novel and robust relative to some comparison class" [S: Franklin and Knox, quoting "Less is Different", *Foundations of Physics* 41 (2011), p. 1065; the article was not opened and its DOI was not checked]. Franklin and Knox gloss the second term: "robustness is reasonably well understood and amounts to invariance under relevant perturbations". [P: introduction] "Emergence without Limits: The Case of Phonons", *Studies in History and Philosophy of Modern Physics* 64 (2018): 68–78, [doi:10.1016/j.shpsb.2018.06.001](https://doi.org/10.1016/j.shpsb.2018.06.001) (Crossref), <https://philsci-archive.pitt.edu/13397/>.
+- Saatsi and Reutlinger: "Systems with different Hamiltonians that only differ in the irrelevant parameters therefore exhibit the same long-distance behavior near their critical point. They belong to the same universality class." They read the explanation by a "counterfactual dependence account" that is "not necessarily tied to a causal interpretation". [P: §4.1–4.2] "Taking Reductionism to the Limit", *Philosophy of Science* 85 (2018): 455–482, [doi:10.1086/697735](https://doi.org/10.1086/697735) (Crossref), <https://eprints.whiterose.ac.uk/122190/>.
+- Franklin distinguishes two autonomies. "Autonomy from microstates (autonomy_ms) corresponds to invariance of the dynamics of a low-energy theory with respect to certain changes in the state at high energy – changes consistent with the high-energy dynamics; autonomy from microlaws (autonomy_ml) is invariance of the low-energy dynamics with respect to certain changes in the high-energy theory – changes in its laws or fixed parameters." The second "is autonomy with respect to (counterlegal) variations which do not occur". The two "may come apart": a theory can be renormalizable and unnatural. [P: abstract, introduction, §4] "Whence the Effectiveness of Effective Field Theories?", *BJPS* 71 (2020): 1235–1259, [doi:10.1093/bjps/axy050](https://doi.org/10.1093/bjps/axy050) (Crossref), <https://philsci-archive.pitt.edu/14705/>.
+- Franklin on the special sciences generally: "there isn't only physics because there are wordly [sic] structures which make certain microlevel to-ings and fro-ings irrelevant to the macrolevel stability described by the special sciences." His worked case is the nerve signal. He generalizes the renormalization group's vocabulary: "Irrelevant variables are those with respect to which the system is autonomous – i.e. irrelevant variables are those whose perturbations don't affect the higher-level state of the system. Relevant variables are those which aren't irrelevant." A note adds: "This terminology comes from the renormalisation group in physics." (n. 13) [P: abstract, §3 in part, conclusion] "Explaining the Autonomy of the Special Sciences", preprint, May 2022, <https://philsci-archive.pitt.edu/20668/>; no journal record was found in Crossref.
+- Williams's robustness criterion for the ontology of effective field theories is already in the structural-realism dossier (§1.3) and was not reread.
+
+**Answer.** [I] Batterman has said it since 2000 as a thesis about explanation: the renormalization group explains why details that distinguish realizers are irrelevant, and that explains the autonomy of the upper-scale description. Ladyman and Ross turned it into ontology in 2007. Butterfield, Franklin and Knox, and Williams state the stability as robustness. Reutlinger and Saatsi state it as non-causal counterfactual dependence. So "universality is the stability of a description under changes of the lower level" is the received view, and an essay should attribute it.
+
+### 9.3 Question 2: has anyone stated it for interventions, or tied it to causal abstraction with a condition on the map
+
+**Woodward has stated it for interventions.**
+
+- "Explanatory Autonomy: The Role of Proportionality, Stability, and Conditional Irrelevance", *Synthese* 198 (2021): 237–265, [doi:10.1007/s11229-018-01998-6](https://doi.org/10.1007/s11229-018-01998-6) (Crossref), <https://philsci-archive.pitt.edu/15468/>. [P: preprint dated 11 Oct 2018, §§5–6]
+  - The definition: "A set of variables Yk is irrelevant to variable E conditional on additional variables Xi if the Xi are unconditionally relevant to E, the Yk are unconditionally relevant to E, and conditional on the values of Xi, changes in the value of Yk produced by interventions and consistent with these values for Xi are (unconditionally) irrelevant to E."
+  - "Put differently, the Xi are a permissible coarse-graining of the Yk with respect to E."
+  - "Autonomy here just means that the upper-level variables are relevant to the explanandum E and that the variables figuring in lower-level or more fine-grained theories are conditionally irrelevant to E given the values of the upper-level variables."
+  - It comes in degrees: irrelevance may hold for "almost all" lower-level values, or within an interval.
+  - On a change of the underlying theory, against Weslake: "It is a mathematical fact that any underlying micro-theory having certain generic features will lead to the ideal gas law. … given the generic features, the ideal gas law is conditionally independent of these more specific details."
+  - The renormalization group is not named in the text of this preprint. Batterman 2000 is in its reference list.
+- "Levels: What Are They and What Are They Good For?", in *Levels of Analysis in Psychopathology: Cross-Disciplinary Perspectives* (2020), pp. 424–449 (title and pages from the archive record; the editors, Kendler, Parnas and Zachar, and the publisher, CUP, are from memory [U]; no DOI confirmed), <https://philsci-archive.pitt.edu/18600/>. [P: §2.4 and the section on conditional independence]
+  - "The notion of conditionality here is to be understood in terms of interventionist counterfactuals, rather than conditional probability: if we were to fix the value of U via an intervention, further changes in the value of L also produced by interventions that are consistent with the value of U make no further difference to E."
+  - The sentence nearest to T3 in anything read: "In physics, for example, there are a number of results that tell us when to expect such independence and even (in some cases) why it occurs. Renormalization group type arguments show why various phenomena having to do with phase transitions are independent of facts about the details of the material composition of the systems undergoing such transitions (Batterman, Forthcoming b)."
+- "Causal Complexity, Conditional Independence, and Downward Causation", *Philosophy of Science* 87 (2020): 857–867, [doi:10.1086/710631](https://doi.org/10.1086/710631) (Crossref), <https://philsci-archive.pitt.edu/16762/>. [P: §§5–7] "That certain variables L are conditionally irrelevant to other variables E, given the values of other variables U is a fact about the world, and not a fact about us". The limiting case "corresponds to complete separation of scales or decoupling". Decoupling in high-energy physics means that "almost any reasonable higher energy theory would generate the same lower-level behavior. This is naturally understood as a claim about conditional independence".
+
+**Woodward has also tied interventionism to causal abstraction, in another paper, without the renormalization group.**
+
+- "Modeling Interventions in Multi-level Causal Systems: Supervenience, Exclusion and Underdetermination", *European Journal for Philosophy of Science* 12, issue 4 (2022), [doi:10.1007/s13194-022-00486-6](https://doi.org/10.1007/s13194-022-00486-6) (Crossref), <https://philsci-archive.pitt.edu/21279/>. [P: introduction, the passages on ambiguity, COMM and conditional independence; the rest by search]
+  - He takes up Rubenstein et al. 2017, Beckers, Eberhardt and Halpern 2019 and Chalupka, Eberhardt and Perona 2017, and states a commutation condition (COMM): the response of U2 to an intervention on U1 "should be the same as performing an intervention on any one of the realizers".
+  - He uses the two examples of WDAT:154. Total cholesterol has an "ambiguous effect". A manipulation of temperature "will have a uniform/ unambiguous effect on such other thermodynamic variables such as pressure for almost all (all except a set of measure zero of) molecular realizations".
+  - "When strict conditional independence (or arguably some approximation to it) is satisfied, it is permissible or legitimate to use only the upper-level variables in the construction of a causal graph". He adds that this "is what the transformations between lower and upper-level variables described by Rubenstein et al, 2017 accomplish".
+  - A search of the text for "renormali" and "universal" returned nothing.
+
+**Robertson and Franklin extend Woodward, and reach real patterns.**
+
+- Robertson, "Autonomy Generalised; or, Why Doesn't Physics Matter More?", *Ergo* 13 (2026), [doi:10.3998/ergo.10986](https://doi.org/10.3998/ergo.10986) (Crossref, dated 11 Sept 2026), <https://philsci-archive.pitt.edu/19911/>. [P: preprint of Nov 2021; abstract, opening of §4, the definition, one later passage]
+  - "Generalised Autonomy (GA): a macrofact A has generalised autonomy if the microfact b is unconditionally relevant, but conditional on macrofact B the microfact b is irrelevant."
+  - It "unifies the definitions of dynamical autonomy in differential equations (Robinson, 2004), causal autonomy in an interventionist framework (Woodward, 2018), and nomic autonomy (Franklin, 2020)."
+  - On the renormalization group: "In renormalisation group methods, the coarse-graining is over different Hamiltonians, i.e. different microlaws, and so the resulting description is autonomous of which exact Hamiltonian describes the system."
+- Franklin and Robertson, "Emerging into the Rainforest: Emergence and Special Science Ontology", *European Journal for Philosophy of Science* 14 (2024), [doi:10.1007/s13194-024-00622-4](https://doi.org/10.1007/s13194-024-00622-4) (Crossref), <https://philsci-archive.pitt.edu/24132/>. [P: preprint of Nov 2021; abstract, §3 opening, parts of §3.1, §6]
+  - "An entity is emergent if and only if it is involved in dependencies that are novel and screen off lower-level details."
+  - The condition is probabilistic: "Conditional irrelevance (strict version): P(A|B&LLD) = P(A|B)". They follow "the framework discussed by Woodward (2021)" and note that "the interventionist framework generalises to a multilevel framework (Eva and Stern (2020))".
+  - "The novel macrodependencies that screen off lower-level details are real patterns." And: "where they discuss the compressibility of an encoding relative to the bitmap, our notion of screening off underlies such compressibility."
+  - The account "is compatible with theoretical reducibility". Trouts and viruses pass. Trout-turkeys fail, because no dependency involving them screens anything off.
+  - A search for "renormali" returned nothing, and "universal" occurs only in "universal laws". The renormalization group is not their worked case here.
+
+**The machine-learning side.**
+
+- Méloux, Pimentel, Portet and Peyrard, "Validating Causal Abstraction Metrics on Simulated Complex Systems", [arXiv:2607.00267](https://arxiv.org/abs/2607.00267) v1 (30 June 2026). [P: abstract, two appendix passages] A benchmark of ten systems for metrics of causal abstraction. One is an Ising model whose abstract causal variables are "{Temperature, ExternalField, PredictedMagnetization}". Those are the two relevant couplings and the order parameter, though the authors do not say so. The renormalization group appears once, as a source of guarantees: "renormalization group methods and effective field theory … construct coarse-grained explanations that provably preserve long-distance or low-energy observables."
+- Chen, "A Law of Emergence: Maximum Causal Power at the Mesoscale", [arXiv:2508.12016](https://arxiv.org/abs/2508.12016) v1 (2025), a single-author preprint. [P: abstract, §1.2] It sets the renormalization group among observational frameworks and says "a complete theory of effective description must be interventional". Its measure is Hoel's effective information on an Ising model near criticality. It states no condition on a map.
+- A Zenodo preprint of February 2026 proposing a "Causal Renormalization Group" (<https://zenodo.org/records/18466241>) [U: seen only in a search summary].
+- Greenspan et al. (§3.6 above) remain the nearest statement for networks.
+
+**Not found.** [I] No source read states that universality, or the renormalization group, supplies a restriction on which maps count in a causal abstraction. None connects it to the triviality arguments of Newman, Putnam or Sutter et al. None reads the decay of irrelevant operators as the tolerance of an approximate abstraction in the sense of Beckers and Halpern. The searches are listed in §9.8. They were few, and PhilPapers could not be searched.
+
+**Answer.** [I] Yes for interventions: Woodward, from 2018, with the renormalization group named in the "Levels" chapter. Yes for causal abstraction: Woodward 2022, without the renormalization group. For a real-pattern criterion built on the same condition: Franklin and Robertson 2024, in probabilities. No for the conjunction with a condition on the map.
+
+One distinction is needed before T3 can be compared with these. [I]
+
+- Woodward's conditional irrelevance is a relation among variables of one system, for a given coarse-graining. It says that every realizer of an upper-level value has the same effect. In WDAT's terms it is the commutation of the diagram, the first half of the criterion, and its "almost all" is WDAT:162's tolerance.
+- The admissibility clause is a further condition. It asks whether the map survives when the lower level is exchanged for another: a rearranged dust, a network from another seed, the same physics on another base.
+- Franklin's distinction sorts the two. Irrelevance of the micro-state is autonomy from microstates. Survival under a change of the Hamiltonian is autonomy from microlaws, and that is what the renormalization group establishes by flowing different Hamiltonians to one fixed point. Robertson says this of the renormalization group in the sentence quoted above.
+- So universality in the physicist's sense lines up with admissibility, and conditional irrelevance with exactness of the abstraction. T3 as worded in §4.4 runs the two together. The dust example of WDAT:176 is a shift of state. Retraining and a change of base are shifts of law.
+
+### 9.4 The sceptics
+
+**Universality does not underwrite emergence, because the explanation reduces.**
+
+- Reutlinger, "Are Causal Facts Really Explanatorily Emergent? Ladyman and Ross on Higher-Level Causal Facts and Renormalization Group Explanation", *Synthese* 194 (2017): 2291–2305, [doi:10.1007/s11229-014-0530-2](https://doi.org/10.1007/s11229-014-0530-2) (Crossref), <https://philsci-archive.pitt.edu/10897/>. [P: abstract, §1, parts of §§2–4] "Ladyman and Ross argue that higher-level causal facts are explanatorily emergent, because (a) certain aspects of these higher-level facts (their universality) can be captured by renormalization group (RG) explanations, and (b) RG explanations are not reductive explanations. However, I argue that RG explanation should be understood as reductive explanations." He notes that they knew the limits of the method (their p. 238).
+- Franklin, "Universality Reduced", *Philosophy of Science* 86 (2019): 1295–1306, [doi:10.1086/705473](https://doi.org/10.1086/705473) (Crossref), <https://philsci-archive.pitt.edu/15197/>. [A, and search hits] "I argue that the RG account is reducible, but that the higher-level explanation ought not to be eliminated. I demonstrate that the key assumption on which the explanation relies – the scale invariance of critical systems – can be explained in lower-level terms".
+- Franklin and Robertson, review of Batterman's *A Middle Way*, preprint, August 2022, <https://philsci-archive.pitt.edu/21142/>. [P: §§1.2–1.3] "If the RG account were explicable from the bottom up, this would vitiate the stronger form of anti-reductionism." They also ask of Batterman's effective parameters: "why not say these 'effective' parameters capture real patterns?"
+- Saatsi and Reutlinger 2018 (§9.2) and Palacios, "Phase Transitions: A Challenge for Intertheoretic Reduction?", *Philosophy of Science* 86 (2019): 612–640, [doi:10.1086/704974](https://doi.org/10.1086/704974) (Crossref), <https://philsci-archive.pitt.edu/13521/> [A]: the infinite limits in the explanation do not block reduction.
+
+**Not every renormalization-group argument explains universality.** Franklin, "On the Renormalization Group Explanation of Universality", *Philosophy of Science* 85 (2018): 225–248, [doi:10.1086/696812](https://doi.org/10.1086/696812) (Crossref), <https://philsci-archive.pitt.edu/13109/>. [A] "While the field-theoretic approach explains universality, the real-space approach fails to provide an adequate explanation." He builds on Mainwood's 2006 thesis, which was downloaded and not read. This bears on §2: Mehta and Schwab's mapping and KJR's procedure are real-space schemes. [I]
+
+**The explanation is not causal.**
+
+- Reutlinger, "Why Is There Universal Macrobehavior? Renormalization Group Explanation as Noncausal Explanation", *Philosophy of Science* 81 (2014): 1157–1170, [doi:10.1086/677887](https://doi.org/10.1086/677887) (Crossref), <https://philsci-archive.pitt.edu/10130/>. [A, and one section] The explanations "are non-causal explanations because their explanatory power is due to the application mathematical operations, which do not serve the purpose of representing causal relations." His counterfactual, as Sullivan quotes it, compares a system's Hamiltonian H with another "physical possible Hamiltonian H*" that would flow to a different class.
+- Woodward agrees, on his own account of causation. See §9.5.
+- Sullivan dissents. "Universality Caused: The Case of Renormalization Group Explanation", *European Journal for Philosophy of Science* 9, issue 3 (2019), [doi:10.1007/s13194-019-0260-x](https://doi.org/10.1007/s13194-019-0260-x) (Crossref), <https://philsci-archive.pitt.edu/16113/>. [P: introduction, parts of §§4–5] "The reasons given by those who hold up RG as noncausal do not stand up to critical scrutiny". The Hamiltonian keeps a "causal tether" to the system: "If the laws of physics were different, the same explanation would not hold." Her notion of cause is a commonsense one with time-asymmetry. She says it is "at least as demanding as Woodward's (2003) interventionist account". She does not work out an interventionist reading.
+
+**Minimal models explain by what the systems share.** Lange, "On 'Minimal Model Explanations': A Reply to Batterman and Rice", *Philosophy of Science* 82 (2015): 292–305, [doi:10.1086/680488](https://doi.org/10.1086/680488) (Crossref) [C], and Reutlinger, "Do Renormalization Group Explanations Conform to the Commonality Strategy?", *Journal for General Philosophy of Science* 48 (2017): 143–150, [doi:10.1007/s10838-016-9339-7](https://doi.org/10.1007/s10838-016-9339-7) (Crossref) [C; the preprint was downloaded and not read]. Batterman answers both in §6 of the 2019 paper [P: headings only].
+
+**Multiple realizability is weaker than universality, and neither is common.** Woodward, "Batter(man)ing Fundamentalism: Some Reflections on Bob's *A Middle Way*", draft comments for a workshop of 28 Jan 2023, <https://philsci-archive.pitt.edu/21684/>. [P: §§1–3 by search, §7] "When interpreted literally as characterized above, MR seems weaker than universality and does not seem capture the kind of autonomy we are interested in." His case is a psychology realized in human and Martian brains only when each is in "a very special condition". That is multiple realization with no stability. His §8 "responds to the claim that multiple realizability and universality are rare"; it was not read.
+
+**Scope.** Batterman's own doubt about the special sciences, quoted in §9.2 from ETMG, is second-hand [S]. Strevens's 2002 review of the book and the critiques by Belot and Redhead are cited by Reutlinger and by Ladyman and Ross and were not opened [C].
+
+### 9.5 Question 3: what remains of T3, and the strongest objection
+
+**Already said, and by whom.**
+
+| Part of T3 | Said by |
+|---|---|
+| Universality is stability of large-scale behaviour under perturbation of micro detail | Batterman 2000, 2018, 2019 |
+| Universality classes pick out real patterns | Ladyman and Ross 2007, p. 204 |
+| Autonomy of an upper level is irrelevance of the lower level conditional on it, under interventions | Woodward 2021 (preprint 2018) |
+| The renormalization group shows when and why that irrelevance holds | Woodward 2020 ("Levels") |
+| The same condition makes a coarse-graining "permissible" and matches the transformations of Rubenstein et al. | Woodward 2021 and 2022 |
+| A pattern is real when its dependencies screen off lower-level detail | Franklin and Robertson 2024 |
+| Shifts of lower-level state and of lower-level law are distinct, and the renormalization group concerns law | Franklin 2020; Robertson 2026 |
+| Stability comes in degrees and has an edge (Ising to Heisenberg) | Batterman 2019; Woodward throughout |
+
+**What remains as the essay's own.** [I] The renormalization group is the worked case of a second condition on a causal abstraction, beyond commutation: the map must survive the exchange of one lower level for another that the family's interventions cannot tell apart. The universality class is the set of such exchanges, the irrelevant couplings give the rate at which they become undetectable, and the relevant couplings are the variables the family can set. Used this way it does two things the literature read here does not do: it restricts the maps, which is the cure for the triviality of unrestricted abstraction, and it says what to ask of a feature in a network retrained from another seed.
+
+That is a narrower claim than §4.4's "universality is admissibility". It is a claim about joining and placing: three of Woodward's papers and one of Franklin's hold the parts.
+
+**The strongest published objection.** Woodward, "Some Varieties of Non-Causal Explanation", in Reutlinger and Saatsi (eds.), *Explanation Beyond Causation* (OUP, 2018), [doi:10.1093/oso/9780198777946.003.0007](https://doi.org/10.1093/oso/9780198777946.003.0007) (Crossref), <https://philsci-archive.pitt.edu/15497/>. [P: the section on irrelevance, in full]
+
+- Some irrelevance has "an obvious interventionist interpretation". Some does not: "the information that any one of a large range of different dynamics would have generated the same behavior seems to have to do with the consequences of variations within a mathematical space of possible dynamics rather than with variations that necessarily have an interventionist interpretation."
+- On what fixes a universality class: "The features characterizing the structure are just not the sort of things that are well-defined objects of intervention – one cannot in the relevant sense intervene to make the interactions governing the system local or non-local, to change the dimensionality of the system and so on."
+- So the minimal model cites "non-causal difference-making factors".
+- Irrelevance is an explanandum here: "Explaining why V is irrelevant to E is different from citing the irrelevance of V to explain E."
+- The 2023 comments sharpen it (n. 5). There are "two different kinds of cases". In the first, a generalization "continues to hold across changes in lower level states that are physically possible transitions that in many cases actually occur". In the second it "holds for systems that differ more radically in kind-- e.g., gases and ferromagnets. Here … there is no physically possible way of transforming or transitioning from a state of one of these systems to a state [of] the other-- the transformations relating the systems are instead abstract and mathematical. My impression is that physicists tend to use 'universality' to characterize the second kind of case".
+
+The objection to T3, put together. [I] WDAT's criterion is interventionist. The stability that universality adds to Woodward's conditional irrelevance is of the second kind, and on Woodward's showing it is not defined by interventions. So T3 faces a dilemma. If the shifts are confined to those an intervention can produce, T3 is conditional irrelevance and needs no renormalization group. If they include a change of Hamiltonian, the admissibility clause rests on a modal fact that the family of interventions does not supply, and the reality criterion is in part non-causal, as Batterman and Reutlinger say the explanation is.
+
+What the essay could answer. [I]
+
+- The clause already has two roles in it. The shift is not said to be an intervention. The family only fixes which shifts are undetectable. WDAT:182 says as much: "Stability under shifts is a modal notion". The answer is to take the second horn openly, cite Woodward for the distinction, and say that admissibility is a modal condition on the map, indexed by an interventional family and not defined by it.
+- Networks are a better case than gases and magnets on exactly this point. Retraining from another seed is a physically possible operation. It is an intervention on the training process and not on the trained network's computation, which is the distinction WDAT:212 draws for the optimizer.
+- T3 must not take over the conclusion that Ladyman and Ross drew, that these patterns are emergent because the explanation does not reduce. WDAT holds that every real pattern is fixed by any admissible finer description, which is Franklin's side: reducible and not eliminated. Reutlinger's and Franklin's arguments then count for the essay and not against it.
+
+**Two further objections it would have to meet.**
+
+1. *The two autonomies come apart.* Franklin's unnatural but renormalizable theories are stable under shifts of state and sensitive to shifts of law. The admissibility clause asks for both in one sentence. The essay should say which shift each example is, and that a map can pass one and fail the other. [I, on Franklin 2020]
+2. *Scope.* A fixed-point structure is established for critical phenomena, in limits, and by the field-theoretic method (Franklin 2018). Batterman doubted its reach beyond physics. For networks §4.3 already records that it is open. T3 gives the form of an answer and one worked case. [I]
+
+### 9.6 Consequences for §§4–7 above
+
+Not applied, since this pass only appends.
+
+1. **§4.3, the bullet "The sources come close to saying it … These are stated for observation. WDAT's criterion is stated for intervention."** True of the physics papers cited there. False of the philosophy: Woodward states it for interventions.
+2. **§4.3, the bullet on the gap between observation and intervention**, and §7 question 4. Woodward's 2018 text suggests that the gap should not be closed by an equilibrium argument. Within a system, interventionist irrelevance is already the standard formulation. Across systems, the variation is not interventional, and the essay should say so and not argue otherwise.
+3. **§4.4, T3, "What would sink it", item 3.** "The link to causal abstraction with an admissibility clause is the site's own, as far as I found" survives in the narrower form of §9.5. Item 4 is discharged by this section.
+4. **§4.4, T3's wording.** "Universality is admissibility" overstates. Closer: the renormalization group is the worked case of admissibility across laws, and conditional irrelevance is exactness across states.
+5. **§4.5, the verdict.** Unchanged, and firmer. With the priority of Batterman, Ladyman and Ross, Woodward and Franklin acknowledged, T3 is a section's worth of joining and application and not the spine of an essay. [I]
+6. **§6.** The line "No search was made of the philosophy-of-physics literature" is superseded.
+7. **WDAT itself.** The admissibility passage (WDAT:180) cites List and Menzies's "realization-insensitive" as its match. Nearer published neighbours were found here: Woodward's conditional irrelevance, Franklin's two autonomies, and Franklin and Robertson's screening-off account of real patterns, which uses the same Woodward condition as a criterion of reality and is compatible with reduction, as WDAT is. Whether the published essay should get an update note is the author's decision. Nothing was edited.
+8. **`structural-realism-variants-dossier.md`.** It lacks Franklin and Robertson 2024, Robertson 2026, Batterman, and ETMG pp. 204–205. Nothing was added there.
+
+### 9.7 Source register for this section
+
+| Source | Identifier | Read |
+|---|---|---|
+| Batterman 2000 | doi:10.1093/bjps/51.1.115 | not reached; Crossref record only |
+| Batterman 2002, *The Devil in the Details* | doi:10.1093/0195146476.001.0001 | not opened |
+| Batterman and Rice 2014 | doi:10.1086/676677 | not reached; quotations via Woodward 2018 |
+| Batterman 2018 (*Noûs*) | doi:10.1111/nous.12191; PhilSci 11190 (2014 deposit under another title) | §§3–4 and conclusion of the 2014 deposit |
+| Batterman 2019 | doi:10.1162/posc_a_00298; PhilSci 13460 | §§1, 4.1, start of 5, 7 |
+| Batterman 2021, *A Middle Way* | doi:10.1093/oso/9780197568613.001.0001 | not opened |
+| Green and Batterman 2021 | PhilSci 19003 | abstract, one passage |
+| Ladyman and Ross 2007 | doi:10.1093/acprof:oso/9780199276196.001.0001 | pp. 204–205 in full; pp. 237–238, 264–265 around search hits |
+| Woodward 2018, "Some Varieties" | doi:10.1093/oso/9780198777946.003.0007; PhilSci 15497 | the section on irrelevance |
+| Woodward 2021, "Explanatory Autonomy" | doi:10.1007/s11229-018-01998-6; PhilSci 15468 | §§5–6 |
+| Woodward 2020, "Levels" | PhilSci 18600 | §2.4, the section on conditional independence |
+| Woodward 2020, "Causal Complexity" | doi:10.1086/710631; PhilSci 16762 | §§5–7 |
+| Woodward 2022, "Modeling Interventions" | doi:10.1007/s13194-022-00486-6; PhilSci 21279 | introduction, four passages, search |
+| Woodward 2023, comments on *A Middle Way* | PhilSci 21684 | §7 and its notes; the rest by search |
+| Robertson 2026 | doi:10.3998/ergo.10986; PhilSci 19911 | abstract, start of §4, definition, one passage |
+| Franklin and Robertson 2024 | doi:10.1007/s13194-024-00622-4; PhilSci 24132 | abstract, §3 opening, parts of §3.1, §6 |
+| Franklin and Robertson 2022, review | PhilSci 21142 | §§1.2–1.3 |
+| Franklin 2018 | doi:10.1086/696812; PhilSci 13109 | abstract |
+| Franklin 2019 | doi:10.1086/705473; PhilSci 15197 | abstract, search hits |
+| Franklin 2020 | doi:10.1093/bjps/axy050; PhilSci 14705 | abstract, introduction, §4 |
+| Franklin 2021, "Can Multiple Realisation Be Explained?" | doi:10.1017/S0031819120000285; PhilSci 18080 | search hits only; not used |
+| Franklin 2022, "Explaining the Autonomy" | PhilSci 20668 | abstract, part of §3, conclusion |
+| Franklin and Knox 2018 | doi:10.1016/j.shpsb.2018.06.001; PhilSci 13397 | abstract, introduction |
+| Reutlinger 2014 | doi:10.1086/677887; PhilSci 10130 | abstract, start of §4 |
+| Reutlinger 2017 (*Synthese*) | doi:10.1007/s11229-014-0530-2; PhilSci 10897 | abstract, §1, passages of §§2–4 |
+| Reutlinger 2017 (*JGPS*) | doi:10.1007/s10838-016-9339-7; PhilSci 11915 | not read |
+| Saatsi and Reutlinger 2018 | doi:10.1086/697735 | §§4.1–4.2 |
+| Sullivan 2019 | doi:10.1007/s13194-019-0260-x; PhilSci 16113 | introduction, parts of §§4–5 |
+| Lange 2015 | doi:10.1086/680488 | not reached |
+| Palacios 2019 | doi:10.1086/704974; PhilSci 13521 | abstract |
+| Wallace 2024, "Real Patterns in Physics and Beyond" | PhilSci 23888 | search only: no hit for "renormali"; not used |
+| Mainwood 2006, *Is More Different?* | PhilSci 8339 | downloaded, not read |
+| Méloux et al. 2026 | arXiv:2607.00267v1 | abstract, two appendix passages |
+| Chen 2025 | arXiv:2508.12016v1 | abstract, §1.2 |
+
+### 9.8 How the check was done, and what was not reached
+
+- PhilSci-Archive record pages and files were fetched with `curl`. Its keyword search sits behind a CAPTCHA, so papers were found through the authors' deposit lists (Batterman, Woodward, Franklin, Robertson, Reutlinger) and through web searches. A paper by an author not on that list could have been missed.
+- Sixteen web searches were run on 27 Nov 2026: on Batterman 2000, twice; on Woodward with the renormalization group; on Franklin and Knox; on the renormalization group with causal abstraction, twice; on causal emergence with the renormalization group; on Reutlinger and Ladyman and Ross; on Franklin and Robertson, twice; on Robertson; on Franklin's universality papers; on Batterman and Rice; on Batterman's *Noûs* paper; on Wallace; on Saatsi and Reutlinger, Ruetsche and Palacios.
+- Twenty-two DOIs given from memory were checked against Crossref and all matched. Three more records (Franklin and Robertson 2024, Robertson 2026, Woodward 2018) were found there by title.
+- **Blocked or closed.** PhilPapers and PhilArchive refused requests (403). So did the University of Chicago Press page for Batterman 2000, the Bryn Mawr repository copy of Batterman and Rice, and Springer's PDF links.
+- **Named in the task and not read.** Batterman 2000 and 2002 in their own text; Batterman and Rice 2014; Lange 2015.
+- **Known to be relevant and not opened.** Morrison 2012 and 2014 on emergence and renormalization; Butterfield 2011; Butterfield and Bouatta, "Renormalization for Philosophers" ([arXiv:1406.4532](https://arxiv.org/abs/1406.4532)); Knox 2016; Mainwood 2006; Batterman's *A Middle Way*; Williams 2019 in the journal version; Ladyman and Lorenzetti in full; Ruetsche on renormalization-group realism (title from memory, not found by search) [U]; Hoel's papers on causal emergence; Eva and Stern 2020 on multilevel interventionism; Ellis on top-down causation.
+- **Not checked.** Whether the published *Synthese* version of Woodward 2021 names the renormalization group; the preprint text does not. Whether Rosas et al. or the causal-abstraction papers of Rubenstein, Beckers and Halpern mention it. Whether the mechanistic-interpretability use of "universality" (features and circuits shared across networks) has been tied to any of this by its own authors.
+- No subagents were used. All labels are from this one pass.
