@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="generator" content="pandoc">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <meta name="description" content="The prompts behind the essay “A Postscript to Curious OCaml”.">
-  <meta property="og:title" content="Prompts: A Postscript to Curious OCaml">
-  <meta property="og:description" content="The prompts behind the essay “A Postscript to Curious OCaml”.">
+  <meta name="description" content="The prompts behind the essay “A Postscript to Curious OCaml: OxCaml, Rust and Lean”.">
+  <meta property="og:title" content="Prompts: A Postscript to Curious OCaml: OxCaml, Rust and Lean">
+  <meta property="og:description" content="The prompts behind the essay “A Postscript to Curious OCaml: OxCaml, Rust and Lean”.">
   <meta property="og:url" content="https://lukstafi.github.io/notes/a-postscript-to-curious-ocaml.prompts.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="lukstafi&#x27;s blog">
   <meta name="twitter:card" content="summary">
-  <title>Prompts for A Postscript to Curious OCaml</title>
+  <title>Prompts for A Postscript to Curious OCaml: OxCaml, Rust and
+Lean</title>
   <style type="text/css">code{white-space: pre;}</style>
   <link rel="stylesheet" href="/assets/tufte.css">
   <link rel="stylesheet" href="/assets/pandoc-tufte.css">
@@ -29,8 +30,11 @@
   <button id="theme-btn" aria-label="Toggle dark mode">&#9788;</button>
 </div>
 <article>
-<section id="prompts-for-a-postscript-to-curious-ocaml" class="level1">
-<h1>Prompts for A Postscript to Curious OCaml</h1>
+<section
+id="prompts-for-a-postscript-to-curious-ocaml-oxcaml-rust-and-lean"
+class="level1">
+<h1>Prompts for A Postscript to Curious OCaml: OxCaml, Rust and
+Lean</h1>
 <p><em>The human-side prompts that developed and steered the draft, in
 conversation order. Assistant responses, button replies, and interface
 metadata are omitted, except where a line in italics says what a short
@@ -94,6 +98,91 @@ data-cites="notes/dependent-types-from-rocq-to-lean.md">@notes/dependent-types-f
 variant types / pattern matching? E.g. Python or even TypeScript.</p>
 <p><em>Asked whether to draft the first part or both:</em></p>
 <p>Draft both parts</p>
+</section>
+<section id="reading-the-draft-29-november" class="level2">
+<h2>Reading the draft, 29 November</h2>
+<p>Let’s start by adding a link to
+https://lukstafi.github.io/curious-ocaml/new_book.html . I wonder if
+lexical lightness is a contributor to my reaction toward Rust? E.g.
+Rust’s <code>std::io::Result&lt;Vec&lt;String&gt;&gt;</code> in OCaml
+lexis <code>string vec Std.Io.result</code></p>
+<p><em>Asked whether to add a short passage on lexical weight to the
+essay:</em></p>
+<p>Yes, draft it</p>
+<p><em>Asked whether the OxCaml local stream reads as bloated, the way
+Rust did:</em></p>
+<p>Your question makes me notice: could we maybe add more source code
+snippets to the essay, in particular in the other three languages we
+advertise?</p>
+<p>Right, in all four languages, OCaml also doesn’t have many
+snippets.</p>
+<p>The local stream reads fine to me, less bloated. What Rust inherits
+from C++ to some degree is distinctions that matter for the execution /
+computational semantics, but not to the program meaning / “conceptual
+semantics”. But the two get intertwined by RAII.</p>
+<p>“the reader is on loan” is seldom essential to the “business logic”
+of what the function computes.</p>
+<p>Maybe it’s a point about defaults, and OxCaml has better defaults,
+and yet better defaults could be possible if <code>local</code> ,
+<code>global</code> etc. would be inferred?</p>
+<p>While I keep reading, let’s change the title to “A Postscript to
+Curious OCaml: Other Languages” or similar, WDYT?</p>
+<p><em>Asked whether to keep the title naming the three
+languages:</em></p>
+<p>Keep it</p>
+<p>WDYT about https://github.com/ocaml/RFCs and
+https://github.com/ocaml/RFCs/pulls ?</p>
+<p><em>Asked whether to add two sentences on the dormant unboxed-types
+proposal and the pace of <code>include functor</code>:</em></p>
+<p>Leave the essay</p>
+<p>“What I have wanted from OCaml since 2003 is something else:
+metaprogramming that knows the types” This conflates two things. And
+maybe double-check whether it doesn’t conflate three things. One thing
+is Meta OCaml, which is compiling code at runtime and in which I was
+interested in the context of genetic programming originally. The need
+that’s relevant for OCANNL is a preprocessor for writing DSLs: OCaml’s
+preprocessor runs before typing. The third thing is macros: code that
+runs at compile time.</p>
+<p>Jane Street has research on macros. You might want to check what’s up
+with that.</p>
+<p><em>Asked whether to fix the same conflation in the published
+memoir:</em></p>
+<p>Leave the memoir</p>
+<p>What’s a distinctive use case for macros in this sense?</p>
+<p>nit: “What I have wanted from OCaml is something else, and it is
+three things.” is somewhat inaccurate. Ideas for fixing the
+transition?</p>
+<p>Drop the wanting, let’s optimize for topic transition smoothness.
+(The previous short paragraph is already marking that the no-runtime
+part is not my need.)</p>
+<p>Last thing in part 1, “Is OxCaml simply better than Rust?” could be
+read as slightly adversarial to OCaml community, kind of blaming it for
+being small and moving slowly… WDYT? Maybe for balance we could touch on
+language design things like total expressivity / span of features and
+feature orthogonality?</p>
+<p>“There is a small version of the same trap in the tool.” Which trap
+is it?</p>
+<p>This is still unclear: “The essay on dependent types said that this
+command”answers the dependency question”, and the experiment met the
+reason.”</p>
+<p>Maybe we could showcase one of our Lean proofs. It would complement
+the previous Lean article.</p>
+<p>The ceiling is only hard for Substack posts. What’s the word count of
+the two parts?</p>
+<p>“each split follows one of its tests” – what does it mean? Where do
+the cases come from?</p>
+<p>This paragraph reads well but overclaims: “What do I need, then, as
+the one who reads?” – “an interface file and a suite of laws” is too
+optimistic. Similar reason as my reservation: it’s hard to capture a
+full intended meaning as something significantly more compact than the
+program itself. The laws, just like tests, can make meaning more
+accessible while not necessarily more compact. WDYT?</p>
+<p>What happens when you add laws that track performance guarantees?</p>
+<p>I don’t think the saving disappears because the guarantees can be
+graded, can be a more- or less-precise envelope of a particular
+algorithm. The proof itself is not the part exposed, so maybe a bit of
+caution when we mention it to not be misleading.</p>
+<p>Looks good overall. Please do a final editorial pass. Thank you!</p>
 </section>
 </section>
 </article>

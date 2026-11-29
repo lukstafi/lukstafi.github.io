@@ -40,8 +40,9 @@ for md_file in "${md_files[@]}"; do
   fi
   html_file="$out_dir/$base_name.html"
 
-  # Derive title from first H1 heading in the file
-  title="$(grep -m1 '^# ' "$md_file" | sed 's/^# //; s/\*\*//g' || true)"
+  # Derive title from first H1 heading in the file, skipping fenced code
+  # blocks, where a line starting with "# " is a comment and not a heading.
+  title="$(awk '/^```/{f=!f; next} !f && /^# /{sub(/^# /,""); print; exit}' "$md_file" | sed 's/\*\*//g' || true)"
   # Fall back to the YAML frontmatter title for articles carrying no H1.
   if [ -z "$title" ]; then
     title="$(awk 'NR==1 && $0!="---"{exit} NR>1 && $0=="---"{exit} NR>1 && /^title:/{sub(/^title:[[:space:]]*/,""); gsub(/^"|"$/,""); print; exit}' "$md_file")"

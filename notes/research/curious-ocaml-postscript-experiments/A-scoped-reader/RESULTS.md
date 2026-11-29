@@ -1246,3 +1246,115 @@ error[E0515]: cannot return value referencing local variable `file`
   |     |              `file` is borrowed here
   |     returns a value referencing data owned by the current function
 ```
+
+## Addendum, 29 November 2026: lexical weight of the sources
+
+Added during the reading pass, for the essay's paragraph on why Rust felt bloated. `lexical_weight.py` reads the sources in this directory, removes comments and empties string literals, and reports what share of the non-blank characters is punctuation (not a letter, digit or underscore) and what share needs the shift key on a US keyboard.
+
+```
+$ python3 lexical_weight.py
+```
+
+| Sources | Files | Code lines | Characters | Punctuation | Shifted |
+|---|---|---|---|---|---|
+| Rust (`rust_*.rs`) | 15 | 193 | 4830 | 30% | 29% |
+|   per file, punctuation | | | | 26% to 37% | |
+| OCaml (`ocaml_*.ml`) | 3 | 70 | 1818 | 18% | 18% |
+|   per file, punctuation | | | | 18% to 19% | |
+| OxCaml (`ox*.ml`) | 46 | 327 | 9552 | 20% | 19% |
+|   per file, punctuation | | | | 15% to 27% | |
+
+The snippets the essay prints:
+
+| Snippet | Characters | Punctuation | Shifted | Shifted keys |
+|---|---|---|---|---|
+| OCaml `first_lines` (book) | 88 | 9% | 11% | 10 |
+| OxCaml local stream and `first_lines` | 339 | 18% | 19% | 64 |
+| Rust `first_lines` | 123 | 29% | 31% | 38 |
+| `std::io::Result<Vec<String>>` | 28 | 29% | 39% | 11 |
+| `string vec Std.Io.result` | 22 | 9% | 9% | 2 |
+
+Limits. The files are few, short and written to probe one module, and the Rust ones lean on closures and references. Parentheses count as shifted, which weighs on OCaml. The count measures spelling only: it does not separate punctuation that carries ownership (`&`) from punctuation that carries structure (`::`, `<>`, braces). No Rust file scores below the highest-scoring OCaml file, and one of the 46 OxCaml files scores above the lowest Rust file.
+
+## Addendum, 29 November 2026: two more snippets compiled for the essay
+
+Added during the reading pass, when the essay took on more code in each language. The count above includes `rust_d_alias.rs` and the three OxCaml files of the next addendum.
+
+`rust_d_alias.rs`, Chapter 3's aliasing example (two names for one cell, an assignment through one, a read through the other) on a single thread:
+
+```
+$ ~/.cargo/bin/rustc --edition 2024 rust_d_alias.rs -o alias
+error[E0502]: cannot borrow `cell` as mutable because it is also borrowed as immutable
+ --> rust_d_alias.rs:6:13
+  |
+5 |     let a = &cell;
+  |             ----- immutable borrow occurs here
+6 |     let b = &mut cell;
+  |             ^^^^^^^^^ mutable borrow occurs here
+7 |     *b = 2;
+8 |     assert!(*a == 2);
+  |             -- immutable borrow later used here
+
+error: aborting due to 1 previous error
+[exit 1]
+```
+
+`lean_escape_short.lean`, the escape of `lean_escape.lean` in three lines, with `three.txt` as written by the other programs:
+
+```
+$ ~/.elan/bin/lean --run lean_escape_short.lean
+first
+
+[exit 0]
+```
+
+The essay also prints `with_lines` from `rust_a_with_lines.rs` with its signature broken over four lines. That layout was compiled separately and runs as the original does.
+
+## Addendum, 29 November 2026: what OxCaml infers
+
+Added during the reading pass, to test how much of the annotation burden is a matter of defaults. Compiler: `opam exec --switch=5.4.0+ox -- ocamlopt`.
+
+**Which of the seven marks in `ox_fix8_local_stream.ml` can be dropped.** Each was removed alone and the file recompiled against `oxcaml_scoped.ml`.
+
+| Mark removed | Result |
+|---|---|
+| `(s @ local)` on `lstake` | compiles, runs |
+| `(next @ local)` on `lstream_of_reader` | compiles, runs |
+| both of the above (`ox_fix8b_local_stream_inferred.ml`) | compiles, runs, prints `first, second` |
+| `exclave_` on the body of `lstream_of_reader` | error: "The value next is local to the parent region but is expected to be global" |
+| `exclave_` in the tail closure | error: "This value is local but is expected to be local to the parent region or global" |
+| `[@nontail]` | error: the same message |
+| `@@ global` on the element field | error (this is `ox_fix8a_local_stream_no_global.ml`) |
+| `@ local` on the tail's result, in the type | error: "This expression is local because it is an exclave, but was expected otherwise" |
+
+So the count of seven annotations in the size table above overstates what the compiler needs. Five are needed: two in the type declaration and three about regions. The two parameter modes are inferred. `ocamlopt -i` on the reduced file prints `val lstake : int -> 'a lstream @ local -> 'a list` and `val lstream_of_reader : (unit -> 'a option) @ local -> 'a lstream @ local`.
+
+**Inference across a compilation unit.** `ox_infer_lib_take.ml` is the unannotated `take` of `ox_fr4a_take_unannotated.ml` in a file of its own, with no interface file. `ox_infer_lib_client.ml` hands it a local reader.
+
+```
+$ ocamlopt -i ox_infer_lib_take.ml
+val take : int -> (unit -> 'a option) -> 'a list
+$ ocamlopt -c ox_infer_lib_take.ml
+$ ocamlopt oxcaml_scoped.cmx ox_infer_lib_take.cmx ox_infer_lib_client.ml -o client
+Error: This value is local to the parent region but is expected to be global.
+```
+
+In `ox_fr4a_take_unannotated.ml` the same function was inferred to take its reader locally, because a call in the same file passed a local one. Alone in its unit it is exported with a global parameter, with no interface file as well as with a plain one. This refines the earlier finding: what decides is what the unit exports, and an unannotated unit exports the legacy mode.
+
+**With `-extension mode_polymorphism_alpha`.** The installed compiler lists this extension. With it, and `-extension mode_polymorphism_printing`:
+
+```
+$ ocamlopt -extension mode_polymorphism_alpha -extension mode_polymorphism_printing -i ox_infer_lib_take.ml
+val take :
+  int @ [< many read_write > dynamic] ->
+  (unit @ 'n -> 'a option @ [< 'm & global]) @ [< many] ->
+  'a list @ [< global > 'm | dynamic]
+$ ocamlopt -extension mode_polymorphism_alpha -c ox_infer_lib_take.ml
+$ ocamlopt -extension mode_polymorphism_alpha oxcaml_scoped.cmx ox_infer_lib_take.cmx ox_infer_lib_client.ml -o client
+$ ./client
+first, second
+```
+
+The reader's locality is left open in the exported type, and the client in another unit is accepted. Compiling the client without the extension against the library compiled with it stopped the compiler: `Fatal error: exception File "typing/typedtree.ml", line 164, characters 2-8: Assertion failed`. The five remaining marks of the local stream are still required under the extension.
+
+Not established: why the unit boundary defaults to the legacy mode. I found no statement of the reason and did not look for one in this pass.

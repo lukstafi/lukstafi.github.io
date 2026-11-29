@@ -433,3 +433,14 @@ The checker demanded two things before any theorem: a nonempty result type for `
 - **Tests never said no in phase 2.** Every candidate invariant passed its exhaustive test and was then proved. The one weakness found in the whole probe (`delOK` too weak as an induction hypothesis, phase 1) was invisible to testing: the weaker invariant is true on all reachable trees. Only the induction step exposed it.
 - **The panics did not need special treatment.** `panic!` returns `default` (`EE` for trees), and `keys EE = []`. So the key lemma for `redderTree` holds even in the panic case, and in the other lemmas the panic branches are refuted by the `rbh` hypotheses.
 - **Not established:** whether `grind` could close `find_remove` (base task) with better hints. I tried two hint sets.
+
+## Addendum, 29 November 2026: the proof printed in the essay
+
+Added during the reading pass. The essay prints `ordered_add` from `BTree.lean` whole, with its last line broken in two to fit the page:
+
+```lean
+      · exact ⟨o1, ordered_add o2, a1,
+          allKeys_add (StrictTotal.total (by assumption) (by assumption)) a2⟩
+```
+
+A copy of `BTree.lean` with that one change was checked with `~/.elan/bin/lean` (Lean 4.36.0): exit 0, about 0.6 seconds, and the same `#print axioms` output as before, including `'BTree.ordered_add' does not depend on any axioms`. `BTree.lean` here is unchanged, so the line counts in Section 2 still hold. Within `ordered_add`, `StrictTotal.total` in that last line is the only use of a law of the order; `allKeys_add` assumes none.
