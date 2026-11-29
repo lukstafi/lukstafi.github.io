@@ -109,3 +109,15 @@ I don't think the saving disappears because the guarantees can be graded, can be
 Looks good overall. Please do a final editorial pass. Thank you!
 
 I'd also like you to add the study sidecars post to this essay and to the earlier Lean explainer article. And also add new concepts and their connections. You can commit now and then again later or just later, up to you. Thank you!
+
+*Asked whether to push main and publish the essay and the study pages:*
+
+Push now
+
+*Asked whether to remove the Draft tag from the index entry:*
+
+Yes, remove it
+
+Add the Substack dates and schedule for Substack, with a gap in schedule for the two remaining drafts. (Worst case I'll post them in a few days without a thorough review...)
+
+Note the two-part-Substack convention
