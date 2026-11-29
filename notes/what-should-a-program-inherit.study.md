@@ -1,7 +1,7 @@
 ---
 title: "Study notes: What Should a Program Inherit?"
 essay: what-should-a-program-inherit
-track: which-intelligence
+track: types-proofs-programs
 reviewed-against: "75d8bc6"
 requires:
   - {at: what-must-be-true#can-generalization-tell-us-when-to-stop, for: "anti-unification, and the example of pair(a,a) and pair(b,b)"}

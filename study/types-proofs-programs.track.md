@@ -3,7 +3,23 @@ title: "Across the track: Types, proofs and programs"
 track: types-proofs-programs
 ---
 
-Questions whose answers draw on both essays. Attempt them after the postscript.
+Questions whose answers draw on more than one essay. Attempt each group after the last essay of its stage.
+
+## Programs inferred and searched
+
+A question whose answer draws on both essays of the stage. Attempt it after *What Should a Program Inherit?*
+
+### One pattern, three uses {kind=connect}
+
+The pattern $\operatorname{pair}(p,p)$, the most specific generalization of $\operatorname{pair}(a,a)$ and $\operatorname{pair}(b,b)$, appears in two essays. What does the repeated hole do in each of its three uses?
+
+::: answer
+In *What Must Be True?* the repeated hole is the point. Generalizing one successful example per case as specifically as possible keeps the agreements a joint answer needs, and this reformulates the existence of an answer ([section](/notes/what-must-be-true.html#can-generalization-tell-us-when-to-stop)). In *What Should a Program Inherit?* the same hole is an obstacle to recombination. It allows $2$ offspring where the linear pattern $\operatorname{pair}(p,q)$ allows $4$, which is why the 2002 draft required linear schemata ([section](/notes/what-should-a-program-inherit.html#finding-the-parts-that-can-vary-together)). Installed as a function, `duplicate(p)`, the dependency becomes a reusable operation, and it hides a choice that later variation may need ([section](/notes/what-should-a-program-inherit.html#babble-when-a-common-pattern-becomes-a-useful-function)). One mathematical object answers three questions differently: what it says about its instances, what it saves, and what variations it makes available.
+:::
+
+## Promises in types and proofs
+
+Questions whose answers draw on both essays of the stage. Attempt them after the postscript.
 
 ### A pair, used as a pair {kind=connect}
 

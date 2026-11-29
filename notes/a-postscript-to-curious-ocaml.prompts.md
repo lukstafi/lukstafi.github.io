@@ -121,3 +121,11 @@ Yes, remove it
 Add the Substack dates and schedule for Substack, with a gap in schedule for the two remaining drafts. (Worst case I'll post them in a few days without a thorough review...)
 
 Note the two-part-Substack convention
+
+Any other essay that could be added or moved to the new track?
+
+Do you think of the quality of The Ledger of Mistakes? Hesitant about adding it to the study guide. What would remain in "Which intelligence" after the moves? I forgot that the tensor shapes have their own track, they don't have study sidecars.
+
+*Asked whether to move* What Must Be True? *and* What Should a Program Inherit? *into the new track:*
+
+Yes, move them

@@ -43,7 +43,7 @@ Fake thinking has the form of cognition without the function of tracking reality
 
 ## The September 2026 series
 
-Questions whose answers draw on more than one essay. Attempt them after the last essay of the stage.
+Questions whose answers draw on more than one essay. Attempt them after the last essay of the stage. Two of them also draw on *What Must Be True?* and *What Should a Program Inherit?*, which belong to the series and are listed in the track on types, proofs and programs.
 
 ### Which system? {kind=connect}
 
@@ -84,14 +84,6 @@ Two later essays return to claims made in "Which AGI?". Which claim does *Which 
 - The inference from rereading costs to a fixed ceiling on interpreted memory "was too quick": retrieval, summaries, executable artifacts and a changed environment loosen it.
 
 It keeps the distinction between role coverage and learning profile. The concern about correlated failure survives as an evaluation question ([section](/notes/what-persists-when-agents-change.html#shared-weights-divergent-trajectories)).
-:::
-
-### One pattern, three uses {kind=connect}
-
-The pattern $\operatorname{pair}(p,p)$, the most specific generalization of $\operatorname{pair}(a,a)$ and $\operatorname{pair}(b,b)$, appears in two essays. What does the repeated hole do in each of its three uses?
-
-::: answer
-In *What Must Be True?* the repeated hole is the point. Generalizing one successful example per case as specifically as possible keeps the agreements a joint answer needs, and this reformulates the existence of an answer ([section](/notes/what-must-be-true.html#can-generalization-tell-us-when-to-stop)). In *What Should a Program Inherit?* the same hole is an obstacle to recombination. It allows $2$ offspring where the linear pattern $\operatorname{pair}(p,q)$ allows $4$, which is why the 2002 draft required linear schemata ([section](/notes/what-should-a-program-inherit.html#finding-the-parts-that-can-vary-together)). Installed as a function, `duplicate(p)`, the dependency becomes a reusable operation, and it hides a choice that later variation may need ([section](/notes/what-should-a-program-inherit.html#babble-when-a-common-pattern-becomes-a-useful-function)). One mathematical object answers three questions differently: what it says about its instances, what it saves, and what variations it makes available.
 :::
 
 ### The order nature took {kind=connect}

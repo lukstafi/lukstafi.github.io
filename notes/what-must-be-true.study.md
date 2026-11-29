@@ -1,7 +1,7 @@
 ---
 title: "Study notes: What Must Be True?"
 essay: what-must-be-true
-track: which-intelligence
+track: types-proofs-programs
 reviewed-against: "75d8bc6"
 requires:
   - {at: which-agi#three-grains-three-thresholds, for: "the difference between a model and a deployment, which the essay applies to its own collaboration", strength: helpful}

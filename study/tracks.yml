@@ -91,9 +91,10 @@ tracks:
             depth: optional
           - slug: presumed-normal
             check: >
-              Sits loosely here. Its stated parent is What Must Be True? in
-              which-intelligence; its only tie to the bookmaker is one box on
-              inverse temperature.
+              Sits loosely here. Its stated parent is What Must Be True?, now
+              in types-proofs-programs; its only tie to the bookmaker is one
+              box on inverse temperature. Before the Search Settles leans on
+              it, and five cross-essay questions of this track draw on it.
           - slug: an-ontology-that-pays-for-itself
       - title: Heat and search
         essays:
@@ -116,8 +117,7 @@ tracks:
     blurb: >
       What discovery consists of and who performs it, then the September 2026
       series on what the critics of LLM-based AI ask for: AGI as coverage of
-      roles, the operations of logic, world models, shared models among
-      agents, and what a search should inherit.
+      roles, world models, and shared models among agents.
     stages:
       - title: What discovery consists of
         check: >
@@ -131,16 +131,16 @@ tracks:
       - title: The September 2026 series
         check: >
           The chain the essays state is which-agi, which-world-model,
-          what-persists-when-agents-change. what-must-be-true and
-          what-should-a-program-inherit connect to it thinly and could be
-          read as a pair after the chain. which-world-model has no section
-          headings, so its questions and terms cannot point at sections.
+          what-persists-when-agents-change. The series also holds
+          what-must-be-true and what-should-a-program-inherit, which were
+          moved to types-proofs-programs on 29 Nov 2026 at the author's
+          request; two cross-essay questions of this stage still draw on
+          them. which-world-model has no section headings, so its questions
+          and terms cannot point at sections.
         essays:
           - slug: which-agi
-          - slug: what-must-be-true
           - slug: which-world-model
           - slug: what-persists-when-agents-change
-          - slug: what-should-a-program-inherit
           - slug: where-does-seeing-become-thinking
             check: >
               Ties to which-world-model only, and leans as much on
@@ -148,6 +148,8 @@ tracks:
     cross-track:
       - what-breadth-reaches
       - the-given-and-the-found
+      - what-must-be-true             # of the September 2026 series; applies the model and the deployment
+      - what-should-a-program-inherit # of the September 2026 series; an instance of compiled knowledge
 
   - id: structure-in-networks
     title: Grammar and search inside networks
@@ -306,11 +308,26 @@ tracks:
   - id: types-proofs-programs
     title: Types, proofs and programs
     blurb: >
-      What a type can promise and what a proof establishes: dependent type
-      theory as Lean 4 uses it, then four promises in a textbook of OCaml
-      followed through OxCaml, Rust and Lean, with agents writing the code.
+      What a type can promise and what a proof establishes: contracts
+      inferred from programs and programs searched under types, dependent
+      type theory as Lean 4 uses it, then four promises in a textbook of
+      OCaml followed through OxCaml, Rust and Lean, with agents writing the
+      code.
     stages:
-      - title: Essays
+      - title: Programs inferred and searched
+        note: >
+          Two essays of the September 2026 series, each built on one of the
+          author's theses: contracts reconstructed from programs, and terms
+          constructed alongside type inference.
+        check: >
+          Moved here from which-intelligence on 29 Nov 2026 at the author's
+          request. Both are framed as replies to critics of current AI, and
+          What Must Be True? leans on which-agi for the model and the
+          deployment.
+        essays:
+          - slug: what-must-be-true
+          - slug: what-should-a-program-inherit
+      - title: Promises in types and proofs
         essays:
           - slug: dependent-types-from-rocq-to-lean
             gives: Dependent functions and families, propositions as types, universes and Prop, recursors, the two equalities, quotients and the three axioms, what normalization and consistency results cover.
@@ -329,8 +346,10 @@ tracks:
               stay outside the guide.
     cross-track:
       - before-the-search-settles      # what a proof checker certifies; the independent check
-      - what-should-a-program-inherit  # output that is well typed by construction
-      - what-must-be-true              # contracts read out of code
+      - which-agi                      # the model and the deployment, applied in What Must Be True?
+      - what-persists-when-agents-change  # how an inquiry continues, used by What Should a Program Inherit?
+      - presumed-normal                # takes its question from What Must Be True?
+      - an-ontology-that-pays-for-itself  # uses library learning
 
   - id: tensor-shapes
     title: Tensor shapes and OCANNL

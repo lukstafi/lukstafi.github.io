@@ -14,24 +14,6 @@
   <link rel="stylesheet" href="/assets/tufte.css">
   <link rel="stylesheet" href="/assets/pandoc-tufte.css">
   <link rel="stylesheet" href="/assets/site.css">
-  <script defer=""
-  src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
-  <script>document.addEventListener("DOMContentLoaded", function () {
- var mathElements = document.getElementsByClassName("math");
- var macros = [];
- for (var i = 0; i < mathElements.length; i++) {
-  var texText = mathElements[i].firstChild;
-  if (mathElements[i].tagName == "SPAN") {
-   katex.render(texText.data, mathElements[i], {
-    displayMode: mathElements[i].classList.contains('display'),
-    throwOnError: false,
-    macros: macros,
-    fleqn: false
-   });
-}}});
-  </script>
-  <link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css" />
   <!--[if lt IE 9]>
     <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
   <![endif]-->
@@ -147,7 +129,10 @@ willingness to hold results lightly.</p>
 <section id="the-september-2026-series" class="level2">
 <h2>The September 2026 series</h2>
 <p>Questions whose answers draw on more than one essay. Attempt them
-after the last essay of the stage.</p>
+after the last essay of the stage. Two of them also draw on <em>What
+Must Be True?</em> and <em>What Should a Program Inherit?</em>, which
+belong to the series and are listed in the track on types, proofs and
+programs.</p>
 <section id="which-system" class="level3" data-kind="connect">
 <h3 data-kind="connect">Which system?</h3>
 <div class="study-meta">
@@ -265,39 +250,6 @@ changed environment loosen it.</li>
 The concern about correlated failure survives as an evaluation question
 (<a
 href="/notes/what-persists-when-agents-change.html#shared-weights-divergent-trajectories">section</a>).</p>
-</details>
-</section>
-<section id="one-pattern-three-uses" class="level3" data-kind="connect">
-<h3 data-kind="connect">One pattern, three uses</h3>
-<div class="study-meta">
-<span class="study-kind">connect</span>
-</div>
-<p>The pattern <span
-class="math inline">\operatorname{pair}(p,p)</span>, the most specific
-generalization of <span
-class="math inline">\operatorname{pair}(a,a)</span> and <span
-class="math inline">\operatorname{pair}(b,b)</span>, appears in two
-essays. What does the repeated hole do in each of its three uses?</p>
-<details class="answer"><summary>Answer</summary>
-<p>In <em>What Must Be True?</em> the repeated hole is the point.
-Generalizing one successful example per case as specifically as possible
-keeps the agreements a joint answer needs, and this reformulates the
-existence of an answer (<a
-href="/notes/what-must-be-true.html#can-generalization-tell-us-when-to-stop">section</a>).
-In <em>What Should a Program Inherit?</em> the same hole is an obstacle
-to recombination. It allows <span class="math inline">2</span> offspring
-where the linear pattern <span
-class="math inline">\operatorname{pair}(p,q)</span> allows <span
-class="math inline">4</span>, which is why the 2002 draft required
-linear schemata (<a
-href="/notes/what-should-a-program-inherit.html#finding-the-parts-that-can-vary-together">section</a>).
-Installed as a function, <code>duplicate(p)</code>, the dependency
-becomes a reusable operation, and it hides a choice that later variation
-may need (<a
-href="/notes/what-should-a-program-inherit.html#babble-when-a-common-pattern-becomes-a-useful-function">section</a>).
-One mathematical object answers three questions differently: what it
-says about its instances, what it saves, and what variations it makes
-available.</p>
 </details>
 </section>
 <section id="the-order-nature-took" class="level3" data-kind="connect">
