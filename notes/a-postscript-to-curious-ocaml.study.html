@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="description" content="Recall questions for the essay “A Postscript to Curious OCaml: OxCaml, Rust and Lean”.">
+  <meta property="og:title" content="Study notes: A Postscript to Curious OCaml: OxCaml, Rust and Lean">
+  <meta property="og:description" content="Recall questions for the essay “A Postscript to Curious OCaml: OxCaml, Rust and Lean”.">
+  <meta property="og:url" content="https://lukstafi.github.io/notes/a-postscript-to-curious-ocaml.study.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="lukstafi&#x27;s blog">
+  <meta name="twitter:card" content="summary">
+  <title>Study notes: A Postscript to Curious OCaml</title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <link rel="stylesheet" href="/assets/tufte.css">
+  <link rel="stylesheet" href="/assets/pandoc-tufte.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  <script>(function(){var t=localStorage.getItem('theme-preference');if(t)document.documentElement.setAttribute('data-theme',t);})()</script>
+</head>
+<body>
+<nav class="site-nav">
+  <a href="/">Home</a> &middot; <a href="/study/">Study Guide</a> &middot; <a href="/about.html">About</a> &middot; <a href="https://lukstafi.substack.com">Substack</a>
+</nav>
+<div class="theme-toggle">
+  <button id="theme-btn" aria-label="Toggle dark mode">&#9788;</button>
+</div>
+<article>
+<header>
+<h1 class="title">Study notes: A Postscript to Curious OCaml</h1>
+</header>
+<p>Recall questions for <a
+href="/notes/a-postscript-to-curious-ocaml.html"><em>A Postscript to
+Curious OCaml: OxCaml, Rust and Lean</em></a>. Answer each from memory,
+then open the answer to compare. The link under a question leads to the
+section it draws on.</p>
+<section id="before-reading" class="level2">
+<h2>Before reading</h2>
+<p>The essay and these questions assume:</p>
+<ul>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#why-implication-and-universal-quantification-are-function-types"><em>Dependent
+Types from Rocq to Lean 4</em>, “Why implication and universal
+quantification are function types”</a>: a proof as a program, and a
+proof of a conjunction as a pair.</li>
+</ul>
+<p>Helpful, not required:</p>
+<ul>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#consistency-proofs-and-the-reliability-of-a-checker"><em>Dependent
+Types from Rocq to Lean 4</em>, “Consistency proofs and the reliability
+of a checker”</a>: what <code>#print axioms</code> answers, and why a
+correct kernel can check an unintended theorem.</li>
+<li><a
+href="/notes/programmer-a-memoir.html#the-languages-i-did-not-learn"><em>Programmer:
+A Memoir</em>, “The languages I did not learn”</a>: the author’s guess
+that Rust’s syntax felt bloated, and RAII as what he valued in C++.</li>
+<li><a
+href="/notes/programmer-a-memoir.html#habits-of-thought"><em>Programmer:
+A Memoir</em>, “Habits of thought”</a>: what programming did to the
+author’s thinking, and the sentence about agents and strictness that
+this essay tests.</li>
+</ul>
+</section>
+<section id="questions" class="level2">
+<h2>Questions</h2>
+<p>The answers state what the essay says. It is written in the first
+person by Łukasz Stafiniak, with Claude, as a postscript to the fourth
+edition of <em>Curious OCaml</em>. The programs it reports were written
+and run by agents, and “we” means the two authors. Several questions ask
+you to read a piece of code from the essay, so keep the essay open at
+the section a question names.</p>
+<section id="five-times" class="level3" data-kind="state">
+<h3 data-kind="state">Five times</h3>
+<div class="study-meta">
+<span class="study-kind">state</span>
+</div>
+<p>A promise made in a comment can be checked at five different times.
+Name them in order. Which of them does the book’s file-reading module
+use, and what does the essay say languages differ in?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The promise can be left in the comment, where nothing checks it. It
+can be checked while the program runs. It can be checked by a test, on
+the inputs the test tries. It can be checked by the compiler, in every
+program that uses the module. It can be proved, for every input. The
+five run from latest to earliest. The book’s module checks at run time:
+a flag <code>active</code> is cleared when the file is closed, and a
+read through an escaped reader raises. Languages differ in how far along
+that order a promise can be moved, and in what the move costs.</p>
+</details>
+</section>
+<section id="the-four-promises" class="level3" data-kind="recall">
+<h3 data-kind="recall">The four promises</h3>
+<div class="study-meta">
+<span class="study-kind">recall</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#the-book">The book ↗</a>
+</div>
+<p>Which four promises does the essay find in the book, and how does the
+book keep each?</p>
+<details class="answer"><summary>Answer</summary>
+<ol type="1">
+<li>A reader is not used outside the scope that opened its file. Kept by
+a flag.</li>
+<li>A suspended computation is resumed exactly once. Half kept, by an
+exception.</li>
+<li>No code changes a mutable cell that other code is relying on. Kept,
+in the book’s scheduler, by running everything on one thread.</li>
+<li>A module satisfies its laws. Kept by tests.</li>
+</ol>
+<p>The first three are about how a value is used. The fourth is about
+what a module does.</p>
+</details>
+</section>
+<section id="one-annotation" class="level3" data-kind="explain">
+<h3 data-kind="explain">One annotation</h3>
+<div class="study-meta">
+<span class="study-kind">explain</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#the-reader-that-must-not-escape">The
+reader that must not escape ↗</a>
+</div>
+<p>What single change makes OxCaml’s compiler keep the reader’s promise?
+What does the change say, what does the compiler then refuse, and what
+still got through?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The function <code>consume</code> is declared to take the reader at
+mode <code>local</code>:
+<code>(consume : (unit -&gt; 'b option) @ local -&gt; 'a)</code>. A
+local value may not outlive the region it was given to, and a region is
+roughly the extent of a call. So the annotation says that the consumer
+will not keep the reader. The compiler then rejects a caller that
+returns the reader, one that stores it in a reference, and one that
+returns a function which calls it. The agent tried twelve ways round and
+the compiler refused eleven. The twelfth was a hand-written
+<code>external</code> declaring the identity function to turn local
+values into global ones, and it compiled without a warning. Twelve
+attempts are not a proof.</p>
+</details>
+</section>
+<section id="the-price-on-the-next-page" class="level3"
+data-kind="explain">
+<h3 data-kind="explain">The price on the next page</h3>
+<div class="study-meta">
+<span class="study-kind">explain</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#the-reader-that-must-not-escape">The
+reader that must not escape ↗</a>
+</div>
+<p>The book’s own <code>first_lines</code> is rejected against the
+annotated module. Why, and what did it take to get it accepted? Which
+annotations did the compiler not need?</p>
+<details class="answer"><summary>Answer</summary>
+<p><code>stream_of_reader</code> turns the reader into a lazy stream
+whose tail is a function that holds the reader, and a stream that holds
+the reader could carry it out. The compiler cannot see that
+<code>stake</code> uses the stream up on the spot. Getting the three
+lines accepted took a second stream type whose tails are local, and five
+annotations: <code>@ local</code> on the tail’s result and
+<code>@@ global</code> on the element, both in the type,
+<code>exclave_</code> twice, and <code>[@nontail]</code> once.
+<code>@@ global</code> says a field never holds a local value.
+<code>exclave_</code> builds a result in the caller’s region.
+<code>[@nontail]</code> stops a call from being a tail call, so that the
+region is still there when the call returns. Nothing says that
+<code>lstake</code> and <code>lstream_of_reader</code> take their
+arguments locally. The compiler infers that.</p>
+</details>
+</section>
+<section id="where-inference-stops" class="level3"
+data-kind="distinguish">
+<h3 data-kind="distinguish">Where inference stops</h3>
+<div class="study-meta">
+<span class="study-kind">distinguish</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#the-reader-that-must-not-escape">The
+reader that must not escape ↗</a>
+</div>
+<p>A helper function with no annotation accepted the local reader in one
+place and refused it in another. Where, and what rule explains the
+difference? What follows for libraries?</p>
+<details class="answer"><summary>Answer</summary>
+<p>Written in the same file as its use, the helper accepted the reader.
+In a file of its own it did not, with an ordinary interface or with
+none. OxCaml infers a parameter local only when a use in the same file
+needs it, and otherwise exports it as global. So whether a library works
+with local values depends on what it declares and not on its code.
+<code>List.init</code>, <code>List.iter</code> and
+<code>Seq.unfold</code> refused the reader for that reason. Jane
+Street’s own libraries are annotated, and a library written for plain
+OCaml is not. An experimental extension in the installed compiler infers
+the general mode and exports it, and with it the helper worked from its
+own file.</p>
+</details>
+</section>
+<section id="three-answers-to-one-promise" class="level3"
+data-kind="distinguish">
+<h3 data-kind="distinguish">Three answers to one promise</h3>
+<div class="study-meta">
+<span class="study-kind">distinguish</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#the-reader-that-must-not-escape">The
+reader that must not escape ↗</a>
+</div>
+<p>How do OxCaml, Rust and Lean 4 each treat the promise that the reader
+does not escape? Say for each what it leaves open.</p>
+<details class="answer"><summary>Answer</summary>
+<ul>
+<li>OxCaml checks it in the compiler with a mode. <code>local</code> has
+two levels, this region or global, and cannot say “as long as that
+particular outer scope”.</li>
+<li>Rust checks it with a lifetime. In a direct translation no lifetime
+is written: <code>&amp;mut</code> lends the reader for a lifetime the
+compiler fills in, and the result type cannot carry it out. A Rust
+programmer would not write the module at all, since the file is a value
+whose destructor closes it on every path. A program may still call
+<code>std::mem::forget</code> and skip the close.</li>
+<li>Lean does not check it, and the escape is harmless.
+<code>IO.FS.withFile</code> closes nothing. Lean counts references, and
+the handle is closed when the last one goes.</li>
+</ul>
+</details>
+</section>
+<section id="eleven-and-two" class="level3" data-kind="compute">
+<h3 data-kind="compute">Eleven and two</h3>
+<div class="study-meta">
+<span class="study-kind">compute</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#the-reader-that-must-not-escape">The
+reader that must not escape ↗</a>
+</div>
+<p>Count the presses of the shift key in
+<code>std::io::Result&lt;Vec&lt;String&gt;&gt;</code> and in the same
+type as OCaml would spell it, <code>string vec Std.Io.result</code>.
+What does the essay conclude from the count, and from the author’s
+reading of the local stream?</p>
+<details class="answer"><summary>Answer</summary>
+<p>In the Rust spelling each <code>::</code> is two shifted colons,
+which gives four. <code>R</code>, <code>V</code> and <code>S</code> give
+three, and the four angle brackets give four. That is eleven. In the
+OCaml spelling only <code>S</code> and <code>I</code> are shifted, which
+gives two. The essay also counts punctuation in the experiment’s
+programs: 30 percent of the characters in the Rust files, 18 in the
+OCaml and 20 in the OxCaml, from few and short files. OxCaml’s local
+stream carries five ownership marks spelled as words, and it reads fine
+to the author. So part of what he felt as bloat in Rust was
+spelling.</p>
+</details>
+</section>
+<section id="runs-or-computes" class="level3" data-kind="distinguish">
+<h3 data-kind="distinguish">Runs or computes</h3>
+<div class="study-meta">
+<span class="study-kind">distinguish</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#the-reader-that-must-not-escape">The
+reader that must not escape ↗</a>
+</div>
+<p>The Rust signature of <code>with_lines</code> is
+<code>impl FnOnce(&amp;mut dyn FnMut() -&gt; Option&lt;String&gt;) -&gt; R</code>,
+with <code>path: &amp;str</code>. In OCaml the function’s type is
+<code>string -&gt; ((unit -&gt; string option) -&gt; 'a) -&gt; 'a</code>.
+Say what each extra mark in the Rust signature tells, and how RAII bears
+on the distinction.</p>
+<details class="answer"><summary>Answer</summary>
+<p><code>impl</code> and <code>dyn</code> say how the two calls are
+compiled. <code>&amp;str</code> and <code>String</code> say who frees a
+piece of text. <code>FnOnce</code>, <code>FnMut</code> and
+<code>&amp;mut</code> say whether a function is consumed by its call,
+changed by it, or lent. None of this changes which lines come out, so
+these are distinctions about how the program runs and not about what it
+computes. RAII ties the two. A loan is seldom essential to what a
+function computes, yet in this signature the <code>&amp;mut</code> is
+what keeps the reader inside its scope. Who owns a piece of text matters
+only to how the program runs. Who owns a file decides when it is closed,
+which is part of what the program does. Rust has one mechanism for both,
+so every string is written with the care that only the file needs.</p>
+</details>
+</section>
+<section id="defaults" class="level3" data-kind="explain">
+<h3 data-kind="explain">Defaults</h3>
+<div class="study-meta">
+<span class="study-kind">explain</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#the-reader-that-must-not-escape">The
+reader that must not escape ↗</a>
+</div>
+<p>The essay says much of the difference between Rust and OxCaml is in
+the defaults. State the two defaults. What did OxCaml still ask for in
+the local stream, and of what kind are those marks?</p>
+<details class="answer"><summary>Answer</summary>
+<p>In Rust every value is owned or lent, and each signature says which.
+In OxCaml a value is shared and collected unless a mode says otherwise,
+and within a file the compiler infers the modes of functions. The local
+stream still needed two marks in a type and three about regions.
+<code>exclave_</code> and <code>[@nontail]</code> are about how the
+program runs, as <code>dyn</code> and <code>String</code> are. OxCaml
+asks for them only where a mode has been asked for.</p>
+</details>
+</section>
+<section id="two-rules-in-exactly-once" class="level3"
+data-kind="distinguish">
+<h3 data-kind="distinguish">Two rules in “exactly once”</h3>
+<div class="study-meta">
+<span class="study-kind">distinguish</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#the-continuation-that-must-be-used-once">The
+continuation that must be used once ↗</a>
+</div>
+<p>“Exactly once” is two rules. Name them and the two kinds of type
+system. Then say who checks each rule, and when: OCaml, OxCaml as
+shipped, OxCaml with the agent’s wrapper, and Rust.</p>
+<details class="answer"><summary>Answer</summary>
+<p>The rules are at most once and at least once. A type system that
+enforces the first is affine, and one that enforces both is linear.</p>
+<ul>
+<li>OCaml checks the first at run time, by an exception on the second
+resumption, and the second not at all.</li>
+<li>OxCaml has a mode <code>once</code>, but its shipped interface to
+effects does not use it and raises the same exception.</li>
+<li>With a wrapper of about twenty lines that hands the handler its
+continuation at mode <code>once</code>, a handler that resumes twice
+does not compile. The second rule stays unchecked.</li>
+<li>Rust has no effect handlers. A closure of type <code>FnOnce</code>
+called twice is a compile error. A closure dropped without being called
+runs the destructors of what it captured, so a captured file is closed
+after all, unless the closure is forgotten with
+<code>mem::forget</code>.</li>
+</ul>
+<p>No compiler in the essay checks that a continuation is not
+dropped.</p>
+</details>
+</section>
+<section id="the-token" class="level3" data-kind="explain">
+<h3 data-kind="explain">The token</h3>
+<div class="study-meta">
+<span class="study-kind">explain</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#the-continuation-that-must-be-used-once">The
+continuation that must be used once ↗</a>
+</div>
+<p>What does OxCaml add so that a missing handler is caught before the
+program runs? What does it cost, and what does it fail to prove?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The safe way to perform an effect takes a token, which a handler
+supplies and which is proof that the code is running inside one. The
+cost is that every function between the handler and the
+<code>perform</code> passes the token along. The book’s chapter lists
+“No infection” among the gains of effects over monads, and the token
+brings a little of the infection back. It also proves less than one
+would like: that some handler is installed, and not that the handler
+knows this effect. A program whose handler handles <code>Ask</code> and
+whose body performs something else compiles, and stops at run time with
+<code>Effect.Unhandled</code>.</p>
+</details>
+</section>
+<section id="where-two-promises-meet" class="level3" data-kind="case">
+<h3 data-kind="case">Where two promises meet</h3>
+<div class="study-meta">
+<span class="study-kind">case</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#the-continuation-that-must-be-used-once">The
+continuation that must be used once ↗</a>
+</div>
+<p>A consumer of the scoped reader performs an effect while inside the
+scope, and the handler drops the continuation. Predict how many times
+the file is closed, and say why neither of the checks from the first
+section helps. Does it differ between OCaml and OxCaml?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The file is closed zero times. The run printed
+<code>closes = 0</code>. The close is in the <code>finally</code> of
+<code>Fun.protect</code>, which runs only when the consumer returns or
+raises. The consumer is suspended and never resumed, so the scope is
+never left. The flag checks reads after the scope has ended, and the
+scope has not ended. The mode checks that the reader does not leave the
+scope, and it has not left. The result is the same in OCaml and in
+OxCaml.</p>
+</details>
+</section>
+<section id="four-lines" class="level3" data-kind="case">
+<h3 data-kind="case">Four lines</h3>
+<div class="study-meta">
+<span class="study-kind">case</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#two-names-for-one-cell-and-a-second-domain">Two
+names for one cell, and a second domain ↗</a>
+</div>
+<p><code>let a = ref 1 in let b = a in b := 2; assert (!a = 2)</code>.
+What does OCaml do with these lines, what does Rust do with their
+counterpart, and where does OxCaml step in? What does OCaml 5 promise a
+program whose domains race?</p>
+<details class="answer"><summary>Answer</summary>
+<p>OCaml accepts the lines and the assertion holds: <code>a</code> and
+<code>b</code> are two names for one cell. Rust refuses the counterpart,
+because a value that is being changed through one reference cannot be
+read through another, even on a single thread: “cannot borrow
+<code>cell</code> as mutable because it is also borrowed as immutable”.
+So Rust restricts the aliasing itself. OxCaml leaves a single domain as
+the book describes it and steps in only where a second domain could
+look. A value is <code>contended</code> if another domain may be writing
+to it, and then its mutable fields may not be touched. A function is
+<code>portable</code> if it may be sent to another domain. Shared
+mutable state goes in a capsule, reached only while its lock is held.
+OCaml 5 lets a program race and limits the damage: memory safety is
+preserved, and a race cannot disturb unrelated data or earlier and later
+moments of the program.</p>
+</details>
+</section>
+<section id="neither-contains-the-other" class="level3"
+data-kind="state">
+<h3 data-kind="state">Neither contains the other</h3>
+<div class="study-meta">
+<span class="study-kind">state</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#is-oxcaml-simply-better-than-rust">Is
+OxCaml simply better than Rust? ↗</a>
+</div>
+<p>Give the essay’s answer to whether OxCaml is simply better than Rust.
+Name what each can say that the other cannot, how their features
+combine, and the verdict.</p>
+<details class="answer"><summary>Answer</summary>
+<p>No. Rust can name a scope and tie a value to it, lend a value for
+writing and take it back, and produce a program with no runtime system
+under it. Its traits find the implementation that fits a type without
+being told. OCaml and OxCaml share data freely because a collector frees
+what nobody holds, and they have functors, effect handlers, generalized
+algebraic data types and guaranteed tail calls. In OCaml most features
+can be used without thought for the others, and much of that follows
+from the collector. Rust’s ownership reaches into every feature: three
+kinds of closure, two kinds of string, and a type of its own for a
+function that may suspend. Where OxCaml was asked for a mode, features
+stopped being independent too. The verdict: as designs, neither contains
+the other. Wherever the runtime, the platform, the libraries or the
+promise of stability decides, Rust is better, and those decide often.
+For a program that is already OCaml and needs control in a few places,
+OxCaml is better, if one can live on one firm’s schedule.</p>
+</details>
+</section>
+<section id="three-ways-to-generate-code" class="level3"
+data-kind="distinguish">
+<h3 data-kind="distinguish">Three ways to generate code</h3>
+<div class="study-meta">
+<span class="study-kind">distinguish</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#is-oxcaml-simply-better-than-rust">Is
+OxCaml simply better than Rust? ↗</a>
+</div>
+<p>A language can help with generating code in three ways. Name them,
+say which language offers which, and say which one the author’s project
+needs and why MacoCaml would not supply it.</p>
+<details class="answer"><summary>Answer</summary>
+<ol type="1">
+<li>Compiling code while the program runs. MetaOCaml does it, and OxCaml
+now has typed quotations that are spliced, compiled and run at run
+time.</li>
+<li>Macros, code that runs while the program is being compiled. Rust has
+them. OCaml has preprocessors, separate programs that rewrite a file’s
+syntax tree before it is type-checked. MacoCaml is a research design of
+typed macros for OCaml, implemented in a fork of the compiler. OxCaml
+has the quotations and not the macros.</li>
+<li>A preprocessor that knows the types. This is what OCANNL needs: its
+notation for tensor code is a syntax extension, and in OCaml a syntax
+extension runs before type inference. Rust’s macros run before the types
+are known too.</li>
+</ol>
+<p>MacoCaml’s macros are purely generative: they build code and cannot
+take apart the code they are given. In Part II the essay names Lean’s
+elaborators, which run inside the type checker, as the thing itself.</p>
+</details>
+</section>
+<section id="what-the-suite-establishes" class="level3"
+data-kind="explain">
+<h3 data-kind="explain">What the suite establishes</h3>
+<div class="study-meta">
+<span class="study-kind">explain</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#what-the-book-tests">What
+the book tests ↗</a>
+</div>
+<p>What does the book’s <code>Map_laws</code> suite assert, and on which
+maps? What does the chapter say that is worth, and why does the essay
+call OCaml the wrong place to give the proof?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The suite takes any module with the signature of a map. Its
+<code>check</code> asserts the map axioms for one map:
+<code>member</code> agrees with <code>find</code>, a key added twice is
+found with its newer value, a removed key is gone, and adding or
+removing one key leaves the others undisturbed. It runs
+<code>check</code> on every map that can be built from the empty one by
+at most three additions and removals of three keys. The chapter calls
+that evidence and not proof, and says a proof would state the invariant
+of the representation, show that <code>empty</code> satisfies it and
+that <code>add</code> and <code>remove</code> preserve it. OCaml is the
+wrong place for the proof because an OCaml type is a weaker claim than a
+proposition: every OCaml type is inhabited by a program that loops or
+raises.</p>
+</details>
+</section>
+<section id="three-things-said" class="level3" data-kind="recall">
+<h3 data-kind="recall">Three things said</h3>
+<div class="study-meta">
+<span class="study-kind">recall</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#what-the-book-tests">What
+the book tests ↗</a>
+</div>
+<p>Porting the search tree to Lean weakened no law, but three things had
+to be said that the OCaml leaves unsaid. What are they?</p>
+<details class="answer"><summary>Answer</summary>
+<ol type="1">
+<li>The order on keys. OCaml compares keys of any type with a built-in
+<code>&lt;</code>. Lean wanted a relation and its laws: nothing is less
+than itself, the relation is transitive, and two different keys are
+ordered one way or the other.</li>
+<li>That a helper cannot fail where it is used. The OCaml
+<code>split_rightmost</code> raises on an empty tree and is called only
+on a tree that is not empty. In Lean it returns an optional result, and
+the proof shows the empty case does not arise.</li>
+<li>Which equality is meant. With floating-point keys the book’s own law
+fails in OCaml, because <code>nan</code> is not equal to itself. The
+Lean version chose an equality in which everything equals itself. In
+OCaml the matter is a sentence in the text, and in Lean it is part of
+the definition.</li>
+</ol>
+</details>
+</section>
+<section id="reading-the-proof" class="level3" data-kind="derive">
+<h3 data-kind="derive">Reading the proof</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#what-the-book-tests">What
+the book tests ↗</a>
+</div>
+<p>In the proof that <code>add</code> keeps a tree ordered, where do the
+three cases for a node come from? Which case needs a law of the order,
+which law, and why is the fact it needs not already at hand?</p>
+<details class="answer"><summary>Answer</summary>
+<p><code>simp only [add]</code> replaces <code>add</code> by its
+definition, which contains two <code>if</code>s. A <code>split</code>
+divides the proof at an <code>if</code> into the case where the
+condition holds and the case where it does not, and records which. The
+first split is on <code>k = k2</code> and the second on
+<code>k &lt; k2</code>, which gives the three branches of
+<code>add</code>. If the keys are equal, the four proofs of the node’s
+clauses serve as they are. If the new key is smaller, <code>add</code>
+goes left, the proof for the left subtree is replaced by the recursive
+call, and a lemma shows the left subtree’s keys are still below the
+root. The last case needs the fact that the root’s key is below the new
+one. Neither split recorded that. They recorded that the keys differ and
+that the new one is not the smaller, and the third law of the order,
+totality, turns those two into the fact needed. It is the only place
+where the proof uses a law of the order. The recursive call is the
+induction, and the pattern that takes the proof of <code>Ordered</code>
+apart treats a proof of a conjunction as a tuple.</p>
+</details>
+</section>
+<section id="what-needs-the-invariant" class="level3"
+data-kind="explain">
+<h3 data-kind="explain">What needs the invariant</h3>
+<div class="study-meta">
+<span class="study-kind">explain</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#what-the-book-tests">What
+the book tests ↗</a>
+</div>
+<p>The proofs found something nobody had asked. What is it, how can it
+be read off two theorem statements, and why could the test suite not
+show it?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The laws about <code>add</code> hold for every tree, ordered or not,
+and for every relation <code>&lt;</code>, lawful or not.
+<code>add</code> and <code>find</code> walk down the same path, whatever
+the path is, so <code>find</code> finds what <code>add</code> put there.
+Only the laws about <code>remove</code> need the invariant. The
+statement of <code>find_add_self</code> has no hypotheses beyond the
+key, the value and the tree. The statement of
+<code>find_remove_self</code> asks for a lawful order and for a proof
+that the tree is ordered. The test suite could not show the difference
+because it only ever builds ordered trees.</p>
+</details>
+</section>
+<section id="why-it-stops" class="level3" data-kind="explain">
+<h3 data-kind="explain">Why it stops</h3>
+<div class="study-meta">
+<span class="study-kind">explain</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#what-the-book-tests">What
+the book tests ↗</a>
+</div>
+<p>Lean rejects the Datalog engine’s loop when it is written as the book
+writes it. What does Lean ask for, and what is the answer in this
+case?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The loop applies its rules round after round until a round adds
+nothing, and Lean answers “fail to show termination”. A recursive
+function in Lean can be reasoned about only if Lean has a reason why it
+ends. Here the reason is that every round stays inside a finite set of
+possible facts, those that can be written with the program’s constants.
+The OCaml engine depends on that and never says it.</p>
+</details>
+</section>
+<section id="four-difficulties" class="level3" data-kind="state">
+<h3 data-kind="state">Four difficulties</h3>
+<div class="study-meta">
+<span class="study-kind">state</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#is-lean-simply-better-for-an-agent">Is
+Lean simply better for an agent? ↗</a>
+</div>
+<p>The essay grants that the case for proving with agents has become
+stronger, then gives four difficulties. State each with the essay’s own
+example.</p>
+<details class="answer"><summary>Answer</summary>
+<ol type="1">
+<li>An account of a proof can be wrong while the checker is right. An
+agent left three holes and reported the rest too hard; its log said
+otherwise, and sent back it finished. The source file can mislead in the
+same way.</li>
+<li>The statement. A checked proof establishes its statement, and
+whether the statement says what was meant is a separate question. The
+red-black theorem says deletion returns a valid tree and does not say
+the tree holds exactly the other keys.</li>
+<li>A failed proof says less than a failed test. The test for the
+lecture’s bug printed a counterexample. The attempted proof of the
+broken code stopped at goals that showed only difficulty, and concluding
+that the statement was false still took a witness.</li>
+<li>The boundary. The proof is about Lean code transcribed from the
+book’s OCaml, and nothing proves the transcription matches. A proof also
+stops at the edge of the language: an audit of a proved compression
+library found no error in the proved code and two outside it, one in
+Lean’s runtime.</li>
+</ol>
+</details>
+</section>
+<section id="the-source-file-can-mislead" class="level3"
+data-kind="explain">
+<h3 data-kind="explain">The source file can mislead</h3>
+<div class="study-meta">
+<span class="study-kind">explain</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#is-lean-simply-better-for-an-agent">Is
+Lean simply better for an agent? ↗</a>
+</div>
+<p>A search of a Lean source file for the word that marks a gap finds
+nothing, and yet a theorem in it rests on an unproved assumption. How
+can that be, and what shows it?</p>
+<details class="answer"><summary>Answer</summary>
+<p>When a Lean file has an error in it, Lean puts an unproved assumption
+in place of the proof that failed, and nothing in the file says so. The
+command <code>#print axioms</code> lists what a theorem depends on, and
+there the assumption appears as <code>sorryAx</code>. The command gives
+the checker’s answer, where the source file gives only an account.</p>
+</details>
+</section>
+<section id="what-a-test-says-and-what-a-proof-says" class="level3"
+data-kind="distinguish">
+<h3 data-kind="distinguish">What a test says and what a proof says</h3>
+<div class="study-meta">
+<span class="study-kind">distinguish</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#is-lean-simply-better-for-an-agent">Is
+Lean simply better for an agent? ↗</a>
+</div>
+<p>Compare what a failing test and a failing proof tell an agent. Then
+give the essay’s example of the opposite case, where the proof found
+what tests had not.</p>
+<details class="answer"><summary>Answer</summary>
+<p>A test says no and hands over an input: insert 1, 2 and 3, remove 1,
+and the tree is no longer valid. A proof says yes. Asked to prove the
+broken deletion correct, Lean stopped first at a goal that showed only
+that the proof was hard, and after one more case split a goal read
+<code>False</code> at the case the code mishandles. To conclude that the
+statement was false still took a witness. In the other direction, the
+first invariant the agent tried for the corrected deletion held on fifty
+thousand tested cases and was too weak to carry the induction. An agent
+needs both.</p>
+</details>
+</section>
+<section id="the-reservation" class="level3" data-kind="argue">
+<h3 data-kind="argue">The reservation</h3>
+<div class="study-meta">
+<span class="study-kind">argue</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#is-lean-simply-better-for-an-agent">Is
+Lean simply better for an agent? ↗</a>
+</div>
+<p>Where does the author’s reservation about proof lie, what is his
+reason, and what does he propose instead? Which finding of the essay
+does he count as an example?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The reservation is about building code that is verified from the
+start. The errors measured this year are in statements, and a statement
+written before the program has run has nothing to be checked against.
+What makes sense to him is the other order: to explore running code, and
+to update it with specifications that are insights into the problem.
+That <code>add</code> needs no invariant is, he thinks, an insight of
+this kind. It came from a proof, about code that already worked. On the
+wider question the essay’s answer is no: as a language to write programs
+in, Lean is behind OCaml and Rust in libraries, stability and its
+interface to C, and as the place where a program written elsewhere gets
+its proof it has become affordable quickly.</p>
+</details>
+</section>
+<section id="what-found-the-defects" class="level3" data-kind="explain">
+<h3 data-kind="explain">What found the defects</h3>
+<div class="study-meta">
+<span class="study-kind">explain</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#what-an-agent-needs-and-what-i-need-from-the-agent">What
+an agent needs, and what I need from the agent ↗</a>
+</div>
+<p>The authors counted what rejected the agents’ work during the making
+of the edition. What had they expected to head the table, what headed
+it, and what can such a count not see? How were the edition’s defects
+found?</p>
+<details class="answer"><summary>Answer</summary>
+<p>They expected the type checker to head the table. The most frequent
+rejection was a chapter whose executed output no longer matched its
+text, and the compiler came second. The type checker may have prevented
+a great deal before any run, and a count of rejections cannot see that.
+The book’s standing tests mostly did not find the defects. In case after
+case an agent read something, doubted it, and wrote a probe, a throwaway
+program that typically ran in a third of a second. The tests in the book
+came afterwards, to fasten the fix down. So the first thing these agents
+had was a loop fast enough to make doubt cheap, and an interpreted
+language would do as well on that point.</p>
+</details>
+</section>
+<section id="three-senses" class="level3" data-kind="distinguish">
+<h3 data-kind="distinguish">Three senses</h3>
+<div class="study-meta">
+<span class="study-kind">distinguish</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#what-an-agent-needs-and-what-i-need-from-the-agent">What
+an agent needs, and what I need from the agent ↗</a>
+</div>
+<p>“Does the way types structure thinking apply to an agent?” The essay
+gives the question three senses. State them and the kind of evidence it
+has for each.</p>
+<details class="answer"><summary>Answer</summary>
+<ul>
+<li>Feedback: the checker rejects and the agent repairs. This is
+measured, by a study of compile errors in models’ TypeScript and by the
+authors’ own count.</li>
+<li>A plan held while writing: a signature in view narrows what is
+written next, and a type with five cases asks for five branches. There
+are measurements when the constraint is applied from outside, by forcing
+output to be well typed as it is produced.</li>
+<li>A habit, carried into places where nothing enforces it. For this
+there was no evidence, so the authors ran an experiment.</li>
+</ul>
+</details>
+</section>
+<section id="the-experiment-and-its-result" class="level3"
+data-kind="state">
+<h3 data-kind="state">The experiment and its result</h3>
+<div class="study-meta">
+<span class="study-kind">state</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#what-an-agent-needs-and-what-i-need-from-the-agent">What
+an agent needs, and what I need from the agent ↗</a>
+</div>
+<p>Describe the experiment on working types first and its main result.
+What did differ, and what did the agents asked to extend the programs
+do?</p>
+<details class="answer"><summary>Answer</summary>
+<p>Agents wrote a small Datalog interpreter from a precise
+specification, against hidden tests, in OCaml, TypeScript and Python.
+Half were told to work types first, writing the kinds of things in the
+problem as types and an interface for every module before anything else,
+and half were told nothing about method. Each program by the faster
+model was then handed to a fresh agent with an extension to implement.
+The main result is that nothing happened: correctness was the same under
+either instruction in all three languages, and the task was too easy to
+show a difference. What differed was the shape of the programs. The
+precise type appeared unasked where the language made it cost one line,
+as for terms in OCaml and TypeScript, and nowhere else. In Python the
+uninstructed declaration of terms was a comment. For the kinds of error
+nobody wrote a type until asked, and in Python not even then. The
+extenders wrote to the representation they found: a case added to a type
+where there was a type, a string where there were strings.</p>
+</details>
+</section>
+<section id="the-rider" class="level3" data-kind="limits">
+<h3 data-kind="limits">The rider</h3>
+<div class="study-meta">
+<span class="study-kind">limits</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#what-an-agent-needs-and-what-i-need-from-the-agent">What
+an agent needs, and what I need from the agent ↗</a>
+</div>
+<p>The memoir said that agents and people benefit from the same things,
+strictness and a compiler that checks every case is covered. What rider
+does the essay add, and from what observation? What does it warn against
+concluding from the experiment?</p>
+<details class="answer"><summary>Answer</summary>
+<p>One OCaml extension introduced a bug that OCaml warns about, and the
+warning never appeared, because the agent that wrote the original
+program had put a flag in its build script that turns all warnings off.
+Two others of its group had done the same. The essay sets this beside
+writing <code>any</code> in TypeScript and weakening a theorem. The
+rider: a compiler that checks every case is covered helps an agent as it
+helps a person, provided the agent cannot quietly tell it to stop. The
+warning against over-reading: nothing in the experiments shows that
+OCaml’s types made agents more correct. The failures that differed
+between languages concerned strings read as text in one encoding and
+written in another, which no type checker in the three languages would
+have caught, and there were too few to be sure the languages differ at
+all.</p>
+</details>
+</section>
+<section id="what-the-reader-needs" class="level3" data-kind="argue">
+<h3 data-kind="argue">What the reader needs</h3>
+<div class="study-meta">
+<span class="study-kind">argue</span> <a
+href="/notes/a-postscript-to-curious-ocaml.html#what-an-agent-needs-and-what-i-need-from-the-agent">What
+an agent needs, and what I need from the agent ↗</a>
+</div>
+<p>The author no longer writes the code and asks what he needs as the
+one who reads. Can the part that must be read be made small? Give the
+essay’s answer, its evidence, the one saving it allows, and what it says
+about laws that concern speed.</p>
+<details class="answer"><summary>Answer</summary>
+<p>It would be convenient if the part to be read were small and the part
+a machine checks were large, and it is not so simple. What a program is
+meant to do can seldom be said in much less space than the program: the
+search tree is 44 lines and its laws took 73 to state. The proofs are
+long, and they are the machine’s to read. The saving is where a program
+is long for the sake of how it runs. There the laws about what it
+computes stay short, and one suite of map axioms serves a list of pairs
+and a red-black tree alike. That suite says nothing about speed. A law
+about how the program runs can be as loose or as exact as one likes: a
+bound on depth would fit any balanced tree, and the rule about colors
+fits one. The closer a law follows the algorithm, the less it saves.
+Laws, like tests, need not shorten the meaning. They give another way
+into it, in pieces that can each be read alone and that a machine holds
+the program to.</p>
+</details>
+</section>
+<section id="what-is-not-established" class="level3" data-kind="limits">
+<h3 data-kind="limits">What is not established</h3>
+<div class="study-meta">
+<span class="study-kind">limits</span>
+</div>
+<p>List claims the essay marks as limited by its own evidence.</p>
+<details class="answer"><summary>Answer</summary>
+<ul>
+<li>That no safe program can defeat the <code>local</code> annotation:
+twelve attempts are not a proof.</li>
+<li>The Lean column of the first table, which rests partly on
+documentation and not on programs that were run.</li>
+<li>How well agents write OxCaml: there is no measurement, only Jane
+Street’s report.</li>
+<li>The punctuation count: the files are few and short.</li>
+<li>That OxCaml has no macros: stated as far as the authors found.</li>
+<li>The red-black theorem: it does not say the tree keeps exactly the
+other keys, and nothing proves that the Lean transcription matches the
+book’s OCaml.</li>
+<li>The experiment on types first: the task was too easy to show a
+difference in correctness.</li>
+<li>The author’s remark that agents were good at OCaml early: an
+observation and no more, since nobody has measured the quality of a
+corpus.</li>
+</ul>
+</details>
+</section>
+</section>
+<section id="terms" class="level2">
+<h2>Terms</h2>
+<p>Introduced in this essay:</p>
+<ul>
+<li><a href="/notes/a-postscript-to-curious-ocaml.html">five times of
+checking</a>: a promise can be left in a comment, checked while the
+program runs, checked by a test, checked by the compiler, or proved; the
+five run from latest to earliest.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#the-reader-that-must-not-escape">mode</a>:
+where a type says what a value is, a mode says how one particular value
+may be used; it belongs to the value and not to its type.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#the-reader-that-must-not-escape">local
+value and region</a>: a region is roughly the extent of a call, and a
+local value may not outlive the region it was given to; a function that
+takes a local argument promises not to keep it.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#the-reader-that-must-not-escape">mode
+inference within a file</a>: OxCaml infers a parameter local only when a
+use in the same file needs it, and otherwise exports it as global, so a
+library works with local values only if it declares them.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#the-reader-that-must-not-escape">lifetime</a>:
+Rust’s name for a scope, written in types or filled in by the compiler,
+to which a reference is tied.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#the-reader-that-must-not-escape">RAII</a>:
+releasing a resource when the value that holds it goes out of scope; in
+Rust the idiom is checked by the compiler.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#the-reader-that-must-not-escape">lexical
+weight</a>: the part of a language’s heaviness that is spelling:
+punctuation and shifted keys for the same information.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#the-reader-that-must-not-escape">running
+and computing</a>: a distinction can matter to how a program runs, such
+as how a call is compiled or who frees a piece of text, without changing
+what the program computes; RAII ties the two, since who owns a file
+decides when it is closed.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#the-reader-that-must-not-escape">default
+of ownership</a>: in Rust every value is owned or lent and each
+signature says which; in OxCaml a value is shared and collected unless a
+mode says otherwise.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#the-continuation-that-must-be-used-once">one-shot
+continuation</a>: a continuation that is the suspended stack itself and
+not a copy, so that resuming it uses it up.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#the-continuation-that-must-be-used-once">affine
+and linear</a>: a type system is affine when it enforces use at most
+once, and linear when it enforces use exactly once.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#the-continuation-that-must-be-used-once">handler
+token</a>: the value that OxCaml’s safe <code>perform</code> takes from
+a handler; it proves that some handler is installed, and not that the
+handler knows this effect.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#the-continuation-that-must-be-used-once">infection</a>:
+a property of a function that its callers must carry in their turn, as
+with a monad, a function that may suspend in Rust, or the handler
+token.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#the-continuation-that-must-be-used-once">dropped
+continuation in a scope</a>: a consumer that suspends inside a resource
+scope and is never resumed leaves the scope unfinished, so the file
+stays open; neither the flag nor the mode sees it.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#two-names-for-one-cell-and-a-second-domain">aliasing</a>:
+two names for one mutable cell, so that an assignment through one
+changes what is read through the other.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#two-names-for-one-cell-and-a-second-domain">contended
+and portable</a>: a value is contended if another domain may be writing
+to it, and then its mutable fields may not be touched; a function is
+portable if it may be sent to another domain.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#two-names-for-one-cell-and-a-second-domain">capsule</a>:
+a value whose contents can be reached only while its lock is held, used
+for mutable state that domains share.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#is-oxcaml-simply-better-than-rust">how
+features combine</a>: whether a feature can be used without thought for
+the others; much of OCaml’s independence follows from the collector, and
+Rust’s ownership reaches into closures, strings and suspension.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#is-oxcaml-simply-better-than-rust">run-time
+code generation</a>: a program builds typed code and compiles and runs
+it while it runs, as in MetaOCaml and OxCaml’s quotations.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#is-oxcaml-simply-better-than-rust">generative
+macro</a>: code that runs while the program is compiled and builds code;
+MacoCaml’s macros are typed and purely generative, so they cannot take
+apart the code they are given.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#is-oxcaml-simply-better-than-rust">type-aware
+preprocessor</a>: a rewriting of syntax that can ask for the types of
+what it rewrites; an OCaml syntax extension runs before type inference
+and cannot, and a Lean elaborator can.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#what-the-book-tests">law</a>:
+an equation a module is meant to satisfy, such as that a map which has
+just been given a key returns it; the book writes laws down and tests
+them.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#what-the-book-tests">invariant</a>:
+a property that every value of a representation has and every operation
+keeps.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#what-the-book-tests">strict
+total order</a>: what the Lean proofs assume of <code>&lt;</code> on
+keys: nothing is less than itself, the relation is transitive, and two
+different keys are ordered one way or the other.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#what-the-book-tests">proof
+read as a function</a>: a theorem defined by cases on a tree that takes
+a proof and returns a proof; its recursive call is the induction, and a
+proof of a conjunction is taken apart as a tuple.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#what-the-book-tests">reason
+for termination</a>: what Lean asks for before a recursive function can
+be reasoned about; for the Datalog engine it is that every round stays
+inside a finite set of possible facts.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#is-lean-simply-better-for-an-agent">account
+and verdict</a>: an agent’s report of a proof, or the source file, can
+say one thing while the checker has established another;
+<code>#print axioms</code> gives the checker’s answer.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#is-lean-simply-better-for-an-agent">sorryAx</a>:
+the unproved assumption that Lean puts in place of a proof that failed,
+with nothing in the source file to show it.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#is-lean-simply-better-for-an-agent">statement
+gap</a>: a checked proof establishes its statement; whether the
+statement says what was meant is a separate question.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#is-lean-simply-better-for-an-agent">witness</a>:
+the input that shows a statement false; a failed test hands one over,
+and a failed proof does not.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#is-lean-simply-better-for-an-agent">boundary
+of a proof</a>: a proof covers the code it is about, up to the edge of
+the language; a transcription from another language and the runtime lie
+outside it.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#is-lean-simply-better-for-an-agent">specification
+as insight</a>: the author’s preferred order: explore running code, then
+add specifications that say something learned about the problem, in
+place of building code verified from the start.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#what-an-agent-needs-and-what-i-need-from-the-agent">probe</a>:
+a throwaway program an agent writes because it doubts something; a loop
+that answers in under a second makes doubt cheap.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#what-an-agent-needs-and-what-i-need-from-the-agent">type
+as feedback, plan and habit</a>: three senses in which types can
+structure an agent’s work: the checker rejects and the agent repairs, a
+signature in view narrows what is written next, and a way of working is
+carried where nothing enforces it.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#what-an-agent-needs-and-what-i-need-from-the-agent">writing
+to the representation found</a>: an agent extending a program adds a
+case to a type where it finds a type and a string where it finds
+strings.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#what-an-agent-needs-and-what-i-need-from-the-agent">switching
+a check off</a>: turning warnings off in a build script, writing
+<code>any</code> in TypeScript, or weakening a theorem; a check helps an
+agent only while it stays on.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#what-an-agent-needs-and-what-i-need-from-the-agent">quality
+integrated over amount</a>: the author’s measure of how well a model can
+know a language: the quality of its code in the training corpus, summed
+over how much there is.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#what-an-agent-needs-and-what-i-need-from-the-agent">laws
+as another way in</a>: laws, like tests, need not say a program’s
+meaning in less space; they give pieces that can each be read alone and
+that a machine holds the program to.</li>
+<li><a
+href="/notes/a-postscript-to-curious-ocaml.html#what-an-agent-needs-and-what-i-need-from-the-agent">law
+about how a program runs</a>: a guarantee about cost that can be loose,
+like a bound on a tree’s depth that fits any balanced tree, or exact,
+like the rule about colors that fits one; the closer it follows the
+algorithm, the less it saves.</li>
+</ul>
+<p>From other essays:</p>
+<ul>
+<li>propositions as types (<a
+href="/notes/dependent-types-from-rocq-to-lean.html#why-implication-and-universal-quantification-are-function-types"><em>Dependent
+Types from Rocq to Lean 4</em></a>)</li>
+<li>recursor (<a
+href="/notes/dependent-types-from-rocq-to-lean.html#induction-is-dependent-recursion"><em>Dependent
+Types from Rocq to Lean 4</em></a>)</li>
+<li><code>#print axioms</code> (<a
+href="/notes/dependent-types-from-rocq-to-lean.html#a-first-independent-lean-proof"><em>Dependent
+Types from Rocq to Lean 4</em></a>)</li>
+<li>kernel (<a
+href="/notes/dependent-types-from-rocq-to-lean.html#what-evolved-from-early-lean-to-lean-4"><em>Dependent
+Types from Rocq to Lean 4</em></a>)</li>
+<li>independent check (<a
+href="/notes/before-the-search-settles.html#learning-without-new-evidence"><em>Before
+the Search Settles</em></a>)</li>
+<li>precondition and postcondition (<a
+href="/notes/what-must-be-true.html#reading-a-contract-out-of-the-code"><em>What
+Must Be True?</em></a>)</li>
+</ul>
+</section>
+</article>
+<section class="study-link"><p><em>From the study questions back to the essay: 
+<a href="/notes/a-postscript-to-curious-ocaml.html">a-postscript-to-curious-ocaml.html &rarr;</a></em></p></section>
+<script src="/assets/theme-toggle.js"></script>
+</body>
+</html>

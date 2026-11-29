@@ -303,6 +303,35 @@ tracks:
             questions: none   # 2013 notes; listed for reference only
           - slug: dispersed-minds-simulated-selves
 
+  - id: types-proofs-programs
+    title: Types, proofs and programs
+    blurb: >
+      What a type can promise and what a proof establishes: dependent type
+      theory as Lean 4 uses it, then four promises in a textbook of OCaml
+      followed through OxCaml, Rust and Lean, with agents writing the code.
+    stages:
+      - title: Essays
+        essays:
+          - slug: dependent-types-from-rocq-to-lean
+            gives: Dependent functions and families, propositions as types, universes and Prop, recursors, the two equalities, quotients and the three axioms, what normalization and consistency results cover.
+            assumes: Functional programming with algebraic data types.
+          - slug: a-postscript-to-curious-ocaml
+            gives: Five times a promise can be checked; modes, lifetimes and reference counts; laws, invariants and one proof read whole; what proofs and types do for agents and for a reader.
+            assumes: Reading OCaml. From the Lean essay, a proof as a program and what `#print axioms` answers.
+      - title: Background
+        note: The author's history with these languages, which the postscript cites.
+        questions: none   # 29 Nov 2026: listed for reference; no study page was asked for.
+        essays:
+          - slug: programmer-a-memoir
+            check: >
+              Added when the track was made, because the postscript's study
+              page points at two of its sections. Remove if the memoir should
+              stay outside the guide.
+    cross-track:
+      - before-the-search-settles      # what a proof checker certifies; the independent check
+      - what-should-a-program-inherit  # output that is well typed by construction
+      - what-must-be-true              # contracts read out of code
+
   - id: tensor-shapes
     title: Tensor shapes and OCANNL
     questions: none   # Decided 13 Nov 2026: no recall questions; listed for reference only.
@@ -330,8 +359,6 @@ tracks:
 
 # Listed on the index, proposed to stay out of the guide.
 outside:
-  - slug: dependent-types-from-rocq-to-lean
-    why: Self-contained refresher with no citations to or from other essays; a one-essay track if wanted.
   - slug: the-furnace-building-personal-ai-infrastructure
     why: Practice essays about working with agents; a reading list, not a curriculum.
   - slug: issue-tracking-is-dead-long-live-the-furnace

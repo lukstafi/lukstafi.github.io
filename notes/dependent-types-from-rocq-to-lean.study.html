@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="description" content="Recall questions for the essay “Dependent Types from Rocq to Lean 4”.">
+  <meta property="og:title" content="Study notes: Dependent Types from Rocq to Lean 4">
+  <meta property="og:description" content="Recall questions for the essay “Dependent Types from Rocq to Lean 4”.">
+  <meta property="og:url" content="https://lukstafi.github.io/notes/dependent-types-from-rocq-to-lean.study.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="lukstafi&#x27;s blog">
+  <meta name="twitter:card" content="summary">
+  <title>Study notes: Dependent Types from Rocq to Lean 4</title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <link rel="stylesheet" href="/assets/tufte.css">
+  <link rel="stylesheet" href="/assets/pandoc-tufte.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css" />
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  <script>(function(){var t=localStorage.getItem('theme-preference');if(t)document.documentElement.setAttribute('data-theme',t);})()</script>
+</head>
+<body>
+<nav class="site-nav">
+  <a href="/">Home</a> &middot; <a href="/study/">Study Guide</a> &middot; <a href="/about.html">About</a> &middot; <a href="https://lukstafi.substack.com">Substack</a>
+</nav>
+<div class="theme-toggle">
+  <button id="theme-btn" aria-label="Toggle dark mode">&#9788;</button>
+</div>
+<article>
+<header>
+<h1 class="title">Study notes: Dependent Types from Rocq to Lean 4</h1>
+</header>
+<p>Recall questions for <a
+href="/notes/dependent-types-from-rocq-to-lean.html"><em>Dependent Types
+from Rocq to Lean 4</em></a>. Answer each from memory, then open the
+answer to compare. The link under a question leads to the section it
+draws on.</p>
+<section id="questions" class="level2">
+<h2>Questions</h2>
+<p>The answers state what the essay says. Lean code in the answers is
+the essay’s own or a small variation that compiles. The last three
+questions ask where the essay’s results stop.</p>
+<section id="the-type-of-a-dependent-composite" class="level3"
+data-kind="compute">
+<h3 data-kind="compute">The type of a dependent composite</h3>
+<div class="study-meta">
+<span class="study-kind">compute</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#families-of-types-and-dependent-functions">Families
+of types and dependent functions ↗</a>
+</div>
+<p>Let <code>C : B → Type w</code> be a family over <code>B</code>, with
+<code>f : A → B</code> and <code>g : (b : B) → C b</code>. Write the
+type and the body of their composite. Which of the three rules for
+dependent functions produces the result type, and what makes that rule
+the dependent one?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The composite has type <code>(a : A) → C (f a)</code> and body
+<code>fun a =&gt; g (f a)</code>. The body is ordinary composition. The
+type records the dependency that ordinary function notation suppresses:
+<code>g</code> selects an element in each fiber, and composing with
+<code>f</code> gives a section of the family pulled back to
+<code>A</code>. The result type comes from the application rule. From
+<span class="math inline">f:\prod_{x:A}B(x)</span> and <span
+class="math inline">a:A</span> it concludes <span
+class="math inline">f\,a:B(a)</span>. The substitution of the argument
+into the result type is the dependent part, so applying <code>g</code>
+to <code>f a</code> produces a term of <code>C (f a)</code>. The other
+two rules form the function type and construct a function by
+abstraction.</p>
+</details>
+</section>
+<section id="a-proof-is-a-small-program" class="level3"
+data-kind="derive">
+<h3 data-kind="derive">A proof is a small program</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#why-implication-and-universal-quantification-are-function-types">Why
+implication and universal quantification are function types ↗</a>
+</div>
+<p>Given <code>hPQ : P → Q</code> and <code>hQR : Q → R</code>, write a
+proof term for <code>P → R</code>. Then follow the tactic proof
+<code>intro hP</code>, <code>apply hQR</code>,
+<code>exact hPQ hP</code>, and give the goal after each of the first two
+steps. Why does the same reading cover <code>∀</code>? How is negation
+defined?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The term is <code>fun hP =&gt; hQR (hPQ hP)</code>. A proof of <span
+class="math inline">P\to Q</span> transforms any proof of <span
+class="math inline">P</span> into a proof of <span
+class="math inline">Q</span>, so it is a function. After
+<code>intro hP</code> the context contains a proof of <code>P</code> and
+the goal is <code>R</code>. Applying <code>hQR</code> reduces that goal
+to <code>Q</code>, and the final line supplies its proof. The kernel
+checks the resulting proof term. A proof of <span
+class="math inline">\forall x:A,\,P(x)</span> supplies a proof of <span
+class="math inline">P(x)</span> for every <span
+class="math inline">x</span>, so it is a dependent function. Lean’s
+<code>∀ (x : A), B x</code> and <code>(x : A) → B x</code> are the same
+dependent function type. Negation is <span class="math inline">\neg P :=
+P\to\bot</span>: assume <span class="math inline">P</span> and derive a
+contradiction. Double-negation elimination, <span
+class="math inline">\neg\neg P\to P</span>, is a classical principle
+that these rules do not provide.</p>
+</details>
+</section>
+<section id="why-inductive-types-are-primitive" class="level3"
+data-kind="explain">
+<h3 data-kind="explain">Why inductive types are primitive</h3>
+<div class="study-meta">
+<span class="study-kind">explain</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#the-calculus-of-constructions-and-its-descendants">The
+Calculus of Constructions and its descendants ↗</a>
+</div>
+<p>Which three forms of dependency does the Calculus of Constructions
+combine, and how are its two sorts related? Pure CoC can encode natural
+numbers. Why do Rocq and Lean have primitive inductive definitions
+anyway? What does the proof of strong normalization for CoC say about
+the extended systems?</p>
+<details class="answer"><summary>Answer</summary>
+<p>Begin with simply typed functions. Add terms parameterized by types,
+type constructors parameterized by types, and types parameterized by
+terms. CoC combines all three. In the two-sort presentation there is a
+lower sort <span class="math inline">*</span> and an upper sort <span
+class="math inline">\square</span> with <span
+class="math inline">*:\square</span>, and there is no axiom <span
+class="math inline">\square:\square</span>. Polymorphism permits Church
+encodings, and an encoded natural number can describe iteration. Pure
+CoC still does not begin with a primitive natural-number type and the
+induction principle of ordinary mathematics. Obtaining the desired
+dependent induction and computational behavior motivates a richer system
+with primitive inductive definitions. Rocq’s Calculus of Inductive
+Constructions includes a hierarchy of universes and rules for inductive
+families, recursive definitions and coinductive constructions. Lean
+belongs to the same family, with its own universe discipline,
+definitional proof irrelevance, primitive quotients and rules governing
+inductives. The 1988 proof covers CoC. Extensions to the calculus
+require their own metatheoretic arguments.</p>
+</details>
+</section>
+<section id="which-universe" class="level3" data-kind="compute">
+<h3 data-kind="compute">Which universe?</h3>
+<div class="study-meta">
+<span class="study-kind">compute</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#universes-and-the-special-role-of-propositions">Universes
+and the special role of propositions ↗</a>
+</div>
+<p>State the rule that gives the sort of <span
+class="math inline">\prod_{x:A}B(x)</span> when <span
+class="math inline">A:\mathrm{Sort}\ u</span> and <span
+class="math inline">B(x):\mathrm{Sort}\ v</span>. Use it to place
+<code>Nat → Nat</code>, <code>∀ P : Prop, P → P</code> and
+<code>(A : Type) → A → A</code>.</p>
+<details class="answer"><summary>Answer</summary>
+<p>The product lives in <span
+class="math inline">\mathrm{Sort}(\operatorname{imax}(u,v))</span>,
+where <span class="math inline">\operatorname{imax}(u,v)</span> is <span
+class="math inline">0</span> when <span class="math inline">v=0</span>
+and <span class="math inline">\max(u,v)</span> when <span
+class="math inline">v&gt;0</span>. <code>Prop</code> abbreviates
+<code>Sort 0</code> and <code>Type u</code> abbreviates
+<code>Sort (u + 1)</code>, so <code>Nat : Type</code> puts
+<code>Nat</code> in <code>Sort 1</code>, and <code>Type : Type 1</code>
+puts <code>Type</code> in <code>Sort 2</code>.</p>
+<ul>
+<li><code>Nat → Nat</code>: here <span class="math inline">u=v=1</span>,
+so the sort is <code>Sort 1</code>, which is <code>Type</code>.</li>
+<li><code>∀ P : Prop, P → P</code>: the domain <code>Prop</code> lives
+in <code>Sort 1</code>, so <span class="math inline">u=1</span>. The
+codomain <code>P → P</code> is a proposition, so <span
+class="math inline">v=0</span> and the whole type is in
+<code>Sort 0</code>, which is <code>Prop</code>. Its quantifier ranges
+over all propositions, including this one.</li>
+<li><code>(A : Type) → A → A</code>: the domain <code>Type</code> lives
+in <code>Sort 2</code> and the codomain <code>A → A</code> in
+<code>Sort 1</code>. The sort is <code>Sort 2</code>, which is
+<code>Type 1</code>. A type of functions ranging over all small types
+lives higher than those small types.</li>
+</ul>
+</details>
+</section>
+<section id="impredicative-is-not-type-type" class="level3"
+data-kind="distinguish">
+<h3 data-kind="distinguish">Impredicative is not
+<code>Type : Type</code></h3>
+<div class="study-meta">
+<span class="study-kind">distinguish</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#universes-and-the-special-role-of-propositions">Universes
+and the special role of propositions ↗</a>
+</div>
+<p>What is the impredicativity of <code>Prop</code>, and how does it
+differ from imposing <code>Type : Type</code>? What is cumulativity, and
+which of the two systems has it? What does <code>Set</code> mean in each
+system?</p>
+<details class="answer"><summary>Answer</summary>
+<p>A proposition may quantify over objects in arbitrarily high fixed
+universes and remain a proposition. That is the impredicativity of
+<code>Prop</code>. Data universes are predicative.
+<code>Type : Type</code> is a different design choice, and
+impredicativity does not by itself imply it. In the usual expressive
+dependent calculi, imposing a universal <code>Type : Type</code> permits
+paradoxes. The hierarchy <span class="math inline">\mathrm{Sort}\
+u:\mathrm{Sort}\ (u+1)</span> lets us quantify over a collection of
+types without placing that collection inside itself. Cumulativity is
+Rocq’s embedding of smaller universes into larger ones through its
+typing discipline. Lean does not automatically regard a type in
+<code>Type u</code> as an inhabitant of <code>Type (u + 1)</code>.
+Universe polymorphism often removes the need for lifting, and explicit
+constructions such as <code>ULift</code> are available. Rocq’s
+<code>Set</code> is a sort for small computational data, which Lean
+places in <code>Type</code>. Lean’s <code>Set α</code> is the type of
+predicates on <code>α</code>.</p>
+</details>
+</section>
+<section id="one-recursor-three-readings" class="level3"
+data-kind="derive">
+<h3 data-kind="derive">One recursor, three readings</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#induction-is-dependent-recursion">Induction
+is dependent recursion ↗</a>
+</div>
+<p>Write the type of the dependent eliminator of the natural numbers.
+What is its first argument called? Give the three readings of the
+principle according to what that argument is. How do Lean and Rocq
+differ in the place they give to recursors?</p>
+<details class="answer"><summary>Answer</summary>
+<p><span class="math display">
+\begin{aligned}
+\operatorname{rec}_{\mathbb N}&amp;:
+\prod_{C:\mathbb N\to\mathrm{Sort}\ u} C(0)\to{}\\
+&amp;\quad\left(\prod_{n:\mathbb N}C(n)\to C(n+1)\right)\to{}\\
+&amp;\quad\prod_{n:\mathbb N}C(n).
+\end{aligned}
+</span></p>
+<p>The family <span class="math inline">C</span> is the motive. If <span
+class="math inline">C(n)</span> is a proposition, the principle is
+induction. If it is a data type, it is a recursive construction. If it
+varies with <span class="math inline">n</span>, the recursion constructs
+different types of results at different stages. Lean’s kernel checks
+inductive declarations and their recursors, and surface recursive
+definitions are compiled into applications of those principles,
+including well-founded recursion when needed. Rocq’s core language has
+primitive fixpoint terms, checked by a guardedness discipline, and its
+recursors are defined from them.</p>
+</details>
+</section>
+<section id="a-head-with-no-empty-case" class="level3"
+data-kind="explain">
+<h3 data-kind="explain">A head with no empty case</h3>
+<div class="study-meta">
+<span class="study-kind">explain</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#induction-is-dependent-recursion">Induction
+is dependent recursion ↗</a>
+</div>
+<p>In <code>Vec α n</code>, which argument is a parameter and which is
+an index, and what is the difference? Why does
+<code>Vec.head : Vec α (n + 1) → α</code> need only the
+<code>cons</code> case? Why must <code>List.head?</code> return an
+<code>Option α</code>?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The element type <code>α</code> is a parameter: it stays fixed
+through the declaration. The length is an index: the constructors return
+different instances of the family, <code>nil : Vec α 0</code> and
+<code>cons : α → Vec α n → Vec α (n + 1)</code>. The empty constructor
+cannot inhabit the input type <code>Vec α (n + 1)</code>, so there is no
+empty case to handle. <code>List.head?</code> must return an
+<code>Option α</code> because its input may be empty.
+<code>Vec.head</code> requires a nonempty vector, so its result needs no
+optional wrapper. The mathematical precondition is expressed in the
+domain of the function.</p>
+</details>
+</section>
+<section id="strictly-positive-or-not" class="level3"
+data-kind="compute">
+<h3 data-kind="compute">Strictly positive or not</h3>
+<div class="study-meta">
+<span class="study-kind">compute</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#induction-is-dependent-recursion">Induction
+is dependent recursion ↗</a>
+</div>
+<p>Assume <code>A</code> and <code>B</code> contain no <code>X</code>.
+For each of <code>X</code>, <code>A → X</code>, <code>X → A</code> and
+<code>(X → A) → B</code>, give the polarity of <code>X</code> and say
+whether the occurrence is strictly positive. Where does the check apply?
+Which of <code>Vec α n</code> and <code>X → False</code> may be the type
+of a recursive constructor argument?</p>
+<details class="answer"><summary>Answer</summary>
+<p>Start with positive polarity. Entering an arrow’s domain flips the
+sign, and entering its codomain preserves it. Intuitively
+<code>A → X</code> produces an <code>X</code> and <code>X → A</code>
+consumes one.</p>
+<ul>
+<li><code>X</code>: positive, and strictly positive.</li>
+<li><code>A → X</code>: positive, and strictly positive.</li>
+<li><code>X → A</code>: negative, so not strictly positive.</li>
+<li><code>(X → A) → B</code>: positive after two sign flips, and still
+not strictly positive.</li>
+</ul>
+<p>Strict positivity is stronger than a positive final sign. The path to
+<code>X</code> must never enter a function’s domain. The check applies
+inside each constructor argument’s type, and not across the outer arrows
+that make the constructor a function. So <code>Vec α n</code> is an
+allowed recursive argument to <code>cons</code>, and a recursive
+argument of type <code>X → False</code> is forbidden.</p>
+</details>
+</section>
+<section id="what-bad-would-break" class="level3" data-kind="derive">
+<h3 data-kind="derive">What <code>Bad</code> would break</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#induction-is-dependent-recursion">Induction
+is dependent recursion ↗</a>
+</div>
+<p>Suppose a type <code>Bad</code> with the constructor
+<code>mk : (Bad → False) → Bad</code> were admitted. Define a function
+<code>d : Bad → False</code> without recursion, build a closed term of
+type <code>False</code>, and reduce it. Why can a decreasing measure
+attached to <code>d</code> not rescue the construction?</p>
+<details class="answer"><summary>Answer</summary>
+<p>Define <code>d (mk f) := f (mk f)</code>. The definition does not
+call itself: it applies the function stored in its argument. The
+constructor lets us store <code>d</code> itself, as
+<code>mk d : Bad</code>, and <code>d (mk d)</code> is then a closed term
+of type <code>False</code>. Unfolding <code>d</code> and matching the
+constructor returns the same term, so <code>d (mk d)</code> reduces to
+<code>d (mk d)</code> forever. The closed term’s type is the
+contradiction, and the loop exposes the computational failure. The
+positivity check blocks the declaration of <code>Bad</code> before
+either becomes available.</p>
+<p>An ordinary recursive-call check has no self-call to inspect in
+<code>d</code>. It calls a stored function, whose unrestricted type
+<code>Bad → False</code> imposes no descent condition. Any rank strictly
+decreasing along the complete reduction cycle would require <span
+class="math inline">\mu(t)&lt;\mu(t)</span>. Strict positivity restricts
+the datatypes and eliminators we may introduce. Decreasing measures
+justify recursive uses of the admitted principles.</p>
+</details>
+</section>
+<section id="which-equation-holds-by-rfl" class="level3"
+data-kind="explain">
+<h3 data-kind="explain">Which equation holds by <code>rfl</code></h3>
+<div class="study-meta">
+<span class="study-kind">explain</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#computation-and-the-two-forms-of-equality">Computation
+and the two forms of equality ↗</a>
+</div>
+<p><code>addLeft</code> recurses on its first argument:
+<code>addLeft 0 m</code> is <code>m</code>, and
+<code>addLeft (n + 1) m</code> is <code>Nat.succ (addLeft n m)</code>.
+For an arbitrary <code>n</code>, which of <code>addLeft 0 n = n</code>
+and <code>addLeft n 0 = n</code> does <code>rfl</code> prove, and why?
+Prove the other.</p>
+<details class="answer"><summary>Answer</summary>
+<p><code>rfl</code> proves <code>addLeft 0 n = n</code>. The defining
+equation makes <code>addLeft 0 n</code> compute to <code>n</code> even
+though <code>n</code> is unknown. The kernel’s conversion relation
+recognizes the two sides as definitionally equal, so a proof of
+<code>n = n</code> also proves the equation. No induction lemma is
+needed. In <code>addLeft n 0 = n</code>, an unknown <code>n</code> does
+not reveal whether the first argument is zero or a successor, so
+computation alone cannot finish. Induction does:</p>
+<pre class="lean"><code>theorem addLeft_zero (n : Nat) : addLeft n 0 = n := by
+  induction n with
+  | zero =&gt; rfl
+  | succ n ih =&gt;
+      change Nat.succ (addLeft n 0) = Nat.succ n
+      exact congrArg Nat.succ ih</code></pre>
+<p>The successor case lifts the induction hypothesis through the
+function <code>Nat.succ</code>.</p>
+</details>
+</section>
+<section id="two-equalities-and-a-transport" class="level3"
+data-kind="distinguish">
+<h3 data-kind="distinguish">Two equalities and a transport</h3>
+<div class="study-meta">
+<span class="study-kind">distinguish</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#computation-and-the-two-forms-of-equality">Computation
+and the two forms of equality ↗</a>
+</div>
+<p>Distinguish definitional from propositional equality. What does the
+elimination principle of propositional equality justify? The essay’s
+<code>resizeVec</code> takes <code>h : n = m</code> and
+<code>xs : Vec α n</code> and returns a <code>Vec α m</code>. Given
+<code>xs : Vec α (0 + n)</code>, write a term of type
+<code>Vec α n</code>, and say what changes in the vector.</p>
+<details class="answer"><summary>Answer</summary>
+<p>Definitional equality belongs to the machinery of typing and
+conversion. It lets the checker treat suitable expressions
+interchangeably. Propositional equality, written <code>a = b</code>, is
+a type inside the language, and a proof inhabiting it can be passed to
+other functions. It is an inductive family with reflexivity as its
+constructor. Its elimination principle says that equal things can be
+substituted in dependent families. That justifies transporting an object
+from <span class="math inline">B(a)</span> to <span
+class="math inline">B(b)</span> using a proof of <span
+class="math inline">a=b</span>, and <code>resizeVec h xs</code> is
+<code>transport (Vec α) h xs</code>. The term asked for is
+<code>resizeVec (Nat.zero_add n) xs</code>, where
+<code>Nat.zero_add n</code> proves <code>0 + n = n</code>. Nothing about
+the vector’s entries changes. The equality proof justifies changing the
+index that appears in its type. A mathematically equal length may still
+require explicit transport if the two length expressions are not
+definitionally interchangeable.</p>
+</details>
+</section>
+<section id="what-makes-an-equality-available" class="level3"
+data-kind="recall">
+<h3 data-kind="recall">What makes an equality available</h3>
+<div class="study-meta">
+<span class="study-kind">recall</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#computation-and-the-two-forms-of-equality">Computation
+and the two forms of equality ↗</a>
+</div>
+<p>Which rules does Lean’s conversion include? How does the kernel’s
+test relate to the relation those rules specify? For writing proofs,
+which three questions does the essay ask of an equality, and which Lean
+move does each answer suggest?</p>
+<details class="answer"><summary>Answer</summary>
+<p>Conversion includes beta reduction of function applications, delta
+unfolding of definitions, iota reduction of recursors and zeta
+substitution of let-bound values. It also includes function and
+structure eta rules, proof irrelevance and quotient computation. The
+kernel implements an algorithmic conversion test, which is distinct from
+the declarative relation specified by the rules. Conversion is often
+explained as reducing both expressions to the same normal form, but
+reducing every term to a normal form cannot provide a general
+implementation. The three questions are these. Does the equality follow
+by unfolding and computation? Is it an induction theorem? Does it use
+extensionality? The corresponding moves are <code>rfl</code> or
+<code>change</code>, induction or rewriting, and an explicit
+extensionality principle.</p>
+</details>
+</section>
+<section id="injectivity-of-a-composite" class="level3"
+data-kind="derive">
+<h3 data-kind="derive">Injectivity of a composite</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#a-first-independent-lean-proof">A
+first independent Lean proof ↗</a>
+</div>
+<p><code>IsInjective f</code> is defined as
+<code>∀ ⦃x y : A⦄, f x = f y → x = y</code>. To prove
+<code>IsInjective (fun x =&gt; g (f x))</code> from
+<code>hf : IsInjective f</code> and <code>hg : IsInjective g</code>, the
+proof begins with <code>intro x y h</code>. Write the context and goal
+at that point. Finish the proof with three tactics, then write the whole
+proof as one <code>fun</code> expression. What does
+<code>#print axioms</code> report for the theorem? What do the double
+braces do?</p>
+<details class="answer"><summary>Answer</summary>
+<pre class="text"><code>x y : A
+h : g (f x) = g (f y)
+⊢ x = y</code></pre>
+<p>The remaining tactics work backward. <code>apply hf</code> asks for
+<code>f x = f y</code>. Then <code>apply hg</code> asks for
+<code>g (f x) = g (f y)</code>, and <code>exact h</code> supplies it. As
+a single term the proof is <code>fun _ _ h =&gt; hf (hg h)</code>.
+<code>#print axioms</code> lists the axioms a theorem depends on, and
+for this theorem it reports none. The double braces make <code>x</code>
+and <code>y</code> strict implicit arguments. Lean infers them, but only
+once a later explicit argument, here the equality, is supplied. So
+<code>hf</code> on its own still denotes the whole quantified
+statement.</p>
+</details>
+</section>
+<section id="standing-in-for-a-dependent-argument" class="level3"
+data-kind="distinguish">
+<h3 data-kind="distinguish">Standing in for a dependent argument</h3>
+<div class="study-meta">
+<span class="study-kind">distinguish</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#how-far-gadts-take-us">How
+far GADTs take us ↗</a>
+</div>
+<p>Lean gives replication the signature
+<code>(n : Nat) → α → Vec α n</code>, and it can use an ordinary
+addition function in the result type of a concatenation. What does a
+GADT supply on its own? What does Haskell use in place of the dependent
+argument, and what in place of the addition? What does the OCaml
+encoding use in place of the addition?</p>
+<details class="answer"><summary>Answer</summary>
+<p>A GADT’s constructors can specify different result indices, and
+matching a constructor introduces type equations within the branch. That
+captures an important part of indexed inductive families: Haskell and
+OCaml both rule out the empty constructor at the input type of a head
+function. It does not by itself supply arbitrary dependence on ordinary
+terms.</p>
+<p>For replication Haskell uses a singleton, with
+<code>replicateVec :: SNat n -&gt; a -&gt; Vec n a</code>. The singleton
+connects a type-level index to its runtime representative. For each
+finite natural-number index it has exactly one fully defined
+constructor-shaped value, and matching it reveals the index’s structure.
+The cost of the technique is maintaining the connection between an
+ordinary representation and an index.</p>
+<p>For concatenation Haskell uses the type family <code>Add</code>, a
+separate type-level addition whose equations reduce as the vector match
+reveals <code>n</code>. The OCaml encoding replaces that function with
+its graph: a relation <code>plus</code> carrying evidence that three
+indices satisfy addition. <code>PlusZ</code> witnesses <span
+class="math inline">0+m=m</span>, and <code>PlusS</code> lifts evidence
+for <span class="math inline">n+m=k</span> to evidence for <span
+class="math inline">(n+1)+m=k+1</span>. Both versions enforce the result
+length. The OCaml interface carries an explicit witness and does not ask
+the checker to evaluate a type family.</p>
+</details>
+</section>
+<section id="what-general-dependency-adds" class="level3"
+data-kind="explain">
+<h3 data-kind="explain">What general dependency adds</h3>
+<div class="study-meta">
+<span class="study-kind">explain</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#what-general-dependency-adds">What
+general dependency adds ↗</a>
+</div>
+<p>Write the type of a motive for vector induction in Lean. What can it
+depend on that a GADT match does not make available? Why does the essay
+say that expressive specifications are not yet a logic?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The motive has the form <span class="math inline">M:\prod_{n:\mathbb
+N}\operatorname{Vec}(A,n)\to\mathrm{Prop}</span>. The proposition can
+depend on the entire vector and its entries, and not only on its length.
+A GADT match exposes constructor and index equations. It does not
+automatically make the matched value available as an argument to a
+type-level predicate. More dependencies can be encoded by representing
+more data in indices. General dependent products and elimination remove
+the need to construct that representation separately for each
+domain.</p>
+<p>Haskell accepts a definition <code>fake :: p</code> with body
+<code>fake = fake</code>, where <code>p</code> can be any ordinary type.
+OCaml likewise permits computations that diverge or raise exceptions at
+any desired result type. Neither computation produces, for example, an
+equality witness. The rules controlling proofs matter independently of
+how richly a datatype can be indexed.</p>
+</details>
+</section>
+<section id="two-proofs-of-one-bound" class="level3"
+data-kind="explain">
+<h3 data-kind="explain">Two proofs of one bound</h3>
+<div class="study-meta">
+<span class="study-kind">explain</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#proof-irrelevance-and-what-can-be-extracted-from-existence">Proof
+irrelevance and what can be extracted from existence ↗</a>
+</div>
+<p>Why does <code>xs[0]'h₁ = xs[0]'h₂</code> hold by <code>rfl</code>
+for any two proofs <code>h₁ h₂ : 0 &lt; xs.size</code>? What might a
+proof-relevant system do instead? How do Rocq’s ordinary
+<code>Prop</code>, an axiom of proof irrelevance, and <code>SProp</code>
+each compare with Lean’s <code>Prop</code> here?</p>
+<details class="answer"><summary>Answer</summary>
+<p>Lean identifies all proofs of a fixed proposition definitionally, so
+<code>h₁ = h₂</code> holds by <code>rfl</code> for any
+<code>h₁ h₂ : P</code>. Once the proposition is fixed, the identity of
+its proof is irrelevant to conversion. The two array accesses differ
+only in their proof arguments, and proof irrelevance makes those
+interchangeable by conversion. A proof-relevant system might instead
+establish independence from the proofs with a separate lemma. Ordinary
+Rocq <code>Prop</code> does not have this general definitional
+identification. One can assume propositional proof irrelevance in Rocq,
+but an axiom proving <code>h₁ = h₂</code> does not make the checker
+identify the terms directly. Modern Rocq also has <code>SProp</code>, a
+separate sort with definitional proof irrelevance and its own
+restrictions.</p>
+</details>
+</section>
+<section id="a-witness-you-may-not-project" class="level3"
+data-kind="derive">
+<h3 data-kind="derive">A witness you may not project</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#proof-irrelevance-and-what-can-be-extracted-from-existence">Proof
+irrelevance and what can be extracted from existence ↗</a>
+</div>
+<p>Both <code>{x : α // P x}</code> and <code>∃ x, P x</code> involve a
+witness. Write the map from the first to the second. What does the
+reverse map need? Derive from proof irrelevance why an existential proof
+cannot have a computational projection. Name the controlled exceptions
+to the restriction.</p>
+<details class="answer"><summary>Answer</summary>
+<p>The subtype is data, and its stored witness can be projected. From
+<code>w : {x : α // P x}</code> the term
+<code>⟨w.val, w.property⟩</code> proves <code>∃ x, P x</code>. The
+existential belongs to <code>Prop</code>, so its inhabitants are proofs.
+Its ordinary eliminator lets us reason about a witness to establish
+another proposition, and does not generally expose the witness as
+computational data. The reverse map is
+<code>⟨Classical.choose h, Classical.choose_spec h⟩</code>. It uses
+classical choice and is marked <code>noncomputable</code>.</p>
+<p>Suppose one existential proof used witness <code>0</code> and another
+used witness <code>1</code>. Proof irrelevance identifies the proofs of
+that same existential proposition. A computational projection that
+distinguished them would make the identification incompatible with
+computation. <code>Classical.choose</code> selects an unspecified
+witness satisfying the predicate, and it need not return the witness
+used to construct the proof. For a fixed predicate, changing the
+existential proof cannot change that selection.</p>
+<p>The exceptions are these. Empty propositions and suitable
+single-constructor propositions have stronger elimination rules, and
+equality supports transport. The restriction concerns which distinctions
+a recursor is allowed to observe.</p>
+</details>
+</section>
+<section id="equal-or-merely-equisatisfiable" class="level3"
+data-kind="compute">
+<h3 data-kind="compute">Equal or merely equisatisfiable</h3>
+<div class="study-meta">
+<span class="study-kind">compute</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#extensional-mathematics-and-primitive-quotients">Extensional
+mathematics and primitive quotients ↗</a>
+</div>
+<p>Why are any two proved propositions equal? Take <span
+class="math inline">F=p\land q\land r</span>, <span
+class="math inline">G=r\land p\land q</span> and <span
+class="math inline">H=p\lor q\lor r</span> as predicates on assignments.
+Which of them are equal, and by which principles? Find an assignment
+where <span class="math inline">F</span> and <span
+class="math inline">H</span> disagree. What does <code>propext</code>
+equate in their case? How many truth functions of three Boolean inputs
+are there?</p>
+<details class="answer"><summary>Answer</summary>
+<p><code>propext</code> turns an equivalence <code>P ↔︎ Q</code> into an
+equality <code>P = Q</code>. Given proofs <code>a : A</code> and
+<code>b : B</code>, the functions <code>fun _ =&gt; b</code> and
+<code>fun _ =&gt; a</code> prove the two implications, so
+<code>A = B</code>. <span class="math inline">F</span> and <span
+class="math inline">G</span> agree at every assignment, so
+<code>propext</code> and <code>funext</code> together give
+<code>F = G</code>. <span class="math inline">F</span> and <span
+class="math inline">H</span> disagree at <span
+class="math inline">(p,q,r)=(\mathrm{True},\mathrm{False},\mathrm{False})</span>,
+where <span class="math inline">H</span> holds and <span
+class="math inline">F</span> fails. They are merely equisatisfiable:
+each has a satisfying assignment. So <code>propext</code> equates the
+propositions <code>∃ ρ, F ρ</code> and <code>∃ ρ, H ρ</code>, and it
+does not equate the predicates. Classically <code>Prop</code> has two
+values up to propositional equality, yet three Boolean inputs permit
+<span class="math inline">2^{2^3}=256</span> distinct truth
+functions.</p>
+</details>
+</section>
+<section id="a-quotient-by-parity" class="level3" data-kind="compute">
+<h3 data-kind="compute">A quotient by parity</h3>
+<div class="study-meta">
+<span class="study-kind">compute</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#extensional-mathematics-and-primitive-quotients">Extensional
+mathematics and primitive quotients ↗</a>
+</div>
+<p>State the computation rule of <code>Quot.lift</code>. Let
+<code>SameParity a b</code> be <code>a % 2 = b % 2</code>, and let
+<code>parityValue</code> be
+<code>Quot.lift (fun n =&gt; n % 2) (fun _ _ h =&gt; h)</code>. What is
+<code>parityValue (Quot.mk SameParity 5)</code>, and does the equation
+hold by <code>rfl</code>? How is
+<code>Quot.mk SameParity 1 = Quot.mk SameParity 3</code> proved? Which
+axioms does the proof <code>funext (fun x =&gt; propext (h x))</code> of
+<code>subsetExt</code> depend on, and why?</p>
+<details class="answer"><summary>Answer</summary>
+<p>To define a function on the quotient, supply a function <span
+class="math inline">f</span> on representatives and a proof <span
+class="math inline">h</span> that it respects <span
+class="math inline">r</span>. The rule is <span
+class="math inline">\operatorname{Quot.lift}\ f\ h\
+(\operatorname{Quot.mk}\ r\ a)\equiv f(a)</span>. So
+<code>parityValue (Quot.mk SameParity 5)</code> computes to
+<code>5 % 2</code>, which is <code>1</code>, and the equation holds by
+<code>rfl</code>. The second equation is proved by
+<code>Quot.sound (by rfl)</code>. The argument is a proof of
+<code>SameParity 1 3</code>, that is of <code>1 % 2 = 3 % 2</code>.
+Quotient soundness supplies the equality without making the
+representatives definitionally identical.
+<code>#print axioms subsetExt</code> reports <code>propext</code> and
+<code>Quot.sound</code>. The second appears because Lean derives
+function extensionality from quotients.</p>
+</details>
+</section>
+<section id="function-extensionality-from-a-quotient" class="level3"
+data-kind="derive">
+<h3 data-kind="derive">Function extensionality from a quotient</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#from-quotients-to-function-extensionality">From
+quotients to function extensionality ↗</a>
+</div>
+<p>Let <span class="math inline">Q</span> be the quotient of <span
+class="math inline">A\to B</span> by pointwise equality, and suppose
+<span class="math inline">h:\forall x,\;f(x)=g(x)</span>. Derive <span
+class="math inline">f=g</span>. Say which step is an axiom and which
+steps are built-in rules. Why not lift the identity function
+directly?</p>
+<details class="answer"><summary>Answer</summary>
+<p><code>Quot.sound h</code> supplies <span
+class="math inline">[f]=[g]</span> in <span
+class="math inline">Q</span>. Fix an input <span
+class="math inline">x</span>. Evaluation <span
+class="math inline">f\mapsto f(x)</span> respects the relation, since
+the required proof is the hypothesis of pointwise equality applied at
+<span class="math inline">x</span>. Hence <code>Quot.lift</code> defines
+<span class="math inline">\operatorname{eval}_x:Q\to B</span> with <span
+class="math inline">\operatorname{eval}_x([f])\equiv f(x)</span>. Set
+<span class="math inline">\operatorname{rebuild}(q):=\lambda
+x.\operatorname{eval}_x(q)</span>. The crucial calculation is
+definitional:</p>
+<p><span class="math display">\operatorname{rebuild}([f])\equiv\lambda
+x.\operatorname{eval}_x([f])\equiv\lambda x.f(x)\equiv f.</span></p>
+<p>The final step uses function η-equality, which identifies
+<code>fun x =&gt; f x</code> with <code>f</code>. That rule concerns the
+expansion of one function. It does not assume that arbitrary
+pointwise-equal functions are equal. Ordinary congruence applied to
+<span class="math inline">[f]=[g]</span> gives <span
+class="math inline">\operatorname{rebuild}([f])=\operatorname{rebuild}([g])</span>,
+whose endpoints are definitionally <span class="math inline">f</span>
+and <span class="math inline">g</span>. In Lean the proof is
+<code>congrArg rebuild (Quot.sound h)</code>.</p>
+<p>The reported dependency is only <code>Quot.sound</code>. Quotient
+reduction and η-equality are built-in rules. Lifting
+<code>fun f =&gt; f</code> directly would require proving <span
+class="math inline">f\sim g\Rightarrow f=g</span>, which is the goal.
+The derivation instead fixes <span class="math inline">x</span>, lifts
+evaluation using <code>h x</code>, and then abstracts over <span
+class="math inline">x</span>. No representative is selected by
+choice.</p>
+</details>
+</section>
+<section id="rocq-against-lean-4" class="level3"
+data-kind="distinguish">
+<h3 data-kind="distinguish">Rocq against Lean 4</h3>
+<div class="study-meta">
+<span class="study-kind">distinguish</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#what-evolved-from-early-lean-to-lean-4">What
+evolved from early Lean to Lean 4 ↗</a>
+</div>
+<p>For each of five features, say what Rocq does and what Lean 4 does:
+ordinary <code>Prop</code>, data universes, general quotients, recursive
+definitions, function extensionality. Which other foundational branch
+did Lean 2 support, and why is modern Lean not a homotopy type theory?
+Which two kernel changes does Carneiro single out as affecting the
+metatheory?</p>
+<details class="answer"><summary>Answer</summary>
+<ul>
+<li>Ordinary <code>Prop</code> is impredicative in both. Rocq’s has no
+general definitional proof irrelevance, and Lean’s is definitionally
+proof irrelevant.</li>
+<li>Data universes form a cumulative hierarchy in Rocq. Lean’s hierarchy
+is noncumulative, with universe polymorphism and lifts.</li>
+<li>General quotients in Rocq are usually setoids or further
+constructions. Lean has primitive quotient support.</li>
+<li>Recursive definitions in Rocq are core fixpoints subject to
+guardedness rules. In Lean, surface recursion is translated to
+recursors.</li>
+<li>Function extensionality is an additional principle in ordinary CIC.
+In Lean it is derived using primitive quotients.</li>
+</ul>
+<p>Lean 2 supported a separate HoTT mode with proof irrelevance disabled
+and univalence postulated. Modern Lean’s mainstream foundation follows
+the proof-irrelevant branch. Its equality proofs live in a
+proof-irrelevant <code>Prop</code>, and the resulting uniqueness of
+equality proofs is incompatible with the general higher structure sought
+in univalent foundations. Lean also does not implement equality
+reflection, the rule that every proved equality becomes a conversion
+rule.</p>
+<p>Carneiro’s Lean4Lean paper identifies kernel support for nested
+inductive types and eta for structures. A nested inductive type places
+recursion underneath another type constructor, as a rose tree contains a
+<code>List</code> of subtrees. Structure eta identifies a structure with
+the result of rebuilding it from its fields. Such rules remove
+bookkeeping from proofs, but their interaction with other conversion
+rules needs justification.</p>
+</details>
+</section>
+<section id="four-properties-not-one" class="level3"
+data-kind="distinguish">
+<h3 data-kind="distinguish">Four properties, not one</h3>
+<div class="study-meta">
+<span class="study-kind">distinguish</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#what-the-normalization-result-actually-says">What
+the normalization result actually says ↗</a>
+</div>
+<p>Define strong normalization, canonicity, consistency and decidability
+of type checking. How can normalization establish consistency? What
+other route to consistency does the essay name?</p>
+<details class="answer"><summary>Answer</summary>
+<p>Strong normalization says every reduction sequence from a well-typed
+term terminates. Canonicity, in a specified fragment and with specified
+axioms, says closed terms of data types compute to appropriate canonical
+values, such as numerals. Consistency says there is no closed proof of
+<code>False</code> under the designated assumptions. Decidability of
+type checking says an algorithm settles every typing judgment, including
+every question of definitional equality. The properties interact, but
+they are not synonyms.</p>
+<p>Normalization and an analysis of normal forms can establish
+consistency. If every closed proof normalizes, and no normal form can
+inhabit <code>False</code>, then no such proof exists. A semantic model
+offers another route: interpret types as suitable objects and
+<code>False</code> as empty, then prove that derivable judgments
+preserve the interpretation.</p>
+</details>
+</section>
+<section id="a-cast-that-does-not-wait" class="level3"
+data-kind="explain">
+<h3 data-kind="explain">A cast that does not wait</h3>
+<div class="study-meta">
+<span class="study-kind">explain</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#a-cast-that-does-not-wait-for-its-proof">A
+cast that does not wait for its proof ↗</a>
+</div>
+<p>For a variable <code>h : A = A</code>, why does
+<code>cast h x = x</code> hold by <code>rfl</code>, although
+<code>h</code> cannot be unfolded to reveal a reflexivity constructor?
+What does <code>#reduce</code> give for
+<code>fun (h : Nat = Nat) =&gt; cast h (37 : Nat)</code>? What is the
+crucial condition on the cast? Would assuming proof irrelevance as a
+theorem have the same effect?</p>
+<details class="answer"><summary>Answer</summary>
+<p>Transport along reflexivity does nothing: <code>cast rfl x</code>
+reduces to <code>x</code>. Definitional proof irrelevance identifies
+<code>h</code> with reflexivity at the fixed proposition
+<code>A = A</code>, and Lean’s equality recursor supports the
+corresponding computation. The operational rule is <span
+class="math inline">\operatorname{cast}_{A,A}(h,x)\longrightarrow
+x</span>. So <code>#reduce</code> gives <code>fun h =&gt; 37</code>. The
+crucial condition is that the endpoints coincide definitionally. A cast
+between arbitrary propositionally equal types need not disappear. Merely
+assuming a theorem of propositional proof irrelevance would not
+automatically install this computational rule. The rule belongs to
+conversion and reduction, and a theorem saying that two proofs are equal
+does not supply it.</p>
+</details>
+</section>
+<section id="typing-the-diagonal" class="level3" data-kind="derive">
+<h3 data-kind="derive">Typing the diagonal</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#impredicativity-makes-a-controlled-self-application-typable">Impredicativity
+makes a controlled self-application typable ↗</a>
+</div>
+<p>Let <span class="math inline">T:=\prod_{P:\mathrm{Prop}}(P\to
+P)</span> and <span class="math inline">D:=T\to T</span>, and let <span
+class="math inline">i:D</span> be the identity on proofs of <span
+class="math inline">T</span>. For a variable <span
+class="math inline">z:T</span>, give the types of <span
+class="math inline">z\,D</span>, of <span
+class="math inline">z\,D\,i</span> and of <span
+class="math inline">z\,D\,i\,z</span>, and define <span
+class="math inline">d:D</span>. What work does impredicativity do?
+Repeat the attempt with <span
+class="math inline">T_u:=\prod_{A:\mathrm{Type}\ u}(A\to A)</span> and
+say where it fails.</p>
+<details class="answer"><summary>Answer</summary>
+<p>Instantiating <span class="math inline">z</span> at the proposition
+<span class="math inline">D</span> gives <span class="math inline">z\,D
+: D\to D</span>. Then <span class="math inline">z\,D\,i : D</span>,
+which is <span class="math inline">T\to T</span>, and so <span
+class="math inline">z\,D\,i\,z : T</span>. Define <span
+class="math inline">d:D</span> by <span
+class="math inline">d(z):=z\,D\,i\,z</span>. This resembles
+self-application, but every application has a legitimate type:
+<code>z</code> is instantiated at a proposition which itself mentions
+the type of <code>z</code>. Quantifying over <code>Prop</code> leaves
+<span class="math inline">T</span> inside <code>Prop</code>, so <span
+class="math inline">D</span> is an allowed argument to <code>z</code>.
+With the predicative <span class="math inline">T_u</span> the
+construction fails. <span class="math inline">T_u</span> lives in
+<code>Type (u + 1)</code>, and so does <span class="math inline">T_u\to
+T_u</span>. That function type is too large to pass as the
+<code>Type u</code> argument of a term of <span
+class="math inline">T_u</span>. The attempted self-application climbs
+out of its permitted universe.</p>
+</details>
+</section>
+<section id="around-the-loop" class="level3" data-kind="compute">
+<h3 data-kind="compute">Around the loop</h3>
+<div class="study-meta">
+<span class="study-kind">compute</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#propositional-extensionality-closes-the-loop">Propositional
+extensionality closes the loop ↗</a>
+</div>
+<p>From proofs <span class="math inline">a:A</span> and <span
+class="math inline">b:B</span>, <code>propext</code> yields <span
+class="math inline">e(a,b):A=B</span>. Use it to define <span
+class="math inline">w:T</span>, set <span
+class="math inline">L:=d(w)</span>, and reduce <span
+class="math inline">L</span> until it returns to itself. Name the
+contribution of each of the three ingredients. Is <span
+class="math inline">L</span> at least weakly normalizing?</p>
+<details class="answer"><summary>Answer</summary>
+<p>Given any proposition <span class="math inline">P</span> and proof
+<span class="math inline">p:P</span>, we have proofs <span
+class="math inline">i:D</span> and <span class="math inline">p:P</span>,
+hence <span class="math inline">e(i,p):D=P</span>. Cast <span
+class="math inline">d:D</span> along this equality: <span
+class="math inline">w(P,p):=\operatorname{cast}_{D,P}(e(i,p),d):P</span>.
+That is the type required for <span class="math inline">w:T</span>. Now
+reduce:</p>
+<p><span class="math display">L=d(w)\longrightarrow
+w\,D\,i\,w\longrightarrow\bigl(\operatorname{cast}_{D,D}(e(i,i),d)\bigr)\,w\longrightarrow
+d(w).</span></p>
+<p>Unfolding <span class="math inline">d</span> exposes an application
+of <span class="math inline">w</span>. Unfolding that application
+exposes a cast with matching endpoints. The cast exposes <span
+class="math inline">d</span> because its endpoints agree, without
+evaluating the <code>propext</code> proof to reflexivity. Otherwise the
+computation would remain stuck at the cast.</p>
+<p>Impredicativity permits the instantiation at <span
+class="math inline">D</span>. Propositional extensionality supplies the
+casts between inhabited propositions. Proof-irrelevant cast reduction
+removes the cast when the loop returns to <span
+class="math inline">D</span>. The definitions are ordinary and
+nonrecursive, and <code>#print axioms</code> reports only
+<code>propext</code>.</p>
+<p>Strong normalization requires every reduction sequence to terminate,
+and the cycle alone refutes it. Weak normalization requires at least one
+sequence reaching a normal form. For <span
+class="math inline">d\,w</span> itself, Abel and Coquand establish that
+there is not even a weak head normal form. So the term is not weakly
+normalizing either, and choosing another reduction order does not rescue
+it. A looping subterm can sometimes be discarded: <span
+class="math inline">(\lambda t:T.\;0)(d\,w)</span> reduces to <span
+class="math inline">0</span> by contracting the outer application.</p>
+</details>
+</section>
+<section id="an-undecidable-conversion" class="level3"
+data-kind="explain">
+<h3 data-kind="explain">An undecidable conversion</h3>
+<div class="study-meta">
+<span class="study-kind">explain</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#undecidable-conversion-and-the-kernels-approximation">Undecidable
+conversion and the kernel’s approximation ↗</a>
+</div>
+<p><code>Acc</code> is a proposition, yet its recursor may eliminate
+into data. How can that recursor keep computing on a proof that is only
+a variable? Sketch how Carneiro turns this into a proof that
+definitional equality is undecidable. What follows for the kernel’s
+conversion check? Does any of it give a proof of <code>False</code>?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The recursor computes when the proof is built by <code>intro</code>.
+Any proof <code>a : Acc r x</code> yields, by projection, the argument
+that <code>intro</code> would need. Proof irrelevance then makes
+<code>a</code> definitionally equal to <code>intro</code> applied to
+those projections. The rebuilt proof lets the recursor take one more
+step, and the rebuilding can be repeated indefinitely.</p>
+<p>Carneiro fixes a decidable predicate <span
+class="math inline">P</span> on natural numbers and takes the relation
+<span class="math inline">&gt;</span>, which is not well-founded. A
+function defined by the recursor tests <span
+class="math inline">P(n)</span> and continues to <span
+class="math inline">n+1</span> while it holds, returning
+<code>false</code> at the first failure. Assume a proof
+<code>a : Acc (· &gt; ·) 0</code> as a hypothesis. No such proof exists,
+but definitional equality must still be decided in that context. The
+function’s result at <span class="math inline">0</span> is then
+definitionally equal to <code>false</code> exactly when <span
+class="math inline">P</span> fails somewhere. Halting of a Turing
+machine has this form, so no algorithm decides definitional
+equality.</p>
+<p>The kernel’s conversion check is therefore a decidable approximation.
+It does not search for rebuilt proofs, so it can fail to confirm
+equalities that the rules permit. The algorithmic relation is not
+transitive, and typing based on it fails subject reduction: reducing a
+well-typed term can produce one the checker rejects at the same type.
+Neither result yields a proof of <code>False</code>. Both concern
+completeness. The kernel may reject terms the declared rules accept, but
+should not accept terms they reject. In practice Lean avoids depending
+on such reductions: definitions by well-founded recursion are
+irreducible by default, and their defining equations are used as
+theorems.</p>
+</details>
+</section>
+<section id="a-finite-dependent-product" class="level3"
+data-kind="compute">
+<h3 data-kind="compute">A finite dependent product</h3>
+<div class="study-meta">
+<span class="study-kind">compute</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#denotational-semantics-and-the-meaning-of-a-dependent-type">Denotational
+semantics and the meaning of a dependent type ↗</a>
+</div>
+<p>Take <span class="math inline">A=\{0,1\}</span>, <span
+class="math inline">B(0)=\{a,b\}</span> and <span
+class="math inline">B(1)=\{c\}</span>. List the elements of the
+dependent product in the set interpretation. What does applying the
+first of them to <code>1</code> denote? Why does beta reduction preserve
+the meaning? Why is it not enough to let a universe contain all
+sets?</p>
+<details class="answer"><summary>Answer</summary>
+<p>A type is interpreted as a set, a family as a set-valued assignment,
+and a dependent function as a graph selecting one element from each
+fiber. There are <span class="math inline">2\times1=2</span> such
+graphs: <span class="math inline">\{(0,a),(1,c)\}</span> and <span
+class="math inline">\{(0,b),(1,c)\}</span>. A lambda expression
+specifying the first choice denotes the first graph, and applying it to
+<code>1</code> denotes <span class="math inline">c</span>. Beta
+reduction preserves that meaning because substituting an argument in a
+body agrees with evaluating the body in an environment assigning that
+argument to the bound variable. This is the semantic substitution lemma
+behind the computation rule. The aim in general is that <span
+class="math inline">\Gamma\vdash t:A</span> implies <span
+class="math inline">\llbracket t\rrbracket_\rho\in\llbracket
+A\rrbracket_\rho</span> for every environment <span
+class="math inline">\rho</span> satisfying <span
+class="math inline">\Gamma</span>.</p>
+<p>To interpret universes we need collections of sets with the closure
+properties demanded by the typing rules. Merely saying that a universe
+should contain all sets does not produce a set. Which closure conditions
+we choose, and whether product formation remains in the same universe,
+determine the required set-theoretic assumptions.</p>
+</details>
+</section>
+<section id="the-constant-graph" class="level3" data-kind="explain">
+<h3 data-kind="explain">The constant graph</h3>
+<div class="study-meta">
+<span class="study-kind">explain</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#why-propositions-make-the-model-less-immediate">Why
+propositions make the model less immediate ↗</a>
+</div>
+<p>Interpret false as <span class="math inline">\varnothing</span> and
+true as <span class="math inline">1=\{\star\}</span>. What does the
+ordinary product <span class="math inline">\prod_{x:A}1</span> contain,
+and why does that stand in the way of an impredicative, proof-irrelevant
+model? How does Carneiro’s thesis handle the difficulty? Work out why
+Barras’s shortcut succeeds.</p>
+<details class="answer"><summary>Answer</summary>
+<p>The product is a singleton containing the constant graph <span
+class="math inline">g_A=\{(a,\star)\mid a\in A\}</span>. Its sole
+element is <span class="math inline">g_A</span>, not necessarily <span
+class="math inline">\star</span>, and changing <span
+class="math inline">A</span> changes the graph. So the products of true
+propositions over different domains do not automatically become the same
+designated truth value <span class="math inline">1</span>. To keep
+quantification impredicative and proofs irrelevant, a model must
+reconcile these representations with abstraction, application and
+substitution.</p>
+<p>Carneiro’s thesis proves unique typing first: each term has one type
+up to definitional equality. The model can then tell which products land
+in <code>Prop</code> and interpret them differently. Barras’s shortcut
+uses Aczel’s encoding, which represents a function <span
+class="math inline">f</span> as the set of pairs <span
+class="math inline">(x,y)</span> with <span class="math inline">y\in
+f(x)</span>. Take <span class="math inline">\star=\varnothing</span>.
+The constant function to <span class="math inline">\star</span> then has
+no pairs, because <span class="math inline">\varnothing</span> has no
+members. It is the empty set, which is <span
+class="math inline">\star</span> itself, whatever its domain.</p>
+</details>
+</section>
+<section id="semantics-first-and-its-price" class="level3"
+data-kind="explain">
+<h3 data-kind="explain">Semantics first, and its price</h3>
+<div class="study-meta">
+<span class="study-kind">explain</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#a-mathematicians-alternative-semantics-first">A
+mathematician’s alternative: semantics first ↗</a>
+</div>
+<p>Which order of work does Bice reverse? In his universes, at which
+level does a dependent product land, and why can that level not be
+lowered to <span class="math inline">0</span> when the fibers are
+propositions? Work out what the doubly negated product <span
+class="math inline">\neg\neg\prod</span> denotes. What does this
+truncation do to the loop?</p>
+<details class="answer"><summary>Answer</summary>
+<p>A typical paper on dependent types opens with pages of inference
+rules and explains their meaning later, if at all. Bice’s two systems
+start from set interpretations and admit only inference rules that are
+sound for them. An interpretation assigns sets to constants and
+variables, and nothing else affects it.</p>
+<p>The price is impredicativity. A dependent product whose domain lives
+at level <span class="math inline">m</span> and whose fibers live at
+level <span class="math inline">n</span> lands at level <span
+class="math inline">\max(m+1,n)</span>. The <span
+class="math inline">m+1</span> cannot be lowered to <span
+class="math inline">0</span>, even when the fibers are propositions.
+Identifying all singletons would force it, but would forget each
+function’s domain, which is the <span class="math inline">g_A</span>
+problem.</p>
+<p>Bice simulates impredicativity instead. His first system defines
+universal quantification as a doubly negated product. <span
+class="math inline">\neg X := X\to\bot</span> denotes <span
+class="math inline">\{\varnothing\}</span> when <span
+class="math inline">X</span> is empty and <span
+class="math inline">\varnothing</span> otherwise. So <span
+class="math inline">\neg\neg\prod</span> denotes <span
+class="math inline">\{\varnothing\}</span> when the product is nonempty
+and <span class="math inline">\varnothing</span> when it is empty:
+always one of the two propositions. A proof of <span
+class="math inline">\neg\neg\prod_{P}(P\to P)</span> is not a function
+that accepts a proposition, so the instantiation at <span
+class="math inline">D</span> cannot be written.</p>
+</details>
+</section>
+<section id="what-the-loop-shows" class="level3" data-kind="limits">
+<h3 data-kind="limits">What the loop shows</h3>
+<div class="study-meta">
+<span class="study-kind">limits</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#propositional-extensionality-closes-the-loop">Propositional
+extensionality closes the loop ↗</a>
+</div>
+<p>The term <code>loop</code> does not normalize. Is that a
+contradiction? Does it force every type check to diverge? Which systems
+is the claim about? What is lost, and why can a semantic consistency
+proof still succeed? What does the <code>#reduce</code> diagnostic
+establish?</p>
+<details class="answer"><summary>Answer</summary>
+<p>There is no contradiction: <span class="math inline">T</span> already
+has the proof <code>fun P p =&gt; p</code>. Proof irrelevance identifies
+<code>loop</code> with it, but does not supply a computational reduction
+to it. A checker can recognize proofs of the same proposition without
+reducing them, so the example does not force every type check to
+diverge. The claim is about this combination of rules: impredicativity,
+propositional extensionality and proof-irrelevant cast reduction. It is
+not about every system that has some notion of proof irrelevance.</p>
+<p>What is lost is one route to consistency, the one through
+normalization and an analysis of normal forms. Losing that method does
+not exhibit a proof of <code>False</code>. In a successful
+proof-irrelevant model of the rules, <code>loop</code> and the
+elementary proof of <span class="math inline">T</span> would have the
+same denotation, and every step around the loop would preserve it.
+Soundness requires preservation of meaning. Termination requires an
+additional argument ruling out infinite computation, and equality of
+meanings supplies no decreasing measure.</p>
+<p>The accompanying Lean file checks that
+<code>#reduce (proofs := true) ReductionLoop.loop</code> reaches a
+bounded recursion limit. This diagnostic corroborates the behavior. The
+reduction argument establishes divergence.</p>
+</details>
+</section>
+<section id="what-a-consistency-proof-covers" class="level3"
+data-kind="limits">
+<h3 data-kind="limits">What a consistency proof covers</h3>
+<div class="study-meta">
+<span class="study-kind">limits</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#consistency-proofs-and-the-reliability-of-a-checker">Consistency
+proofs and the reliability of a checker ↗</a>
+</div>
+<p>What did Carneiro’s thesis prove, and what gap was later reported in
+it? What does con-leche prove, relative to which assumption, and about
+which checker? Does a public consistency proof cover Lean 4 as the
+official kernel implements it?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The 2019 thesis proved Lean 3’s type theory consistent relative to
+ZFC with <span class="math inline">n</span> inaccessible cardinals for
+every finite <span class="math inline">n</span>. Lean 4’s extensions
+need further work beyond that argument. A gap was found while
+formalizing the thesis. The affected theorems are unique typing and
+definitional inversion, which rest on a confluence argument, and they
+are now listed as conjectures. The thesis’s soundness proof used unique
+typing, though the thesis itself notes that Barras’s encoding avoids
+that dependency.</p>
+<p>con-leche constructs a set-theoretic interpretation and proves that
+every environment accepted by its verified checker has a model.
+<code>False</code> denotes the empty set, so no accepted theorem can
+inhabit it. The result is relative: the accepted declarations are
+consistent if set theory with an ω-chain of Grothendieck universes is.
+Its checker deliberately differs from the official kernel, including in
+its handling of inductives. So the result covers con-leche’s accepted
+declarations without automatically covering everything the official
+kernel accepts. The proof is itself a Lean development, checked by the
+official kernel, so Lean also serves as the metatheory. Connecting the
+theorem to an executable checker also requires accounting for its
+parsing, runtime and input handling.</p>
+<p>No public proof covers Lean 4 as the official kernel implements
+it.</p>
+</details>
+</section>
+<section id="what-a-successful-build-is-evidence-of" class="level3"
+data-kind="limits">
+<h3 data-kind="limits">What a successful build is evidence of</h3>
+<div class="study-meta">
+<span class="study-kind">limits</span> <a
+href="/notes/dependent-types-from-rocq-to-lean.html#consistency-proofs-and-the-reliability-of-a-checker">Consistency
+proofs and the reliability of a checker ↗</a>
+</div>
+<p>Name the four questions the essay separates about an individual
+formalization, and what would answer each. Which of them does
+<code>#print axioms</code> answer? What is a successful build evidence
+of? Sort the claims of Moses’s critique: on normalization, on
+consistency, on implementations, on mistranslated statements, and the
+forecast that Lean accepts some proof of <code>False</code>.</p>
+<details class="answer"><summary>Answer</summary>
+<ul>
+<li>Does the formal statement express the intended mathematics? Inspect
+definitions, hypotheses, quantifiers and representations.</li>
+<li>Does the proof depend only on acceptable assumptions? Inspect its
+transitive axiom dependencies.</li>
+<li>Does the checker implement its stated rules correctly? This takes
+implementation analysis, verification and independent rechecking.</li>
+<li>Are those rules consistent under the chosen foundations? This takes
+a metatheoretic argument for the precise formal system.</li>
+</ul>
+<p>Success at one level does not discharge the others. A correct kernel
+can check an unintended theorem, and a plausible mathematical theory can
+have a defective implementation. <code>#print axioms</code> answers the
+dependency question. A successful build provides evidence about a
+particular checking run. Assessing its trust assumptions also requires
+knowing how tactics, native computation and imported artifacts enter
+that run.</p>
+<p>The normalization claim is correct. It costs one route to consistency
+and is no evidence of inconsistency. The consistency claim stands as
+written. The strongest evidence concerns implementations: kernel bugs,
+nested inductives, and validation tools run without isolation. It
+belongs to the third question, and de Moura’s postmortem confirms it.
+The warning about mistranslated statements belongs to the first
+question. The forecast that current Lean accepts some proof of
+<code>False</code> is a judgment about implementation risk, which the
+foundational results neither support nor refute.</p>
+</details>
+</section>
+</section>
+<section id="terms" class="level2">
+<h2>Terms</h2>
+<p>Introduced in this essay:</p>
+<ul>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#families-of-types-and-dependent-functions">dependent
+function type</a>: a function type whose codomain <code>B x</code>
+varies with the input <code>x</code>, written <code>(x : A) → B x</code>
+in Lean.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#families-of-types-and-dependent-functions">family
+of types</a>: an assignment of a type <code>B x</code> to each
+<code>x : A</code>, pictured as fibers over <code>A</code> from which a
+dependent function selects a section.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#why-implication-and-universal-quantification-are-function-types">propositions
+as types</a>: a proposition is a type whose inhabitants are its proofs,
+so a proof of an implication is a function and a proof of a universal
+statement is a dependent function.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#the-calculus-of-constructions-and-its-descendants">Calculus
+of Constructions</a>: Coquand and Huet’s typed lambda calculus in which
+terms may depend on types, types on types and types on terms, proved
+strongly normalizing.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#the-calculus-of-constructions-and-its-descendants">Calculus
+of Inductive Constructions</a>: Rocq’s core language, which extends the
+Calculus of Constructions with a hierarchy of universes and rules for
+inductive families, recursive definitions and coinductive
+constructions.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#universes-and-the-special-role-of-propositions">universe</a>:
+a type of types in the hierarchy <code>Sort u : Sort (u + 1)</code>,
+where <code>Prop</code> is <code>Sort 0</code> and <code>Type u</code>
+is <code>Sort (u + 1)</code>, so that no collection of types contains
+itself.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#universes-and-the-special-role-of-propositions">impredicativity</a>:
+a proposition may quantify over objects of any universe, all
+propositions included, and remain in <code>Prop</code>.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#universes-and-the-special-role-of-propositions">cumulativity</a>:
+Rocq’s embedding of smaller universes into larger ones, which Lean does
+not perform automatically.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#induction-is-dependent-recursion">recursor</a>:
+the dependent eliminator of an inductive type, which takes a motive and
+one case for each constructor and returns a function on the whole
+type.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#induction-is-dependent-recursion">motive</a>:
+the family <code>C</code> in a recursor’s type, which says what is
+proved or constructed at each value.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#induction-is-dependent-recursion">indexed
+inductive family</a>: an inductive type such as <code>Vec α n</code>
+whose constructors return different instances of the family; a parameter
+stays fixed through the declaration and an index varies.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#induction-is-dependent-recursion">strict
+positivity</a>: the condition that, inside each constructor argument’s
+type, the path to a recursive occurrence never enters a function’s
+domain.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#computation-and-the-two-forms-of-equality">definitional
+equality</a>: the relation, part of typing, under which the checker
+treats two expressions as interchangeable without a proof.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#computation-and-the-two-forms-of-equality">propositional
+equality</a>: the type <code>a = b</code> inside the language, an
+inductive family whose constructor is reflexivity and whose proofs can
+be passed to functions.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#computation-and-the-two-forms-of-equality">conversion</a>:
+the test of definitional equality by beta, delta, iota and zeta
+reduction, eta for functions and structures, proof irrelevance and
+quotient computation.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#computation-and-the-two-forms-of-equality">transport</a>:
+carrying an element of <code>B a</code> to <code>B b</code> along a
+proof of <code>a = b</code>.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#a-first-independent-lean-proof"><code>#print axioms</code></a>:
+the command that lists the axioms a theorem depends on.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#how-far-gadts-take-us">GADT</a>:
+a generalized algebraic datatype, whose constructors specify different
+result indices and whose matches introduce type equations within the
+branch.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#connecting-an-index-to-an-ordinary-value">singleton</a>:
+a type with exactly one value for each index, which connects a
+type-level index to its runtime representative.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#proof-irrelevance-and-what-can-be-extracted-from-existence">definitional
+proof irrelevance</a>: any two proofs of a fixed proposition are
+definitionally equal, so <code>h₁ = h₂</code> holds by
+<code>rfl</code>.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#proof-irrelevance-and-what-can-be-extracted-from-existence">subtype</a>:
+<code>{x : α // P x}</code>, data that stores a witness with a proof
+about it, where the proposition <code>∃ x, P x</code> forgets which
+witness was used.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#proof-irrelevance-and-what-can-be-extracted-from-existence">elimination
+of propositions into data</a>: what Lean restricts: the eliminator of a
+proposition in general establishes only another proposition, so an
+existential proof does not expose its witness as data.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#proof-irrelevance-and-what-can-be-extracted-from-existence">classical
+choice</a>: the axiom behind <code>Classical.choose</code>, which
+selects an unspecified witness from a proof of existence without an
+executable construction.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#extensional-mathematics-and-primitive-quotients">function
+extensionality</a>: functions that agree at every argument are
+propositionally equal; in Lean the theorem <code>funext</code>, derived
+from quotients.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#extensional-mathematics-and-primitive-quotients">propositional
+extensionality</a>: the axiom <code>propext</code>, which turns an
+equivalence <code>P ↔︎ Q</code> into an equality <code>P = Q</code>.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#extensional-mathematics-and-primitive-quotients">primitive
+quotient</a>: Lean’s <code>Quot</code>, a type of representatives
+identified along a relation, on which <code>Quot.lift</code> computes at
+<code>Quot.mk</code>.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#extensional-mathematics-and-primitive-quotients"><code>Quot.sound</code></a>:
+the axiom that related representatives have propositionally equal
+classes in the quotient.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#what-evolved-from-early-lean-to-lean-4">kernel</a>:
+the component that checks the fully specified declarations which
+elaboration and tactics construct.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#what-the-normalization-result-actually-says">strong
+normalization</a>: every reduction sequence from a well-typed term
+terminates; weak normalization asks only that some sequence reach a
+normal form.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#what-the-normalization-result-actually-says">consistency</a>:
+there is no closed proof of <code>False</code> under the designated
+assumptions.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#what-the-normalization-result-actually-says">decidability
+of type checking</a>: an algorithm settles every typing judgment,
+including every question of definitional equality.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#a-cast-that-does-not-wait-for-its-proof">cast
+reduction</a>: <code>cast h x</code> reduces to <code>x</code> for any
+proof <code>h : A = A</code> whose endpoints coincide definitionally,
+whether or not <code>h</code> is reflexivity.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#propositional-extensionality-closes-the-loop">non-normalizing
+proof term</a>: Abel and Coquand’s closed proof that reduces back to
+itself, built from impredicativity, <code>propext</code> and cast
+reduction, with no recursive definition and no assumption of
+<code>False</code>.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#undecidable-conversion-and-the-kernels-approximation">accessibility
+predicate</a>: <code>Acc</code>, the proposition behind well-founded
+recursion, whose recursor may eliminate into data.</li>
+<li><a
+href="/notes/dependent-types-from-rocq-to-lean.html#denotational-semantics-and-the-meaning-of-a-dependent-type">set-theoretic
+model</a>: an interpretation of types as sets, families as set-valued
+assignments and dependent functions as graphs, under which a typing
+judgment implies membership.</li>
+</ul>
+</section>
+</article>
+<section class="study-link"><p><em>From the study questions back to the essay: 
+<a href="/notes/dependent-types-from-rocq-to-lean.html">dependent-types-from-rocq-to-lean.html &rarr;</a></em></p></section>
+<script src="/assets/theme-toggle.js"></script>
+</body>
+</html>

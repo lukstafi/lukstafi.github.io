@@ -107,3 +107,5 @@ What happens when you add laws that track performance guarantees?
 I don't think the saving disappears because the guarantees can be graded, can be a more- or less-precise envelope of a particular algorithm. The proof itself is not the part exposed, so maybe a bit of caution when we mention it to not be misleading.
 
 Looks good overall. Please do a final editorial pass. Thank you!
+
+I'd also like you to add the study sidecars post to this essay and to the earlier Lean explainer article. And also add new concepts and their connections. You can commit now and then again later or just later, up to you. Thank you!

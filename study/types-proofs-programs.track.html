@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta property="og:title" content="Across the track: Types, proofs and programs">
+  <meta property="og:url" content="https://lukstafi.github.io/study/types-proofs-programs.track.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="lukstafi&#x27;s blog">
+  <meta name="twitter:card" content="summary">
+  <title>Across the track: Types, proofs and programs</title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <link rel="stylesheet" href="/assets/tufte.css">
+  <link rel="stylesheet" href="/assets/pandoc-tufte.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css" />
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  <script>(function(){var t=localStorage.getItem('theme-preference');if(t)document.documentElement.setAttribute('data-theme',t);})()</script>
+</head>
+<body>
+<nav class="site-nav">
+  <a href="/">Home</a> &middot; <a href="/study/">Study Guide</a> &middot; <a href="/about.html">About</a> &middot; <a href="https://lukstafi.substack.com">Substack</a>
+</nav>
+<div class="theme-toggle">
+  <button id="theme-btn" aria-label="Toggle dark mode">&#9788;</button>
+</div>
+<article>
+<header>
+<h1 class="title">Across the track: Types, proofs and programs</h1>
+</header>
+<p>Questions whose answers draw on both essays. Attempt them after the
+postscript.</p>
+<section id="a-pair-used-as-a-pair" class="level3" data-kind="connect">
+<h3 data-kind="connect">A pair, used as a pair</h3>
+<div class="study-meta">
+<span class="study-kind">connect</span>
+</div>
+<p>The Lean essay gives a table of what counts as evidence for each
+logical connective. The postscript prints one proof whole, that
+<code>add</code> keeps a search tree ordered. Say where the proof uses
+two rows of that picture: evidence for a conjunction, and a proof of a
+statement that holds for every tree.</p>
+<details class="answer"><summary>Answer</summary>
+<p>In the Lean essay, evidence for <span class="math inline">P\land
+Q</span> is a proof of each conjunct, and a proof of <span
+class="math inline">\forall x:A,\,P(x)</span> is a dependent function
+that supplies a proof of <span class="math inline">P(x)</span> for every
+<span class="math inline">x</span> (<a
+href="/notes/dependent-types-from-rocq-to-lean.html#why-implication-and-universal-quantification-are-function-types">there</a>).
+In the postscript the invariant for a node is a conjunction of four
+clauses, and the proof takes a proof of it apart with the pattern
+<code>⟨o1, o2, a1, a2⟩</code>, as it would a tuple. It builds the result
+the same way, from four proofs. The theorem is a function defined by
+cases on the tree: given a tree and a proof that it is ordered, it
+returns a proof for the tree with the key added. Its call to itself on a
+subtree is the induction (<a
+href="/notes/a-postscript-to-curious-ocaml.html#what-the-book-tests">there</a>).</p>
+</details>
+</section>
+<section id="reading-an-axioms-line" class="level3" data-kind="connect">
+<h3 data-kind="connect">Reading an axioms line</h3>
+<div class="study-meta">
+<span class="study-kind">connect</span>
+</div>
+<p>The postscript shows this line of output:
+<code>'BTree.find_remove' depends on axioms: [propext, sorryAx, Quot.sound]</code>.
+Using the Lean essay, say what two of the three names are and why they
+are no cause for alarm. Using the postscript, say what the third is.
+Which of the Lean essay’s four questions about a formalization does the
+command answer?</p>
+<details class="answer"><summary>Answer</summary>
+<p><code>propext</code> is propositional extensionality, which turns an
+equivalence <code>P ↔︎ Q</code> into an equality <code>P = Q</code>.
+<code>Quot.sound</code> says that related elements have equal classes in
+a quotient, and Lean derives function extensionality from it. The Lean
+essay’s own example of <code>#print axioms</code> reports exactly these
+two (<a
+href="/notes/dependent-types-from-rocq-to-lean.html#extensional-mathematics-and-primitive-quotients">there</a>).
+<code>sorryAx</code> is different: it is the unproved assumption that
+Lean puts in place of a proof that failed, and here it appeared although
+no gap was written in the source file (<a
+href="/notes/a-postscript-to-curious-ocaml.html#is-lean-simply-better-for-an-agent">there</a>).
+The command answers the second question, whether the proof depends only
+on acceptable assumptions (<a
+href="/notes/dependent-types-from-rocq-to-lean.html#consistency-proofs-and-the-reliability-of-a-checker">there</a>).</p>
+</details>
+</section>
+<section id="four-questions-four-difficulties" class="level3"
+data-kind="connect">
+<h3 data-kind="connect">Four questions, four difficulties</h3>
+<div class="study-meta">
+<span class="study-kind">connect</span>
+</div>
+<p>The Lean essay ends with four separate questions about an individual
+formalization. The postscript gives four difficulties in proving with
+agents. Match what can be matched, and say what the postscript adds that
+the earlier table has no row for.</p>
+<details class="answer"><summary>Answer</summary>
+<p>The Lean essay asks whether the statement expresses what was
+intended, whether the proof depends only on acceptable assumptions,
+whether the checker implements its rules correctly, and whether those
+rules are consistent. It adds that success at one level does not
+discharge the others: “A correct kernel can check an unintended
+theorem.”</p>
+<ul>
+<li>The postscript’s second difficulty, the statement, is the first
+question. Its example is a theorem that says deletion returns a valid
+red-black tree and does not say the tree keeps exactly the other
+keys.</li>
+<li>The misleading source file, with <code>sorryAx</code> standing in
+for a failed proof, falls under the second question.</li>
+<li>The fourth difficulty, the boundary, touches the third question. The
+Lean essay warns that a theorem about one checker may omit parts of the
+runtime used to execute it, and the postscript reports an audit that
+found an error in Lean’s runtime and none in the proved code.</li>
+</ul>
+<p>The postscript adds two things. An agent’s own report of what it did
+with the proof assistant can be wrong while the checker is right. And a
+failed proof says less than a failed test, which hands over an input. It
+also notes that the proof was about a transcription of the book’s OCaml,
+and nothing proves the transcription matches.</p>
+</details>
+</section>
+<section id="why-not-prove-it-in-ocaml" class="level3"
+data-kind="connect">
+<h3 data-kind="connect">Why not prove it in OCaml</h3>
+<div class="study-meta">
+<span class="study-kind">connect</span>
+</div>
+<p>The postscript says OCaml is the wrong place to give the proof that
+the book describes. The Lean essay says that expressive specifications
+are not yet a logic. State the common reason. Then say how the same
+reason shows up when the book’s Datalog loop is written in Lean.</p>
+<details class="answer"><summary>Answer</summary>
+<p>In OCaml a computation may diverge or raise an exception at any
+result type, so every type is inhabited and a type is a weaker claim
+than a proposition. The Lean essay makes the point about Haskell and
+OCaml alike, and adds that the rules controlling proofs matter
+independently of how richly a datatype can be indexed (<a
+href="/notes/dependent-types-from-rocq-to-lean.html#what-general-dependency-adds">there</a>).
+Lean’s kernel checks inductive declarations and their recursors, and
+surface recursive definitions are compiled into those principles, with
+well-founded recursion when needed (<a
+href="/notes/dependent-types-from-rocq-to-lean.html#induction-is-dependent-recursion">there</a>).
+So a recursion must come with a reason why it ends. The Datalog loop,
+which runs until a round adds nothing, is rejected with “fail to show
+termination” until that reason is given: every round stays inside a
+finite set of possible facts (<a
+href="/notes/a-postscript-to-curious-ocaml.html#what-the-book-tests">there</a>).</p>
+</details>
+</section>
+<section id="in-the-type-and-out-of-it" class="level3"
+data-kind="connect">
+<h3 data-kind="connect">In the type and out of it</h3>
+<div class="study-meta">
+<span class="study-kind">connect</span>
+</div>
+<p>The Lean essay closes on “Reading Lean means seeing those promises in
+the type.” The postscript says it is about the promises that are not in
+the type. For the reader’s promise in the book’s file module, say where
+each of the four languages puts it. Then say what the postscript
+concludes a reader gains from a promise that has been moved into a
+statement.</p>
+<details class="answer"><summary>Answer</summary>
+<p>In OCaml the promise is in a comment and is kept by a flag at run
+time. In OxCaml it is a mode in a signature, <code>@ local</code>,
+checked by the compiler. In Rust it is the default: the file is a value,
+and a reference that would outlive it is refused. In Lean it is not
+checked and does no harm, since the handle is closed when its last
+reference goes (<a
+href="/notes/a-postscript-to-curious-ocaml.html#the-reader-that-must-not-escape">there</a>).
+For laws, Lean lets a theorem be read in place of a test, provided
+someone reads the theorem. The postscript does not conclude that what
+must be read becomes small. The search tree’s laws took more lines to
+state than the program has, and laws, like tests, need not shorten the
+meaning. They give another way into it, in pieces that can each be read
+alone and that a machine holds the program to (<a
+href="/notes/a-postscript-to-curious-ocaml.html#what-an-agent-needs-and-what-i-need-from-the-agent">there</a>).</p>
+</details>
+</section>
+</article>
+<section class="study-link"><p><em>Back to the tracks: 
+<a href="/study/">Study Guide &rarr;</a></em></p></section>
+<script src="/assets/theme-toggle.js"></script>
+</body>
+</html>
