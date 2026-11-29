@@ -1,0 +1,4 @@
+?- count go.
+count = 1
+?- count stop.
+count = 0

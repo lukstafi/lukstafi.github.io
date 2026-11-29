@@ -1,0 +1,3 @@
+city("Paris", fr). city("Lyon", fr). city("Rome", it).
+?- city(X, fr).
+?- city("Rome", C).

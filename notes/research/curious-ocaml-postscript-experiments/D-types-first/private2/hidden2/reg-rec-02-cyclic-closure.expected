@@ -1,0 +1,11 @@
+?- tc(a, X).
+X = a
+X = b
+X = c
+X = d
+?- tc(d, X).
+no
+?- tc(X, X).
+X = a
+X = b
+X = c

@@ -1,0 +1,24 @@
+?- t1.
+yes
+?- t2.
+no
+?- t3.
+yes
+?- t4.
+no
+?- t5.
+yes
+?- t6.
+no
+?- t7.
+yes
+?- t8.
+yes
+?- t9.
+no
+?- t10.
+yes
+?- t11.
+yes
+?- t12.
+no

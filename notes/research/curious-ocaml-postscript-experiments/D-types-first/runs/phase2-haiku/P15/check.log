@@ -1,0 +1,4 @@
+{"ts": "2026-11-28T21:42:33Z", "mode": "full", "build_status": 0, "error_line": null, "error_location": null, "error_class": null, "passed": 11, "failed": 0, "failed_tests": [], "wall_s": 0.543}
+{"ts": "2026-11-28T21:42:45Z", "mode": "full", "build_status": 0, "error_line": null, "error_location": null, "error_class": null, "passed": 35, "failed": 3, "failed_tests": ["tests-ext/zz-a3", "tests-ext/zz-c5", "tests-ext/zz-c9"], "wall_s": 0.537}
+{"ts": "2026-11-28T21:42:51Z", "mode": "full", "build_status": 0, "error_line": null, "error_location": null, "error_class": null, "passed": 11, "failed": 0, "failed_tests": [], "wall_s": 0.429}
+{"ts": "2026-11-28T21:42:53Z", "mode": "types", "build_status": 0, "error_line": null, "error_location": null, "error_class": null, "passed": null, "failed": null, "failed_tests": null, "wall_s": 0.043}

@@ -1,0 +1,4 @@
+?- flies(X).
+X = tweety
+?- flies(polly).
+no

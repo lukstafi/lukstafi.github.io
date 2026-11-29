@@ -1,0 +1,44 @@
+?- reach(X).
+X = n0
+X = n1
+X = n11
+X = n12
+X = n13
+X = n17
+X = n18
+X = n19
+X = n2
+X = n20
+X = n21
+X = n22
+X = n26
+X = n3
+X = n4
+X = n5
+X = n6
+X = n7
+X = n8
+?- lost(X).
+X = n10
+X = n14
+X = n15
+X = n16
+X = n23
+X = n24
+X = n25
+X = n27
+X = n28
+X = n29
+X = n9
+?- frontier(X).
+X = n10
+X = n27
+X = n9
+?- orphan(X).
+X = n14
+X = n15
+X = n23
+X = n24
+X = n25
+X = n28
+X = n29

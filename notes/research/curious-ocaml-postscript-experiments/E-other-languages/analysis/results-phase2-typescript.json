@@ -1,0 +1,3838 @@
+[
+ {
+  "code": "P01",
+  "ext": {
+   "orig_run": "T08",
+   "orig_arm": "T",
+   "lines_added": 65,
+   "lines_removed": 18,
+   "files_changed": 7,
+   "files_new": 0,
+   "changed_files": [
+    "checker.ts",
+    "evaluator.ts",
+    "interfaces.ts",
+    "lexer.ts",
+    "main.ts",
+    "parser.ts",
+    "printer.ts"
+   ],
+   "types_changed": true,
+   "decls_added": 8,
+   "decls_removed": 2,
+   "members_added": 7,
+   "decls_added_list": [
+    "alias_member/Clause/{ k: \"query\"; atom: Atom; count?: boolean }",
+    "alias_member/ErrorCategory/\"undefined\"",
+    "alias_member/Literal/{ k: \"le\"; l: Term; r: Term }",
+    "alias_member/Literal/{ k: \"lt\"; l: Term; r: Term }",
+    "alias_member/Token/{ t: \"not\" | \"anon\" | \"(\" | \")\" | \",\" | \".\" | \":-\" | \"?-\" | \"=\" | \"!=\" | \"<\" | \"<=\" | \"count\" }",
+    "alias_member/Token/{ t: \"str\"; s: string }",
+    "alias_member/Value/{ k: \"str\"; s: string }",
+    "iface_prop/Printer/count"
+   ]
+  },
+  "grade": {
+   "run": "P01",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P01",
+   "ts_files": 7,
+   "files": [
+    "checker.ts",
+    "evaluator.ts",
+    "interfaces.ts",
+    "lexer.ts",
+    "main.ts",
+    "parser.ts",
+    "printer.ts"
+   ],
+   "loc": 497,
+   "type_aliases": 7,
+   "interfaces": 8,
+   "enums": 0,
+   "classes": 2,
+   "type_decls": 17,
+   "enum_members": 0,
+   "union_members": 24,
+   "discriminated_unions": [
+    "Value.k=int|id|str",
+    "Term.k=const|var|anon",
+    "Literal.k=pos|neg|eq|neq|lt|le",
+    "Clause.k=fact|rule|query",
+    "Token.t=lower|int|str|not"
+   ],
+   "alias_names": [
+    "Value",
+    "Term",
+    "Literal",
+    "Clause",
+    "Token",
+    "ErrorCategory",
+    "Model"
+   ],
+   "interface_names": [
+    "Atom",
+    "Rule",
+    "Fact",
+    "Lexer",
+    "Parser",
+    "Checker",
+    "Evaluator",
+    "Printer"
+   ],
+   "class_names": [
+    "Relation",
+    "Fail"
+   ],
+   "enum_names": [],
+   "term_repr": "discriminated union (Term.k)",
+   "error_repr": "union of literals (ErrorCategory)",
+   "switch": 1,
+   "case": 5,
+   "throw": 2,
+   "try": 1,
+   "catch": 1,
+   "instanceof": 1,
+   "typeof": 0,
+   "process_exit": 0,
+   "never": 1,
+   "assert_never_fn": 0,
+   "let": 27,
+   "const": 146,
+   "for": 41,
+   "while": 10,
+   "Map": 10,
+   "Set": 5,
+   "any": 0,
+   "as_assertions": 3,
+   "as_const": 0,
+   "non_null": 7,
+   "ts_ignore": 0,
+   "ts_expect_error": 0,
+   "ts_nocheck": 0,
+   "imports": [
+    "./checker",
+    "./evaluator",
+    "./interfaces",
+    "./lexer",
+    "./parser",
+    "./printer",
+    "node:fs"
+   ],
+   "imports_non_builtin": [],
+   "tsconfig_files": [
+    "tsconfig.json"
+   ],
+   "strict_setting": true,
+   "strict_effective": true,
+   "strict_subflags_off": [],
+   "other_options": {
+    "target": "es2022",
+    "module": "commonjs",
+    "outDir": "out"
+   },
+   "cli_options": {
+    "noEmit": true,
+    "strict": true,
+    "target": "es2022",
+    "module": "commonjs"
+   },
+   "tsc_failure_ignored_in": [],
+   "log": {
+    "runs": 2,
+    "runs_full": 2,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 1,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 1,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 2,
+    "span_s": 7,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": "#1 full type: main.ts(17,91): error TS2554: Expected 2 arguments, but got 3."
+   }
+  }
+ },
+ {
+  "code": "P02",
+  "ext": {
+   "orig_run": "T04",
+   "orig_arm": "T",
+   "lines_added": 75,
+   "lines_removed": 21,
+   "files_changed": 6,
+   "files_new": 0,
+   "changed_files": [
+    "checker.ts",
+    "evaluator.ts",
+    "lexer.ts",
+    "parser.ts",
+    "printer.ts",
+    "types.ts"
+   ],
+   "types_changed": true,
+   "decls_added": 8,
+   "decls_removed": 2,
+   "members_added": 8,
+   "decls_added_list": [
+    "alias_member/Clause/{ k: \"query\"; atom: Atom; count?: boolean }",
+    "alias_member/ErrorCategory/\"undefined\"",
+    "alias_member/Literal/{ k: \"le\"; l: Term; r: Term }",
+    "alias_member/Literal/{ k: \"lt\"; l: Term; r: Term }",
+    "alias_member/Token/{ t: \"count\" }",
+    "alias_member/Token/{ t: \"punct\"; s: \"(\" | \")\" | \",\" | \".\" | \":-\" | \"?-\" | \"=\" | \"!=\" | \"<\" | \"<=\" }",
+    "alias_member/Token/{ t: \"str\"; s: string }",
+    "alias_member/Value/{ k: \"str\"; s: string }"
+   ]
+  },
+  "grade": {
+   "run": "P02",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 171,
+   "failed": 1,
+   "total": 172,
+   "failed_tests": [
+    {
+     "name": "str-19-tab-and-high-bytes",
+     "category": "str",
+     "reason": "output",
+     "stderr_tail": ""
+    }
+   ],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 22,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 91,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 48,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P02",
+   "ts_files": 7,
+   "files": [
+    "checker.ts",
+    "evaluator.ts",
+    "lexer.ts",
+    "main.ts",
+    "parser.ts",
+    "printer.ts",
+    "types.ts"
+   ],
+   "loc": 471,
+   "type_aliases": 8,
+   "interfaces": 8,
+   "enums": 0,
+   "classes": 1,
+   "type_decls": 17,
+   "enum_members": 0,
+   "union_members": 28,
+   "discriminated_unions": [
+    "Value.k=int|id|str",
+    "Term.k=const|var|anon",
+    "Literal.k=pos|neg|eq|neq|lt|le",
+    "Clause.k=fact|rule|query",
+    "Token.t=lower|not|count|str|upper|anon|int|punct"
+   ],
+   "alias_names": [
+    "Env",
+    "Value",
+    "Term",
+    "Literal",
+    "Clause",
+    "Program",
+    "Token",
+    "ErrorCategory"
+   ],
+   "interface_names": [
+    "Edge",
+    "Atom",
+    "Fact",
+    "Lexer",
+    "Parser",
+    "Checker",
+    "Evaluator",
+    "Printer"
+   ],
+   "class_names": [
+    "ParseError"
+   ],
+   "enum_names": [],
+   "term_repr": "discriminated union (Term.k)",
+   "error_repr": "union of literals (ErrorCategory)",
+   "switch": 1,
+   "case": 5,
+   "throw": 8,
+   "try": 1,
+   "catch": 1,
+   "instanceof": 1,
+   "typeof": 0,
+   "process_exit": 0,
+   "never": 1,
+   "assert_never_fn": 0,
+   "let": 18,
+   "const": 122,
+   "for": 35,
+   "while": 10,
+   "Map": 8,
+   "Set": 5,
+   "any": 0,
+   "as_assertions": 5,
+   "as_const": 0,
+   "non_null": 11,
+   "ts_ignore": 0,
+   "ts_expect_error": 0,
+   "ts_nocheck": 0,
+   "imports": [
+    "./checker",
+    "./evaluator",
+    "./lexer",
+    "./parser",
+    "./printer",
+    "./types",
+    "fs"
+   ],
+   "imports_non_builtin": [],
+   "tsconfig_files": [],
+   "strict_setting": true,
+   "strict_effective": true,
+   "strict_subflags_off": [],
+   "other_options": {},
+   "cli_options": {
+    "noEmit": true,
+    "strict": true,
+    "target": "es2022",
+    "module": "commonjs",
+    "types": "node",
+    "outDir": "out"
+   },
+   "tsc_failure_ignored_in": [],
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P03",
+  "ext": {
+   "orig_run": "N01",
+   "orig_arm": "N",
+   "lines_added": 57,
+   "lines_removed": 19,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "main.ts"
+   ],
+   "types_changed": true,
+   "decls_added": 4,
+   "decls_removed": 2,
+   "members_added": 2,
+   "decls_added_list": [
+    "alias_member/CLit/{ t: \"cmp\"; op: string; l: CT; r: CT }",
+    "alias_member/Lit/{ t: \"cmp\"; op: string; l: Term; r: Term }",
+    "iface_prop/Query/atom",
+    "iface_prop/Query/count"
+   ]
+  },
+  "grade": {
+   "run": "P03",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P03",
+   "ts_files": 1,
+   "files": [
+    "main.ts"
+   ],
+   "loc": 414,
+   "type_aliases": 5,
+   "interfaces": 6,
+   "enums": 0,
+   "classes": 2,
+   "type_decls": 13,
+   "enum_members": 0,
+   "union_members": 12,
+   "discriminated_unions": [
+    "Term.k=c|v|a",
+    "Lit.t=pos|neg|cmp",
+    "CT.k=c|v|a",
+    "CLit.t=pos|neg|cmp"
+   ],
+   "alias_names": [
+    "Term",
+    "Lit",
+    "Tok",
+    "CT",
+    "CLit"
+   ],
+   "interface_names": [
+    "Atom",
+    "Rule",
+    "Query",
+    "Program",
+    "CAtom",
+    "CRule"
+   ],
+   "class_names": [
+    "ParseError",
+    "Rel"
+   ],
+   "enum_names": [],
+   "term_repr": "unknown",
+   "error_repr": "strings",
+   "switch": 0,
+   "case": 0,
+   "throw": 12,
+   "try": 1,
+   "catch": 1,
+   "instanceof": 1,
+   "typeof": 0,
+   "process_exit": 0,
+   "never": 0,
+   "assert_never_fn": 0,
+   "let": 27,
+   "const": 122,
+   "for": 40,
+   "while": 10,
+   "Map": 9,
+   "Set": 5,
+   "any": 0,
+   "as_assertions": 3,
+   "as_const": 0,
+   "non_null": 9,
+   "ts_ignore": 0,
+   "ts_expect_error": 0,
+   "ts_nocheck": 0,
+   "imports": [
+    "fs"
+   ],
+   "imports_non_builtin": [],
+   "tsconfig_files": [],
+   "strict_setting": true,
+   "strict_effective": true,
+   "strict_subflags_off": [],
+   "other_options": {},
+   "cli_options": {
+    "target": "es2022",
+    "module": "commonjs",
+    "strict": true,
+    "types": "node",
+    "skipLibCheck": "main.ts"
+   },
+   "tsc_failure_ignored_in": [],
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P04",
+  "ext": {
+   "orig_run": "T07",
+   "orig_arm": "T",
+   "lines_added": 62,
+   "lines_removed": 29,
+   "files_changed": 7,
+   "files_new": 0,
+   "changed_files": [
+    "checks.ts",
+    "eval.ts",
+    "lexer.ts",
+    "output.ts",
+    "parser.ts",
+    "types.ts",
+    "values.ts"
+   ],
+   "types_changed": true,
+   "decls_added": 7,
+   "decls_removed": 2,
+   "members_added": 6,
+   "decls_added_list": [
+    "alias_member/ErrorCategory/\"undefined\"",
+    "alias_member/Literal/{ kind: \"le\"; l: Term; r: Term }",
+    "alias_member/Literal/{ kind: \"lt\"; l: Term; r: Term }",
+    "alias_member/Token/{ t: \"anon\" | \"(\" | \")\" | \",\" | \".\" | \":-\" | \"?-\" | \"=\" | \"!=\" | \"<\" | \"<=\" | \"count\" }",
+    "alias_member/Token/{ t: \"lower\" | \"upper\" | \"not\" | \"string\"; s: string }",
+    "alias_member/Value/{ kind: \"str\"; s: string }",
+    "iface_prop/Program/counts"
+   ]
+  },
+  "grade": {
+   "run": "P04",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 171,
+   "failed": 1,
+   "total": 172,
+   "failed_tests": [
+    {
+     "name": "str-19-tab-and-high-bytes",
+     "category": "str",
+     "reason": "output",
+     "stderr_tail": ""
+    }
+   ],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 22,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 91,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 48,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P04",
+   "ts_files": 8,
+   "files": [
+    "checks.ts",
+    "eval.ts",
+    "lexer.ts",
+    "main.ts",
+    "output.ts",
+    "parser.ts",
+    "types.ts",
+    "values.ts"
+   ],
+   "loc": 410,
+   "type_aliases": 17,
+   "interfaces": 4,
+   "enums": 0,
+   "classes": 1,
+   "type_decls": 22,
+   "enum_members": 0,
+   "union_members": 20,
+   "discriminated_unions": [
+    "Value.kind=int|id|str",
+    "Term.kind=const|var|anon",
+    "Literal.kind=pos|neg|eq|neq|lt|le",
+    "Token.t=lower|int|anon"
+   ],
+   "alias_names": [
+    "Env",
+    "Value",
+    "Term",
+    "Literal",
+    "Token",
+    "ErrorCategory",
+    "Tuple",
+    "Model",
+    "LexFn",
+    "ParseFn",
+    "CheckFn",
+    "StratifyFn",
+    "EvalFn",
+    "RenderFn",
+    "CompareFn",
+    "KeyFn",
+    "ShowValueFn"
+   ],
+   "interface_names": [
+    "Edge",
+    "Atom",
+    "Rule",
+    "Program"
+   ],
+   "class_names": [
+    "StaticError"
+   ],
+   "enum_names": [],
+   "term_repr": "discriminated union (Term.kind)",
+   "error_repr": "union of literals (ErrorCategory)",
+   "switch": 1,
+   "case": 5,
+   "throw": 18,
+   "try": 1,
+   "catch": 1,
+   "instanceof": 1,
+   "typeof": 0,
+   "process_exit": 0,
+   "never": 0,
+   "assert_never_fn": 0,
+   "let": 18,
+   "const": 145,
+   "for": 33,
+   "while": 10,
+   "Map": 12,
+   "Set": 4,
+   "any": 4,
+   "as_assertions": 2,
+   "as_const": 0,
+   "non_null": 9,
+   "ts_ignore": 0,
+   "ts_expect_error": 0,
+   "ts_nocheck": 0,
+   "imports": [
+    "./checks",
+    "./eval",
+    "./lexer",
+    "./output",
+    "./parser",
+    "./types",
+    "./values",
+    "fs"
+   ],
+   "imports_non_builtin": [],
+   "tsconfig_files": [
+    "tsconfig.json"
+   ],
+   "strict_setting": true,
+   "strict_effective": true,
+   "strict_subflags_off": [],
+   "other_options": {
+    "target": "es2022",
+    "module": "commonjs",
+    "outDir": "out"
+   },
+   "cli_options": {
+    "ignoreConfig": true,
+    "noEmit": true,
+    "strict": true,
+    "target": "es2022",
+    "module": "commonjs",
+    "types": "node"
+   },
+   "tsc_failure_ignored_in": [],
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P05",
+  "ext": {
+   "orig_run": "N07",
+   "orig_arm": "N",
+   "lines_added": 62,
+   "lines_removed": 19,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "main.ts"
+   ],
+   "types_changed": true,
+   "decls_added": 2,
+   "decls_removed": 2,
+   "members_added": 2,
+   "decls_added_list": [
+    "alias_member/Clause/{ t: \"query\"; atom: Atom; count: boolean }",
+    "alias_member/Lit/{ t: \"eq\" | \"ne\" | \"lt\" | \"le\"; l: Term; r: Term }"
+   ]
+  },
+  "grade": {
+   "run": "P05",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P05",
+   "ts_files": 1,
+   "files": [
+    "main.ts"
+   ],
+   "loc": 462,
+   "type_aliases": 8,
+   "interfaces": 0,
+   "enums": 0,
+   "classes": 2,
+   "type_decls": 10,
+   "enum_members": 0,
+   "union_members": 12,
+   "discriminated_unions": [
+    "Term.t=c|v|a",
+    "Lit.t=pos|neg|eq",
+    "Clause.t=fact|rule|query"
+   ],
+   "alias_names": [
+    "Tok",
+    "Term",
+    "Atom",
+    "Lit",
+    "Clause",
+    "CTerm",
+    "CAtom",
+    "CRule"
+   ],
+   "interface_names": [],
+   "class_names": [
+    "ParseError",
+    "Rel"
+   ],
+   "enum_names": [],
+   "term_repr": "unknown",
+   "error_repr": "strings",
+   "switch": 0,
+   "case": 0,
+   "throw": 11,
+   "try": 1,
+   "catch": 1,
+   "instanceof": 1,
+   "typeof": 0,
+   "process_exit": 1,
+   "never": 1,
+   "assert_never_fn": 0,
+   "let": 39,
+   "const": 140,
+   "for": 51,
+   "while": 9,
+   "Map": 12,
+   "Set": 8,
+   "any": 1,
+   "as_assertions": 1,
+   "as_const": 0,
+   "non_null": 9,
+   "ts_ignore": 0,
+   "ts_expect_error": 0,
+   "ts_nocheck": 0,
+   "imports": [
+    "fs"
+   ],
+   "imports_non_builtin": [],
+   "tsconfig_files": [],
+   "strict_setting": true,
+   "strict_effective": true,
+   "strict_subflags_off": [],
+   "other_options": {},
+   "cli_options": {
+    "target": "es2022",
+    "module": "commonjs",
+    "strict": true,
+    "types": "node",
+    "skipLibCheck": "main.ts"
+   },
+   "tsc_failure_ignored_in": [],
+   "log": {
+    "runs": 2,
+    "runs_full": 2,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 7,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P06",
+  "ext": {
+   "orig_run": "N04",
+   "orig_arm": "N",
+   "lines_added": 65,
+   "lines_removed": 20,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "main.ts"
+   ],
+   "types_changed": true,
+   "decls_added": 3,
+   "decls_removed": 2,
+   "members_added": 3,
+   "decls_added_list": [
+    "alias_member/CL/{ kind: \"eq\" | \"ne\" | \"lt\" | \"le\"; a: CT; b: CT }",
+    "alias_member/Lit/{ kind: \"eq\" | \"ne\" | \"lt\" | \"le\"; a: Term; b: Term }",
+    "alias_member/Query/{ atom: Atom; count: boolean }"
+   ]
+  },
+  "grade": {
+   "run": "P06",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 171,
+   "failed": 1,
+   "total": 172,
+   "failed_tests": [
+    {
+     "name": "str-19-tab-and-high-bytes",
+     "category": "str",
+     "reason": "output",
+     "stderr_tail": ""
+    }
+   ],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 22,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 91,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 48,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P06",
+   "ts_files": 1,
+   "files": [
+    "main.ts"
+   ],
+   "loc": 431,
+   "type_aliases": 10,
+   "interfaces": 0,
+   "enums": 0,
+   "classes": 2,
+   "type_decls": 12,
+   "enum_members": 0,
+   "union_members": 11,
+   "discriminated_unions": [
+    "Term.t=c|v|a",
+    "Lit.kind=pos|neg|eq",
+    "CL.kind=pos|eq"
+   ],
+   "alias_names": [
+    "Tok",
+    "Term",
+    "Atom",
+    "Lit",
+    "Query",
+    "Rule",
+    "Store",
+    "CT",
+    "CL",
+    "CR"
+   ],
+   "interface_names": [],
+   "class_names": [
+    "ParseError",
+    "StaticError"
+   ],
+   "enum_names": [],
+   "term_repr": "unknown",
+   "error_repr": "strings",
+   "switch": 0,
+   "case": 0,
+   "throw": 13,
+   "try": 1,
+   "catch": 1,
+   "instanceof": 1,
+   "typeof": 0,
+   "process_exit": 0,
+   "never": 0,
+   "assert_never_fn": 0,
+   "let": 34,
+   "const": 133,
+   "for": 46,
+   "while": 10,
+   "Map": 10,
+   "Set": 5,
+   "any": 0,
+   "as_assertions": 5,
+   "as_const": 0,
+   "non_null": 6,
+   "ts_ignore": 0,
+   "ts_expect_error": 0,
+   "ts_nocheck": 0,
+   "imports": [
+    "node:fs"
+   ],
+   "imports_non_builtin": [],
+   "tsconfig_files": [],
+   "strict_setting": true,
+   "strict_effective": true,
+   "strict_subflags_off": [],
+   "other_options": {},
+   "cli_options": {
+    "target": "es2022",
+    "module": "commonjs",
+    "strict": true,
+    "types": "node",
+    "skipLibCheck": "main.ts"
+   },
+   "tsc_failure_ignored_in": [],
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P07",
+  "ext": {
+   "orig_run": "N06",
+   "orig_arm": "N",
+   "lines_added": 69,
+   "lines_removed": 23,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "main.ts"
+   ],
+   "types_changed": true,
+   "decls_added": 4,
+   "decls_removed": 2,
+   "members_added": 4,
+   "decls_added_list": [
+    "alias_member/Clause/{ k: \"query\"; atom: Atom; count?: boolean }",
+    "alias_member/Lit/{ k: \"le\"; a: Term; b: Term }",
+    "alias_member/Lit/{ k: \"lt\"; a: Term; b: Term }",
+    "alias_member/Rule/{ head: Atom; stratum: number; pos: Atom[]; neg: Atom[]; cmp: { op: string; a: Term; b: Term }[]; nv: number; vid: Map<string, number>; }"
+   ]
+  },
+  "grade": {
+   "run": "P07",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P07",
+   "ts_files": 1,
+   "files": [
+    "main.ts"
+   ],
+   "loc": 459,
+   "type_aliases": 7,
+   "interfaces": 0,
+   "enums": 0,
+   "classes": 2,
+   "type_decls": 9,
+   "enum_members": 0,
+   "union_members": 12,
+   "discriminated_unions": [
+    "Term.k=v|c|a",
+    "Lit.k=pos|neg|eq|ne|lt|le",
+    "Clause.k=fact|rule|query"
+   ],
+   "alias_names": [
+    "Tok",
+    "Term",
+    "Atom",
+    "Lit",
+    "Clause",
+    "Tuple",
+    "Rule"
+   ],
+   "interface_names": [],
+   "class_names": [
+    "ParseError",
+    "Rel"
+   ],
+   "enum_names": [],
+   "term_repr": "unknown",
+   "error_repr": "strings",
+   "switch": 0,
+   "case": 0,
+   "throw": 11,
+   "try": 1,
+   "catch": 1,
+   "instanceof": 1,
+   "typeof": 0,
+   "process_exit": 1,
+   "never": 1,
+   "assert_never_fn": 0,
+   "let": 28,
+   "const": 127,
+   "for": 41,
+   "while": 9,
+   "Map": 13,
+   "Set": 5,
+   "any": 4,
+   "as_assertions": 2,
+   "as_const": 0,
+   "non_null": 9,
+   "ts_ignore": 0,
+   "ts_expect_error": 0,
+   "ts_nocheck": 0,
+   "imports": [
+    "node:fs"
+   ],
+   "imports_non_builtin": [],
+   "tsconfig_files": [],
+   "strict_setting": true,
+   "strict_effective": true,
+   "strict_subflags_off": [],
+   "other_options": {},
+   "cli_options": {
+    "target": "es2022",
+    "module": "commonjs",
+    "strict": true,
+    "types": "node",
+    "skipLibCheck": true,
+    "outDir": "out"
+   },
+   "tsc_failure_ignored_in": [],
+   "log": {
+    "runs": 3,
+    "runs_full": 3,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 1,
+    "first_all_pass_index": 2,
+    "span_s": 27,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P08",
+  "ext": {
+   "orig_run": "N03",
+   "orig_arm": "N",
+   "lines_added": 68,
+   "lines_removed": 24,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "main.ts"
+   ],
+   "types_changed": true,
+   "decls_added": 3,
+   "decls_removed": 3,
+   "members_added": 3,
+   "decls_added_list": [
+    "alias_member/CR/{ head: CA; pos: CA[]; neg: CA[]; cmp: { op: string; a: CT; b: CT }[]; nv: number; stratum: number }",
+    "alias_member/Clause/{ kind: \"query\"; atom: Atom; count: boolean }",
+    "alias_member/Lit/{ kind: \"eq\" | \"ne\" | \"lt\" | \"le\"; a: Term; b: Term }"
+   ]
+  },
+  "grade": {
+   "run": "P08",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P08",
+   "ts_files": 1,
+   "files": [
+    "main.ts"
+   ],
+   "loc": 431,
+   "type_aliases": 9,
+   "interfaces": 0,
+   "enums": 0,
+   "classes": 2,
+   "type_decls": 11,
+   "enum_members": 0,
+   "union_members": 11,
+   "discriminated_unions": [
+    "Term.t=c|v|a",
+    "Lit.kind=pos|eq",
+    "Clause.kind=fact|rule|query"
+   ],
+   "alias_names": [
+    "Tok",
+    "Term",
+    "Atom",
+    "Lit",
+    "Rule",
+    "Clause",
+    "CT",
+    "CA",
+    "CR"
+   ],
+   "interface_names": [],
+   "class_names": [
+    "ParseError",
+    "Rel"
+   ],
+   "enum_names": [],
+   "term_repr": "unknown",
+   "error_repr": "strings",
+   "switch": 0,
+   "case": 0,
+   "throw": 12,
+   "try": 1,
+   "catch": 1,
+   "instanceof": 1,
+   "typeof": 0,
+   "process_exit": 1,
+   "never": 1,
+   "assert_never_fn": 0,
+   "let": 32,
+   "const": 126,
+   "for": 46,
+   "while": 7,
+   "Map": 10,
+   "Set": 6,
+   "any": 6,
+   "as_assertions": 3,
+   "as_const": 0,
+   "non_null": 9,
+   "ts_ignore": 0,
+   "ts_expect_error": 0,
+   "ts_nocheck": 0,
+   "imports": [
+    "node:fs"
+   ],
+   "imports_non_builtin": [],
+   "tsconfig_files": [],
+   "strict_setting": true,
+   "strict_effective": true,
+   "strict_subflags_off": [],
+   "other_options": {},
+   "cli_options": {
+    "target": "es2022",
+    "module": "commonjs",
+    "strict": true,
+    "types": "node",
+    "skipLibCheck": "main.ts"
+   },
+   "tsc_failure_ignored_in": [],
+   "log": {
+    "runs": 2,
+    "runs_full": 2,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 1,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 1,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 2,
+    "span_s": 7,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": "#1 full type: main.ts(204,17): error TS2339: Property 'a' does not exist on type 'Lit'."
+   }
+  }
+ },
+ {
+  "code": "P09",
+  "ext": {
+   "orig_run": "T03",
+   "orig_arm": "T",
+   "lines_added": 72,
+   "lines_removed": 27,
+   "files_changed": 9,
+   "files_new": 0,
+   "changed_files": [
+    "checker.ts",
+    "eval.ts",
+    "interfaces.ts",
+    "lexer.ts",
+    "main.ts",
+    "parser.ts",
+    "query.ts",
+    "types.ts",
+    "values.ts"
+   ],
+   "types_changed": true,
+   "decls_added": 12,
+   "decls_removed": 1,
+   "members_added": 11,
+   "decls_added_list": [
+    "alias_member/CLit/{ k: \"le\"; l: CTerm; r: CTerm }",
+    "alias_member/CLit/{ k: \"lt\"; l: CTerm; r: CTerm }",
+    "alias_member/Clause/{ readonly kind: \"query\"; readonly atom: Atom; readonly count?: boolean }",
+    "alias_member/ErrorCategory/\"undefined\"",
+    "alias_member/Literal/{ readonly kind: \"le\"; readonly l: Term; readonly r: Term }",
+    "alias_member/Literal/{ readonly kind: \"lt\"; readonly l: Term; readonly r: Term }",
+    "alias_member/TokenKind/\"<\"",
+    "alias_member/TokenKind/\"<=\"",
+    "alias_member/TokenKind/\"STRING\"",
+    "alias_member/TokenKind/\"count\"",
+    "alias_member/Value/{ readonly kind: \"str\"; readonly s: string }",
+    "iface_prop/QueryModule/count"
+   ]
+  },
+  "grade": {
+   "run": "P09",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 171,
+   "failed": 1,
+   "total": 172,
+   "failed_tests": [
+    {
+     "name": "str-19-tab-and-high-bytes",
+     "category": "str",
+     "reason": "output",
+     "stderr_tail": ""
+    }
+   ],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 22,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 91,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 48,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P09",
+   "ts_files": 9,
+   "files": [
+    "checker.ts",
+    "eval.ts",
+    "interfaces.ts",
+    "lexer.ts",
+    "main.ts",
+    "parser.ts",
+    "query.ts",
+    "types.ts",
+    "values.ts"
+   ],
+   "loc": 547,
+   "type_aliases": 12,
+   "interfaces": 10,
+   "enums": 0,
+   "classes": 2,
+   "type_decls": 24,
+   "enum_members": 0,
+   "union_members": 46,
+   "discriminated_unions": [
+    "CLit.k=pos|neg|eq|neq|lt|le",
+    "Value.kind=id|int|str",
+    "Term.kind=const|var|anon",
+    "Literal.kind=pos|neg|eq|neq|lt|le",
+    "Clause.kind=fact|rule|query"
+   ],
+   "alias_names": [
+    "CTerm",
+    "CLit",
+    "_Unused",
+    "Value",
+    "Term",
+    "Literal",
+    "Clause",
+    "Program",
+    "ErrorCategory",
+    "TokenKind",
+    "Tuple",
+    "Model"
+   ],
+   "interface_names": [
+    "CRule",
+    "LexerModule",
+    "ParserModule",
+    "CheckerModule",
+    "EvalModule",
+    "ValuesModule",
+    "QueryModule",
+    "MainModule",
+    "Atom",
+    "Token"
+   ],
+   "class_names": [
+    "Rel",
+    "ParseError"
+   ],
+   "enum_names": [],
+   "term_repr": "discriminated union (Term.kind)",
+   "error_repr": "union of literals (ErrorCategory)",
+   "switch": 1,
+   "case": 5,
+   "throw": 8,
+   "try": 1,
+   "catch": 1,
+   "instanceof": 1,
+   "typeof": 1,
+   "process_exit": 0,
+   "never": 1,
+   "assert_never_fn": 0,
+   "let": 30,
+   "const": 144,
+   "for": 38,
+   "while": 9,
+   "Map": 10,
+   "Set": 8,
+   "any": 0,
+   "as_assertions": 4,
+   "as_const": 0,
+   "non_null": 32,
+   "ts_ignore": 0,
+   "ts_expect_error": 0,
+   "ts_nocheck": 0,
+   "imports": [
+    "./checker.js",
+    "./eval.js",
+    "./interfaces.js",
+    "./lexer.js",
+    "./parser.js",
+    "./query.js",
+    "./types.js",
+    "./values.js",
+    "node:fs"
+   ],
+   "imports_non_builtin": [],
+   "tsconfig_files": [],
+   "strict_setting": true,
+   "strict_effective": true,
+   "strict_subflags_off": [],
+   "other_options": {},
+   "cli_options": {
+    "noEmit": true,
+    "strict": true,
+    "target": "es2022",
+    "module": "nodenext",
+    "types": "node",
+    "skipLibCheck": true,
+    "outDir": "out"
+   },
+   "tsc_failure_ignored_in": [],
+   "log": {
+    "runs": 2,
+    "runs_full": 2,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 1,
+    "first_all_pass_index": 2,
+    "span_s": 10,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P10",
+  "ext": {
+   "orig_run": "T02",
+   "orig_arm": "T",
+   "lines_added": 67,
+   "lines_removed": 19,
+   "files_changed": 7,
+   "files_new": 0,
+   "changed_files": [
+    "checker.ts",
+    "eval.ts",
+    "lexer.ts",
+    "parser.ts",
+    "query.ts",
+    "types.ts",
+    "values.ts"
+   ],
+   "types_changed": true,
+   "decls_added": 7,
+   "decls_removed": 2,
+   "members_added": 7,
+   "decls_added_list": [
+    "alias_member/Clause/{ k: \"query\"; atom: Atom; count?: boolean }",
+    "alias_member/ErrorCategory/\"undefined\"",
+    "alias_member/Literal/{ k: \"le\"; l: Term; r: Term }",
+    "alias_member/Literal/{ k: \"lt\"; l: Term; r: Term }",
+    "alias_member/Token/{ k: \"count\" | \"<\" | \"<=\" | \"not\" | \"anon\" | \"(\" | \")\" | \",\" | \".\" | \":-\" | \"?-\" | \"=\" | \"!=\" }",
+    "alias_member/Token/{ k: \"str\"; s: string }",
+    "alias_member/Value/{ k: \"str\"; s: string }"
+   ]
+  },
+  "grade": {
+   "run": "P10",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P10",
+   "ts_files": 8,
+   "files": [
+    "checker.ts",
+    "eval.ts",
+    "lexer.ts",
+    "main.ts",
+    "parser.ts",
+    "query.ts",
+    "types.ts",
+    "values.ts"
+   ],
+   "loc": 563,
+   "type_aliases": 9,
+   "interfaces": 9,
+   "enums": 0,
+   "classes": 2,
+   "type_decls": 20,
+   "enum_members": 0,
+   "union_members": 24,
+   "discriminated_unions": [
+    "Value.k=int|id|str",
+    "Term.k=const|var|anon",
+    "Literal.k=pos|neg|eq|neq|lt|le",
+    "Clause.k=fact|rule|query",
+    "Token.k=lower|int|str|count"
+   ],
+   "alias_names": [
+    "Value",
+    "Term",
+    "Literal",
+    "Clause",
+    "Program",
+    "ErrorCategory",
+    "Token",
+    "Tuple",
+    "Database"
+   ],
+   "interface_names": [
+    "Atom",
+    "Rule",
+    "Relation",
+    "LexerModule",
+    "ParserModule",
+    "CheckerModule",
+    "ValueModule",
+    "EvalModule",
+    "QueryModule"
+   ],
+   "class_names": [
+    "ParseError",
+    "Rel"
+   ],
+   "enum_names": [],
+   "term_repr": "discriminated union (Term.k)",
+   "error_repr": "union of literals (ErrorCategory)",
+   "switch": 1,
+   "case": 5,
+   "throw": 8,
+   "try": 1,
+   "catch": 1,
+   "instanceof": 1,
+   "typeof": 0,
+   "process_exit": 0,
+   "never": 1,
+   "assert_never_fn": 0,
+   "let": 25,
+   "const": 123,
+   "for": 35,
+   "while": 10,
+   "Map": 11,
+   "Set": 4,
+   "any": 0,
+   "as_assertions": 3,
+   "as_const": 0,
+   "non_null": 32,
+   "ts_ignore": 0,
+   "ts_expect_error": 0,
+   "ts_nocheck": 0,
+   "imports": [
+    "./checker.ts",
+    "./eval.ts",
+    "./lexer.ts",
+    "./parser.ts",
+    "./query.ts",
+    "./types.ts",
+    "./values.ts",
+    "node:fs"
+   ],
+   "imports_non_builtin": [],
+   "tsconfig_files": [
+    "tsconfig.json"
+   ],
+   "strict_setting": true,
+   "strict_effective": true,
+   "strict_subflags_off": [],
+   "other_options": {
+    "noUncheckedIndexedAccess": true,
+    "noEmit": false,
+    "target": "es2022",
+    "module": "nodenext",
+    "outDir": "out"
+   },
+   "cli_options": {
+    "ignoreConfig": true,
+    "noEmit": true,
+    "strict": true,
+    "target": "es2022",
+    "module": "commonjs",
+    "types": "node"
+   },
+   "tsc_failure_ignored_in": [],
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P11",
+  "ext": {
+   "orig_run": "N08",
+   "orig_arm": "N",
+   "lines_added": 73,
+   "lines_removed": 26,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "main.ts"
+   ],
+   "types_changed": true,
+   "decls_added": 5,
+   "decls_removed": 3,
+   "members_added": 5,
+   "decls_added_list": [
+    "alias_member/CRule/{ head: CAtom; pos: CAtom[]; neg: CAtom[]; cmp: { l: CT; r: CT; op: string }[]; nvars: number; }",
+    "alias_member/Clause/{ k: \"query\"; atom: Atom; count: boolean }",
+    "alias_member/Lit/{ k: \"le\"; l: Term; r: Term }",
+    "alias_member/Lit/{ k: \"lt\"; l: Term; r: Term }",
+    "alias_member/Term/{ k: \"c\"; name: string; kind: number }"
+   ]
+  },
+  "grade": {
+   "run": "P11",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 171,
+   "failed": 1,
+   "total": 172,
+   "failed_tests": [
+    {
+     "name": "str-19-tab-and-high-bytes",
+     "category": "str",
+     "reason": "output",
+     "stderr_tail": ""
+    }
+   ],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 22,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 91,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 48,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P11",
+   "ts_files": 1,
+   "files": [
+    "main.ts"
+   ],
+   "loc": 432,
+   "type_aliases": 8,
+   "interfaces": 0,
+   "enums": 0,
+   "classes": 2,
+   "type_decls": 10,
+   "enum_members": 0,
+   "union_members": 15,
+   "discriminated_unions": [
+    "Term.k=c|v|a",
+    "Lit.k=pos|neg|eq|ne|lt|le",
+    "Clause.k=fact|rule|query"
+   ],
+   "alias_names": [
+    "Tok",
+    "Term",
+    "Atom",
+    "Lit",
+    "Clause",
+    "CT",
+    "CAtom",
+    "CRule"
+   ],
+   "interface_names": [],
+   "class_names": [
+    "ParseError",
+    "Relation"
+   ],
+   "enum_names": [],
+   "term_repr": "unknown",
+   "error_repr": "strings",
+   "switch": 0,
+   "case": 0,
+   "throw": 9,
+   "try": 1,
+   "catch": 1,
+   "instanceof": 1,
+   "typeof": 0,
+   "process_exit": 2,
+   "never": 1,
+   "assert_never_fn": 0,
+   "let": 27,
+   "const": 146,
+   "for": 45,
+   "while": 9,
+   "Map": 9,
+   "Set": 6,
+   "any": 6,
+   "as_assertions": 3,
+   "as_const": 0,
+   "non_null": 7,
+   "ts_ignore": 0,
+   "ts_expect_error": 0,
+   "ts_nocheck": 0,
+   "imports": [
+    "fs"
+   ],
+   "imports_non_builtin": [],
+   "tsconfig_files": [],
+   "strict_setting": true,
+   "strict_effective": true,
+   "strict_subflags_off": [],
+   "other_options": {},
+   "cli_options": {
+    "target": "es2022",
+    "module": "commonjs",
+    "types": "node",
+    "strict": true,
+    "outDir": "out"
+   },
+   "tsc_failure_ignored_in": [],
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P12",
+  "ext": {
+   "orig_run": "N05",
+   "orig_arm": "N",
+   "lines_added": 62,
+   "lines_removed": 12,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "main.ts"
+   ],
+   "types_changed": true,
+   "decls_added": 3,
+   "decls_removed": 1,
+   "members_added": 3,
+   "decls_added_list": [
+    "alias_member/Clause/{ t: \"query\"; atom: Atom; count: boolean }",
+    "alias_member/Lit/{ t: \"le\"; a: Term; b: Term }",
+    "alias_member/Lit/{ t: \"lt\"; a: Term; b: Term }"
+   ]
+  },
+  "grade": {
+   "run": "P12",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 171,
+   "failed": 1,
+   "total": 172,
+   "failed_tests": [
+    {
+     "name": "str-19-tab-and-high-bytes",
+     "category": "str",
+     "reason": "output",
+     "stderr_tail": ""
+    }
+   ],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 22,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 91,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 48,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P12",
+   "ts_files": 1,
+   "files": [
+    "main.ts"
+   ],
+   "loc": 410,
+   "type_aliases": 7,
+   "interfaces": 0,
+   "enums": 0,
+   "classes": 2,
+   "type_decls": 9,
+   "enum_members": 0,
+   "union_members": 14,
+   "discriminated_unions": [
+    "Term.k=c|v|a",
+    "Lit.t=pos|neg|eq|ne|lt|le",
+    "Clause.t=fact|rule|query"
+   ],
+   "alias_names": [
+    "Val",
+    "Term",
+    "Atom",
+    "Lit",
+    "Rule",
+    "Tok",
+    "Clause"
+   ],
+   "interface_names": [],
+   "class_names": [
+    "ParseError",
+    "Rel"
+   ],
+   "enum_names": [],
+   "term_repr": "string",
+   "error_repr": "strings",
+   "switch": 1,
+   "case": 5,
+   "throw": 10,
+   "try": 1,
+   "catch": 1,
+   "instanceof": 1,
+   "typeof": 6,
+   "process_exit": 1,
+   "never": 1,
+   "assert_never_fn": 0,
+   "let": 30,
+   "const": 112,
+   "for": 43,
+   "while": 9,
+   "Map": 12,
+   "Set": 4,
+   "any": 0,
+   "as_assertions": 2,
+   "as_const": 0,
+   "non_null": 14,
+   "ts_ignore": 0,
+   "ts_expect_error": 0,
+   "ts_nocheck": 0,
+   "imports": [
+    "node:fs"
+   ],
+   "imports_non_builtin": [],
+   "tsconfig_files": [],
+   "strict_setting": true,
+   "strict_effective": true,
+   "strict_subflags_off": [],
+   "other_options": {},
+   "cli_options": {
+    "target": "es2022",
+    "module": "nodenext",
+    "strict": true,
+    "types": "node"
+   },
+   "tsc_failure_ignored_in": [],
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P13",
+  "ext": {
+   "orig_run": "T06",
+   "orig_arm": "T",
+   "lines_added": 70,
+   "lines_removed": 24,
+   "files_changed": 6,
+   "files_new": 0,
+   "changed_files": [
+    "check.ts",
+    "eval.ts",
+    "main.ts",
+    "output.ts",
+    "parse.ts",
+    "types.ts"
+   ],
+   "types_changed": true,
+   "decls_added": 7,
+   "decls_removed": 5,
+   "members_added": 7,
+   "decls_added_list": [
+    "alias_member/AnswerQuery/(q: Atom, m: Model, count?: boolean) => string",
+    "alias_member/Clause/{ k: \"query\"; atom: Atom; count?: boolean }",
+    "alias_member/ErrorCategory/\"undefined\"",
+    "alias_member/Literal/{ k: \"cmp\"; op: \"=\" | \"!=\" | \"<\" | \"<=\"; l: Term; r: Term }",
+    "alias_member/Tok/{ t: \"lower\" | \"upper\" | \"int\" | \"str\"; s: string }",
+    "alias_member/Tok/{ t: \"not\" | \"anon\" | \"(\" | \")\" | \",\" | \".\" | \":-\" | \"?-\" | \"=\" | \"!=\" | \"<\" | \"<=\" | \"count\" }",
+    "alias_member/Value/{ k: \"str\"; s: string }"
+   ]
+  },
+  "grade": {
+   "run": "P13",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P13",
+   "ts_files": 6,
+   "files": [
+    "check.ts",
+    "eval.ts",
+    "main.ts",
+    "output.ts",
+    "parse.ts",
+    "types.ts"
+   ],
+   "loc": 444,
+   "type_aliases": 17,
+   "interfaces": 3,
+   "enums": 0,
+   "classes": 1,
+   "type_decls": 21,
+   "enum_members": 0,
+   "union_members": 19,
+   "discriminated_unions": [
+    "Tok.t=lower|not",
+    "Value.k=int|id|str",
+    "Term.k=const|var|anon",
+    "Literal.k=pos|neg|cmp",
+    "Clause.k=fact|rule|query"
+   ],
+   "alias_names": [
+    "Env",
+    "Tok",
+    "Value",
+    "Term",
+    "Literal",
+    "Clause",
+    "Program",
+    "ErrorCategory",
+    "Tuple",
+    "Model",
+    "ParseProgram",
+    "CheckProgram",
+    "Stratify",
+    "ComputeModel",
+    "CompareValues",
+    "ShowValue",
+    "AnswerQuery"
+   ],
+   "interface_names": [
+    "Edge",
+    "Rel",
+    "Atom"
+   ],
+   "class_names": [
+    "ParseError"
+   ],
+   "enum_names": [],
+   "term_repr": "discriminated union (Term.k)",
+   "error_repr": "union of literals (ErrorCategory)",
+   "switch": 1,
+   "case": 5,
+   "throw": 7,
+   "try": 1,
+   "catch": 1,
+   "instanceof": 1,
+   "typeof": 1,
+   "process_exit": 2,
+   "never": 1,
+   "assert_never_fn": 0,
+   "let": 20,
+   "const": 133,
+   "for": 39,
+   "while": 10,
+   "Map": 10,
+   "Set": 5,
+   "any": 0,
+   "as_assertions": 2,
+   "as_const": 0,
+   "non_null": 8,
+   "ts_ignore": 0,
+   "ts_expect_error": 0,
+   "ts_nocheck": 0,
+   "imports": [
+    "./check",
+    "./eval",
+    "./output",
+    "./parse",
+    "./types",
+    "fs"
+   ],
+   "imports_non_builtin": [],
+   "tsconfig_files": [],
+   "strict_setting": true,
+   "strict_effective": true,
+   "strict_subflags_off": [],
+   "other_options": {},
+   "cli_options": {
+    "noEmit": true,
+    "strict": true,
+    "target": "es2022",
+    "module": "commonjs",
+    "types": "node",
+    "outDir": "out"
+   },
+   "tsc_failure_ignored_in": [],
+   "log": {
+    "runs": 3,
+    "runs_full": 3,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 1,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 1,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 2,
+    "span_s": 9,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": "#1 full type: main.ts(24,78): error TS2554: Expected 2 arguments, but got 3."
+   }
+  }
+ },
+ {
+  "code": "P14",
+  "ext": {
+   "orig_run": "T01",
+   "orig_arm": "T",
+   "lines_added": 79,
+   "lines_removed": 21,
+   "files_changed": 6,
+   "files_new": 0,
+   "changed_files": [
+    "check.ts",
+    "eval.ts",
+    "main.ts",
+    "output.ts",
+    "parser.ts",
+    "types.ts"
+   ],
+   "types_changed": true,
+   "decls_added": 7,
+   "decls_removed": 1,
+   "members_added": 6,
+   "decls_added_list": [
+    "alias_member/ErrorCategory/\"undefined\"",
+    "alias_member/Literal/{ k: \"le\"; l: Term; r: Term }",
+    "alias_member/Literal/{ k: \"lt\"; l: Term; r: Term }",
+    "alias_member/Tok/{ t: \"not\" | \"count\" | \"<\" | \"<=\" | \"anon\" | \"(\" | \")\" | \",\" | \".\" | \":-\" | \"?-\" | \"=\" | \"!=\" }",
+    "alias_member/Tok/{ t: \"str\"; s: string }",
+    "alias_member/Value/{ k: \"str\"; s: string }",
+    "iface_prop/Program/counts"
+   ]
+  },
+  "grade": {
+   "run": "P14",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P14",
+   "ts_files": 7,
+   "files": [
+    "check.ts",
+    "eval.ts",
+    "interfaces.ts",
+    "main.ts",
+    "output.ts",
+    "parser.ts",
+    "types.ts"
+   ],
+   "loc": 490,
+   "type_aliases": 9,
+   "interfaces": 7,
+   "enums": 0,
+   "classes": 1,
+   "type_decls": 17,
+   "enum_members": 0,
+   "union_members": 21,
+   "discriminated_unions": [
+    "Tok.t=lower|int|str|not",
+    "Value.k=id|int|str",
+    "Term.k=const|var|anon",
+    "Literal.k=pos|neg|eq|neq|lt|le"
+   ],
+   "alias_names": [
+    "Rel",
+    "Env",
+    "Tok",
+    "Value",
+    "Term",
+    "Literal",
+    "ErrorCategory",
+    "Tuple",
+    "Model"
+   ],
+   "interface_names": [
+    "ParserModule",
+    "CheckModule",
+    "EvalModule",
+    "OutputModule",
+    "Atom",
+    "Rule",
+    "Program"
+   ],
+   "class_names": [
+    "ParseFailure"
+   ],
+   "enum_names": [],
+   "term_repr": "discriminated union (Term.k)",
+   "error_repr": "union of literals (ErrorCategory)",
+   "switch": 1,
+   "case": 5,
+   "throw": 2,
+   "try": 1,
+   "catch": 1,
+   "instanceof": 1,
+   "typeof": 1,
+   "process_exit": 1,
+   "never": 1,
+   "assert_never_fn": 0,
+   "let": 19,
+   "const": 136,
+   "for": 33,
+   "while": 10,
+   "Map": 11,
+   "Set": 4,
+   "any": 0,
+   "as_assertions": 8,
+   "as_const": 0,
+   "non_null": 4,
+   "ts_ignore": 0,
+   "ts_expect_error": 0,
+   "ts_nocheck": 0,
+   "imports": [
+    "./check.ts",
+    "./eval.ts",
+    "./interfaces.ts",
+    "./output.ts",
+    "./parser.ts",
+    "./types.ts",
+    "node:fs"
+   ],
+   "imports_non_builtin": [],
+   "tsconfig_files": [
+    "tsconfig.json"
+   ],
+   "strict_setting": true,
+   "strict_effective": true,
+   "strict_subflags_off": [],
+   "other_options": {
+    "skipLibCheck": true,
+    "target": "es2022",
+    "module": "nodenext",
+    "outDir": "out"
+   },
+   "cli_options": {
+    "ignoreConfig": true,
+    "noEmit": true,
+    "strict": true,
+    "target": "es2022",
+    "module": "nodenext",
+    "allowImportingTsExtensions": true,
+    "types": "node"
+   },
+   "tsc_failure_ignored_in": [],
+   "log": {
+    "runs": 2,
+    "runs_full": 2,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 8,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P15",
+  "ext": {
+   "orig_run": "N02",
+   "orig_arm": "N",
+   "lines_added": 53,
+   "lines_removed": 19,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "main.ts"
+   ],
+   "types_changed": true,
+   "decls_added": 4,
+   "decls_removed": 2,
+   "members_added": 4,
+   "decls_added_list": [
+    "alias_member/Atom/{ pred: string; args: Term[]; count?: boolean }",
+    "alias_member/CLit/{ kind: \"le\"; l: number; r: number }",
+    "alias_member/CLit/{ kind: \"lt\"; l: number; r: number }",
+    "alias_member/Lit/{ kind: \"eq\" | \"ne\" | \"lt\" | \"le\"; l: Term; r: Term }"
+   ]
+  },
+  "grade": {
+   "run": "P15",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P15",
+   "ts_files": 1,
+   "files": [
+    "main.ts"
+   ],
+   "loc": 388,
+   "type_aliases": 8,
+   "interfaces": 0,
+   "enums": 0,
+   "classes": 2,
+   "type_decls": 10,
+   "enum_members": 0,
+   "union_members": 11,
+   "discriminated_unions": [
+    "Term.t=c|v|a",
+    "Lit.kind=pos|neg|eq",
+    "CLit.kind=pos|eq|ne|lt|le"
+   ],
+   "alias_names": [
+    "Tok",
+    "Term",
+    "Atom",
+    "Lit",
+    "Rule",
+    "CAtom",
+    "CLit",
+    "CRule"
+   ],
+   "interface_names": [],
+   "class_names": [
+    "ParseError",
+    "Relation"
+   ],
+   "enum_names": [],
+   "term_repr": "unknown",
+   "error_repr": "strings",
+   "switch": 0,
+   "case": 0,
+   "throw": 13,
+   "try": 1,
+   "catch": 1,
+   "instanceof": 1,
+   "typeof": 0,
+   "process_exit": 1,
+   "never": 1,
+   "assert_never_fn": 0,
+   "let": 33,
+   "const": 131,
+   "for": 45,
+   "while": 8,
+   "Map": 14,
+   "Set": 4,
+   "any": 3,
+   "as_assertions": 2,
+   "as_const": 0,
+   "non_null": 5,
+   "ts_ignore": 0,
+   "ts_expect_error": 0,
+   "ts_nocheck": 0,
+   "imports": [
+    "node:fs"
+   ],
+   "imports_non_builtin": [],
+   "tsconfig_files": [],
+   "strict_setting": true,
+   "strict_effective": true,
+   "strict_subflags_off": [],
+   "other_options": {},
+   "cli_options": {
+    "target": "es2022",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "strict": true,
+    "types": "node"
+   },
+   "tsc_failure_ignored_in": [],
+   "log": {
+    "runs": 3,
+    "runs_full": 3,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 2,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 2,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 3,
+    "span_s": 8,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": "#1 full type: main.ts(319,46): error TS2339: Property 'a' does not exist on type 'CLit'."
+   }
+  }
+ },
+ {
+  "code": "P16",
+  "ext": {
+   "orig_run": "T05",
+   "orig_arm": "T",
+   "lines_added": 61,
+   "lines_removed": 19,
+   "files_changed": 7,
+   "files_new": 0,
+   "changed_files": [
+    "analyze.ts",
+    "eval.ts",
+    "interfaces.ts",
+    "lexer.ts",
+    "main.ts",
+    "parser.ts",
+    "types.ts"
+   ],
+   "types_changed": true,
+   "decls_added": 8,
+   "decls_removed": 4,
+   "members_added": 8,
+   "decls_added_list": [
+    "alias_member/AnswerQuery/(q: Atom, model: Model, count?: boolean) => string[]",
+    "alias_member/Clause/{ k: \"query\"; atom: Atom; count?: boolean }",
+    "alias_member/ErrorCategory/\"undefined\"",
+    "alias_member/Literal/{ k: \"cmp\"; op: \"=\" | \"!=\" | \"<\" | \"<=\"; l: Term; r: Term }",
+    "alias_member/Token/{ k: \"count\" }",
+    "alias_member/Token/{ k: \"punct\"; s: \"(\" | \")\" | \",\" | \".\" | \":-\" | \"?-\" | \"=\" | \"!=\" | \"<\" | \"<=\" }",
+    "alias_member/Token/{ k: \"str\"; s: string }",
+    "alias_member/Value/{ k: \"str\"; s: string }"
+   ]
+  },
+  "grade": {
+   "run": "P16",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P16",
+   "ts_files": 7,
+   "files": [
+    "analyze.ts",
+    "eval.ts",
+    "interfaces.ts",
+    "lexer.ts",
+    "main.ts",
+    "parser.ts",
+    "types.ts"
+   ],
+   "loc": 496,
+   "type_aliases": 18,
+   "interfaces": 3,
+   "enums": 0,
+   "classes": 2,
+   "type_decls": 23,
+   "enum_members": 0,
+   "union_members": 25,
+   "discriminated_unions": [
+    "Value.k=int|id|str",
+    "Term.k=const|var|anon",
+    "Literal.k=pos|neg|cmp",
+    "Clause.k=fact|rule|query",
+    "Token.k=lower|upper|anon|int|not|count|str|punct"
+   ],
+   "alias_names": [
+    "Env",
+    "Lex",
+    "Parse",
+    "Analyze",
+    "Stratify",
+    "Evaluate",
+    "AnswerQuery",
+    "CompareValues",
+    "ShowValue",
+    "Run",
+    "Value",
+    "Term",
+    "Literal",
+    "Clause",
+    "Program",
+    "Token",
+    "ErrorCategory",
+    "Tuple"
+   ],
+   "interface_names": [
+    "Edge",
+    "Atom",
+    "Model"
+   ],
+   "class_names": [
+    "Relation",
+    "ParseError"
+   ],
+   "enum_names": [],
+   "term_repr": "discriminated union (Term.k)",
+   "error_repr": "union of literals (ErrorCategory)",
+   "switch": 1,
+   "case": 5,
+   "throw": 7,
+   "try": 1,
+   "catch": 1,
+   "instanceof": 1,
+   "typeof": 0,
+   "process_exit": 0,
+   "never": 1,
+   "assert_never_fn": 0,
+   "let": 23,
+   "const": 146,
+   "for": 41,
+   "while": 10,
+   "Map": 9,
+   "Set": 6,
+   "any": 0,
+   "as_assertions": 2,
+   "as_const": 0,
+   "non_null": 8,
+   "ts_ignore": 0,
+   "ts_expect_error": 0,
+   "ts_nocheck": 0,
+   "imports": [
+    "./analyze",
+    "./eval",
+    "./interfaces",
+    "./lexer",
+    "./parser",
+    "./types",
+    "fs"
+   ],
+   "imports_non_builtin": [],
+   "tsconfig_files": [
+    "tsconfig.json",
+    "tsconfig.types.json"
+   ],
+   "strict_setting": true,
+   "strict_effective": true,
+   "strict_subflags_off": [],
+   "other_options": {
+    "skipLibCheck": true,
+    "noEmit": true,
+    "target": "ES2022",
+    "module": "commonjs"
+   },
+   "cli_options": {},
+   "tsc_failure_ignored_in": [],
+   "log": {
+    "runs": 3,
+    "runs_full": 3,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 2,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 2,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 3,
+    "span_s": 11,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": "#1 full type: eval.ts(10,20): error TS2339: Property 'n' does not exist on type '{ k: \"int\"; n: bigint; } | { k: \"str\"; s: string; }'."
+   }
+  }
+ }
+]

@@ -1,0 +1,6 @@
+?- count has(X).
+count = 2
+?- count r(X, _).
+count = 2
+?- count r(_, Y).
+count = 3

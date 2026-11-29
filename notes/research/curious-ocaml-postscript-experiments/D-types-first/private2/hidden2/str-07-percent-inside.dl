@@ -1,0 +1,2 @@
+d("50% off"). d("100%").
+?- d(X). % a comment "with a quote

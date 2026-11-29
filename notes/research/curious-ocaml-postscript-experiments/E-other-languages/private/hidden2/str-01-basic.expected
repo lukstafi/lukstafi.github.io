@@ -1,0 +1,7 @@
+?- name(X, Y).
+X = ann, Y = "Ann Smith"
+X = bob, Y = "bob"
+?- name(ann, "Ann Smith").
+yes
+?- name(bob, bob).
+no

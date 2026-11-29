@@ -1,0 +1,20 @@
+?- count path(X, Y).
+count = 165
+?- count path(X, _).
+count = 19
+?- count path(_, Y).
+count = 19
+?- count path(0, Y).
+count = 12
+?- count loopy(S).
+count = 7
+?- count safe(_).
+count = 1
+?- loopy(S).
+S = "n0"
+S = "n10"
+S = "n12"
+S = "n16"
+S = "n19"
+S = "n5"
+S = "n8"

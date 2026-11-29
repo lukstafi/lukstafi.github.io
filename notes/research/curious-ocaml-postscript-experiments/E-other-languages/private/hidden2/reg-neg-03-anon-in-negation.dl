@@ -1,0 +1,8 @@
+r(a, b, c). r(a, x, y). r(b, b, b).
+s(a). s(b). s(c).
+t(X) :- s(X), not r(X, _, _).
+u(X) :- s(X), not r(_, X, _).
+w(X) :- s(X), not r(_, _, X).
+?- t(X).
+?- u(X).
+?- w(X).

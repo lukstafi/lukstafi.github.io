@@ -1,0 +1,7 @@
+n(1). n(2). n(3). n(4).
+e(1, 2). e(2, 3).
+has_succ(X) :- e(X, _).
+last(X) :- n(X), not has_succ(X).
+notlast(X) :- n(X), not last(X).
+?- last(X).
+?- notlast(X).

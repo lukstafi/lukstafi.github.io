@@ -1,0 +1,5 @@
+ready.
+go :- ready, not stop.
+stop :- ready, ready = halt.
+?- count go.
+?- count stop.

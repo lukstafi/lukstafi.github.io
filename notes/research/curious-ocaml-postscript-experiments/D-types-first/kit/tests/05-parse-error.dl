@@ -1,0 +1,3 @@
+fact(a).
+rule(X) :- fact(X)
+?- rule(X).

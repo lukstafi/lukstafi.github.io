@@ -1,0 +1,7 @@
+q(a). q(b). q(7).
+isa(X) :- q(X), X = a.
+nota(X) :- q(X), a != X.
+seven(X) :- q(X), X = 007.
+?- isa(X).
+?- nota(X).
+?- seven(X).

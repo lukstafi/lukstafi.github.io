@@ -1,0 +1,6 @@
+% leading comment
+p(a). % trailing comment ?- p(b).
+% p(b).
+p(c).%no space
+?- p(X). % query comment
+%last line, no newline

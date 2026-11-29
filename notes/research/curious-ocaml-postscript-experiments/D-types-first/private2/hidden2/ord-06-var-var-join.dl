@@ -1,0 +1,6 @@
+score(ann, 7). score(bob, 12). score(cid, 7). score(dan, 3).
+beats(X, Y) :- score(X, A), score(Y, B), B < A.
+tie_or_better(X, Y) :- score(X, A), score(Y, B), B <= A, X != Y.
+?- beats(X, cid).
+?- beats(bob, Y).
+?- tie_or_better(cid, Y).

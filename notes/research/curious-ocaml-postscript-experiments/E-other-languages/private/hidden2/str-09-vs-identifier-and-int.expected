@@ -1,0 +1,12 @@
+?- v(a).
+yes
+?- v("a").
+no
+?- v("7").
+yes
+?- isstr(X).
+no
+?- seven(X).
+X = "7"
+?- isid(X).
+X = a

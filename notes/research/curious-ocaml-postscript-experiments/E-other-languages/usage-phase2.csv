@@ -1,0 +1,33 @@
+language,code,original_run,original_arm,model,agent_id,tokens,tool_uses,duration_ms,reply
+python,P01,T08,T,sonnet,a7dddd3f05ea6442c,64797,5,27382,DONE 7
+python,P02,T04,T,sonnet,afb3b3d4fa3008d40,70446,10,172464,DONE 6
+python,P03,N02,N,sonnet,ab5da59e0f06b819c,63245,5,29897,DONE 1
+python,P04,N01,N,sonnet,a003466d9666b4de2,61065,4,28270,"DONE 1 (main.py). I changed the one file. All 11 visible tests pass under `./check.sh`. I didn't run extra checks beyond those tests, so the hidden-test behaviour is untested."
+python,P05,N06,N,sonnet,aff3eb143a22f0803,60946,5,30319,DONE 1
+python,P06,T06,T,sonnet,aaccb179c0fefbc83,66098,4,32279,DONE 7
+python,P07,T02,T,sonnet,a8044ea486fbf041f,65956,7,38587,DONE 7
+python,P08,N04,N,sonnet,a0a43fd52a7aa2878,63182,7,36545,DONE 1 (main.py)
+python,P09,N05,N,sonnet,a934630b6a7717ce7,73075,22,76319,"DONE 1 (main.py). The final ./check.sh run passed all 11 visible tests, original and extension. I did not test cases beyond those, such as the string-escape and static-error edge cases. / One slip: I wrote a temporary helper script one directory above my working directory, which broke the stay-inside rule. I deleted it right away, and no other file outside P09 was touched."
+python,P10,N07,N,sonnet,aa39dd7aea69c4569,63270,4,26827,DONE 1
+python,P11,N08,N,sonnet,a63c000edbd073a61,63955,4,26672,DONE 1
+python,P12,T03,T,sonnet,aba9ab85af4a67a48,66493,3,30285,"DONE 5 (dtypes.py, dlparse.py, checks.py, engine.py, output.py). The final ./check.sh run passed all 11 visible tests, covering both tests/ and tests-ext/. I did not write extra tests of my own for edge cases such as bad escapes or `count` in the wrong place."
+python,P13,T05,T,sonnet,a49a7d9d98d288cfd,66033,6,32728,"DONE 7 (dtypes.py, lexer.py, parser.py, checks.py, engine.py, output.py, main.py; build.sh unchanged)"
+python,P14,N03,N,sonnet,a065cb8c23fd2d9d7,60787,4,24980,DONE 1
+python,P15,T07,T,sonnet,aaba074bd72855405,67236,4,32039,"DONE 8 / I changed 8 source files: dltypes.py, lexer.py, parser.py, checks.py, engine.py, render.py, main.py and main's output path. I left build.sh alone, so that count of 8 includes main.py twice. The real count is 7 files. The only `./check.sh` run passed all 11 visible tests, and I did not test the spec's other worked examples."
+python,P16,T01,T,sonnet,a9c0524df471e1b5c,67409,5,32565,"DONE 7 (dtypes.py, lexer.py, dparser.py, static.py, engine.py, output.py, main.py)"
+typescript,P01,T08,T,sonnet,a91cfa93564dca206,68673,8,38040,"DONE 7. I changed interfaces.ts, lexer.ts, parser.ts, checker.ts, evaluator.ts, printer.ts and main.ts. The final `./check.sh` run passed all 11 visible tests (6 original, 5 extension). I did not write extra tests for edge cases such as the string escape rules, `count` in non-query positions, or the error priority order, so those rest on reading the specs."
+typescript,P02,T04,T,sonnet,a474094c3d44e4f76,65259,5,29339,"DONE 6 (types.ts, lexer.ts, parser.ts, checker.ts, evaluator.ts, printer.ts). ./check.sh passes 11 of 11 visible tests."
+typescript,P03,N01,N,sonnet,aedbda60f557ed454,62750,4,27578,DONE 1
+typescript,P04,T07,T,sonnet,aed0e6065d656397f,63631,4,27346,"DONE 7 (types.ts, values.ts, lexer.ts, parser.ts, checks.ts, eval.ts, output.ts). I changed no scripts. The last ./check.sh run passed all 11 visible tests, both original and extension."
+typescript,P05,N07,N,sonnet,a5b16981479363752,65080,7,33145,DONE 1
+typescript,P06,N04,N,sonnet,a2676e5568f77e732,62844,4,26179,"DONE 1. I changed only main.ts. `./check.sh` passes all 11 visible tests (original and extension). I did not run extra edge cases such as the Example 9 error table, so the hidden tests are untested beyond that."
+typescript,P07,N06,N,sonnet,aa4f26e9aaa5b4bc2,71492,10,52560,DONE 1
+typescript,P08,N03,N,sonnet,ae1a4f891160056e9,68134,5,35698,"DONE 1. I changed only main.ts. `./check.sh` shows all 11 visible tests passing (6 original, 5 extension). I wrote no tests of my own, so the spec's worked examples 6–9 beyond the visible tests are unchecked."
+typescript,P09,T03,T,sonnet,a61df7bc13764b65d,70036,7,43575,DONE 9
+typescript,P10,T02,T,sonnet,aaea5b294645fc398,65601,6,32074,"DONE 7 (types.ts, lexer.ts, parser.ts, values.ts, checker.ts, eval.ts, query.ts). check.sh passes 11/11 visible tests; I did not test the extension's worked examples (6-9) or the static-error cases beyond those."
+typescript,P11,N08,N,sonnet,a4568a6e5c8a90541,65025,5,28481,DONE 1
+typescript,P12,N05,N,sonnet,ab181bd811846ca11,62682,4,26291,DONE 1
+typescript,P13,T06,T,sonnet,a11f44799675af273,63440,6,34551,"DONE 6. I changed types.ts, parse.ts, check.ts, eval.ts, output.ts and main.ts. All 11 visible tests pass under ./check.sh, and I wrote no tests of my own for the new features. / Beyond the spec, I made main.ts write its output as latin1 bytes, so non-ASCII bytes in strings come out unchanged."
+typescript,P14,T01,T,sonnet,a8e0da92ae0f7078c,64320,7,32868,DONE 7
+typescript,P15,N02,N,sonnet,ac0472c7ae212a12a,67104,5,33515,DONE 1
+typescript,P16,T05,T,sonnet,aa5385e83d34e4f5c,66364,9,40951,DONE 7

@@ -1,0 +1,2 @@
+{"ts": "2026-11-28T21:39:41Z", "mode": "full", "build_status": 2, "error_line": "Error: This variant expression is expected to have type tok", "error_location": "File \"parse.ml\", line 53, characters 11-15:", "error_class": "type", "passed": null, "failed": null, "failed_tests": null, "wall_s": 0.075}
+{"ts": "2026-11-28T21:39:46Z", "mode": "full", "build_status": 0, "error_line": null, "error_location": null, "error_class": null, "passed": 11, "failed": 0, "failed_tests": [], "wall_s": 0.567}

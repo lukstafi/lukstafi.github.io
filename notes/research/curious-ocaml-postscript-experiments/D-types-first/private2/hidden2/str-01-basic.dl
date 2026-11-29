@@ -1,0 +1,4 @@
+name(ann, "Ann Smith"). name(bob, "bob").
+?- name(X, Y).
+?- name(ann, "Ann Smith").
+?- name(bob, bob).

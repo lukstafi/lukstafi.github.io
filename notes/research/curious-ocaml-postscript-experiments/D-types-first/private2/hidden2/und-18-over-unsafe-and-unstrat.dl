@@ -1,0 +1,2 @@
+s :- not s.
+q(X) :- nobody(Y).

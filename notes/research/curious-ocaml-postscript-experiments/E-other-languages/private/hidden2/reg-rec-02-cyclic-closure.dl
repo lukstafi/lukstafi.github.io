@@ -1,0 +1,6 @@
+e(a, b). e(b, c). e(c, a). e(c, d).
+tc(X, Y) :- e(X, Y).
+tc(X, Y) :- tc(X, Z), tc(Z, Y).
+?- tc(a, X).
+?- tc(d, X).
+?- tc(X, X).

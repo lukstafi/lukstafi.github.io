@@ -1,0 +1,8 @@
+?- count e(X, _).
+count = 3
+?- count e(_, Y).
+count = 3
+?- count e(_, _).
+count = 1
+?- count e(X, Y).
+count = 4

@@ -1,0 +1,3 @@
+?- pair(red, Y).
+Y = blue
+Y = green

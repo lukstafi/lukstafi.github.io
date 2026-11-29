@@ -1,0 +1,4 @@
+{"ts": "2026-11-28T21:42:44Z", "mode": "full", "build_status": 0, "error_line": null, "error_location": null, "error_class": null, "passed": 11, "failed": 0, "failed_tests": [], "wall_s": 0.545}
+{"ts": "2026-11-28T21:43:02Z", "mode": "full", "build_status": 0, "error_line": null, "error_location": null, "error_class": null, "passed": 39, "failed": 1, "failed_tests": ["tests-ext/zz-j-count-leading"], "wall_s": 0.583}
+{"ts": "2026-11-28T21:43:07Z", "mode": "full", "build_status": 0, "error_line": null, "error_location": null, "error_class": null, "passed": 40, "failed": 0, "failed_tests": [], "wall_s": 0.523}
+{"ts": "2026-11-28T21:43:13Z", "mode": "full", "build_status": 0, "error_line": null, "error_location": null, "error_class": null, "passed": 11, "failed": 0, "failed_tests": [], "wall_s": 0.446}

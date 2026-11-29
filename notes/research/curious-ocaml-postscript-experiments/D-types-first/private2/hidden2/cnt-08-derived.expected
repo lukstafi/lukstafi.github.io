@@ -1,0 +1,6 @@
+?- count odd(X).
+count = 3
+?- count big(X).
+count = 3
+?- count big(_).
+count = 1

@@ -1,0 +1,7 @@
+n(1). n(2). e(1, 2). e(2, 1).
+r(X, Y) :- e(X, Y).
+r(X, Y) :- r(X, Z), r(Z, Y).
+nr(X, Y) :- n(X), n(Y), not r(X, Y).
+z(X) :- n(X), not nr(X, X).
+?- nr(X, Y).
+?- z(X).

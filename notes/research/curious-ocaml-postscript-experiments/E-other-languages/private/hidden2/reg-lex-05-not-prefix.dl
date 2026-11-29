@@ -1,0 +1,4 @@
+notx(a). not_1(notx).
+nota(X) :- notx(X), not not_1(X).
+?- nota(X).
+?- not_1(X).

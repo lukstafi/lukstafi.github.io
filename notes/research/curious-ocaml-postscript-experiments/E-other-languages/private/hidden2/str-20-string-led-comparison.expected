@@ -1,0 +1,6 @@
+?- ok.
+yes
+?- bad.
+no
+?- same.
+yes

@@ -1,0 +1,6 @@
+?- same(X, Y).
+X = 1, Y = 1
+X = a, Y = a
+?- diff(X, Y).
+X = 1, Y = 2
+X = a, Y = 1

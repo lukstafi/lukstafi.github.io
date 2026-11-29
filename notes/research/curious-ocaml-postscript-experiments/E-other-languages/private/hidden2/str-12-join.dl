@@ -1,0 +1,5 @@
+person("Ann", 30). person("Bob", 25). person(ann, 40).
+likes("Ann", "Bob"). likes(ann, "Bob").
+age_of_liked(X, A) :- likes(X, Y), person(Y, A).
+?- age_of_liked(X, A).
+?- person(ann, A).

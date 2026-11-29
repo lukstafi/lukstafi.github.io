@@ -1,0 +1,6 @@
+?- count p(7, X).
+count = 1
+?- count p(_, _).
+count = 1
+?- count q.
+count = 1

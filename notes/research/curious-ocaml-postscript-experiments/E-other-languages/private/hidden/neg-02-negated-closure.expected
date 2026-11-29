@@ -1,0 +1,10 @@
+?- unreach(a, Y).
+Y = a
+Y = d
+?- unreach(X, a).
+X = a
+X = b
+X = c
+X = d
+?- unreach(d, d).
+no

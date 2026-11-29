@@ -1,0 +1,4 @@
+score("Ann", 7). score("Bob", 4). score(cid, 9).
+pass(X) :- score(X, S), 5 <= S.
+?- pass(X).
+?- count pass(X).

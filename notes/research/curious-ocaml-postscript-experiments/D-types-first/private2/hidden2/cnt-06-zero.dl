@@ -1,0 +1,4 @@
+p(a).
+q(X) :- p(X), X != a.
+?- count q(X).
+?- count q(_).

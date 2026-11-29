@@ -1,0 +1,4 @@
+?- go.
+yes
+?- stop.
+no

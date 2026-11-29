@@ -1,0 +1,4 @@
+p(X) :- n(X), not q(X).
+q(X) :- r(X).
+r(X) :- p(X).
+n(a).

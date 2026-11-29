@@ -1,0 +1,6 @@
+?- count likes(X, tea).
+count = 2
+?- count likes(ann, X).
+count = 2
+?- count likes(cid, X).
+count = 0

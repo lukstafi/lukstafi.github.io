@@ -1,0 +1,5 @@
+p(007, a).
+q.
+?-count   p(  007 ,X ).
+?-  count p(_,_).
+?-count q.

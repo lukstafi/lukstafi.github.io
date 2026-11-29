@@ -1,0 +1,7 @@
+?- loop(X).
+X = a
+X = b
+?- twoloop(X, Y).
+X = a, Y = a
+X = a, Y = b
+X = b, Y = b

@@ -1,0 +1,7 @@
+n(a). n(b). m(a).
+p(X) :- n(X), not q(X).
+q(X) :- m(X).
+w(X) :- p(X), q(X).
+v(X) :- n(X), not w(X), not p(X).
+?- p(X).
+?- v(X).

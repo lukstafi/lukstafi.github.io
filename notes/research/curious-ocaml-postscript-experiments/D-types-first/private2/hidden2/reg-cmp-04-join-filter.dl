@@ -1,0 +1,3 @@
+e(a, b). e(b, c). e(c, a). e(a, a).
+nonloop2(X, Y) :- e(X, Z), e(Z, Y), X != Y.
+?- nonloop2(X, Y).

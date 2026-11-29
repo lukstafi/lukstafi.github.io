@@ -1,0 +1,7 @@
+?- sg(d, Y).
+Y = d
+Y = e
+Y = f
+?- sg(b, Y).
+Y = b
+Y = c

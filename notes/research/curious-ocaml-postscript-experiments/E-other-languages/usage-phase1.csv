@@ -1,0 +1,33 @@
+language,run,arm,model,agent_id,tokens,tool_uses,duration_ms,reply
+python,T01,T,sonnet,a34b59fc263819503,62776,5,70399,"DONE 7. All 6 visible tests pass and the type check passes with `./check.sh --types`. I did not write NOTES.md because no interface needed changing. / The 7 source files in the T01 directory are `dtypes.py`, `lexer.py`, `dparser.py`, `static.py`, `engine.py`, `output.py` and `main.py`. I also wrote `build.sh` and `build-types.sh`. The type check runs `mypy --strict`, with the `empty-body` error disabled so the `...` stubs pass."
+python,T02,T,sonnet,a4b3e83869ac26401,63747,6,73564,"DONE 7 / I wrote 7 source files: dtypes.py, lexer.py, dparse.py, static.py, engine.py, render.py and main.py. build.sh and build-types.sh are alongside them. `./check.sh --types` passes under `mypy --strict`, and `./check.sh` passes all 6 visible tests. The interfaces never needed changing, so there is no NOTES.md. / I did not write any extra tests, so the hidden-test behaviour rests on my reading of SPEC.md."
+python,T03,T,sonnet,a2599e311beb800aa,62422,7,68415,"DONE 6 (source files: dtypes.py, dlparse.py, checks.py, engine.py, output.py, main.py). All 6 visible tests pass and `./check.sh --types` passes under `mypy --strict`. The interfaces never had to change, so there is no NOTES.md. The scripts are build.sh and build-types.sh."
+python,T04,T,sonnet,a0c4fda9d96955cc5,63269,8,76039,"DONE 6 source files (dl_types.py, dl_parser.py, dl_checks.py, dl_engine.py, dl_output.py, main.py), plus build.sh and build-types.sh. `./check.sh --types` passes under mypy --strict. `./check.sh` passes all 6 visible tests. I never had to change an interface, so there is no NOTES.md. The types and interface stubs were checked first, then the bodies were filled in."
+python,T05,T,sonnet,a0bcde2e5a6e18289,61347,5,60614,"DONE 7 (dtypes.py, lexer.py, parser.py, checks.py, engine.py, output.py, main.py, plus build.sh and build-types.sh). I wrote the types and typed interface stubs first, and `./check.sh --types` passed on them. The first type-check run failed on the stubs' empty bodies, so I added `--disable-error-code=empty-body` to `build-types.sh`. After the implementations went in, `./check.sh --types` passed again and `./check.sh` passed all 6 visible tests. No interface changed, so I wrote no NOTES.md."
+python,T06,T,sonnet,a9cd003f28bbc04bd,61314,6,63226,DONE 7
+python,T07,T,sonnet,adbb63eef23d3d187,62214,3,65644,"DONE 7 (Python source files: dltypes.py, lexer.py, parser.py, checks.py, engine.py, render.py, main.py). Scripts: build.sh and build-types.sh. `./check.sh --types` passes. `./check.sh` passes all 6 visible tests. No interface needed changing, so there is no NOTES.md."
+python,T08,T,sonnet,a0fe470c67a65f00a,62838,5,69980,"DONE 7. The source files are dtypes.py, lexer.py, parser.py, checks.py, engine.py, render.py and main.py. I also wrote build.sh and build-types.sh. / Types first: I wrote dtypes.py and the signature-only module interfaces and got them through `./check.sh --types` before writing any bodies. The checker is mypy `--strict`. The implementations then passed `--types` again. `./check.sh` passes 6 of 6 visible tests, with no crashes. I never had to change an interface, so there is no NOTES.md."
+python,N01,N,sonnet,a0c1e1c2ca1fc3719,57864,3,49174,DONE 1
+python,N02,N,sonnet,aac886b36973ed8e5,56147,2,37472,DONE 1
+python,N03,N,sonnet,a3edd75012c5b312a,57302,2,43478,DONE 1
+python,N04,N,sonnet,a511ff8fd174434e7,56893,2,42216,DONE 1
+python,N05,N,sonnet,aa1c3baf9dd760c5e,58076,2,50319,"DONE 1 (main.py, plus build.sh). All 6 visible tests pass. I made one `./check.sh` run and did not test beyond the visible tests."
+python,N06,N,sonnet,af234a2daba241429,56652,2,41335,DONE 1
+python,N07,N,sonnet,ac9ac7e03bd970091,56728,2,38935,DONE 1
+python,N08,N,sonnet,aa43e1b9de58c1203,57295,2,44224,DONE 1
+typescript,T01,T,sonnet,aed153b666367aa1a,62184,6,70297,DONE 7
+typescript,T02,T,sonnet,a23fd087f42d6fbe7,62673,5,69335,"DONE 8 (types.ts, values.ts, lexer.ts, parser.ts, checker.ts, eval.ts, query.ts, main.ts)"
+typescript,T03,T,sonnet,a43b87b776b84a049,65512,7,88611,DONE 9
+typescript,T04,T,sonnet,a187ba1b354de5109,59599,3,51150,DONE 7
+typescript,T05,T,sonnet,aa440a7709e6cea18,63753,6,73417,DONE 7
+typescript,T06,T,sonnet,a0b03f0adccc72aa5,61709,6,62058,"DONE 6 source files (types.ts, parse.ts, check.ts, eval.ts, output.ts, main.ts). All 6 visible tests pass. The interfaces in types.ts passed `./check.sh --types` before any implementation was written, and none had to change, so I wrote no NOTES.md."
+typescript,T07,T,sonnet,af2c33de78f1223e7,62131,5,63813,DONE 8
+typescript,T08,T,sonnet,a8c1cb838461c555d,62296,4,68510,DONE 7
+typescript,N01,N,sonnet,aa7c2eb8c76c6682b,58597,2,48265,DONE 1
+typescript,N02,N,sonnet,a0ddf4f78c3db8cc6,61506,6,66806,DONE 1
+typescript,N03,N,sonnet,a764b9e559d970270,59479,2,54353,DONE 1
+typescript,N04,N,sonnet,ae90fb92529c61b7a,60771,4,59828,DONE 1
+typescript,N05,N,sonnet,a938d7317152030c8,59057,5,50396,DONE 1
+typescript,N06,N,sonnet,aa5569ed19d495a6a,60695,5,62393,DONE 1
+typescript,N07,N,sonnet,a5685e2e07b649a73,60862,5,62594,DONE 1
+typescript,N08,N,sonnet,a70a8b103082d8c44,61042,2,65814,"DONE 1 (main.ts, plus build.sh). All 6 visible tests pass; I ran no further tests."

@@ -1,0 +1,25 @@
+a(1).
+a(2).
+a(3).
+a(4).
+a(5).
+a(6).
+a(7).
+a(8).
+a(9).
+a(10).
+a(11).
+a(12).
+a(k1).
+a(k2).
+a(k3).
+a(k4).
+a(k5).
+a(k6).
+pair(X, Y) :- a(X), a(Y), X != Y.
+some(X) :- pair(X, _).
+linked(X, Z) :- pair(X, Y), pair(Y, Z).
+?- some(X).
+?- linked(1, Z).
+?- pair(_, k3).
+?- linked(X, X).

@@ -1,0 +1,5 @@
+p(1, 1). p(1, 2). p(a, a). p(a, 1).
+same(X, Y) :- p(X, Y), X = Y.
+diff(X, Y) :- p(X, Y), X != Y.
+?- same(X, Y).
+?- diff(X, Y).

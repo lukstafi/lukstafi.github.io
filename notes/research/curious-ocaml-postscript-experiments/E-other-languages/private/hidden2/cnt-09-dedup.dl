@@ -1,0 +1,5 @@
+r(a, 1). r(a, 2). r(b, 2). r(b, 3).
+has(X) :- r(X, _).
+?- count has(X).
+?- count r(X, _).
+?- count r(_, Y).

@@ -1,0 +1,12 @@
+?- p(Y, X).
+Y = 1, X = z
+Y = a, X = 2
+Y = a, X = 10
+Y = b, X = 0
+Y = b, X = 1
+?- swap(B, A).
+B = 0, A = b
+B = 1, A = b
+B = 2, A = a
+B = 10, A = a
+B = z, A = 1

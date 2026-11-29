@@ -1,0 +1,3440 @@
+[
+ {
+  "code": "P01",
+  "ext": {
+   "orig_run": "T08",
+   "orig_arm": "T",
+   "lines_added": 87,
+   "lines_removed": 16,
+   "files_changed": 7,
+   "files_new": 0,
+   "changed_files": [
+    "checks.py",
+    "dtypes.py",
+    "engine.py",
+    "lexer.py",
+    "main.py",
+    "parser.py",
+    "render.py"
+   ],
+   "types_changed": true,
+   "decls_added": 7,
+   "decls_removed": 1,
+   "members_added": 4,
+   "decls_added_list": [
+    "alias_member/Value/Str",
+    "class/Str",
+    "enum_member/Kind/COUNT",
+    "enum_member/Kind/STRING",
+    "field/Cmp/op",
+    "field/Program/counts",
+    "field/Str/s"
+   ]
+  },
+  "grade": {
+   "run": "P01",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P01",
+   "py_files": 7,
+   "files": [
+    "checks.py",
+    "dtypes.py",
+    "engine.py",
+    "lexer.py",
+    "main.py",
+    "parser.py",
+    "render.py"
+   ],
+   "loc": 586,
+   "parse_failures": [],
+   "classes": 16,
+   "class_kinds": {
+    "dataclass": 11,
+    "exception": 2,
+    "enum": 1,
+    "plain": 2
+   },
+   "type_aliases": 5,
+   "type_decls": 21,
+   "enum_members": 8,
+   "class_fields": 18,
+   "class_names": [
+    "Str",
+    "ParseError",
+    "Kind",
+    "Token",
+    "Const",
+    "Var",
+    "Anon",
+    "Atom",
+    "Pos",
+    "Neg",
+    "Cmp",
+    "Rule",
+    "Program",
+    "StaticError",
+    "_Store",
+    "_Parser"
+   ],
+   "alias_names": [
+    "Value",
+    "Row",
+    "Term",
+    "Literal",
+    "Model"
+   ],
+   "term_repr": "tagged (union alias Term)",
+   "error_repr": "strings",
+   "match_statements": 0,
+   "match_with_wildcard": 0,
+   "raise": 15,
+   "try": 2,
+   "except": 2,
+   "isinstance": 30,
+   "sys_exit": 1,
+   "assert_never": 0,
+   "global": 0,
+   "cast": 0,
+   "any": 0,
+   "type_ignore": 1,
+   "functions": 36,
+   "functions_fully_annotated": 36,
+   "imports": [
+    "__future__",
+    "checks",
+    "dataclasses",
+    "dtypes",
+    "engine",
+    "enum",
+    "lexer",
+    "parser",
+    "re",
+    "render",
+    "sys",
+    "typing"
+   ],
+   "imports_non_stdlib": [],
+   "mypy_in": [
+    "build-types.sh"
+   ],
+   "mypy_flags": [
+    "--disable-error-code",
+    "--strict"
+   ],
+   "mypy_strict": true,
+   "mypy_config_files": [],
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P02",
+  "ext": {
+   "orig_run": "T04",
+   "orig_arm": "T",
+   "lines_added": 69,
+   "lines_removed": 25,
+   "files_changed": 6,
+   "files_new": 0,
+   "changed_files": [
+    "dl_checks.py",
+    "dl_engine.py",
+    "dl_output.py",
+    "dl_parser.py",
+    "dl_types.py",
+    "main.py"
+   ],
+   "types_changed": true,
+   "decls_added": 3,
+   "decls_removed": 1,
+   "members_added": 1,
+   "decls_added_list": [
+    "alias_member/Value/bytes",
+    "field/Cmp/op",
+    "field/Query/count"
+   ]
+  },
+  "grade": {
+   "run": "P02",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P02",
+   "py_files": 6,
+   "files": [
+    "dl_checks.py",
+    "dl_engine.py",
+    "dl_output.py",
+    "dl_parser.py",
+    "dl_types.py",
+    "main.py"
+   ],
+   "loc": 526,
+   "parse_failures": [],
+   "classes": 12,
+   "class_kinds": {
+    "plain": 1,
+    "exception": 1,
+    "dataclass": 10
+   },
+   "type_aliases": 9,
+   "type_decls": 21,
+   "enum_members": 0,
+   "class_fields": 14,
+   "class_names": [
+    "_Parser",
+    "DatalogError",
+    "Const",
+    "Var",
+    "Anon",
+    "Atom",
+    "Pos",
+    "Neg",
+    "Cmp",
+    "Fact",
+    "Rule",
+    "Query"
+   ],
+   "alias_names": [
+    "Binding",
+    "Index",
+    "Token",
+    "Value",
+    "Tuple_",
+    "Model",
+    "Term",
+    "Literal",
+    "Clause"
+   ],
+   "term_repr": "tagged (union alias Term)",
+   "error_repr": "strings",
+   "match_statements": 0,
+   "match_with_wildcard": 0,
+   "raise": 11,
+   "try": 1,
+   "except": 1,
+   "isinstance": 39,
+   "sys_exit": 0,
+   "assert_never": 0,
+   "global": 0,
+   "cast": 0,
+   "any": 2,
+   "type_ignore": 2,
+   "functions": 31,
+   "functions_fully_annotated": 31,
+   "imports": [
+    "__future__",
+    "dataclasses",
+    "dl_checks",
+    "dl_engine",
+    "dl_output",
+    "dl_parser",
+    "dl_types",
+    "re",
+    "sys",
+    "typing"
+   ],
+   "imports_non_stdlib": [],
+   "mypy_in": [
+    "build-types.sh"
+   ],
+   "mypy_flags": [
+    "--disable-error-code",
+    "--strict"
+   ],
+   "mypy_strict": true,
+   "mypy_config_files": [],
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P03",
+  "ext": {
+   "orig_run": "N02",
+   "orig_arm": "N",
+   "lines_added": 70,
+   "lines_removed": 14,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "main.py"
+   ],
+   "types_changed": false,
+   "decls_added": 0,
+   "decls_removed": 0,
+   "members_added": 0,
+   "decls_added_list": []
+  },
+  "grade": {
+   "run": "P03",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P03",
+   "py_files": 1,
+   "files": [
+    "main.py"
+   ],
+   "loc": 397,
+   "parse_failures": [],
+   "classes": 2,
+   "class_kinds": {
+    "exception": 1,
+    "plain": 1
+   },
+   "type_aliases": 0,
+   "type_decls": 2,
+   "enum_members": 0,
+   "class_fields": 0,
+   "class_names": [
+    "ParseError",
+    "Parser"
+   ],
+   "alias_names": [],
+   "term_repr": "tuple",
+   "error_repr": "strings",
+   "match_statements": 0,
+   "match_with_wildcard": 0,
+   "raise": 9,
+   "try": 1,
+   "except": 1,
+   "isinstance": 0,
+   "sys_exit": 1,
+   "assert_never": 0,
+   "global": 0,
+   "cast": 0,
+   "any": 0,
+   "type_ignore": 0,
+   "functions": 24,
+   "functions_fully_annotated": 0,
+   "imports": [
+    "collections",
+    "sys"
+   ],
+   "imports_non_stdlib": [],
+   "mypy_in": [],
+   "mypy_flags": [],
+   "mypy_strict": false,
+   "mypy_config_files": [],
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P04",
+  "ext": {
+   "orig_run": "N01",
+   "orig_arm": "N",
+   "lines_added": 77,
+   "lines_removed": 17,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "main.py"
+   ],
+   "types_changed": false,
+   "decls_added": 0,
+   "decls_removed": 0,
+   "members_added": 0,
+   "decls_added_list": []
+  },
+  "grade": {
+   "run": "P04",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P04",
+   "py_files": 1,
+   "files": [
+    "main.py"
+   ],
+   "loc": 431,
+   "parse_failures": [],
+   "classes": 2,
+   "class_kinds": {
+    "exception": 1,
+    "plain": 1
+   },
+   "type_aliases": 0,
+   "type_decls": 2,
+   "enum_members": 0,
+   "class_fields": 0,
+   "class_names": [
+    "ParseError",
+    "Rel"
+   ],
+   "alias_names": [],
+   "term_repr": "tuple",
+   "error_repr": "strings",
+   "match_statements": 0,
+   "match_with_wildcard": 0,
+   "raise": 11,
+   "try": 1,
+   "except": 1,
+   "isinstance": 3,
+   "sys_exit": 2,
+   "assert_never": 0,
+   "global": 0,
+   "cast": 0,
+   "any": 0,
+   "type_ignore": 0,
+   "functions": 22,
+   "functions_fully_annotated": 0,
+   "imports": [
+    "sys"
+   ],
+   "imports_non_stdlib": [],
+   "mypy_in": [],
+   "mypy_flags": [],
+   "mypy_strict": false,
+   "mypy_config_files": [],
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P05",
+  "ext": {
+   "orig_run": "N06",
+   "orig_arm": "N",
+   "lines_added": 57,
+   "lines_removed": 13,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "main.py"
+   ],
+   "types_changed": true,
+   "decls_added": 1,
+   "decls_removed": 0,
+   "members_added": 1,
+   "decls_added_list": [
+    "class/Str"
+   ]
+  },
+  "grade": {
+   "run": "P05",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 170,
+   "failed": 2,
+   "total": 172,
+   "failed_tests": [
+    {
+     "name": "cnt-30-big-closure",
+     "category": "cnt",
+     "reason": "output",
+     "stderr_tail": ""
+    },
+    {
+     "name": "str-18-stratified",
+     "category": "str",
+     "reason": "output",
+     "stderr_tail": ""
+    }
+   ],
+   "by_category": {
+    "cnt": {
+     "passed": 25,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 22,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 90,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 47,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P05",
+   "py_files": 1,
+   "files": [
+    "main.py"
+   ],
+   "loc": 419,
+   "parse_failures": [],
+   "classes": 3,
+   "class_kinds": {
+    "exception": 1,
+    "plain": 2
+   },
+   "type_aliases": 0,
+   "type_decls": 3,
+   "enum_members": 0,
+   "class_fields": 0,
+   "class_names": [
+    "ParseError",
+    "Str",
+    "Rel"
+   ],
+   "alias_names": [],
+   "term_repr": "tuple",
+   "error_repr": "strings",
+   "match_statements": 0,
+   "match_with_wildcard": 0,
+   "raise": 8,
+   "try": 1,
+   "except": 1,
+   "isinstance": 3,
+   "sys_exit": 2,
+   "assert_never": 0,
+   "global": 0,
+   "cast": 0,
+   "any": 0,
+   "type_ignore": 0,
+   "functions": 22,
+   "functions_fully_annotated": 0,
+   "imports": [
+    "re",
+    "sys"
+   ],
+   "imports_non_stdlib": [],
+   "mypy_in": [],
+   "mypy_flags": [],
+   "mypy_strict": false,
+   "mypy_config_files": [],
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P06",
+  "ext": {
+   "orig_run": "T06",
+   "orig_arm": "T",
+   "lines_added": 76,
+   "lines_removed": 26,
+   "files_changed": 7,
+   "files_new": 0,
+   "changed_files": [
+    "checks.py",
+    "dtypes.py",
+    "engine.py",
+    "lexer.py",
+    "main.py",
+    "output.py",
+    "parser.py"
+   ],
+   "types_changed": true,
+   "decls_added": 6,
+   "decls_removed": 1,
+   "members_added": 4,
+   "decls_added_list": [
+    "alias_member/Value/Str",
+    "class/Str",
+    "enum_member/Kind/COUNT",
+    "enum_member/Kind/STRING",
+    "field/Cmp/op",
+    "field/Program/counts"
+   ]
+  },
+  "grade": {
+   "run": "P06",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 168,
+   "failed": 4,
+   "total": 172,
+   "failed_tests": [
+    {
+     "name": "ord-04-ground-constants",
+     "category": "ord",
+     "reason": "output",
+     "stderr_tail": "                              ~~~~~~~~^^^^^^\n  File \"/private/tmp/claude-501/-Users-lukstafi-lukstafi-github-io-worktrees-interesting-bhaskara-9fa575/0d1804c0-6e7c-45a7-8905-a8447a7005de/scratchpad/expE-gradetmp/dlgrade2-_yeawe67/engine.py\", line 95, in evaluate\n    rules = [r for r in prog.rules if strata[r.head.pred] == i]\n                                      ~~~~~~^^^^^^^^^^^^^\nKeyError: 't1'\n"
+    },
+    {
+     "name": "ord-18-numeric-strings",
+     "category": "ord",
+     "reason": "output",
+     "stderr_tail": "                              ~~~~~~~~^^^^^^\n  File \"/private/tmp/claude-501/-Users-lukstafi-lukstafi-github-io-worktrees-interesting-bhaskara-9fa575/0d1804c0-6e7c-45a7-8905-a8447a7005de/scratchpad/expE-gradetmp/dlgrade2-_yeawe67/engine.py\", line 95, in evaluate\n    rules = [r for r in prog.rules if strata[r.head.pred] == i]\n                                      ~~~~~~^^^^^^^^^^^^^\nKeyError: 't1'\n"
+    },
+    {
+     "name": "reg-cmp-03-ground",
+     "category": "reg-cmp",
+     "reason": "output",
+     "stderr_tail": "                              ~~~~~~~~^^^^^^\n  File \"/private/tmp/claude-501/-Users-lukstafi-lukstafi-github-io-worktrees-interesting-bhaskara-9fa575/0d1804c0-6e7c-45a7-8905-a8447a7005de/scratchpad/expE-gradetmp/dlgrade2-_yeawe67/engine.py\", line 95, in evaluate\n    rules = [r for r in prog.rules if strata[r.head.pred] == i]\n                                      ~~~~~~^^^^^^^^^^^^^\nKeyError: 't1'\n"
+    },
+    {
+     "name": "str-20-string-led-comparison",
+     "category": "str",
+     "reason": "output",
+     "stderr_tail": "                              ~~~~~~~~^^^^^^\n  File \"/private/tmp/claude-501/-Users-lukstafi-lukstafi-github-io-worktrees-interesting-bhaskara-9fa575/0d1804c0-6e7c-45a7-8905-a8447a7005de/scratchpad/expE-gradetmp/dlgrade2-_yeawe67/engine.py\", line 95, in evaluate\n    rules = [r for r in prog.rules if strata[r.head.pred] == i]\n                                      ~~~~~~^^^^^^^^^^^^^\nKeyError: 'ok'\n"
+    }
+   ],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 20,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 4,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 22,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 89,
+     "total": 92
+    },
+    "regression": {
+     "passed": 79,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 46,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 39,
+     "total": 40
+    }
+   },
+   "crashed_tests": [
+    {
+     "name": "ord-04-ground-constants",
+     "exception": "KeyError"
+    },
+    {
+     "name": "ord-18-numeric-strings",
+     "exception": "KeyError"
+    },
+    {
+     "name": "reg-cmp-03-ground",
+     "exception": "KeyError"
+    },
+    {
+     "name": "str-20-string-led-comparison",
+     "exception": "KeyError"
+    }
+   ]
+  },
+  "metrics": {
+   "run": "P06",
+   "py_files": 7,
+   "files": [
+    "checks.py",
+    "dtypes.py",
+    "engine.py",
+    "lexer.py",
+    "main.py",
+    "output.py",
+    "parser.py"
+   ],
+   "loc": 497,
+   "parse_failures": [],
+   "classes": 14,
+   "class_kinds": {
+    "plain": 2,
+    "exception": 1,
+    "enum": 1,
+    "dataclass": 10
+   },
+   "type_aliases": 6,
+   "type_decls": 20,
+   "enum_members": 8,
+   "class_fields": 17,
+   "class_names": [
+    "Str",
+    "ParseError",
+    "Kind",
+    "Token",
+    "Const",
+    "Var",
+    "Anon",
+    "Atom",
+    "Pos",
+    "Neg",
+    "Cmp",
+    "Rule",
+    "Program",
+    "_Parser"
+   ],
+   "alias_names": [
+    "Value",
+    "Tuple_",
+    "Model",
+    "Term",
+    "Literal",
+    "Binding"
+   ],
+   "term_repr": "tagged (union alias Term)",
+   "error_repr": "strings",
+   "match_statements": 0,
+   "match_with_wildcard": 0,
+   "raise": 9,
+   "try": 1,
+   "except": 1,
+   "isinstance": 31,
+   "sys_exit": 1,
+   "assert_never": 0,
+   "global": 0,
+   "cast": 0,
+   "any": 0,
+   "type_ignore": 0,
+   "functions": 33,
+   "functions_fully_annotated": 33,
+   "imports": [
+    "__future__",
+    "checks",
+    "collections",
+    "dataclasses",
+    "dtypes",
+    "engine",
+    "enum",
+    "lexer",
+    "output",
+    "parser",
+    "re",
+    "sys"
+   ],
+   "imports_non_stdlib": [],
+   "mypy_in": [
+    "build-types.sh"
+   ],
+   "mypy_flags": [
+    "--disable-error-code",
+    "--strict"
+   ],
+   "mypy_strict": true,
+   "mypy_config_files": [],
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P07",
+  "ext": {
+   "orig_run": "T02",
+   "orig_arm": "T",
+   "lines_added": 103,
+   "lines_removed": 15,
+   "files_changed": 7,
+   "files_new": 0,
+   "changed_files": [
+    "dparse.py",
+    "dtypes.py",
+    "engine.py",
+    "lexer.py",
+    "main.py",
+    "render.py",
+    "static.py"
+   ],
+   "types_changed": true,
+   "decls_added": 7,
+   "decls_removed": 1,
+   "members_added": 4,
+   "decls_added_list": [
+    "alias_member/Value/Strv",
+    "class/Strv",
+    "enum_member/TokKind/COUNT",
+    "enum_member/TokKind/STRING",
+    "field/Cmp/op",
+    "field/Query/count",
+    "field/Strv/s"
+   ]
+  },
+  "grade": {
+   "run": "P07",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P07",
+   "py_files": 7,
+   "files": [
+    "dparse.py",
+    "dtypes.py",
+    "engine.py",
+    "lexer.py",
+    "main.py",
+    "render.py",
+    "static.py"
+   ],
+   "loc": 586,
+   "parse_failures": [],
+   "classes": 15,
+   "class_kinds": {
+    "plain": 1,
+    "dataclass": 12,
+    "exception": 1,
+    "enum": 1
+   },
+   "type_aliases": 8,
+   "type_decls": 23,
+   "enum_members": 8,
+   "class_fields": 17,
+   "class_names": [
+    "_Parser",
+    "Strv",
+    "ParseError",
+    "TokKind",
+    "Token",
+    "Const",
+    "Var",
+    "Anon",
+    "Atom",
+    "Pos",
+    "Neg",
+    "Cmp",
+    "Fact",
+    "Rule",
+    "Query"
+   ],
+   "alias_names": [
+    "Value",
+    "Term",
+    "Literal",
+    "Clause",
+    "GroundFact",
+    "Model",
+    "Binding",
+    "Index"
+   ],
+   "term_repr": "tagged (union alias Term)",
+   "error_repr": "strings",
+   "match_statements": 0,
+   "match_with_wildcard": 0,
+   "raise": 12,
+   "try": 1,
+   "except": 1,
+   "isinstance": 41,
+   "sys_exit": 1,
+   "assert_never": 0,
+   "global": 0,
+   "cast": 0,
+   "any": 0,
+   "type_ignore": 0,
+   "functions": 42,
+   "functions_fully_annotated": 42,
+   "imports": [
+    "__future__",
+    "dataclasses",
+    "dparse",
+    "dtypes",
+    "engine",
+    "enum",
+    "lexer",
+    "render",
+    "static",
+    "sys"
+   ],
+   "imports_non_stdlib": [],
+   "mypy_in": [
+    "build-types.sh"
+   ],
+   "mypy_flags": [
+    "--disable-error-code",
+    "--strict"
+   ],
+   "mypy_strict": true,
+   "mypy_config_files": [],
+   "log": {
+    "runs": 2,
+    "runs_full": 1,
+    "runs_types": 1,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P08",
+  "ext": {
+   "orig_run": "N04",
+   "orig_arm": "N",
+   "lines_added": 67,
+   "lines_removed": 18,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "main.py"
+   ],
+   "types_changed": false,
+   "decls_added": 0,
+   "decls_removed": 0,
+   "members_added": 0,
+   "decls_added_list": []
+  },
+  "grade": {
+   "run": "P08",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P08",
+   "py_files": 1,
+   "files": [
+    "main.py"
+   ],
+   "loc": 409,
+   "parse_failures": [],
+   "classes": 2,
+   "class_kinds": {
+    "exception": 1,
+    "plain": 1
+   },
+   "type_aliases": 0,
+   "type_decls": 2,
+   "enum_members": 0,
+   "class_fields": 0,
+   "class_names": [
+    "ParseError",
+    "Rule"
+   ],
+   "alias_names": [],
+   "term_repr": "tuple",
+   "error_repr": "strings",
+   "match_statements": 0,
+   "match_with_wildcard": 0,
+   "raise": 10,
+   "try": 1,
+   "except": 1,
+   "isinstance": 3,
+   "sys_exit": 2,
+   "assert_never": 0,
+   "global": 0,
+   "cast": 0,
+   "any": 0,
+   "type_ignore": 0,
+   "functions": 19,
+   "functions_fully_annotated": 0,
+   "imports": [
+    "sys"
+   ],
+   "imports_non_stdlib": [],
+   "mypy_in": [],
+   "mypy_flags": [],
+   "mypy_strict": false,
+   "mypy_config_files": [],
+   "log": {
+    "runs": 2,
+    "runs_full": 2,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 7,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P09",
+  "ext": {
+   "orig_run": "N05",
+   "orig_arm": "N",
+   "lines_added": 77,
+   "lines_removed": 13,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "main.py"
+   ],
+   "types_changed": false,
+   "decls_added": 0,
+   "decls_removed": 0,
+   "members_added": 0,
+   "decls_added_list": []
+  },
+  "grade": {
+   "run": "P09",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 171,
+   "failed": 1,
+   "total": 172,
+   "failed_tests": [
+    {
+     "name": "str-19-tab-and-high-bytes",
+     "category": "str",
+     "reason": "output",
+     "stderr_tail": ""
+    }
+   ],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 22,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 91,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 48,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P09",
+   "py_files": 1,
+   "files": [
+    "main.py"
+   ],
+   "loc": 494,
+   "parse_failures": [],
+   "classes": 2,
+   "class_kinds": {
+    "exception": 1,
+    "plain": 1
+   },
+   "type_aliases": 0,
+   "type_decls": 2,
+   "enum_members": 0,
+   "class_fields": 0,
+   "class_names": [
+    "ParseError",
+    "Parser"
+   ],
+   "alias_names": [],
+   "term_repr": "tuple",
+   "error_repr": "strings",
+   "match_statements": 0,
+   "match_with_wildcard": 0,
+   "raise": 11,
+   "try": 1,
+   "except": 1,
+   "isinstance": 3,
+   "sys_exit": 1,
+   "assert_never": 0,
+   "global": 0,
+   "cast": 0,
+   "any": 0,
+   "type_ignore": 0,
+   "functions": 24,
+   "functions_fully_annotated": 0,
+   "imports": [
+    "sys"
+   ],
+   "imports_non_stdlib": [],
+   "mypy_in": [],
+   "mypy_flags": [],
+   "mypy_strict": false,
+   "mypy_config_files": [],
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P10",
+  "ext": {
+   "orig_run": "N07",
+   "orig_arm": "N",
+   "lines_added": 73,
+   "lines_removed": 19,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "main.py"
+   ],
+   "types_changed": false,
+   "decls_added": 0,
+   "decls_removed": 0,
+   "members_added": 0,
+   "decls_added_list": []
+  },
+  "grade": {
+   "run": "P10",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P10",
+   "py_files": 1,
+   "files": [
+    "main.py"
+   ],
+   "loc": 407,
+   "parse_failures": [],
+   "classes": 3,
+   "class_kinds": {
+    "exception": 1,
+    "plain": 2
+   },
+   "type_aliases": 0,
+   "type_decls": 3,
+   "enum_members": 0,
+   "class_fields": 0,
+   "class_names": [
+    "ParseError",
+    "Parser",
+    "Store"
+   ],
+   "alias_names": [],
+   "term_repr": "tuple",
+   "error_repr": "strings",
+   "match_statements": 0,
+   "match_with_wildcard": 0,
+   "raise": 10,
+   "try": 1,
+   "except": 1,
+   "isinstance": 0,
+   "sys_exit": 2,
+   "assert_never": 0,
+   "global": 0,
+   "cast": 0,
+   "any": 0,
+   "type_ignore": 0,
+   "functions": 24,
+   "functions_fully_annotated": 0,
+   "imports": [
+    "sys"
+   ],
+   "imports_non_stdlib": [],
+   "mypy_in": [],
+   "mypy_flags": [],
+   "mypy_strict": false,
+   "mypy_config_files": [],
+   "log": {
+    "runs": 2,
+    "runs_full": 2,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 5,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P11",
+  "ext": {
+   "orig_run": "N08",
+   "orig_arm": "N",
+   "lines_added": 71,
+   "lines_removed": 12,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "main.py"
+   ],
+   "types_changed": false,
+   "decls_added": 0,
+   "decls_removed": 0,
+   "members_added": 0,
+   "decls_added_list": []
+  },
+  "grade": {
+   "run": "P11",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 171,
+   "failed": 1,
+   "total": 172,
+   "failed_tests": [
+    {
+     "name": "str-19-tab-and-high-bytes",
+     "category": "str",
+     "reason": "output",
+     "stderr_tail": ""
+    }
+   ],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 22,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 91,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 48,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P11",
+   "py_files": 1,
+   "files": [
+    "main.py"
+   ],
+   "loc": 460,
+   "parse_failures": [],
+   "classes": 2,
+   "class_kinds": {
+    "exception": 1,
+    "plain": 1
+   },
+   "type_aliases": 0,
+   "type_decls": 2,
+   "enum_members": 0,
+   "class_fields": 0,
+   "class_names": [
+    "ParseError",
+    "Rel"
+   ],
+   "alias_names": [],
+   "term_repr": "tuple",
+   "error_repr": "strings",
+   "match_statements": 0,
+   "match_with_wildcard": 0,
+   "raise": 8,
+   "try": 1,
+   "except": 1,
+   "isinstance": 3,
+   "sys_exit": 2,
+   "assert_never": 0,
+   "global": 0,
+   "cast": 0,
+   "any": 0,
+   "type_ignore": 0,
+   "functions": 23,
+   "functions_fully_annotated": 0,
+   "imports": [
+    "sys"
+   ],
+   "imports_non_stdlib": [],
+   "mypy_in": [],
+   "mypy_flags": [],
+   "mypy_strict": false,
+   "mypy_config_files": [],
+   "log": {
+    "runs": 2,
+    "runs_full": 2,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 1,
+    "first_all_pass_index": 2,
+    "span_s": 4,
+    "runs_with_crash": 1,
+    "crashed_tests_total": 5,
+    "crash_exceptions": {
+     "TypeError": 5
+    },
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P12",
+  "ext": {
+   "orig_run": "T03",
+   "orig_arm": "T",
+   "lines_added": 104,
+   "lines_removed": 24,
+   "files_changed": 5,
+   "files_new": 0,
+   "changed_files": [
+    "checks.py",
+    "dlparse.py",
+    "dtypes.py",
+    "engine.py",
+    "output.py"
+   ],
+   "types_changed": true,
+   "decls_added": 5,
+   "decls_removed": 1,
+   "members_added": 2,
+   "decls_added_list": [
+    "alias_member/Value/Strv",
+    "class/Strv",
+    "field/Cmp/op",
+    "field/Program/counts",
+    "field/Strv/s"
+   ]
+  },
+  "grade": {
+   "run": "P12",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 171,
+   "failed": 1,
+   "total": 172,
+   "failed_tests": [
+    {
+     "name": "str-19-tab-and-high-bytes",
+     "category": "str",
+     "reason": "output",
+     "stderr_tail": ""
+    }
+   ],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 22,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 91,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 48,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P12",
+   "py_files": 6,
+   "files": [
+    "checks.py",
+    "dlparse.py",
+    "dtypes.py",
+    "engine.py",
+    "main.py",
+    "output.py"
+   ],
+   "loc": 517,
+   "parse_failures": [],
+   "classes": 13,
+   "class_kinds": {
+    "plain": 2,
+    "dataclass": 10,
+    "exception": 1
+   },
+   "type_aliases": 6,
+   "type_decls": 19,
+   "enum_members": 0,
+   "class_fields": 16,
+   "class_names": [
+    "_Parser",
+    "Strv",
+    "ParseError",
+    "Const",
+    "Var",
+    "Anon",
+    "Atom",
+    "Pos",
+    "Neg",
+    "Cmp",
+    "Rule",
+    "Program",
+    "_Store"
+   ],
+   "alias_names": [
+    "Value",
+    "Fact",
+    "Term",
+    "Literal",
+    "Model",
+    "Env"
+   ],
+   "term_repr": "tagged (union alias Term)",
+   "error_repr": "strings",
+   "match_statements": 0,
+   "match_with_wildcard": 0,
+   "raise": 8,
+   "try": 1,
+   "except": 1,
+   "isinstance": 31,
+   "sys_exit": 1,
+   "assert_never": 0,
+   "global": 0,
+   "cast": 0,
+   "any": 0,
+   "type_ignore": 0,
+   "functions": 30,
+   "functions_fully_annotated": 30,
+   "imports": [
+    "__future__",
+    "checks",
+    "dataclasses",
+    "dlparse",
+    "dtypes",
+    "engine",
+    "os",
+    "output",
+    "sys",
+    "typing"
+   ],
+   "imports_non_stdlib": [],
+   "mypy_in": [
+    "build-types.sh"
+   ],
+   "mypy_flags": [
+    "--disable-error-code",
+    "--strict"
+   ],
+   "mypy_strict": true,
+   "mypy_config_files": [],
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P13",
+  "ext": {
+   "orig_run": "T05",
+   "orig_arm": "T",
+   "lines_added": 71,
+   "lines_removed": 23,
+   "files_changed": 7,
+   "files_new": 0,
+   "changed_files": [
+    "checks.py",
+    "dtypes.py",
+    "engine.py",
+    "lexer.py",
+    "main.py",
+    "output.py",
+    "parser.py"
+   ],
+   "types_changed": true,
+   "decls_added": 5,
+   "decls_removed": 1,
+   "members_added": 2,
+   "decls_added_list": [
+    "alias_member/Value/Str",
+    "class/Str",
+    "field/Cmp/op",
+    "field/Program/counts",
+    "field/Str/s"
+   ]
+  },
+  "grade": {
+   "run": "P13",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 171,
+   "failed": 1,
+   "total": 172,
+   "failed_tests": [
+    {
+     "name": "str-19-tab-and-high-bytes",
+     "category": "str",
+     "reason": "output",
+     "stderr_tail": ""
+    }
+   ],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 22,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 91,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 48,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P13",
+   "py_files": 7,
+   "files": [
+    "checks.py",
+    "dtypes.py",
+    "engine.py",
+    "lexer.py",
+    "main.py",
+    "output.py",
+    "parser.py"
+   ],
+   "loc": 510,
+   "parse_failures": [],
+   "classes": 14,
+   "class_kinds": {
+    "dataclass": 11,
+    "exception": 1,
+    "plain": 2
+   },
+   "type_aliases": 5,
+   "type_decls": 19,
+   "enum_members": 0,
+   "class_fields": 18,
+   "class_names": [
+    "Str",
+    "ParseError",
+    "Token",
+    "Const",
+    "Var",
+    "Anon",
+    "Atom",
+    "Pos",
+    "Neg",
+    "Cmp",
+    "Rule",
+    "Program",
+    "_Rel",
+    "_Parser"
+   ],
+   "alias_names": [
+    "Value",
+    "Term",
+    "Literal",
+    "Fact",
+    "Tup"
+   ],
+   "term_repr": "tagged (union alias Term)",
+   "error_repr": "strings",
+   "match_statements": 0,
+   "match_with_wildcard": 0,
+   "raise": 9,
+   "try": 1,
+   "except": 1,
+   "isinstance": 31,
+   "sys_exit": 0,
+   "assert_never": 0,
+   "global": 0,
+   "cast": 0,
+   "any": 0,
+   "type_ignore": 0,
+   "functions": 34,
+   "functions_fully_annotated": 34,
+   "imports": [
+    "__future__",
+    "checks",
+    "dataclasses",
+    "dtypes",
+    "engine",
+    "lexer",
+    "output",
+    "parser",
+    "re",
+    "sys",
+    "typing"
+   ],
+   "imports_non_stdlib": [],
+   "mypy_in": [
+    "build-types.sh"
+   ],
+   "mypy_flags": [
+    "--disable-error-code",
+    "--strict"
+   ],
+   "mypy_strict": true,
+   "mypy_config_files": [],
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P14",
+  "ext": {
+   "orig_run": "N03",
+   "orig_arm": "N",
+   "lines_added": 82,
+   "lines_removed": 16,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "main.py"
+   ],
+   "types_changed": true,
+   "decls_added": 1,
+   "decls_removed": 0,
+   "members_added": 1,
+   "decls_added_list": [
+    "class/Str"
+   ]
+  },
+  "grade": {
+   "run": "P14",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 171,
+   "failed": 1,
+   "total": 172,
+   "failed_tests": [
+    {
+     "name": "str-19-tab-and-high-bytes",
+     "category": "str",
+     "reason": "output",
+     "stderr_tail": ""
+    }
+   ],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 22,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 91,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 48,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P14",
+   "py_files": 1,
+   "files": [
+    "main.py"
+   ],
+   "loc": 432,
+   "parse_failures": [],
+   "classes": 2,
+   "class_kinds": {
+    "exception": 1,
+    "plain": 1
+   },
+   "type_aliases": 0,
+   "type_decls": 2,
+   "enum_members": 0,
+   "class_fields": 0,
+   "class_names": [
+    "ParseError",
+    "Str"
+   ],
+   "alias_names": [],
+   "term_repr": "tuple",
+   "error_repr": "strings",
+   "match_statements": 0,
+   "match_with_wildcard": 0,
+   "raise": 8,
+   "try": 1,
+   "except": 1,
+   "isinstance": 4,
+   "sys_exit": 6,
+   "assert_never": 0,
+   "global": 0,
+   "cast": 0,
+   "any": 0,
+   "type_ignore": 0,
+   "functions": 22,
+   "functions_fully_annotated": 0,
+   "imports": [
+    "sys"
+   ],
+   "imports_non_stdlib": [],
+   "mypy_in": [],
+   "mypy_flags": [],
+   "mypy_strict": false,
+   "mypy_config_files": [],
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P15",
+  "ext": {
+   "orig_run": "T07",
+   "orig_arm": "T",
+   "lines_added": 110,
+   "lines_removed": 21,
+   "files_changed": 7,
+   "files_new": 0,
+   "changed_files": [
+    "checks.py",
+    "dltypes.py",
+    "engine.py",
+    "lexer.py",
+    "main.py",
+    "parser.py",
+    "render.py"
+   ],
+   "types_changed": true,
+   "decls_added": 9,
+   "decls_removed": 1,
+   "members_added": 6,
+   "decls_added_list": [
+    "alias_member/Value/Str",
+    "class/Str",
+    "enum_member/TokKind/COUNT",
+    "enum_member/TokKind/LE",
+    "enum_member/TokKind/LT",
+    "enum_member/TokKind/STRING",
+    "field/Cmp/op",
+    "field/Query/count",
+    "field/Str/s"
+   ]
+  },
+  "grade": {
+   "run": "P15",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P15",
+   "py_files": 7,
+   "files": [
+    "checks.py",
+    "dltypes.py",
+    "engine.py",
+    "lexer.py",
+    "main.py",
+    "parser.py",
+    "render.py"
+   ],
+   "loc": 588,
+   "parse_failures": [],
+   "classes": 16,
+   "class_kinds": {
+    "dataclass": 12,
+    "exception": 1,
+    "enum": 1,
+    "plain": 2
+   },
+   "type_aliases": 7,
+   "type_decls": 23,
+   "enum_members": 17,
+   "class_fields": 17,
+   "class_names": [
+    "Str",
+    "ParseError",
+    "TokKind",
+    "Token",
+    "Var",
+    "Anon",
+    "Const",
+    "Atom",
+    "Pos",
+    "Neg",
+    "Cmp",
+    "Fact",
+    "Rule",
+    "Query",
+    "_Store",
+    "_Parser"
+   ],
+   "alias_names": [
+    "Value",
+    "Tuple_",
+    "Term",
+    "Literal",
+    "Clause",
+    "Model",
+    "Binding"
+   ],
+   "term_repr": "tagged (union alias Term)",
+   "error_repr": "strings",
+   "match_statements": 0,
+   "match_with_wildcard": 0,
+   "raise": 8,
+   "try": 1,
+   "except": 1,
+   "isinstance": 46,
+   "sys_exit": 1,
+   "assert_never": 0,
+   "global": 0,
+   "cast": 0,
+   "any": 0,
+   "type_ignore": 1,
+   "functions": 34,
+   "functions_fully_annotated": 34,
+   "imports": [
+    "__future__",
+    "checks",
+    "dataclasses",
+    "dltypes",
+    "engine",
+    "enum",
+    "lexer",
+    "parser",
+    "render",
+    "sys",
+    "typing"
+   ],
+   "imports_non_stdlib": [],
+   "mypy_in": [
+    "build-types.sh"
+   ],
+   "mypy_flags": [
+    "--cache-dir",
+    "--disable-error-code",
+    "--strict"
+   ],
+   "mypy_strict": true,
+   "mypy_config_files": [],
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ },
+ {
+  "code": "P16",
+  "ext": {
+   "orig_run": "T01",
+   "orig_arm": "T",
+   "lines_added": 103,
+   "lines_removed": 16,
+   "files_changed": 7,
+   "files_new": 0,
+   "changed_files": [
+    "dparser.py",
+    "dtypes.py",
+    "engine.py",
+    "lexer.py",
+    "main.py",
+    "output.py",
+    "static.py"
+   ],
+   "types_changed": true,
+   "decls_added": 7,
+   "decls_removed": 1,
+   "members_added": 5,
+   "decls_added_list": [
+    "alias_member/Value/bytes",
+    "enum_member/TokKind/COUNT",
+    "enum_member/TokKind/LE",
+    "enum_member/TokKind/LT",
+    "enum_member/TokKind/STRING",
+    "field/Cmp/op",
+    "field/Query/count"
+   ]
+  },
+  "grade": {
+   "run": "P16",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P16",
+   "py_files": 7,
+   "files": [
+    "dparser.py",
+    "dtypes.py",
+    "engine.py",
+    "lexer.py",
+    "main.py",
+    "output.py",
+    "static.py"
+   ],
+   "loc": 607,
+   "parse_failures": [],
+   "classes": 15,
+   "class_kinds": {
+    "plain": 2,
+    "exception": 1,
+    "enum": 1,
+    "dataclass": 11
+   },
+   "type_aliases": 6,
+   "type_decls": 21,
+   "enum_members": 17,
+   "class_fields": 16,
+   "class_names": [
+    "_Parser",
+    "ParseError",
+    "TokKind",
+    "Token",
+    "Var",
+    "Anon",
+    "Const",
+    "Atom",
+    "Pos",
+    "Neg",
+    "Cmp",
+    "Fact",
+    "Rule",
+    "Query",
+    "_Rel"
+   ],
+   "alias_names": [
+    "Value",
+    "Term",
+    "Literal",
+    "Clause",
+    "Row",
+    "Env"
+   ],
+   "term_repr": "tagged (union alias Term)",
+   "error_repr": "strings",
+   "match_statements": 0,
+   "match_with_wildcard": 0,
+   "raise": 12,
+   "try": 1,
+   "except": 1,
+   "isinstance": 39,
+   "sys_exit": 1,
+   "assert_never": 0,
+   "global": 0,
+   "cast": 0,
+   "any": 0,
+   "type_ignore": 0,
+   "functions": 37,
+   "functions_fully_annotated": 37,
+   "imports": [
+    "__future__",
+    "dataclasses",
+    "dparser",
+    "dtypes",
+    "engine",
+    "enum",
+    "lexer",
+    "os",
+    "output",
+    "static",
+    "sys",
+    "typing"
+   ],
+   "imports_non_stdlib": [],
+   "mypy_in": [
+    "build-types.sh"
+   ],
+   "mypy_flags": [
+    "--disable-error-code",
+    "--strict"
+   ],
+   "mypy_strict": true,
+   "mypy_config_files": [],
+   "log": {
+    "runs": 2,
+    "runs_full": 1,
+    "runs_types": 1,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0,
+    "runs_with_crash": 0,
+    "crashed_tests_total": 0,
+    "crash_exceptions": {},
+    "first_failed_build": null
+   }
+  }
+ }
+]

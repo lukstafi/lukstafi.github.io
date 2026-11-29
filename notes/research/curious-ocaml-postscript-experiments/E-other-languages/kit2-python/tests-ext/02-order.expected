@@ -1,0 +1,6 @@
+?- warm(D).
+D = mon
+D = tue
+?- mild(D).
+D = mon
+D = wed

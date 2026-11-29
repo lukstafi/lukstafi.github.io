@@ -1,0 +1,4 @@
+?- count reach(X).
+count = 2
+?- reach(b).
+yes

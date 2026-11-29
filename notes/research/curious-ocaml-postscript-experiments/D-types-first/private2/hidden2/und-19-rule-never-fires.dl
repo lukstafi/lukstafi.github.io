@@ -1,0 +1,5 @@
+ready.
+stop :- ready, ready = no.
+go :- ready, not stop.
+?- go.
+?- stop.

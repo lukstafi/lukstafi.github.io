@@ -1,0 +1,10 @@
+type value = Int of int | Id of string
+type term = Const of value | Var of string | Anon
+type atom = { pred : string; args : term list }
+type literal = Pos of atom | Neg of atom | Eq of term * term | Neq of term * term
+type clause = Fact of atom | Rule of atom * literal list | Query of atom
+type program = clause list
+type tuple = value list
+type relation = { set : (tuple, unit) Hashtbl.t; mutable rows : tuple list }
+type model = (string, relation) Hashtbl.t
+type static_error = Parse | Arity | Unsafe | Unstratifiable

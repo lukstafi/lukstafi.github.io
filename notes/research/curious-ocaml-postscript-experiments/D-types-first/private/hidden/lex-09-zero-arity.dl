@@ -1,0 +1,7 @@
+ready.
+go :- ready.
+stop :- go, halt.
+?- ready.
+?- go.
+?- stop.
+?- halt.

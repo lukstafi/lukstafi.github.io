@@ -1,0 +1,7 @@
+n(1). n(2). n(3). n(4). n(5). n(6).
+even(2). even(4). even(6).
+odd(X) :- n(X), not even(X).
+big(X) :- n(X), 3 < X.
+?- count odd(X).
+?- count big(X).
+?- count big(_).

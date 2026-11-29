@@ -1,0 +1,5 @@
+e(a, a). e(a, b). e(b, b). e(b, c).
+loop(X) :- e(X, X).
+twoloop(X, Y) :- e(X, Y), e(Y, Y), e(X, X).
+?- loop(X).
+?- twoloop(X, Y).

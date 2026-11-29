@@ -1,0 +1,2706 @@
+[
+ {
+  "code": "P01",
+  "ext": {
+   "orig_run": "N01",
+   "orig_arm": "N",
+   "lines_added": 99,
+   "lines_removed": 41,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "datalog.ml"
+   ],
+   "types_changed": true,
+   "decls_added": 11,
+   "decls_removed": 3,
+   "constructors_added": 10,
+   "first_failed_build_index": null,
+   "first_failed_build_class": null,
+   "first_failed_build_line": null
+  },
+  "grade": {
+   "run": "P01",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P01",
+   "ml_files": 1,
+   "mli_files": 0,
+   "generated_excluded": [],
+   "loc": 395,
+   "loc_mli": 0,
+   "type_decls": 11,
+   "variant_constructors": 39,
+   "record_fields": 9,
+   "failwith": 2,
+   "raise": 17,
+   "try": 7,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 5,
+   "list_assoc_raising": 0,
+   "other_raising": 2,
+   "ref": 21,
+   "assign": 28,
+   "mutable": 1,
+   "for_loops": 1,
+   "while_loops": 11,
+   "poly_compare": 2,
+   "exceptions_declared": 2,
+   "error_variant": false,
+   "error_variant_categories": 0,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "unknown",
+   "int_constructor": false,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 3,
+    "runs_full": 3,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 2,
+    "first_all_pass_index": 2,
+    "span_s": 52
+   }
+  }
+ },
+ {
+  "code": "P02",
+  "ext": {
+   "orig_run": "T04",
+   "orig_arm": "T",
+   "lines_added": 114,
+   "lines_removed": 29,
+   "files_changed": 8,
+   "files_new": 0,
+   "changed_files": [
+    "ast.ml",
+    "check.ml",
+    "check.mli",
+    "eval.ml",
+    "main.ml",
+    "parse.ml",
+    "query.ml",
+    "query.mli"
+   ],
+   "types_changed": true,
+   "decls_added": 9,
+   "decls_removed": 0,
+   "constructors_added": 9,
+   "first_failed_build_index": null,
+   "first_failed_build_class": null,
+   "first_failed_build_line": null
+  },
+  "grade": {
+   "run": "P02",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P02",
+   "ml_files": 6,
+   "mli_files": 4,
+   "generated_excluded": [],
+   "loc": 384,
+   "loc_mli": 11,
+   "type_decls": 10,
+   "variant_constructors": 38,
+   "record_fields": 4,
+   "failwith": 0,
+   "raise": 15,
+   "try": 2,
+   "assert_false": 3,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 2,
+   "list_assoc_raising": 2,
+   "other_raising": 2,
+   "ref": 8,
+   "assign": 14,
+   "mutable": 1,
+   "for_loops": 1,
+   "while_loops": 6,
+   "poly_compare": 1,
+   "exceptions_declared": 2,
+   "error_variant": true,
+   "error_variant_categories": 4,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "variant",
+   "int_constructor": true,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0
+   }
+  }
+ },
+ {
+  "code": "P03",
+  "ext": {
+   "orig_run": "T03",
+   "orig_arm": "T",
+   "lines_added": 125,
+   "lines_removed": 40,
+   "files_changed": 7,
+   "files_new": 0,
+   "changed_files": [
+    "check.ml",
+    "eval.ml",
+    "eval.mli",
+    "main.ml",
+    "parse.ml",
+    "types.ml",
+    "types.mli"
+   ],
+   "types_changed": true,
+   "decls_added": 13,
+   "decls_removed": 2,
+   "constructors_added": 12,
+   "first_failed_build_index": null,
+   "first_failed_build_class": null,
+   "first_failed_build_line": null
+  },
+  "grade": {
+   "run": "P03",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P03",
+   "ml_files": 5,
+   "mli_files": 4,
+   "generated_excluded": [],
+   "loc": 426,
+   "loc_mli": 22,
+   "type_decls": 12,
+   "variant_constructors": 39,
+   "record_fields": 5,
+   "failwith": 0,
+   "raise": 13,
+   "try": 5,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 5,
+   "list_assoc_raising": 0,
+   "other_raising": 2,
+   "ref": 12,
+   "assign": 17,
+   "mutable": 1,
+   "for_loops": 1,
+   "while_loops": 6,
+   "poly_compare": 2,
+   "exceptions_declared": 2,
+   "error_variant": true,
+   "error_variant_categories": 4,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "variant",
+   "int_constructor": true,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 4,
+    "runs_full": 4,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 1,
+    "first_all_pass_index": 1,
+    "span_s": 29
+   }
+  }
+ },
+ {
+  "code": "P04",
+  "ext": {
+   "orig_run": "N06",
+   "orig_arm": "N",
+   "lines_added": 103,
+   "lines_removed": 33,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "datalog.ml"
+   ],
+   "types_changed": true,
+   "decls_added": 9,
+   "decls_removed": 3,
+   "constructors_added": 8,
+   "first_failed_build_index": null,
+   "first_failed_build_class": null,
+   "first_failed_build_line": null
+  },
+  "grade": {
+   "run": "P04",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P04",
+   "ml_files": 1,
+   "mli_files": 0,
+   "generated_excluded": [],
+   "loc": 432,
+   "loc_mli": 0,
+   "type_decls": 11,
+   "variant_constructors": 36,
+   "record_fields": 12,
+   "failwith": 0,
+   "raise": 16,
+   "try": 1,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 1,
+   "list_assoc_raising": 0,
+   "other_raising": 2,
+   "ref": 29,
+   "assign": 39,
+   "mutable": 1,
+   "for_loops": 2,
+   "while_loops": 9,
+   "poly_compare": 3,
+   "exceptions_declared": 1,
+   "error_variant": false,
+   "error_variant_categories": 0,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "unknown",
+   "int_constructor": false,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0
+   }
+  }
+ },
+ {
+  "code": "P05",
+  "ext": {
+   "orig_run": "N03",
+   "orig_arm": "N",
+   "lines_added": 114,
+   "lines_removed": 39,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "datalog.ml"
+   ],
+   "types_changed": true,
+   "decls_added": 11,
+   "decls_removed": 2,
+   "constructors_added": 11,
+   "first_failed_build_index": 1,
+   "first_failed_build_class": "syntax",
+   "first_failed_build_line": "Error: Comment not terminated"
+  },
+  "grade": {
+   "run": "P05",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P05",
+   "ml_files": 1,
+   "mli_files": 0,
+   "generated_excluded": [],
+   "loc": 312,
+   "loc_mli": 0,
+   "type_decls": 6,
+   "variant_constructors": 35,
+   "record_fields": 2,
+   "failwith": 0,
+   "raise": 12,
+   "try": 2,
+   "assert_false": 1,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 2,
+   "list_assoc_raising": 2,
+   "other_raising": 2,
+   "ref": 15,
+   "assign": 20,
+   "mutable": 0,
+   "for_loops": 1,
+   "while_loops": 10,
+   "poly_compare": 3,
+   "exceptions_declared": 1,
+   "error_variant": false,
+   "error_variant_categories": 0,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "variant",
+   "int_constructor": true,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 2,
+    "runs_full": 2,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 1,
+    "failed_builds_by_class": {
+     "syntax": 1,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 2,
+    "span_s": 3
+   }
+  }
+ },
+ {
+  "code": "P06",
+  "ext": {
+   "orig_run": "T08",
+   "orig_arm": "T",
+   "lines_added": 121,
+   "lines_removed": 39,
+   "files_changed": 7,
+   "files_new": 0,
+   "changed_files": [
+    "check.ml",
+    "eval.ml",
+    "eval.mli",
+    "main.ml",
+    "parser.ml",
+    "types.ml",
+    "types.mli"
+   ],
+   "types_changed": true,
+   "decls_added": 9,
+   "decls_removed": 0,
+   "constructors_added": 9,
+   "first_failed_build_index": null,
+   "first_failed_build_class": null,
+   "first_failed_build_line": null
+  },
+  "grade": {
+   "run": "P06",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P06",
+   "ml_files": 5,
+   "mli_files": 4,
+   "generated_excluded": [],
+   "loc": 345,
+   "loc_mli": 24,
+   "type_decls": 9,
+   "variant_constructors": 38,
+   "record_fields": 4,
+   "failwith": 0,
+   "raise": 13,
+   "try": 2,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 1,
+   "list_assoc_raising": 2,
+   "other_raising": 2,
+   "ref": 13,
+   "assign": 19,
+   "mutable": 1,
+   "for_loops": 1,
+   "while_loops": 10,
+   "poly_compare": 1,
+   "exceptions_declared": 1,
+   "error_variant": true,
+   "error_variant_categories": 4,
+   "error_exception_categories": 0,
+   "uses_result": true,
+   "term_repr": "variant",
+   "int_constructor": true,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 3,
+    "runs_full": 2,
+    "runs_types": 1,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 16
+   }
+  }
+ },
+ {
+  "code": "P07",
+  "ext": {
+   "orig_run": "T05",
+   "orig_arm": "T",
+   "lines_added": 156,
+   "lines_removed": 48,
+   "files_changed": 8,
+   "files_new": 0,
+   "changed_files": [
+    "ast.ml",
+    "ast.mli",
+    "check.ml",
+    "check.mli",
+    "eval.ml",
+    "eval.mli",
+    "main.ml",
+    "reader.ml"
+   ],
+   "types_changed": true,
+   "decls_added": 9,
+   "decls_removed": 0,
+   "constructors_added": 9,
+   "first_failed_build_index": null,
+   "first_failed_build_class": null,
+   "first_failed_build_line": null
+  },
+  "grade": {
+   "run": "P07",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P07",
+   "ml_files": 5,
+   "mli_files": 4,
+   "generated_excluded": [],
+   "loc": 474,
+   "loc_mli": 21,
+   "type_decls": 10,
+   "variant_constructors": 37,
+   "record_fields": 5,
+   "failwith": 0,
+   "raise": 11,
+   "try": 4,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 3,
+   "list_assoc_raising": 0,
+   "other_raising": 3,
+   "ref": 14,
+   "assign": 21,
+   "mutable": 1,
+   "for_loops": 1,
+   "while_loops": 11,
+   "poly_compare": 2,
+   "exceptions_declared": 2,
+   "error_variant": true,
+   "error_variant_categories": 3,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "variant",
+   "int_constructor": true,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0
+   }
+  }
+ },
+ {
+  "code": "P08",
+  "ext": {
+   "orig_run": "T06",
+   "orig_arm": "T",
+   "lines_added": 134,
+   "lines_removed": 40,
+   "files_changed": 8,
+   "files_new": 0,
+   "changed_files": [
+    "check.ml",
+    "check.mli",
+    "eval.ml",
+    "eval.mli",
+    "main.ml",
+    "parse.ml",
+    "types.ml",
+    "types.mli"
+   ],
+   "types_changed": true,
+   "decls_added": 9,
+   "decls_removed": 0,
+   "constructors_added": 9,
+   "first_failed_build_index": 1,
+   "first_failed_build_class": "syntax",
+   "first_failed_build_line": "Error: Comment not terminated"
+  },
+  "grade": {
+   "run": "P08",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P08",
+   "ml_files": 5,
+   "mli_files": 4,
+   "generated_excluded": [],
+   "loc": 402,
+   "loc_mli": 21,
+   "type_decls": 11,
+   "variant_constructors": 38,
+   "record_fields": 4,
+   "failwith": 2,
+   "raise": 13,
+   "try": 3,
+   "assert_false": 0,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 3,
+   "list_assoc_raising": 2,
+   "other_raising": 2,
+   "ref": 13,
+   "assign": 19,
+   "mutable": 2,
+   "for_loops": 1,
+   "while_loops": 10,
+   "poly_compare": 1,
+   "exceptions_declared": 2,
+   "error_variant": true,
+   "error_variant_categories": 4,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "variant",
+   "int_constructor": true,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 3,
+    "runs_full": 3,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 2,
+    "failed_builds_by_class": {
+     "syntax": 2,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 3,
+    "span_s": 7
+   }
+  }
+ },
+ {
+  "code": "P09",
+  "ext": {
+   "orig_run": "N02",
+   "orig_arm": "N",
+   "lines_added": 118,
+   "lines_removed": 43,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "datalog.ml"
+   ],
+   "types_changed": true,
+   "decls_added": 10,
+   "decls_removed": 1,
+   "constructors_added": 9,
+   "first_failed_build_index": null,
+   "first_failed_build_class": null,
+   "first_failed_build_line": null
+  },
+  "grade": {
+   "run": "P09",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P09",
+   "ml_files": 1,
+   "mli_files": 0,
+   "generated_excluded": [],
+   "loc": 328,
+   "loc_mli": 0,
+   "type_decls": 7,
+   "variant_constructors": 33,
+   "record_fields": 2,
+   "failwith": 0,
+   "raise": 14,
+   "try": 2,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 9,
+   "list_assoc_raising": 0,
+   "other_raising": 2,
+   "ref": 16,
+   "assign": 36,
+   "mutable": 0,
+   "for_loops": 1,
+   "while_loops": 9,
+   "poly_compare": 1,
+   "exceptions_declared": 1,
+   "error_variant": false,
+   "error_variant_categories": 0,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "unknown",
+   "int_constructor": false,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0
+   }
+  }
+ },
+ {
+  "code": "P10",
+  "ext": {
+   "orig_run": "T07",
+   "orig_arm": "T",
+   "lines_added": 108,
+   "lines_removed": 26,
+   "files_changed": 5,
+   "files_new": 0,
+   "changed_files": [
+    "check.ml",
+    "eval.ml",
+    "main.ml",
+    "parse.ml",
+    "types.ml"
+   ],
+   "types_changed": true,
+   "decls_added": 9,
+   "decls_removed": 0,
+   "constructors_added": 9,
+   "first_failed_build_index": null,
+   "first_failed_build_class": null,
+   "first_failed_build_line": null
+  },
+  "grade": {
+   "run": "P10",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P10",
+   "ml_files": 5,
+   "mli_files": 3,
+   "generated_excluded": [],
+   "loc": 389,
+   "loc_mli": 3,
+   "type_decls": 10,
+   "variant_constructors": 38,
+   "record_fields": 4,
+   "failwith": 0,
+   "raise": 15,
+   "try": 2,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 1,
+   "list_assoc_raising": 0,
+   "other_raising": 2,
+   "ref": 8,
+   "assign": 14,
+   "mutable": 1,
+   "for_loops": 1,
+   "while_loops": 7,
+   "poly_compare": 5,
+   "exceptions_declared": 1,
+   "error_variant": true,
+   "error_variant_categories": 4,
+   "error_exception_categories": 0,
+   "uses_result": true,
+   "term_repr": "variant",
+   "int_constructor": true,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 3,
+    "runs_full": 3,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 20
+   }
+  }
+ },
+ {
+  "code": "P11",
+  "ext": {
+   "orig_run": "T01",
+   "orig_arm": "T",
+   "lines_added": 133,
+   "lines_removed": 29,
+   "files_changed": 7,
+   "files_new": 0,
+   "changed_files": [
+    "check.ml",
+    "eval.ml",
+    "main.ml",
+    "output.ml",
+    "output.mli",
+    "parse.ml",
+    "types.ml"
+   ],
+   "types_changed": true,
+   "decls_added": 9,
+   "decls_removed": 0,
+   "constructors_added": 9,
+   "first_failed_build_index": null,
+   "first_failed_build_class": null,
+   "first_failed_build_line": null
+  },
+  "grade": {
+   "run": "P11",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P11",
+   "ml_files": 6,
+   "mli_files": 4,
+   "generated_excluded": [],
+   "loc": 439,
+   "loc_mli": 9,
+   "type_decls": 11,
+   "variant_constructors": 38,
+   "record_fields": 2,
+   "failwith": 0,
+   "raise": 17,
+   "try": 5,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 5,
+   "list_assoc_raising": 3,
+   "other_raising": 2,
+   "ref": 6,
+   "assign": 5,
+   "mutable": 0,
+   "for_loops": 1,
+   "while_loops": 4,
+   "poly_compare": 2,
+   "exceptions_declared": 1,
+   "error_variant": true,
+   "error_variant_categories": 4,
+   "error_exception_categories": 0,
+   "uses_result": true,
+   "term_repr": "variant",
+   "int_constructor": true,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 2,
+    "runs_full": 1,
+    "runs_types": 1,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 12
+   }
+  }
+ },
+ {
+  "code": "P12",
+  "ext": {
+   "orig_run": "N08",
+   "orig_arm": "N",
+   "lines_added": 89,
+   "lines_removed": 22,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "datalog.ml"
+   ],
+   "types_changed": true,
+   "decls_added": 10,
+   "decls_removed": 0,
+   "constructors_added": 9,
+   "first_failed_build_index": null,
+   "first_failed_build_class": null,
+   "first_failed_build_line": null
+  },
+  "grade": {
+   "run": "P12",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P12",
+   "ml_files": 1,
+   "mli_files": 0,
+   "generated_excluded": [],
+   "loc": 406,
+   "loc_mli": 0,
+   "type_decls": 11,
+   "variant_constructors": 36,
+   "record_fields": 12,
+   "failwith": 0,
+   "raise": 19,
+   "try": 4,
+   "assert_false": 3,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 7,
+   "list_assoc_raising": 0,
+   "other_raising": 2,
+   "ref": 28,
+   "assign": 39,
+   "mutable": 1,
+   "for_loops": 5,
+   "while_loops": 9,
+   "poly_compare": 3,
+   "exceptions_declared": 2,
+   "error_variant": false,
+   "error_variant_categories": 0,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "unknown",
+   "int_constructor": false,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0
+   }
+  }
+ },
+ {
+  "code": "P13",
+  "ext": {
+   "orig_run": "N05",
+   "orig_arm": "N",
+   "lines_added": 120,
+   "lines_removed": 53,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "datalog.ml"
+   ],
+   "types_changed": true,
+   "decls_added": 11,
+   "decls_removed": 0,
+   "constructors_added": 10,
+   "first_failed_build_index": 1,
+   "first_failed_build_class": "syntax",
+   "first_failed_build_line": "Error: Comment not terminated"
+  },
+  "grade": {
+   "run": "P13",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P13",
+   "ml_files": 1,
+   "mli_files": 0,
+   "generated_excluded": [],
+   "loc": 423,
+   "loc_mli": 0,
+   "type_decls": 12,
+   "variant_constructors": 39,
+   "record_fields": 11,
+   "failwith": 0,
+   "raise": 13,
+   "try": 7,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 3,
+   "list_assoc_raising": 1,
+   "other_raising": 1,
+   "ref": 27,
+   "assign": 37,
+   "mutable": 1,
+   "for_loops": 2,
+   "while_loops": 12,
+   "poly_compare": 2,
+   "exceptions_declared": 2,
+   "error_variant": false,
+   "error_variant_categories": 0,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "variant",
+   "int_constructor": false,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 2,
+    "runs_full": 2,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 1,
+    "failed_builds_by_class": {
+     "syntax": 1,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 2,
+    "span_s": 3
+   }
+  }
+ },
+ {
+  "code": "P14",
+  "ext": {
+   "orig_run": "N04",
+   "orig_arm": "N",
+   "lines_added": 83,
+   "lines_removed": 15,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "datalog.ml"
+   ],
+   "types_changed": true,
+   "decls_added": 9,
+   "decls_removed": 0,
+   "constructors_added": 9,
+   "first_failed_build_index": null,
+   "first_failed_build_class": null,
+   "first_failed_build_line": null
+  },
+  "grade": {
+   "run": "P14",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P14",
+   "ml_files": 1,
+   "mli_files": 0,
+   "generated_excluded": [],
+   "loc": 409,
+   "loc_mli": 0,
+   "type_decls": 11,
+   "variant_constructors": 41,
+   "record_fields": 9,
+   "failwith": 0,
+   "raise": 16,
+   "try": 5,
+   "assert_false": 4,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 10,
+   "list_assoc_raising": 0,
+   "other_raising": 6,
+   "ref": 25,
+   "assign": 37,
+   "mutable": 1,
+   "for_loops": 6,
+   "while_loops": 12,
+   "poly_compare": 3,
+   "exceptions_declared": 2,
+   "error_variant": false,
+   "error_variant_categories": 0,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "variant",
+   "int_constructor": true,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0
+   }
+  }
+ },
+ {
+  "code": "P15",
+  "ext": {
+   "orig_run": "T02",
+   "orig_arm": "T",
+   "lines_added": 118,
+   "lines_removed": 29,
+   "files_changed": 6,
+   "files_new": 0,
+   "changed_files": [
+    "check.ml",
+    "eval.ml",
+    "eval.mli",
+    "main.ml",
+    "parse.ml",
+    "types.ml"
+   ],
+   "types_changed": true,
+   "decls_added": 9,
+   "decls_removed": 0,
+   "constructors_added": 9,
+   "first_failed_build_index": null,
+   "first_failed_build_class": null,
+   "first_failed_build_line": null
+  },
+  "grade": {
+   "run": "P15",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P15",
+   "ml_files": 5,
+   "mli_files": 3,
+   "generated_excluded": [],
+   "loc": 379,
+   "loc_mli": 9,
+   "type_decls": 8,
+   "variant_constructors": 38,
+   "record_fields": 2,
+   "failwith": 0,
+   "raise": 14,
+   "try": 2,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 2,
+   "list_assoc_raising": 2,
+   "other_raising": 2,
+   "ref": 8,
+   "assign": 13,
+   "mutable": 0,
+   "for_loops": 1,
+   "while_loops": 6,
+   "poly_compare": 4,
+   "exceptions_declared": 3,
+   "error_variant": true,
+   "error_variant_categories": 4,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "variant",
+   "int_constructor": true,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 4,
+    "runs_full": 3,
+    "runs_types": 1,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 1,
+    "first_all_pass_index": 1,
+    "span_s": 20
+   }
+  }
+ },
+ {
+  "code": "P16",
+  "ext": {
+   "orig_run": "N07",
+   "orig_arm": "N",
+   "lines_added": 85,
+   "lines_removed": 21,
+   "files_changed": 1,
+   "files_new": 0,
+   "changed_files": [
+    "datalog.ml"
+   ],
+   "types_changed": true,
+   "decls_added": 8,
+   "decls_removed": 1,
+   "constructors_added": 8,
+   "first_failed_build_index": null,
+   "first_failed_build_class": null,
+   "first_failed_build_line": null
+  },
+  "grade": {
+   "run": "P16",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 172,
+   "failed": 0,
+   "total": 172,
+   "failed_tests": [],
+   "by_category": {
+    "cnt": {
+     "passed": 26,
+     "total": 26
+    },
+    "ord": {
+     "passed": 22,
+     "total": 22
+    },
+    "reg-ar": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-big": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-cmp": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "reg-neg": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-out": {
+     "passed": 10,
+     "total": 10
+    },
+    "reg-pr": {
+     "passed": 5,
+     "total": 5
+    },
+    "reg-rec": {
+     "passed": 6,
+     "total": 6
+    },
+    "reg-st": {
+     "passed": 7,
+     "total": 7
+    },
+    "reg-uns": {
+     "passed": 12,
+     "total": 12
+    },
+    "str": {
+     "passed": 23,
+     "total": 23
+    },
+    "und": {
+     "passed": 21,
+     "total": 21
+    }
+   },
+   "by_kind": {
+    "new": {
+     "passed": 92,
+     "total": 92
+    },
+    "regression": {
+     "passed": 80,
+     "total": 80
+    }
+   },
+   "by_kind_status": {
+    "new_status0": {
+     "passed": 49,
+     "total": 49
+    },
+    "new_status1": {
+     "passed": 43,
+     "total": 43
+    },
+    "regression_status1": {
+     "passed": 40,
+     "total": 40
+    },
+    "regression_status0": {
+     "passed": 40,
+     "total": 40
+    }
+   }
+  },
+  "metrics": {
+   "run": "P16",
+   "ml_files": 1,
+   "mli_files": 0,
+   "generated_excluded": [],
+   "loc": 308,
+   "loc_mli": 0,
+   "type_decls": 6,
+   "variant_constructors": 32,
+   "record_fields": 2,
+   "failwith": 0,
+   "raise": 17,
+   "try": 3,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 1,
+   "list_assoc_raising": 2,
+   "other_raising": 2,
+   "ref": 19,
+   "assign": 25,
+   "mutable": 0,
+   "for_loops": 5,
+   "while_loops": 12,
+   "poly_compare": 3,
+   "exceptions_declared": 2,
+   "error_variant": false,
+   "error_variant_categories": 0,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "unknown",
+   "int_constructor": false,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0
+   }
+  }
+ }
+]

@@ -1,0 +1,4 @@
+likes(ann, tea). likes(bob, coffee). likes(ann, cake).
+?- likes(ann, X).
+?- likes(bob, tea).
+?- likes(Who, coffee).

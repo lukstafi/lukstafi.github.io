@@ -1,0 +1,5 @@
+s("apple"). s("Apple"). s("app"). s("b").
+before_b(X) :- s(X), X < "b".
+after_app(X) :- s(X), "app" < X.
+?- before_b(X).
+?- after_app(X).

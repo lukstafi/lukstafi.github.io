@@ -1,0 +1,11 @@
+?- v(X).
+X = 0
+X = 9
+X = 10
+X = 100
+X = a
+X = aB
+X = a_
+X = ab
+X = abc
+X = b

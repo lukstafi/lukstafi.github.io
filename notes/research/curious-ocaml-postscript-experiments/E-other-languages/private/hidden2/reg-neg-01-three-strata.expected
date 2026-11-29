@@ -1,0 +1,6 @@
+?- last(X).
+X = 3
+X = 4
+?- notlast(X).
+X = 1
+X = 2

@@ -1,0 +1,4 @@
+w("a b", 1). w("a b", 2). w("x\"y", 3).
+?- count w("a b", N).
+?- count w("x\"y", _).
+?- count w(S, _).

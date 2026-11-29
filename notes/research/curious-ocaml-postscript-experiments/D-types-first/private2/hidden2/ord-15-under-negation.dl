@@ -1,0 +1,4 @@
+n(1). n(2). n(3). n(4).
+small(X) :- n(X), X <= 2.
+large(X) :- n(X), not small(X).
+?- large(X).

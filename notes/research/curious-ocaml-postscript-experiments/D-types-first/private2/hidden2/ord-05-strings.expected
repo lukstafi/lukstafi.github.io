@@ -1,0 +1,7 @@
+?- before_b(X).
+X = "Apple"
+X = "app"
+X = "apple"
+?- after_app(X).
+X = "apple"
+X = "b"

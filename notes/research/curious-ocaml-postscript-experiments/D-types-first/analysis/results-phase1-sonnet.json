@@ -1,0 +1,1678 @@
+[
+ {
+  "run": "N01",
+  "grade": {
+   "run": "N01",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 80,
+   "failed": 0,
+   "total": 80,
+   "failed_tests": [],
+   "by_category": {
+    "arity": {
+     "passed": 6,
+     "total": 6
+    },
+    "big": {
+     "passed": 5,
+     "total": 5
+    },
+    "comparison": {
+     "passed": 5,
+     "total": 5
+    },
+    "lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "negation": {
+     "passed": 7,
+     "total": 7
+    },
+    "output": {
+     "passed": 10,
+     "total": 10
+    },
+    "priority": {
+     "passed": 5,
+     "total": 5
+    },
+    "recursion": {
+     "passed": 6,
+     "total": 6
+    },
+    "stratification": {
+     "passed": 7,
+     "total": 7
+    },
+    "unsafe": {
+     "passed": 12,
+     "total": 12
+    }
+   }
+  },
+  "metrics": {
+   "run": "N01",
+   "ml_files": 1,
+   "mli_files": 0,
+   "generated_excluded": [],
+   "loc": 338,
+   "loc_mli": 0,
+   "type_decls": 10,
+   "variant_constructors": 32,
+   "record_fields": 9,
+   "failwith": 2,
+   "raise": 11,
+   "try": 7,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 5,
+   "list_assoc_raising": 0,
+   "other_raising": 2,
+   "ref": 20,
+   "assign": 26,
+   "mutable": 1,
+   "for_loops": 1,
+   "while_loops": 10,
+   "poly_compare": 2,
+   "exceptions_declared": 2,
+   "error_variant": false,
+   "error_variant_categories": 0,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "unknown",
+   "int_constructor": false,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0
+   }
+  }
+ },
+ {
+  "run": "N02",
+  "grade": {
+   "run": "N02",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 80,
+   "failed": 0,
+   "total": 80,
+   "failed_tests": [],
+   "by_category": {
+    "arity": {
+     "passed": 6,
+     "total": 6
+    },
+    "big": {
+     "passed": 5,
+     "total": 5
+    },
+    "comparison": {
+     "passed": 5,
+     "total": 5
+    },
+    "lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "negation": {
+     "passed": 7,
+     "total": 7
+    },
+    "output": {
+     "passed": 10,
+     "total": 10
+    },
+    "priority": {
+     "passed": 5,
+     "total": 5
+    },
+    "recursion": {
+     "passed": 6,
+     "total": 6
+    },
+    "stratification": {
+     "passed": 7,
+     "total": 7
+    },
+    "unsafe": {
+     "passed": 12,
+     "total": 12
+    }
+   }
+  },
+  "metrics": {
+   "run": "N02",
+   "ml_files": 1,
+   "mli_files": 0,
+   "generated_excluded": [],
+   "loc": 261,
+   "loc_mli": 0,
+   "type_decls": 6,
+   "variant_constructors": 25,
+   "record_fields": 2,
+   "failwith": 0,
+   "raise": 11,
+   "try": 2,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 9,
+   "list_assoc_raising": 0,
+   "other_raising": 2,
+   "ref": 14,
+   "assign": 29,
+   "mutable": 0,
+   "for_loops": 1,
+   "while_loops": 8,
+   "poly_compare": 1,
+   "exceptions_declared": 1,
+   "error_variant": false,
+   "error_variant_categories": 0,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "unknown",
+   "int_constructor": false,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0
+   }
+  }
+ },
+ {
+  "run": "N03",
+  "grade": {
+   "run": "N03",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 80,
+   "failed": 0,
+   "total": 80,
+   "failed_tests": [],
+   "by_category": {
+    "arity": {
+     "passed": 6,
+     "total": 6
+    },
+    "big": {
+     "passed": 5,
+     "total": 5
+    },
+    "comparison": {
+     "passed": 5,
+     "total": 5
+    },
+    "lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "negation": {
+     "passed": 7,
+     "total": 7
+    },
+    "output": {
+     "passed": 10,
+     "total": 10
+    },
+    "priority": {
+     "passed": 5,
+     "total": 5
+    },
+    "recursion": {
+     "passed": 6,
+     "total": 6
+    },
+    "stratification": {
+     "passed": 7,
+     "total": 7
+    },
+    "unsafe": {
+     "passed": 12,
+     "total": 12
+    }
+   }
+  },
+  "metrics": {
+   "run": "N03",
+   "ml_files": 1,
+   "mli_files": 0,
+   "generated_excluded": [],
+   "loc": 242,
+   "loc_mli": 0,
+   "type_decls": 6,
+   "variant_constructors": 26,
+   "record_fields": 2,
+   "failwith": 0,
+   "raise": 9,
+   "try": 2,
+   "assert_false": 1,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 2,
+   "list_assoc_raising": 2,
+   "other_raising": 2,
+   "ref": 13,
+   "assign": 16,
+   "mutable": 0,
+   "for_loops": 1,
+   "while_loops": 9,
+   "poly_compare": 2,
+   "exceptions_declared": 1,
+   "error_variant": false,
+   "error_variant_categories": 0,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "variant",
+   "int_constructor": true,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0
+   }
+  }
+ },
+ {
+  "run": "N04",
+  "grade": {
+   "run": "N04",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 80,
+   "failed": 0,
+   "total": 80,
+   "failed_tests": [],
+   "by_category": {
+    "arity": {
+     "passed": 6,
+     "total": 6
+    },
+    "big": {
+     "passed": 5,
+     "total": 5
+    },
+    "comparison": {
+     "passed": 5,
+     "total": 5
+    },
+    "lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "negation": {
+     "passed": 7,
+     "total": 7
+    },
+    "output": {
+     "passed": 10,
+     "total": 10
+    },
+    "priority": {
+     "passed": 5,
+     "total": 5
+    },
+    "recursion": {
+     "passed": 6,
+     "total": 6
+    },
+    "stratification": {
+     "passed": 7,
+     "total": 7
+    },
+    "unsafe": {
+     "passed": 12,
+     "total": 12
+    }
+   }
+  },
+  "metrics": {
+   "run": "N04",
+   "ml_files": 1,
+   "mli_files": 0,
+   "generated_excluded": [],
+   "loc": 342,
+   "loc_mli": 0,
+   "type_decls": 11,
+   "variant_constructors": 32,
+   "record_fields": 9,
+   "failwith": 0,
+   "raise": 11,
+   "try": 5,
+   "assert_false": 4,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 10,
+   "list_assoc_raising": 0,
+   "other_raising": 2,
+   "ref": 23,
+   "assign": 33,
+   "mutable": 1,
+   "for_loops": 6,
+   "while_loops": 11,
+   "poly_compare": 2,
+   "exceptions_declared": 2,
+   "error_variant": false,
+   "error_variant_categories": 0,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "variant",
+   "int_constructor": true,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0
+   }
+  }
+ },
+ {
+  "run": "N05",
+  "grade": {
+   "run": "N05",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 80,
+   "failed": 0,
+   "total": 80,
+   "failed_tests": [],
+   "by_category": {
+    "arity": {
+     "passed": 6,
+     "total": 6
+    },
+    "big": {
+     "passed": 5,
+     "total": 5
+    },
+    "comparison": {
+     "passed": 5,
+     "total": 5
+    },
+    "lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "negation": {
+     "passed": 7,
+     "total": 7
+    },
+    "output": {
+     "passed": 10,
+     "total": 10
+    },
+    "priority": {
+     "passed": 5,
+     "total": 5
+    },
+    "recursion": {
+     "passed": 6,
+     "total": 6
+    },
+    "stratification": {
+     "passed": 7,
+     "total": 7
+    },
+    "unsafe": {
+     "passed": 12,
+     "total": 12
+    }
+   }
+  },
+  "metrics": {
+   "run": "N05",
+   "ml_files": 1,
+   "mli_files": 0,
+   "generated_excluded": [],
+   "loc": 359,
+   "loc_mli": 0,
+   "type_decls": 11,
+   "variant_constructors": 29,
+   "record_fields": 11,
+   "failwith": 0,
+   "raise": 10,
+   "try": 8,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 4,
+   "list_assoc_raising": 1,
+   "other_raising": 1,
+   "ref": 24,
+   "assign": 32,
+   "mutable": 1,
+   "for_loops": 2,
+   "while_loops": 11,
+   "poly_compare": 2,
+   "exceptions_declared": 2,
+   "error_variant": false,
+   "error_variant_categories": 0,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "variant",
+   "int_constructor": false,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0
+   }
+  }
+ },
+ {
+  "run": "N06",
+  "grade": {
+   "run": "N06",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 80,
+   "failed": 0,
+   "total": 80,
+   "failed_tests": [],
+   "by_category": {
+    "arity": {
+     "passed": 6,
+     "total": 6
+    },
+    "big": {
+     "passed": 5,
+     "total": 5
+    },
+    "comparison": {
+     "passed": 5,
+     "total": 5
+    },
+    "lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "negation": {
+     "passed": 7,
+     "total": 7
+    },
+    "output": {
+     "passed": 10,
+     "total": 10
+    },
+    "priority": {
+     "passed": 5,
+     "total": 5
+    },
+    "recursion": {
+     "passed": 6,
+     "total": 6
+    },
+    "stratification": {
+     "passed": 7,
+     "total": 7
+    },
+    "unsafe": {
+     "passed": 12,
+     "total": 12
+    }
+   }
+  },
+  "metrics": {
+   "run": "N06",
+   "ml_files": 1,
+   "mli_files": 0,
+   "generated_excluded": [],
+   "loc": 364,
+   "loc_mli": 0,
+   "type_decls": 11,
+   "variant_constructors": 30,
+   "record_fields": 12,
+   "failwith": 0,
+   "raise": 13,
+   "try": 1,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 1,
+   "list_assoc_raising": 0,
+   "other_raising": 2,
+   "ref": 26,
+   "assign": 34,
+   "mutable": 1,
+   "for_loops": 2,
+   "while_loops": 8,
+   "poly_compare": 2,
+   "exceptions_declared": 1,
+   "error_variant": false,
+   "error_variant_categories": 0,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "unknown",
+   "int_constructor": false,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0
+   }
+  }
+ },
+ {
+  "run": "N07",
+  "grade": {
+   "run": "N07",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 80,
+   "failed": 0,
+   "total": 80,
+   "failed_tests": [],
+   "by_category": {
+    "arity": {
+     "passed": 6,
+     "total": 6
+    },
+    "big": {
+     "passed": 5,
+     "total": 5
+    },
+    "comparison": {
+     "passed": 5,
+     "total": 5
+    },
+    "lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "negation": {
+     "passed": 7,
+     "total": 7
+    },
+    "output": {
+     "passed": 10,
+     "total": 10
+    },
+    "priority": {
+     "passed": 5,
+     "total": 5
+    },
+    "recursion": {
+     "passed": 6,
+     "total": 6
+    },
+    "stratification": {
+     "passed": 7,
+     "total": 7
+    },
+    "unsafe": {
+     "passed": 12,
+     "total": 12
+    }
+   }
+  },
+  "metrics": {
+   "run": "N07",
+   "ml_files": 1,
+   "mli_files": 0,
+   "generated_excluded": [],
+   "loc": 247,
+   "loc_mli": 0,
+   "type_decls": 6,
+   "variant_constructors": 25,
+   "record_fields": 2,
+   "failwith": 0,
+   "raise": 11,
+   "try": 3,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 1,
+   "list_assoc_raising": 2,
+   "other_raising": 2,
+   "ref": 17,
+   "assign": 21,
+   "mutable": 0,
+   "for_loops": 5,
+   "while_loops": 11,
+   "poly_compare": 2,
+   "exceptions_declared": 2,
+   "error_variant": false,
+   "error_variant_categories": 0,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "unknown",
+   "int_constructor": false,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0
+   }
+  }
+ },
+ {
+  "run": "N08",
+  "grade": {
+   "run": "N08",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 80,
+   "failed": 0,
+   "total": 80,
+   "failed_tests": [],
+   "by_category": {
+    "arity": {
+     "passed": 6,
+     "total": 6
+    },
+    "big": {
+     "passed": 5,
+     "total": 5
+    },
+    "comparison": {
+     "passed": 5,
+     "total": 5
+    },
+    "lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "negation": {
+     "passed": 7,
+     "total": 7
+    },
+    "output": {
+     "passed": 10,
+     "total": 10
+    },
+    "priority": {
+     "passed": 5,
+     "total": 5
+    },
+    "recursion": {
+     "passed": 6,
+     "total": 6
+    },
+    "stratification": {
+     "passed": 7,
+     "total": 7
+    },
+    "unsafe": {
+     "passed": 12,
+     "total": 12
+    }
+   }
+  },
+  "metrics": {
+   "run": "N08",
+   "ml_files": 1,
+   "mli_files": 0,
+   "generated_excluded": [],
+   "loc": 339,
+   "loc_mli": 0,
+   "type_decls": 10,
+   "variant_constructors": 27,
+   "record_fields": 12,
+   "failwith": 0,
+   "raise": 14,
+   "try": 5,
+   "assert_false": 3,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 7,
+   "list_assoc_raising": 0,
+   "other_raising": 2,
+   "ref": 25,
+   "assign": 34,
+   "mutable": 1,
+   "for_loops": 5,
+   "while_loops": 9,
+   "poly_compare": 2,
+   "exceptions_declared": 2,
+   "error_variant": false,
+   "error_variant_categories": 0,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "unknown",
+   "int_constructor": false,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 1,
+    "runs_full": 1,
+    "runs_types": 0,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 1,
+    "span_s": 0
+   }
+  }
+ },
+ {
+  "run": "T01",
+  "grade": {
+   "run": "T01",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 80,
+   "failed": 0,
+   "total": 80,
+   "failed_tests": [],
+   "by_category": {
+    "arity": {
+     "passed": 6,
+     "total": 6
+    },
+    "big": {
+     "passed": 5,
+     "total": 5
+    },
+    "comparison": {
+     "passed": 5,
+     "total": 5
+    },
+    "lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "negation": {
+     "passed": 7,
+     "total": 7
+    },
+    "output": {
+     "passed": 10,
+     "total": 10
+    },
+    "priority": {
+     "passed": 5,
+     "total": 5
+    },
+    "recursion": {
+     "passed": 6,
+     "total": 6
+    },
+    "stratification": {
+     "passed": 7,
+     "total": 7
+    },
+    "unsafe": {
+     "passed": 12,
+     "total": 12
+    }
+   }
+  },
+  "metrics": {
+   "run": "T01",
+   "ml_files": 6,
+   "mli_files": 4,
+   "generated_excluded": [],
+   "loc": 353,
+   "loc_mli": 8,
+   "type_decls": 11,
+   "variant_constructors": 29,
+   "record_fields": 2,
+   "failwith": 0,
+   "raise": 13,
+   "try": 5,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 5,
+   "list_assoc_raising": 3,
+   "other_raising": 2,
+   "ref": 6,
+   "assign": 5,
+   "mutable": 0,
+   "for_loops": 1,
+   "while_loops": 4,
+   "poly_compare": 2,
+   "exceptions_declared": 1,
+   "error_variant": true,
+   "error_variant_categories": 4,
+   "error_exception_categories": 0,
+   "uses_result": true,
+   "term_repr": "variant",
+   "int_constructor": true,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 4,
+    "runs_full": 1,
+    "runs_types": 3,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 3,
+    "span_s": 34
+   }
+  }
+ },
+ {
+  "run": "T02",
+  "grade": {
+   "run": "T02",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 80,
+   "failed": 0,
+   "total": 80,
+   "failed_tests": [],
+   "by_category": {
+    "arity": {
+     "passed": 6,
+     "total": 6
+    },
+    "big": {
+     "passed": 5,
+     "total": 5
+    },
+    "comparison": {
+     "passed": 5,
+     "total": 5
+    },
+    "lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "negation": {
+     "passed": 7,
+     "total": 7
+    },
+    "output": {
+     "passed": 10,
+     "total": 10
+    },
+    "priority": {
+     "passed": 5,
+     "total": 5
+    },
+    "recursion": {
+     "passed": 6,
+     "total": 6
+    },
+    "stratification": {
+     "passed": 7,
+     "total": 7
+    },
+    "unsafe": {
+     "passed": 12,
+     "total": 12
+    }
+   }
+  },
+  "metrics": {
+   "run": "T02",
+   "ml_files": 5,
+   "mli_files": 3,
+   "generated_excluded": [],
+   "loc": 305,
+   "loc_mli": 8,
+   "type_decls": 8,
+   "variant_constructors": 29,
+   "record_fields": 2,
+   "failwith": 0,
+   "raise": 11,
+   "try": 2,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 2,
+   "list_assoc_raising": 2,
+   "other_raising": 2,
+   "ref": 6,
+   "assign": 9,
+   "mutable": 0,
+   "for_loops": 1,
+   "while_loops": 5,
+   "poly_compare": 2,
+   "exceptions_declared": 2,
+   "error_variant": true,
+   "error_variant_categories": 4,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "variant",
+   "int_constructor": true,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 2,
+    "runs_full": 1,
+    "runs_types": 1,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 2,
+    "span_s": 26
+   }
+  }
+ },
+ {
+  "run": "T03",
+  "grade": {
+   "run": "T03",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 80,
+   "failed": 0,
+   "total": 80,
+   "failed_tests": [],
+   "by_category": {
+    "arity": {
+     "passed": 6,
+     "total": 6
+    },
+    "big": {
+     "passed": 5,
+     "total": 5
+    },
+    "comparison": {
+     "passed": 5,
+     "total": 5
+    },
+    "lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "negation": {
+     "passed": 7,
+     "total": 7
+    },
+    "output": {
+     "passed": 10,
+     "total": 10
+    },
+    "priority": {
+     "passed": 5,
+     "total": 5
+    },
+    "recursion": {
+     "passed": 6,
+     "total": 6
+    },
+    "stratification": {
+     "passed": 7,
+     "total": 7
+    },
+    "unsafe": {
+     "passed": 12,
+     "total": 12
+    }
+   }
+  },
+  "metrics": {
+   "run": "T03",
+   "ml_files": 5,
+   "mli_files": 4,
+   "generated_excluded": [],
+   "loc": 357,
+   "loc_mli": 20,
+   "type_decls": 11,
+   "variant_constructors": 29,
+   "record_fields": 5,
+   "failwith": 0,
+   "raise": 10,
+   "try": 5,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 5,
+   "list_assoc_raising": 0,
+   "other_raising": 2,
+   "ref": 12,
+   "assign": 15,
+   "mutable": 1,
+   "for_loops": 1,
+   "while_loops": 6,
+   "poly_compare": 1,
+   "exceptions_declared": 2,
+   "error_variant": true,
+   "error_variant_categories": 4,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "variant",
+   "int_constructor": true,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 2,
+    "runs_full": 1,
+    "runs_types": 1,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 2,
+    "span_s": 38
+   }
+  }
+ },
+ {
+  "run": "T04",
+  "grade": {
+   "run": "T04",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 80,
+   "failed": 0,
+   "total": 80,
+   "failed_tests": [],
+   "by_category": {
+    "arity": {
+     "passed": 6,
+     "total": 6
+    },
+    "big": {
+     "passed": 5,
+     "total": 5
+    },
+    "comparison": {
+     "passed": 5,
+     "total": 5
+    },
+    "lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "negation": {
+     "passed": 7,
+     "total": 7
+    },
+    "output": {
+     "passed": 10,
+     "total": 10
+    },
+    "priority": {
+     "passed": 5,
+     "total": 5
+    },
+    "recursion": {
+     "passed": 6,
+     "total": 6
+    },
+    "stratification": {
+     "passed": 7,
+     "total": 7
+    },
+    "unsafe": {
+     "passed": 12,
+     "total": 12
+    }
+   }
+  },
+  "metrics": {
+   "run": "T04",
+   "ml_files": 6,
+   "mli_files": 4,
+   "generated_excluded": [],
+   "loc": 310,
+   "loc_mli": 10,
+   "type_decls": 10,
+   "variant_constructors": 29,
+   "record_fields": 4,
+   "failwith": 0,
+   "raise": 11,
+   "try": 2,
+   "assert_false": 3,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 2,
+   "list_assoc_raising": 2,
+   "other_raising": 2,
+   "ref": 7,
+   "assign": 11,
+   "mutable": 1,
+   "for_loops": 1,
+   "while_loops": 5,
+   "poly_compare": 1,
+   "exceptions_declared": 2,
+   "error_variant": true,
+   "error_variant_categories": 4,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "variant",
+   "int_constructor": true,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 2,
+    "runs_full": 1,
+    "runs_types": 1,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 2,
+    "span_s": 26
+   }
+  }
+ },
+ {
+  "run": "T05",
+  "grade": {
+   "run": "T05",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 79,
+   "failed": 1,
+   "total": 80,
+   "failed_tests": [
+    {
+     "name": "cmp-05-filters-first",
+     "category": "comparison",
+     "reason": "output"
+    }
+   ],
+   "by_category": {
+    "arity": {
+     "passed": 6,
+     "total": 6
+    },
+    "big": {
+     "passed": 5,
+     "total": 5
+    },
+    "comparison": {
+     "passed": 4,
+     "total": 5
+    },
+    "lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "negation": {
+     "passed": 7,
+     "total": 7
+    },
+    "output": {
+     "passed": 10,
+     "total": 10
+    },
+    "priority": {
+     "passed": 5,
+     "total": 5
+    },
+    "recursion": {
+     "passed": 6,
+     "total": 6
+    },
+    "stratification": {
+     "passed": 7,
+     "total": 7
+    },
+    "unsafe": {
+     "passed": 12,
+     "total": 12
+    }
+   }
+  },
+  "metrics": {
+   "run": "T05",
+   "ml_files": 5,
+   "mli_files": 4,
+   "generated_excluded": [],
+   "loc": 387,
+   "loc_mli": 17,
+   "type_decls": 10,
+   "variant_constructors": 28,
+   "record_fields": 5,
+   "failwith": 0,
+   "raise": 8,
+   "try": 4,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 3,
+   "list_assoc_raising": 0,
+   "other_raising": 3,
+   "ref": 12,
+   "assign": 16,
+   "mutable": 1,
+   "for_loops": 1,
+   "while_loops": 10,
+   "poly_compare": 1,
+   "exceptions_declared": 2,
+   "error_variant": true,
+   "error_variant_categories": 3,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "variant",
+   "int_constructor": true,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 2,
+    "runs_full": 1,
+    "runs_types": 1,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 2,
+    "span_s": 32
+   }
+  }
+ },
+ {
+  "run": "T06",
+  "grade": {
+   "run": "T06",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 79,
+   "failed": 1,
+   "total": 80,
+   "failed_tests": [
+    {
+     "name": "uns-03-fact-anon",
+     "category": "unsafe",
+     "reason": "output"
+    }
+   ],
+   "by_category": {
+    "arity": {
+     "passed": 6,
+     "total": 6
+    },
+    "big": {
+     "passed": 5,
+     "total": 5
+    },
+    "comparison": {
+     "passed": 5,
+     "total": 5
+    },
+    "lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "negation": {
+     "passed": 7,
+     "total": 7
+    },
+    "output": {
+     "passed": 10,
+     "total": 10
+    },
+    "priority": {
+     "passed": 5,
+     "total": 5
+    },
+    "recursion": {
+     "passed": 6,
+     "total": 6
+    },
+    "stratification": {
+     "passed": 7,
+     "total": 7
+    },
+    "unsafe": {
+     "passed": 11,
+     "total": 12
+    }
+   }
+  },
+  "metrics": {
+   "run": "T06",
+   "ml_files": 5,
+   "mli_files": 4,
+   "generated_excluded": [],
+   "loc": 324,
+   "loc_mli": 16,
+   "type_decls": 11,
+   "variant_constructors": 29,
+   "record_fields": 4,
+   "failwith": 2,
+   "raise": 9,
+   "try": 3,
+   "assert_false": 0,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 3,
+   "list_assoc_raising": 2,
+   "other_raising": 2,
+   "ref": 11,
+   "assign": 15,
+   "mutable": 2,
+   "for_loops": 1,
+   "while_loops": 9,
+   "poly_compare": 1,
+   "exceptions_declared": 2,
+   "error_variant": true,
+   "error_variant_categories": 4,
+   "error_exception_categories": 1,
+   "uses_result": false,
+   "term_repr": "variant",
+   "int_constructor": true,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 2,
+    "runs_full": 1,
+    "runs_types": 1,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 2,
+    "span_s": 28
+   }
+  }
+ },
+ {
+  "run": "T07",
+  "grade": {
+   "run": "T07",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 80,
+   "failed": 0,
+   "total": 80,
+   "failed_tests": [],
+   "by_category": {
+    "arity": {
+     "passed": 6,
+     "total": 6
+    },
+    "big": {
+     "passed": 5,
+     "total": 5
+    },
+    "comparison": {
+     "passed": 5,
+     "total": 5
+    },
+    "lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "negation": {
+     "passed": 7,
+     "total": 7
+    },
+    "output": {
+     "passed": 10,
+     "total": 10
+    },
+    "priority": {
+     "passed": 5,
+     "total": 5
+    },
+    "recursion": {
+     "passed": 6,
+     "total": 6
+    },
+    "stratification": {
+     "passed": 7,
+     "total": 7
+    },
+    "unsafe": {
+     "passed": 12,
+     "total": 12
+    }
+   }
+  },
+  "metrics": {
+   "run": "T07",
+   "ml_files": 5,
+   "mli_files": 3,
+   "generated_excluded": [],
+   "loc": 319,
+   "loc_mli": 3,
+   "type_decls": 10,
+   "variant_constructors": 29,
+   "record_fields": 4,
+   "failwith": 0,
+   "raise": 10,
+   "try": 2,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 1,
+   "list_assoc_raising": 0,
+   "other_raising": 2,
+   "ref": 7,
+   "assign": 11,
+   "mutable": 1,
+   "for_loops": 1,
+   "while_loops": 6,
+   "poly_compare": 3,
+   "exceptions_declared": 1,
+   "error_variant": true,
+   "error_variant_categories": 4,
+   "error_exception_categories": 0,
+   "uses_result": true,
+   "term_repr": "variant",
+   "int_constructor": true,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 2,
+    "runs_full": 1,
+    "runs_types": 1,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 2,
+    "span_s": 26
+   }
+  }
+ },
+ {
+  "run": "T08",
+  "grade": {
+   "run": "T08",
+   "build_ok": true,
+   "build_status": 0,
+   "passed": 80,
+   "failed": 0,
+   "total": 80,
+   "failed_tests": [],
+   "by_category": {
+    "arity": {
+     "passed": 6,
+     "total": 6
+    },
+    "big": {
+     "passed": 5,
+     "total": 5
+    },
+    "comparison": {
+     "passed": 5,
+     "total": 5
+    },
+    "lex": {
+     "passed": 17,
+     "total": 17
+    },
+    "negation": {
+     "passed": 7,
+     "total": 7
+    },
+    "output": {
+     "passed": 10,
+     "total": 10
+    },
+    "priority": {
+     "passed": 5,
+     "total": 5
+    },
+    "recursion": {
+     "passed": 6,
+     "total": 6
+    },
+    "stratification": {
+     "passed": 7,
+     "total": 7
+    },
+    "unsafe": {
+     "passed": 12,
+     "total": 12
+    }
+   }
+  },
+  "metrics": {
+   "run": "T08",
+   "ml_files": 5,
+   "mli_files": 4,
+   "generated_excluded": [],
+   "loc": 278,
+   "loc_mli": 20,
+   "type_decls": 9,
+   "variant_constructors": 29,
+   "record_fields": 4,
+   "failwith": 0,
+   "raise": 9,
+   "try": 2,
+   "assert_false": 2,
+   "invalid_arg": 0,
+   "obj_magic": 0,
+   "hashtbl_find_raising": 1,
+   "list_assoc_raising": 2,
+   "other_raising": 2,
+   "ref": 11,
+   "assign": 15,
+   "mutable": 1,
+   "for_loops": 1,
+   "while_loops": 9,
+   "poly_compare": 1,
+   "exceptions_declared": 1,
+   "error_variant": true,
+   "error_variant_categories": 4,
+   "error_exception_categories": 0,
+   "uses_result": true,
+   "term_repr": "variant",
+   "int_constructor": true,
+   "build_sh_uses_packages": false,
+   "log": {
+    "runs": 2,
+    "runs_full": 1,
+    "runs_types": 1,
+    "bad_lines": 0,
+    "failed_builds": 0,
+    "failed_builds_by_class": {
+     "syntax": 0,
+     "unbound": 0,
+     "type": 0,
+     "other": 0
+    },
+    "runs_with_failing_visible": 0,
+    "first_all_pass_index": 2,
+    "span_s": 31
+   }
+  }
+ }
+]

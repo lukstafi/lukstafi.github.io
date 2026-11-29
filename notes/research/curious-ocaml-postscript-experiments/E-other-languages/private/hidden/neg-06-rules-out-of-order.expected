@@ -1,0 +1,6 @@
+?- safe(X).
+X = d
+?- bad(X).
+X = a
+X = b
+X = c

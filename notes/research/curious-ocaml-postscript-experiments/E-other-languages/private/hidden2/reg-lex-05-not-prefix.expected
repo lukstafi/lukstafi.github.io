@@ -1,0 +1,4 @@
+?- nota(X).
+X = a
+?- not_1(X).
+X = notx

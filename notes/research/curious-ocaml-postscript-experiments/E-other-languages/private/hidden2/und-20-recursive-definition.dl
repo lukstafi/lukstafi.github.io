@@ -1,0 +1,6 @@
+edge(a, b).
+reach(X) :- start(X).
+reach(Y) :- reach(X), edge(X, Y).
+start(a).
+?- count reach(X).
+?- reach(b).

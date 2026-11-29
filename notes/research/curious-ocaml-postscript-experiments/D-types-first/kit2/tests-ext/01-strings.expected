@@ -1,0 +1,5 @@
+?- city(X, fr).
+X = "Lyon"
+X = "Paris"
+?- city("Rome", C).
+C = it

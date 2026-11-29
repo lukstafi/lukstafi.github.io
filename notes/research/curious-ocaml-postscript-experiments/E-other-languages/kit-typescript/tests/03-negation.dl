@@ -1,0 +1,4 @@
+bird(tweety). bird(polly). penguin(polly).
+flies(X) :- bird(X), not penguin(X).
+?- flies(X).
+?- flies(polly).

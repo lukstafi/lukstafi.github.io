@@ -1,0 +1,5 @@
+temp(mon, 12). temp(tue, 18). temp(wed, 9).
+warm(D) :- temp(D, T), 10 < T.
+mild(D) :- temp(D, T), T <= 12.
+?- warm(D).
+?- mild(D).

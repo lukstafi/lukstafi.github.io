@@ -1,0 +1,4 @@
+p(b, 1). p(a, 2). p(a, 10). p(b, 0). p(1, z).
+swap(X, Y) :- p(Y, X).
+?- p(Y, X).
+?- swap(B, A).

@@ -1,0 +1,8 @@
+safe(X) :- node(X), not bad(X).
+bad(X) :- link(X, Y), bad(Y).
+bad(X) :- poison(X).
+node(a). node(b). node(c). node(d).
+link(a, b). link(b, c). link(c, d).
+poison(c).
+?- safe(X).
+?- bad(X).

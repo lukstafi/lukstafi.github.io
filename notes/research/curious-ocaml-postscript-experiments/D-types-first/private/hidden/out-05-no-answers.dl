@@ -1,0 +1,6 @@
+p(a).
+q(X) :- p(X), X != a.
+?- q(X).
+?- nothing(X, Y).
+?- r.
+?- p(b).

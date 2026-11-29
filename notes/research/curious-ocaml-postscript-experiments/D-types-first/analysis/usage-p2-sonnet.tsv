@@ -1,0 +1,16 @@
+sonnet	P01	a6030df592d7813b6	64801	3	25195	DONE 1
+sonnet	P02	a90228b6ed57f077e	64182	4	26843	DONE 8
+sonnet	P03	a06914fef41660016	66890	5	37423	DONE 7. The changed files are types.ml, types.mli, parse.ml, check.ml, eval.ml, eval.mli and main.ml. The final `./check.sh` run builds and passes all 11 visible tests (6 in `tests/`, 5 in `tests-ext/`). I did not run the worked examples from SPEC-EXT.md or write further tests, because I could not call `./datalog` directly.
+sonnet	P04	a01d04a8e6fe5cf3e	65985	3	26784	DONE 1
+sonnet	P05	a34178178fec9af8e	62626	5	27410	DONE 1
+sonnet	P06	a37c3c57f43aa6cb9	63998	5	29217	DONE 7
+sonnet	P07	ac610da015154ccdd	64055	7	36027	DONE 8
+sonnet	P08	acca569ba7aadb9d0	65823	4	29622	DONE 7
+sonnet	P09	adcd5652fb28204f4	63528	4	24007	DONE 1
+sonnet	P10	aaa7f981c18905a91	61399	4	24164	DONE 5
+sonnet	P11	ad1aa0a24eacb560e	66720	5	33921	DONE 7
+sonnet	P12	a69e92a2385d83397	62865	4	26671	DONE 1 (datalog.ml). It builds, and all 11 visible tests pass in ./check.sh. I ran no tests of my own beyond those.
+sonnet	P13	a663293a41d0f685b	64403	3	23662	DONE 1
+sonnet	P14	a18efca4882ed6727	64525	3	24159	DONE 1
+sonnet	P15	abb6dc49221d2c456	64344	4	27950	DONE 6
+sonnet	P16	ad882cc0549a7dc04	62864	3	24408	DONE 1

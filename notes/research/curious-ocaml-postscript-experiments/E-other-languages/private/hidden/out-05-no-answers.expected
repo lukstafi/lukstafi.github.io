@@ -1,0 +1,8 @@
+?- q(X).
+no
+?- nothing(X, Y).
+no
+?- r.
+no
+?- p(b).
+no

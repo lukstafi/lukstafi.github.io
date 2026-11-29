@@ -1,0 +1,5 @@
+?- count path(a, X).
+edge(a, b). edge(b, c). edge(c, a).
+path(X, Y) :- edge(X, Y).
+path(X, Y) :- path(X, Z), edge(Z, Y).
+?- path(a, X).

@@ -1,0 +1,6 @@
+n(1). n(2). n(3). n(4). n(5).
+a(X) :- n(X), X != 1.
+b(X) :- n(X), not a(X).
+c(X) :- n(X), not b(X), X != 5.
+d(X) :- n(X), not c(X).
+?- d(X).

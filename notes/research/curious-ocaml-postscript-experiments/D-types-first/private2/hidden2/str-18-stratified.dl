@@ -1,0 +1,8 @@
+link("a", "b"). link("b", "c"). link("c", "a"). link("d", "e").
+node("a"). node("b"). node("c"). node("d"). node("e").
+r(X, Y) :- link(X, Y).
+r(X, Y) :- r(X, Z), link(Z, Y).
+cyc(X) :- r(X, X).
+acyc(X) :- node(X), not cyc(X).
+?- acyc(X).
+?- r("d", Y).

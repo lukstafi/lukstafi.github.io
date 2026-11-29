@@ -1,0 +1,7 @@
+a(1).
+b(X) :- a(X).
+c(X) :- b(X).
+a(Y) :- c(X), step(X, Y).
+step(1, 2). step(2, 3). step(3, 1). step(5, 6).
+?- a(X).
+?- c(X).

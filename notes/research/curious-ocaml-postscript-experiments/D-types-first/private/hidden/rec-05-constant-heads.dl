@@ -1,0 +1,7 @@
+node(a). node(b).
+root(top) :- node(_).
+reach(top, X) :- node(X).
+reach(X, Y) :- reach(X, Z), reach(Z, Y).
+?- root(R).
+?- reach(top, X).
+?- reach(a, X).

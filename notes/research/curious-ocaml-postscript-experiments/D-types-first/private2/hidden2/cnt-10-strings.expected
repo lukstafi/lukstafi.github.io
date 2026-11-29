@@ -1,0 +1,6 @@
+?- count w("a b", N).
+count = 2
+?- count w("x\"y", _).
+count = 1
+?- count w(S, _).
+count = 2

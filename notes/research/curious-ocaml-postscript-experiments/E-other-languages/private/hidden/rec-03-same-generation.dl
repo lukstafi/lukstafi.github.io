@@ -1,0 +1,6 @@
+person(a). person(b). person(c). person(d). person(e). person(f).
+par(b, a). par(c, a). par(d, b). par(e, c). par(f, c).
+sg(X, X) :- person(X).
+sg(X, Y) :- par(X, XP), par(Y, YP), sg(XP, YP).
+?- sg(d, Y).
+?- sg(b, Y).

@@ -1,0 +1,8 @@
+?- ready.
+yes
+?- go.
+yes
+?- stop.
+no
+?- halt.
+no

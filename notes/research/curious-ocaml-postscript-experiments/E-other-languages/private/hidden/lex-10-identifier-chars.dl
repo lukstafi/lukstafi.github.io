@@ -1,0 +1,3 @@
+link(a_1, bB2). link(bB2, c__).
+two(X_1, Y2) :- link(X_1, Z), link(Z, Y2).
+?- two(A_, B).

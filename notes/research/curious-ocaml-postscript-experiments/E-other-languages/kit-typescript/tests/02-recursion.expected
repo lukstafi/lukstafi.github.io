@@ -1,0 +1,8 @@
+?- ancestor(tom, Y).
+Y = ann
+Y = bob
+Y = liz
+?- ancestor(X, ann).
+X = bob
+X = liz
+X = tom

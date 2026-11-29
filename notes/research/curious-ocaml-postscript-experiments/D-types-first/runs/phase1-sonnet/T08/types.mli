@@ -1,0 +1,13 @@
+type value = Int of int | Id of string
+type term = Const of value | Var of string | Anon
+type atom = { pred : string; args : term list }
+type literal =
+  | Pos of atom
+  | Neg of atom
+  | Eq of term * term
+  | Neq of term * term
+type clause =
+  | Fact of atom
+  | Rule of atom * literal list
+  | Query of atom
+type category = Parse | Arity | Unsafe | Unstratifiable

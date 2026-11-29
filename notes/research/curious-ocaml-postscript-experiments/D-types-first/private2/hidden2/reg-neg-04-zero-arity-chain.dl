@@ -1,0 +1,7 @@
+p :- not q.
+q :- not r.
+s :- not p.
+?- p.
+?- q.
+?- r.
+?- s.

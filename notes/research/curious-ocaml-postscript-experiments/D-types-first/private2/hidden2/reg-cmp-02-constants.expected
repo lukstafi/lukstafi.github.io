@@ -1,0 +1,7 @@
+?- isa(X).
+X = a
+?- nota(X).
+X = 7
+X = b
+?- seven(X).
+X = 7

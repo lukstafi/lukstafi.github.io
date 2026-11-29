@@ -1,0 +1,67 @@
+person(p1).
+person(p2).
+person(p3).
+person(p4).
+person(p5).
+person(p6).
+person(p7).
+person(p8).
+person(p9).
+person(p10).
+person(p11).
+person(p12).
+person(p13).
+person(p14).
+person(p15).
+person(p16).
+person(p17).
+person(p18).
+person(p19).
+person(p20).
+person(p21).
+person(p22).
+person(p23).
+person(p24).
+person(p25).
+person(p26).
+person(p27).
+person(p28).
+person(p29).
+person(p30).
+person(p31).
+par(p2, p1).
+par(p3, p1).
+par(p4, p2).
+par(p5, p2).
+par(p6, p3).
+par(p7, p3).
+par(p8, p4).
+par(p9, p4).
+par(p10, p5).
+par(p11, p5).
+par(p12, p6).
+par(p13, p6).
+par(p14, p7).
+par(p15, p7).
+par(p16, p8).
+par(p17, p8).
+par(p18, p9).
+par(p19, p9).
+par(p20, p10).
+par(p21, p10).
+par(p22, p11).
+par(p23, p11).
+par(p24, p12).
+par(p25, p12).
+par(p26, p13).
+par(p27, p13).
+par(p28, p14).
+par(p29, p14).
+par(p30, p15).
+par(p31, p15).
+sg(X, X) :- person(X).
+sg(X, Y) :- par(X, XP), par(Y, YP), sg(XP, YP).
+?- sg(p9, Y).
+?- sg(X, Y).
+?- sg(p2, p3).
+?- sg(p4, p3).

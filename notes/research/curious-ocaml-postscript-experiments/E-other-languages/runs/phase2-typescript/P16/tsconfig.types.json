@@ -1,0 +1,2 @@
+{ "compilerOptions": { "target": "ES2022", "module": "commonjs", "strict": true, "noEmit": true, "types": ["node"] },
+  "files": ["types.ts", "interfaces.ts"] }

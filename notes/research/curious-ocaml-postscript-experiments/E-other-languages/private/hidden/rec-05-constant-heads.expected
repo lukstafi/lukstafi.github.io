@@ -1,0 +1,7 @@
+?- root(R).
+R = top
+?- reach(top, X).
+X = a
+X = b
+?- reach(a, X).
+no

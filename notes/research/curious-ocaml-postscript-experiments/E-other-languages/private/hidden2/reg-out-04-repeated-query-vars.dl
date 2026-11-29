@@ -1,0 +1,5 @@
+t(a, a, b). t(a, b, a). t(b, b, b). t(1, 1, 1). t(c, a, c).
+?- t(X, X, Y).
+?- t(X, Y, X).
+?- t(X, X, X).
+?- t(X, Y, Z).

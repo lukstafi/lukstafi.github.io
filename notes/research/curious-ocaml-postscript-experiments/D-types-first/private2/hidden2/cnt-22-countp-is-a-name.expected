@@ -1,0 +1,4 @@
+?- countp(X).
+X = a
+?- count countp(X).
+count = 1

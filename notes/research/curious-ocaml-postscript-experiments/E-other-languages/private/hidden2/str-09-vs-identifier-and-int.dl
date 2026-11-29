@@ -1,0 +1,10 @@
+v(a). v("7"). v(7).
+isid(X) :- v(X), X = a.
+isstr(X) :- v(X), X = "a".
+seven(X) :- v(X), X = "7".
+?- v(a).
+?- v("a").
+?- v("7").
+?- isstr(X).
+?- seven(X).
+?- isid(X).

@@ -1,0 +1,5 @@
+countx(1). count_1(2). counts(countx).
+?- countx(Count).
+?- count countx(_).
+?- count counts(countx).
+?- count_1(X).

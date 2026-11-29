@@ -1,0 +1,4 @@
+p(a). p(b). p(c).
+?- count p(X).
+?- count p(a).
+?- count p(d).

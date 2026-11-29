@@ -1,0 +1,5 @@
+?- noloop(X).
+X = b
+X = c
+?- notfrom_a(Y).
+Y = c

@@ -1,0 +1,4 @@
+likes(ann, tea). likes(bob, tea). likes(ann, cake).
+?- count likes(X, tea).
+?- count likes(ann, X).
+?- count likes(cid, X).

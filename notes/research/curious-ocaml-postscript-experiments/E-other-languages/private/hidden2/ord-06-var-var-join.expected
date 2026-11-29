@@ -1,0 +1,9 @@
+?- beats(X, cid).
+X = bob
+?- beats(bob, Y).
+Y = ann
+Y = cid
+Y = dan
+?- tie_or_better(cid, Y).
+Y = ann
+Y = dan

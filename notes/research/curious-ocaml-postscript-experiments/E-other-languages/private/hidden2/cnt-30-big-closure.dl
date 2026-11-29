@@ -1,0 +1,71 @@
+node(0, "n0").
+node(1, "n1").
+node(2, "n2").
+node(3, "n3").
+node(4, "n4").
+node(5, "n5").
+node(6, "n6").
+node(7, "n7").
+node(8, "n8").
+node(9, "n9").
+node(10, "n10").
+node(11, "n11").
+node(12, "n12").
+node(13, "n13").
+node(14, "n14").
+node(15, "n15").
+node(16, "n16").
+node(17, "n17").
+node(18, "n18").
+node(19, "n19").
+node(20, "n20").
+node(21, "n21").
+node(22, "n22").
+node(23, "n23").
+node(24, "n24").
+arc(0, 4).
+arc(0, 19).
+arc(1, 8).
+arc(3, 5).
+arc(4, 18).
+arc(5, 10).
+arc(5, 11).
+arc(5, 16).
+arc(7, 14).
+arc(8, 2).
+arc(8, 5).
+arc(9, 15).
+arc(10, 0).
+arc(10, 5).
+arc(10, 8).
+arc(12, 10).
+arc(12, 12).
+arc(13, 4).
+arc(14, 2).
+arc(15, 0).
+arc(15, 3).
+arc(15, 5).
+arc(15, 8).
+arc(16, 4).
+arc(16, 10).
+arc(19, 5).
+arc(19, 12).
+arc(19, 17).
+arc(21, 11).
+arc(21, 20).
+arc(22, 7).
+arc(22, 18).
+arc(23, 9).
+arc(23, 15).
+arc(24, 21).
+path(X, Y) :- arc(X, Y).
+path(X, Y) :- arc(X, Z), path(Z, Y).
+loopy(S) :- node(X, S), path(X, X).
+safe(S) :- node(X, S), not path(X, X).
+?- count path(X, Y).
+?- count path(X, _).
+?- count path(_, Y).
+?- count path(0, Y).
+?- count loopy(S).
+?- count safe(_).
+?- loopy(S).

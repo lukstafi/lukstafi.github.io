@@ -1,0 +1,6 @@
+?- nonloop2(X, Y).
+X = a, Y = b
+X = a, Y = c
+X = b, Y = a
+X = c, Y = a
+X = c, Y = b

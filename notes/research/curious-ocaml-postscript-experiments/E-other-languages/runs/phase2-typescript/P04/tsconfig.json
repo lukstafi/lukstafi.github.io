@@ -1,0 +1,2 @@
+{ "compilerOptions": { "strict": true, "target": "es2022", "module": "commonjs", "types": ["node"], "outDir": "out" },
+  "files": ["main.ts"] }

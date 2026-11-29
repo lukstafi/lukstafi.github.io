@@ -1,0 +1,4 @@
+?- count p("count").
+count = 1
+?- p(X).
+X = "count"

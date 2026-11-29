@@ -1,0 +1,7 @@
+v(3). v(a). v("a"). v(zz). v("").
+lt_a(X) :- v(X), X < a.
+le_a(X) :- v(X), X <= a.
+gt_zz(X) :- v(X), zz < X.
+?- lt_a(X).
+?- le_a(X).
+?- gt_zz(X).

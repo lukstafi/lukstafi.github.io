@@ -1,0 +1,5 @@
+e(a, 1). e(a, 2). e(b, 1). e(c, 3).
+?- count e(X, _).
+?- count e(_, Y).
+?- count e(_, _).
+?- count e(X, Y).

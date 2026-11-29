@@ -1,0 +1,18 @@
+?- t(X, X, Y).
+X = 1, Y = 1
+X = a, Y = b
+X = b, Y = b
+?- t(X, Y, X).
+X = 1, Y = 1
+X = a, Y = b
+X = b, Y = b
+X = c, Y = a
+?- t(X, X, X).
+X = 1
+X = b
+?- t(X, Y, Z).
+X = 1, Y = 1, Z = 1
+X = a, Y = a, Z = b
+X = a, Y = b, Z = a
+X = b, Y = b, Z = b
+X = c, Y = a, Z = c

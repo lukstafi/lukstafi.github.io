@@ -1,0 +1,5 @@
+?- pass(X).
+X = cid
+X = "Ann"
+?- count pass(X).
+count = 2

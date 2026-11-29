@@ -1,0 +1,6 @@
+?- count t(X, X, Y).
+count = 2
+?- count t(X, Y, X).
+count = 3
+?- count t(X, X, X).
+count = 1

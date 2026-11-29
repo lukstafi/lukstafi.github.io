@@ -1,0 +1,8 @@
+e(a, b). e(b, c). e(d, d).
+node(a). node(b). node(c). node(d).
+r(X, Y) :- e(X, Y).
+r(X, Y) :- e(X, Z), r(Z, Y).
+unreach(X, Y) :- node(X), node(Y), not r(X, Y).
+?- unreach(a, Y).
+?- unreach(X, a).
+?- unreach(d, d).

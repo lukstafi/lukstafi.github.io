@@ -1,0 +1,3 @@
+{"ts": "2026-11-28T21:42:23Z", "mode": "full", "build_status": 0, "error_line": null, "error_location": null, "error_class": null, "passed": 6, "failed": 5, "failed_tests": ["tests-ext/01-strings", "tests-ext/02-order", "tests-ext/03-undefined", "tests-ext/04-count", "tests-ext/05-mixed"], "wall_s": 0.359}
+{"ts": "2026-11-28T21:42:51Z", "mode": "full", "build_status": 0, "error_line": null, "error_location": null, "error_class": null, "passed": 11, "failed": 0, "failed_tests": [], "wall_s": 0.444}
+{"ts": "2026-11-28T21:43:15Z", "mode": "full", "build_status": 0, "error_line": null, "error_location": null, "error_class": null, "passed": 20, "failed": 1, "failed_tests": ["tests-ext/zz-ok1"], "wall_s": 0.375}

@@ -1,0 +1,4 @@
+tag(1, "red"). tag(2, "blue"). tag(3, red).
+item(1). item(2). item(3).
+notred(X) :- item(X), not tag(X, "red").
+?- notred(X).

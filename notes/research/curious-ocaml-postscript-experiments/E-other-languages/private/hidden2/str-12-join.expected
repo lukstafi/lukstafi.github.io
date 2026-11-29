@@ -1,0 +1,5 @@
+?- age_of_liked(X, A).
+X = ann, A = 25
+X = "Ann", A = 25
+?- person(ann, A).
+A = 40

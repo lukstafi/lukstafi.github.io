@@ -1,0 +1,8 @@
+?- p.
+yes
+?- s.
+yes
+?- t(X).
+X = c
+?- u.
+yes

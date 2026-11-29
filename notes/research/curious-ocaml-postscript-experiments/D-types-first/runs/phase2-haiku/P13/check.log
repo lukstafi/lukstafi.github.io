@@ -1,0 +1,2 @@
+{"ts": "2026-11-28T21:42:56Z", "mode": "full", "build_status": 2, "error_line": "Error: Comment not terminated", "error_location": "File \"datalog.ml\", line 165, characters 0-2:", "error_class": "syntax", "passed": null, "failed": null, "failed_tests": null, "wall_s": 0.035}
+{"ts": "2026-11-28T21:42:59Z", "mode": "full", "build_status": 0, "error_line": null, "error_location": null, "error_class": null, "passed": 11, "failed": 0, "failed_tests": [], "wall_s": 0.484}

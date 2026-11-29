@@ -1,0 +1,4 @@
+{"ts": "2026-11-28T21:07:54Z", "mode": "types", "build_status": 0, "error_line": null, "error_location": null, "error_class": null, "passed": null, "failed": null, "failed_tests": null, "wall_s": 0.143}
+{"ts": "2026-11-28T21:09:14Z", "mode": "full", "build_status": 2, "error_line": "Error: I/O error: ast.ml: No such file or directory", "error_location": "File \"ast.ml\", line 1:", "error_class": "other", "passed": null, "failed": null, "failed_tests": null, "wall_s": 0.031}
+{"ts": "2026-11-28T21:09:18Z", "mode": "full", "build_status": 0, "error_line": null, "error_location": null, "error_class": null, "passed": 6, "failed": 0, "failed_tests": [], "wall_s": 0.533}
+{"ts": "2026-11-28T21:09:59Z", "mode": "full", "build_status": 0, "error_line": null, "error_location": null, "error_class": null, "passed": 6, "failed": 0, "failed_tests": [], "wall_s": 0.535}

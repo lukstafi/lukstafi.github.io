@@ -1,0 +1,6 @@
+?- count path(a, X).
+count = 3
+?- path(a, X).
+X = a
+X = b
+X = c

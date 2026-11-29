@@ -1,0 +1,4 @@
+?- count q(X).
+count = 0
+?- count q(_).
+count = 0

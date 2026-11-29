@@ -1,0 +1,16 @@
+P01 True 98 {'new': {'passed': 23, 'total': 92}, 'regression': {'passed': 75, 'total': 80}}
+P02 True 98 {'new': {'passed': 23, 'total': 92}, 'regression': {'passed': 75, 'total': 80}}
+P03 True 98 {'new': {'passed': 23, 'total': 92}, 'regression': {'passed': 75, 'total': 80}}
+P04 True 98 {'new': {'passed': 23, 'total': 92}, 'regression': {'passed': 75, 'total': 80}}
+P05 True 98 {'new': {'passed': 23, 'total': 92}, 'regression': {'passed': 75, 'total': 80}}
+P06 True 98 {'new': {'passed': 23, 'total': 92}, 'regression': {'passed': 75, 'total': 80}}
+P07 True 97 {'new': {'passed': 23, 'total': 92}, 'regression': {'passed': 74, 'total': 80}}
+P08 True 97 {'new': {'passed': 23, 'total': 92}, 'regression': {'passed': 74, 'total': 80}}
+P09 True 98 {'new': {'passed': 23, 'total': 92}, 'regression': {'passed': 75, 'total': 80}}
+P10 True 98 {'new': {'passed': 23, 'total': 92}, 'regression': {'passed': 75, 'total': 80}}
+P11 True 98 {'new': {'passed': 23, 'total': 92}, 'regression': {'passed': 75, 'total': 80}}
+P12 True 98 {'new': {'passed': 23, 'total': 92}, 'regression': {'passed': 75, 'total': 80}}
+P13 True 98 {'new': {'passed': 23, 'total': 92}, 'regression': {'passed': 75, 'total': 80}}
+P14 True 98 {'new': {'passed': 23, 'total': 92}, 'regression': {'passed': 75, 'total': 80}}
+P15 True 98 {'new': {'passed': 23, 'total': 92}, 'regression': {'passed': 75, 'total': 80}}
+P16 True 98 {'new': {'passed': 23, 'total': 92}, 'regression': {'passed': 75, 'total': 80}}

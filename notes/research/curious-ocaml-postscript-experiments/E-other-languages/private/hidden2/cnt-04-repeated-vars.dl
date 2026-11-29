@@ -1,0 +1,4 @@
+t(a, a, b). t(a, b, a). t(b, b, b). t(c, a, c).
+?- count t(X, X, Y).
+?- count t(X, Y, X).
+?- count t(X, X, X).

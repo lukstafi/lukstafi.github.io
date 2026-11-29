@@ -1,0 +1,8 @@
+?- countx(Count).
+Count = 1
+?- count countx(_).
+count = 1
+?- count counts(countx).
+count = 1
+?- count_1(X).
+X = 2

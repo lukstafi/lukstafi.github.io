@@ -1,0 +1,5 @@
+p(a).
+q(b) :- p(a).
+unused(1).
+also_unused(X) :- p(X).
+?- q(X).
