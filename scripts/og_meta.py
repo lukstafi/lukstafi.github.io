@@ -88,10 +88,19 @@ class IndexParser(HTMLParser):
         # Mind-map entries link to a PDF and offer the HTML page as
         # "Also: HTML"; that trailer is navigation, not description.
         desc = re.sub(r"\s*Also:.*$", "", desc)
-        self.entries.setdefault(self.title_href, (title, desc))
+        self.entries.setdefault(page_key(self.title_href), (title, desc))
         for href, text in self.desc_links:
             if href and squash(text) == "HTML":
-                self.entries.setdefault(href, (title, desc))
+                self.entries.setdefault(page_key(href), (title, desc))
+
+
+def page_key(href):
+    """An entry's href as a path relative to the site root.
+
+    Pages served beside the site from another repository (the JCA notes under
+    /invargent/) are linked from the index by a root-absolute path.
+    """
+    return href.lstrip("/")
 
 
 def squash(text):

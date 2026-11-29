@@ -13,9 +13,9 @@ Requires [Pandoc](https://pandoc.org/) 3.x.
 # Or build individually:
 ./scripts/build_notes_html.sh
 ./scripts/build_notes_html.sh notes/foo.md  # Build one note
-./scripts/build_jca_html.sh
-./scripts/build_agent_collab_html.sh
 ```
+
+The JCA research notes moved to [lukstafi/invargent](https://github.com/lukstafi/invargent) (`jca/`), where their build scripts use this repository's page template. The pages under `projects/jca/` redirect to their new addresses.
 
 Each built page gets link-preview meta tags (Open Graph and a Twitter
 `summary` card) from `scripts/og_meta.py`. Title and description come from the
