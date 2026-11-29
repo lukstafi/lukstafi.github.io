@@ -129,3 +129,13 @@ Do you think of the quality of The Ledger of Mistakes? Hesitant about adding it 
 *Asked whether to move* What Must Be True? *and* What Should a Program Inherit? *into the new track:*
 
 Yes, move them
+
+What track is Before the Search Settles in?
+
+And Presumed Normal?
+
+*Asked whether to move* Presumed Normal *too:*
+
+Leave it
+
+A big island of concepts hangs only on "preconditions and postconditions". Can you explore a couple more potential connections with the mainland?
