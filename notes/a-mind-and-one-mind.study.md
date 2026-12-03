@@ -2,7 +2,7 @@
 title: "Study notes: A Mind, and One Mind"
 essay: a-mind-and-one-mind
 track: mind-and-experience
-reviewed-against: "cb7c1fc"
+reviewed-against: "8c24892"
 requires:
   - {at: what-a-description-answers-to#the-criterion, for: "a pattern is real, relative to a family of interventions, when a model of it is a causal abstraction of the system under an admissible map"}
   - {at: what-a-description-answers-to#what-makes-a-thing-one, for: "integration, closure and autonomy as three ways in which a whole can be one"}
