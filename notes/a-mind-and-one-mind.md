@@ -355,6 +355,8 @@ It is a thin unity. It is as wide as what the notes hold, and a great deal of Mo
 
 ## Draft notes (remove before publishing)
 
+Reviewed, 3 Dec 2026: at the end of the day's pass the author said to consider everything in the main text reviewed. Where the notes below say "mine", "not yet seen by the author" or "unreviewed", they now record only who wrote a passage. What stays open is what the notes call open questions, and the items listed as unchecked against a source.
+
 Draft of 18 Nov 2026, from `research/mindedness-essay-outline.md` (sections §0–§7 and the first half of §10). Not committed, not in the index. It lands after *What a Description Answers To* and supersedes *Minds by Degrees*, which the index should then mark. The companion is `what-makes-an-experience-lived.md`.
 
 Decided by the author and followed here: two questions and the three subtractions; the content condition dropped; emulation suffices and *what if* is a grade; assent as holding without an index; the two jobs of a store; reach as writability; Otto's notebook counts only through the index in his brain; the standard is goals in context and trained-in dispositions, not the training objective; secondary effects are constitutive; neutral percepts exist; emotions in current models count toward mentality and are not counted again toward experience; autonomy not required; the revision of *Which AGI?* argued only here; one compressed section for the ground.
