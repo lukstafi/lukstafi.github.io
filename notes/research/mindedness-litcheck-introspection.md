@@ -1,0 +1,70 @@
+# Literature check for the mindedness essay: introspection and self-report
+
+3 Dec 2026. Run at the author's request, before tightening two paragraphs of `a-mind-and-one-mind.md`: the one on a model's reports about its own attitudes ("Where a model's mind is") and "A self" ("What a mind does not need"). The author supplied four sources (sections 1 to 4). Section 5 is a survey of the experiments.
+
+Labels. **Confirmed**: primary source read in full by a reading agent, with the quotations used in the essay checked a second time against the downloaded text. **Abstract**: abstract, introduction and discussion only. **Draft**: an unpublished manuscript in the author's possession.
+
+## 1. Singh, Linzen and Ravfogel: the sceptical paper
+
+Shashwat Singh, Tal Linzen and Shauli Ravfogel, "Can LLMs Introspect? A Reality Check", arXiv:2605.26242v2, 21 Aug 2026; accepted at COLM 2026. **Confirmed.**
+
+- *Two conditions.* "privileged access—the report must depend on internal states beyond what the input alone provides, or else self-report reduces to input-driven prediction of the model's own behavior"; "second-order computation—the report must be produced by meta-representations that represent something about first-order, task-related representations" (§1). "A state that merely covaries with a first-order representation is not thereby about it" (§3).
+- *The interpretive reading is set aside.* "The inferential view of introspection is easier to satisfy and is not what motivates claims of emergent introspective awareness" (§3). So their target is the non-interpretive route only.
+- *Against Ji-An et al.* Classifiers with access only to the input match the models' in-context predictions of labels derived from their own hidden states.
+- *Against the injection paradigm.* A "gaslight" condition pushes the concept through the prompt ("You are obsessed with X…"). Open models (Llama-3.1-70B and 8B, Qwen-2.5-72B, Qwen-3-32B, Gemma-3-27b-it) "cannot reliably distinguish such interventions from manipulations of the input, suggesting that their success reflects generic anomaly detection rather than sensitivity to internal interventions in particular" (abstract). Given a third response option for an input manipulation, "Llama-3.1-70B performs near chance" (§4.3.2).
+- *What they do not claim.* "We therefore conclude not that these models demonstrably lack introspective capacities—models could likely be trained to separate the two interventions—but that success in the two-way paradigm cannot, on its own, be taken as evidence of such capacities" (§4.3.2). Claude was not tested; they could not replicate Lindsey directly.
+- *On Lindsey 2025.* "This paradigm satisfies the privileged access criterion by design", but "my activations were intervened on" and "my current state is unusual" are "true on exactly the same trials" (§1).
+- *On Binder et al.* The capability "is finetuned and, as they note, is consistent with the model simulating its own forward pass—which satisfies the privileged access but not the second-order condition" (§2).
+- The agent noted that the text calls the two-way control rate "very few false positives" while the figure shows 18 to 24%.
+
+## 2. Sen Sharma et al.: goal encoding
+
+Arnab Sen Sharma, Eric Todd, Sheridan Feucht, Andy Arditi, Rohit Gandikota, Natalie Shapira, Gabriele Sarti, Constanza Fierro, Lisa Schut and David Bau, "Goal Encoding in LLMs", arXiv:2611.17297v1, 12 Nov 2026. **Confirmed.** Not on introspection; the words introspection, self-report and metacognition do not occur.
+
+- *Finding.* In a coding setting with sub-tasks, a sparse set of attention heads (122 in Qwen-2.5-Coder-32B) carries an encoding of the next sub-goal that is causal and portable: transplanted into a C++ context "it triggers the execution of gk in 96% of the time" (§3.3).
+- *Not carried forward.* "The encoding is not formed once and carried forward" (§5.2). On the authors' non-recurrent goal-seeking account, "the LM frequently re-reads the goal from the task specification, compares it with the progress visible in the growing context, and pursues what remains" (abstract). Carrying a state forward is limited by depth.
+- *Limits.* "very large LMs may not need to rely on frequent re-reading that we find to be dominant in smaller scale"; the account "will probably be unable to explain" open-ended agentic settings (App. N).
+- *Bearing on the essay.* (a) It is direct evidence for a standard held in context and for the session as "an economy through its context": the goal is re-read from the record at each step. (b) For introspection: where a state is recomputed from the text at each step, a report computed from the same text can be right without reading the state. Interpretation and state then have one source. This is my inference and is not in the essay.
+
+## 3. Chalmers on the Jacobian space
+
+David J. Chalmers, "Is the Jacobian Space a Global Workspace?", 16 pages, undated, with draft marks; later than 5 Aug 2026 by its references. **Draft**, read from the author's PDF. Public on PhilArchive: https://philarchive.org/rec/CHAITJ-2 (link supplied by the author on 3 Dec; the page could not be fetched, so its date and version are unchecked). Cited in the essay's workspace paragraph, with the two quotations checked against pages 7 and 12.
+
+- *Thesis.* The claims of Gurnee et al. about a workspace and about access consciousness "have been somewhat overstated" (p. 1).
+- *Requirements of a workspace.* "the global workspace is (1) a system that (2) broadcasts information to (3) unconscious specialized modules via (4) recurrent loops while also (5) integrating information from these modules with (6) selective entry and (7) ignition on entry" (p. 5). His verdict: (1) weak, (2) influence only, (3) and (4) absent, (5) to (7) limited.
+- *Not a system.* "the J-space is not even a subspace, but instead a union of many k-dimensional cones" and "It is far from clear that this gerrymandered object is a genuine component of cognitive architecture" (p. 6).
+- *Verbalizable is not reportable.* "reportability requires some potential metacognitive awareness of a mental state, whereas verbalizability requires only verbal expression of the mental state without requiring awareness of it. The J-space involves a version of verbalizability but it is much less clear that it involves genuine reportability" (p. 12).
+- *Return.* "Other parts of the system (such as earlier layers and associated mechanisms) are not influenced by this J-space at all, except indirectly by recirculating outputs as inputs" (p. 7). This agrees with the essay: the return runs through the session.
+- *On introspection.* Lindsey 2025 "tries to show that language models can engage in some sorts of introspection. So far it is unclear that this is the sort of introspection relevant to phenomenal consciousness" (p. 14).
+- *Bearing on the essay.* None of his eight objections is among the three disputes the essay lists. The essay says the representations "can be reported"; on his distinction they can be put into words, which is less.
+
+## 4. Carruthers on nonconceptual metacognition
+
+Peter Carruthers, "Explicit nonconceptual metacognition", *Philosophical Studies*, published online 27 Sep 2020, doi:10.1007/s11098-020-01557-1. **Confirmed.** Volume and pages not in the offprint (recalled, unverified: 178 (2021), 2337–2356). Page numbers below are PDF pages.
+
+- *Thesis.* A state can explicitly represent one's own mental process without any concept of the mental. Shea's candidates, reward and motor prediction errors, fail because their content is first-order. The genuine case is the analog signal that executive controllers send to evaluative systems so that controlled processing can be appraised as costly.
+- *The signal.* "The signal in question refers to controlled processing, but without needing to be embedded in any concept-like representation of attention, cognitive control, or any other sort of mentality" (p. 18). Its content is "a nonconceptual *that*, with degrees of magnitude of *thatness* tracking degrees of engagement of controlled processing" (pp. 17–18).
+- *Why it must be explicit.* "affective systems can only appraise and evaluate items that are explicitly represented" (p. 17). "Explicit" does not mean conscious (p. 4).
+- *Evidence.* Rats weighing a hard attentional task against an easy one by the reward (Winstanley and Floresco 2016); rats conditioned to value effort (Hosking et al. 2016); learned industriousness in people (Eisenberger 1992). No experiment isolates the signal. It is posited as what the appraisal requires.
+- *Two tiers in people.* "the upshot (negative valence caused by controlled processing) is correctly classified in humans, at least, as effortful thinking or attending, and can thus be represented as such" (p. 20). But "this isn't needed for the dual-systems framework to function as intended" (pp. 19–20).
+- *Order of evolution.* "it makes sense that this would evolve independently of, and prior to, any need to represent mental states as such" (p. 19).
+- *Other metacognitive feelings.* Epistemic emotions (uncertainty, surprise, curiosity) are "first-order (non-metacognitive) in nature, quite different from the explicit judgments in humans that those feelings can ground" (p. 4).
+- *Bearing on the essay.* (a) It supports the definition of feeling: signal and valence are cues, and the classification as effortful thinking is the conceptualization, which "correctly" implies can go wrong. (b) His usage differs: he says "feelings of cognitive effort" of the unclassified tier. On the open question of how thin a conceptualization may be, his vocabulary counts undifferentiated affect as a feeling and the essay's definition does not. (c) For "A self": a mind without the interpreter can still carry a representation that refers to its own processing, without marking it as its own or as mental.
+
+## 5. The experiments on model self-report
+
+- **Lindsey 2025.** Jack Lindsey, "Emergent Introspective Awareness in Large Language Models", Transformer Circuits, 29 Oct 2025. https://transformer-circuits.pub/2025/introspection/index.html. **Confirmed.** Criteria: accuracy, grounding, internality, metacognitive representation; the fourth is not shown ("we do not do so in this work"). Opus 4.1 and 4 "exhibit such behavior about 20% of the time when concepts are injected in the appropriate layer and with the appropriate strength"; "for all production models, we observed 0 false positives over 100 trials". "The abilities we observe are highly unreliable; failures of introspection remain the norm." Base models show no net performance. In the prefill test, injecting the prefilled word's concept beforehand makes the model call the word intended.
+- **Macar et al. 2026.** Uzay Macar and colleagues (with Lindsey), "Mechanisms of Introspective Awareness", arXiv:2603.21396 (v5, Jun 2026). **Confirmed.** Replicates detection in open models and traces a circuit. "The capability is absent in base models, and emerges from post-training". Ablating the refusal direction "increases TPR from 10.8% to 63.8% … while increasing FPR only modestly from 0.0% to 7.3%". "the concept injection experiment is a highly artificial setting" (§9). Already used in *Knowledge, Capability, Alignment*, which calls the capacity "a narrow anomaly-detection capability".
+- **Martorell and Bianchi 2026.** "Don't Ask: Understanding What Numeric Self-Reports Measure in Language Models", arXiv:2603.18893 (v3, Oct 2026). **Confirmed.** Probes for wellbeing, interest, focus and impulsivity against 0–9 self-ratings in eight models of 1B to 27B. Where the rating tracks the probe, the probe after the question explains "13.6% of the rating's variance, nearly seven times more than at Prior (2.0%)". "unless a self-report is shown to track the state before the question, it should not be used as a measure of that state" (§4). The most direct test of reports of affect; the models are small.
+- **Binder et al. 2024.** "Looking Inward", arXiv:2410.13787. **Confirmed.** A finetuned model predicts properties of its own outputs better than a second model trained on its behaviour (Llama 70B 48.5% against 31.8%). "Models only exhibit introspection on simpler tasks" (§6). About dispositions, not a current state.
+- **Sauers et al. 2026.** "Persistence and Introspection of Emotion Features", Anima Labs web report, Apr 2026. **Confirmed.** Emotion directions outlast their tokens. Self-steered ratings track them weakly (ρ = +0.104), and the authors say "It's not clear if the stronger relationship of the self-evaluated emotions is due to introspection". The text is not held fixed.
+- **Sofroniew et al. 2026.** No experiment on whether self-reports track the emotion directions. Steering moves the word the model gives for how it feels, which is the direct translation that Lindsey's fourth criterion excludes.
+- **Others.** Song, Hu and Mahowald 2025 (arXiv:2503.07513): no privileged access to the model's own string probabilities. Ji-An et al. 2025 (arXiv:2505.13763): a low-dimensional reportable space, which Singh et al. recover from the input. Li et al. 2025 (arXiv:2511.08579, **Abstract**): self-explanation can be trained.
+
+## What follows for the essay
+
+1. "How much is not known" understated the literature. Established: a planted state can change a report before any output shows it, seldom, and only after post-training. Disputed: whether that is detection of one's own state or of oddness. Negative so far: unprompted ratings of affect do not track the state before the question. Not known: how much of an ordinary self-description draws on earlier internal states.
+2. The essay's criterion for a state, an effect the text does not carry, is the first of Singh et al.'s two conditions applied to reports. Their second condition, that the report be about the state and not merely covary with it, is stricter than anything the essay asks.
+3. Nothing in the check contradicts the claim that a model's reports about its attitudes are in large part interpretations.
+
+The downloaded page texts were in a session scratchpad and are not kept.
