@@ -60,3 +60,42 @@ Three essays reject a categorical nature beneath structure and address Russellia
 ::: answer
 *Presence and Actuality* adopts the view that physics is a coarse-graining by bounded observers. It remarks that on a structuralist reading there are no natures beneath structure for experience to draw on, and that experience is organized at a grain far coarser than fundamental physics ([construction](/notes/presence-and-actuality.html#existence-and-construction)). *What Phenomenal Intuition Gets Right* defines intrinsic character structurally and traces the appearance of an uncomposed nature to the uptake clause *and that is all*. It concludes that the position is type B with a gap in access the theory predicts ([simplicity](/notes/what-phenomenal-intuition-gets-right.html#what-simplicity-would-have-to-be), [what is owed](/notes/what-phenomenal-intuition-gets-right.html#what-the-realist-still-owes)). The Grain essay joins the two. The Russellian's paradigm of an intrinsic nature is structure below the grain of recognition. Physics has a grain, and for observers like us it refines the grain of experience. The identity of experience with vehicle organization is necessary and known a posteriori, and the a posteriori part is that discovered ordering of grains ([physics](/notes/the-grain-of-the-hard-problem.html#physics-has-a-grain)).
 :::
+
+## Mind and experience kept apart
+
+Questions whose answers draw on more than one essay. Attempt them after *A Mind, and One Mind*. The answers state what the essays argue.
+
+### From five conditions to four and one {kind=connect}
+
+*Minds by Degrees* gave five conditions and treated them as components of one mechanism ([framework](/notes/minds-by-degrees-draft-v2.html#a-framework-for-mentality)). What does *A Mind, and One Mind* keep, drop, add and set apart?
+
+::: answer
+- *Kept.* Three conditions on what makes a system's states mental: vehicles whose parts recombine, revision that answers to fit, and simulation whose results the system uses itself ([states](/notes/a-mind-and-one-mind.html#what-makes-its-states-mental)).
+- *Dropped as a condition.* That content exists at several levels. The later essay calls it a fact about what rich vehicles are like, and not a further part of the mechanism ([vehicles](/notes/a-mind-and-one-mind.html#vehicles-that-compose)).
+- *Added.* Standards that steer: what a mind attends to, retrieves, simulates and revises is selected, and the selection answers to a standard held while the work goes on ([standards](/notes/a-mind-and-one-mind.html#standards-that-steer)).
+- *Set apart.* That a mind is one system. It answers a second question, what makes mental states the states of one mind, and the answer is the propagation of error among vehicles ([one mind](/notes/a-mind-and-one-mind.html#what-makes-it-one-mind)).
+
+Keeping the two questions apart shows what a mind does not need: coherence, a carrier that persists, and a self.
+:::
+
+### Records, three times {kind=connect}
+
+Three essays say what records can carry. What does each say, and is it said of a mind or of an experience?
+
+::: answer
+- *Which AGI?* held that a deployment cannot have an inner life, because the integration an inner life needs does not run through a file system ([three grains](/notes/which-agi.html#three-grains-three-thresholds)).
+- *Is the Monastery Minded?* held that a house whose generations rebuild its understanding from the records their predecessors left is as minded as a house that keeps the understanding alive in conversation ([vehicles](/notes/is-the-monastery-minded.html#where-the-vehicles-are)).
+- *A Mind, and One Mind* sides with the monastery essay for minds. A mind's errors can propagate through records, as through a notebook that is corrected by adding errata. A record also holds a mind's standing states when it meets four conditions: finding, latency, format and reach ([records](/notes/a-mind-and-one-mind.html#records)). So *Which AGI?* asked of a mind's unity what only an experience could need ([the note](/notes/a-mind-and-one-mind.html#the-note)).
+
+For experience the question stays open. Our account asks for something that persists through an experience, and whether that demand can be sustained is left to the essay that follows.
+:::
+
+### The source that hears nothing back {kind=connect}
+
+*Experience, Selfhood* considered a source that broadcasts to many receivers and hears nothing back ([broadcast](/notes/experience-selfhood-and-the-organization-of-a-mind.html#a-broadcast-into-another-universe)). What does *A Mind, and One Mind* take from the case for unity, and why is Monday's note not a case of it?
+
+::: answer
+The earlier essay used the case for experience. The later one says it settles a question about minds too. The receivers are not parts of a mind that includes the source, because nothing they find returns to it. What unifies is a broadcast that returns ([one mind](/notes/a-mind-and-one-mind.html#what-makes-it-one-mind)).
+
+The note that Monday's session leaves for Tuesday's looks like a broadcast in one direction, since nothing Tuesday finds returns to Monday. But Monday's session is over. The return that unity needs is to what goes on operating, and here that is the notes, which Tuesday corrects and Wednesday will read. In the case of the source, the source goes on operating and nothing ever reaches it ([the note](/notes/a-mind-and-one-mind.html#the-note)).
+:::

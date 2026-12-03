@@ -189,7 +189,9 @@ tracks:
               closure, but its verdict on current AI and its three parallel
               subjectivities are revised in
               experience-selfhood-and-the-organization-of-a-mind. The guide
-              should say so where it sends a reader here first.
+              should say so where it sends a reader here first. Since
+              3 Dec 2026 a-mind-and-one-mind restates its conditions and is
+              meant to replace it.
       - title: The October 2026 statement
         essays:
           - slug: can-two-minds-share-one-experience
@@ -198,6 +200,18 @@ tracks:
           - slug: experience-selfhood-and-the-organization-of-a-mind
           - slug: the-grain-of-the-hard-problem
           - slug: is-the-monastery-minded
+      - title: Mind and experience kept apart
+        note: >
+          *A Mind, and One Mind* restates the conditions on a mind and
+          replaces *Minds by Degrees*. It keeps them apart from the conditions
+          on an experience.
+        essays:
+          - slug: a-mind-and-one-mind
+            check: >
+              Added 3 Dec 2026, while the essay is still tagged Draft in the
+              index. Its companion, what-makes-an-experience-lived, has no
+              sidecar yet and belongs in this stage. When Minds by Degrees is
+              marked superseded, revisit the "Start here" stage.
       - title: The spring 2026 framework
         note: >
           The framework as it stood in spring 2026. The October essays revise
