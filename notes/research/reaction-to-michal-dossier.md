@@ -10,7 +10,8 @@ The essay this serves comes after *What Makes an Experience Lived* and before th
 - Comment threads were read through Substack's public comments API, for all our posts since *The Grain of the Hard Problem* and for his posts since *The Metaphysics of Coarse-Graining*.
 - Of the long dialogues (ordinity, chatbot-sentience, seminons, hard-problems) only Michał's own turns and the Summalecton titles were read. The chatbots' text was not. Michał's turns are short and steer the dialogue, so they show what he asks and where he objects. They do not show what Thomas answered.
 - The Schwitzgebel dialogue is in German and was not read. Its transcript has a different markup and the extraction script found no turns in it.
-- Not read at all: the ChatGPT share links (the pages serve no text to a script), and the email of 4 December.
+- Not read at all: the ChatGPT share links (the pages serve no text to a script). The user can open and save them.
+- The email of 4 December was read the same day from the user's copy (item 11). It is a 50-page export, kept in gitignored `notes/private/MRW-OneMind1-feedback.pdf` with its extracted text beside it.
 
 Attribution, as in *The Grain of the Hard Problem*: the Summalectons are the chatbot's, and questions headed "Epistemes:" are relayed from Thomas Epistemes. Everything quoted below without that heading is Michał's.
 
@@ -177,6 +178,43 @@ Under Part 2:
 
 *A Mind, and One Mind* does not mention a chess engine, Stockfish or an SQL optimizer (checked by search on 4 December). The chess engine has now been put to us three times: 13 November, 30 November and 4 December.
 
+### 11. The emailed fragment on *A Mind, and One Mind, Part 1* (3–4 December)
+
+Fifteen Summalectons (147–161) from Michał's standing conversation with Thomas Epistemes about our framework, exported on 4 December. The numbering and Thomas's references ("our eight early conversations", "the market essay") show that it continues the "very long conversation" of item 2, whose first 146 Summalectons we have not seen. Michał's turns are nine short prompts. The analysis is Thomas's.
+
+Michał's turns, in order:
+
+> For the time being we must focus on the present essay because it's the most recent. It seems to delimit a class of algorithms claiming a natural relationship with psychology.
+
+> Stockfish can be treated like a human opponent, especially when it's not known who is the opponent. Perhaps it can even be studied psychologically. Does it satisfy the four conditions? Stafiniak never bothers with chess engines.
+
+> I hesitate whether it has composable mental units.
+
+> I hesitate. Mathematicians think of compositionality as function composition. The move generator module is self-contained. It doesn't matter how it's implemented. And they don't bother to implement an algebra first.
+
+> The class seems to be about strategy. In SQL there is an engine which thinks how to go about executing a query.
+
+> Does psychology have traction on the immune system?
+
+> If the immune system fails to simulate because it acts by experiment then a fundamental property of being real in the world is invoked. The chess engine also searches by acting but the user interface hides it.
+
+> What about those "minds" in nature that never simulate internally but always conduct their experiments directly in their environment and draw conclusions from the result? There is a spectrum of such examples. Psychological traction?
+
+What Thomas builds on them. He reads the essay accurately (the quotations and page references check against our text), and he counts four advances: pairs with a rule for removing conditions, mentality separated from unity, reconstruction from records, and experience taken out of the mechanism that sustains the kind.
+
+- **The conjecture as a biconditional.** With A the class picked out by the four conditions and P the systems that admit genuine psychological explanation, the essay claims S ∈ A ⟺ S ∈ P. Sufficiency and necessity are "independently contestable", and neither needs any talk of consciousness.
+- **The conditions are not properties of an algorithm.** Composition is structural and standards concern control, but fit and simulation are "relational and semantic". The same transition matrix models the atmosphere, a population or a game, so "membership in his proposed class may not be decidable from the algorithm alone". The class is one of "situated computational organizations".
+- **The pairs isolate conditions, not their conjunction.** He separates three achievements (a taxonomy, a correspondence with psychology, a natural-kind explanation of why the regularities cluster) and says the pairs support the first. He asks whether each condition can be stated without psychological vocabulary, whether systems meeting arbitrary subsets can be built, which regularities follow from which conditions, and what is distinctive about all four together.
+- **Stockfish, sufficiency.** His first verdict is yes on all four, with a doubt about fit (search revises evaluations within a game and nothing is retrained). If the frost-in-a-valley weather system is a thin mind, "I see no evident reason why Stockfish should not qualify as well". He attaches a dilemma about idleness: if a satisfactory computational explanation makes psychological explanation idle, then "sufficiently successful computational neuroscience might eventually disqualify humans from mindedness too"; if it does not, Stockfish is a serious candidate. His two questions to us: "Does Stockfish satisfy your four conditions of mentality? If it does, what psychological regularities do you expect it to exhibit …?"
+- **Composition is ambiguous.** After Michał's hesitation he withdraws the verdict on the first condition. He distinguishes composition of functions, construction of structured objects, and recombination of representational constituents, and offers a pair: Engine A computes successor positions from structured boards, and Engine B reads them from a precomputed table of opaque identifiers. The two play identically. If only A meets the condition, "the compositionality that Stafiniak requires may reside entirely inside a self-contained auxiliary module, while everything that makes the engine psychologically interesting remains unchanged." His request: "What distinguishes an algorithm possessing compositional vehicles from an algorithm merely operating over a structured state space?"
+- **The SQL optimizer and the strategic reading.** The optimizer composes plans, estimates their costs, and spends a search budget; an adaptive optimizer that corrects its cardinality estimates meets fit and a conventional one may not, which is a ready pair. Read without psychological terms, the four conditions are parts of one architecture for bounded strategy: composition constructs alternatives, simulation evaluates them, revision improves the estimates, standards direct effort. That gives the conjunction a rationale of its own, and a rival to our claim: "Psychology may have a natural relationship with Stafiniak's class because both concern the strategic organization of processing under constraints, rather than because the class independently constitutes a natural kind called mind." He adds that the fourth condition "may be more central than the essay acknowledges".
+- **Simulation is a role.** A chess engine that explores with robot arms on an auxiliary board, and then on the game board itself while the opponent waits, has not changed its search. Three immune systems test an antibody by releasing it, by trying it on an isolated sample, or by computing the interaction, and the middle one both experiments and simulates. So "simulation … is not a particular kind of physical transformation. It is a particular role that a transformation plays within a larger organization", a distinction between exploratory and committed operations.
+- **Necessity.** Conditioning, extinction and habituation are laws of experimental psychology, and a model-free learner with the update Q(a) ← Q(a) + α[r − Q(a)] shows them with no model of anything. He lays out a spectrum (bacterial chemotaxis, slime mould, the immune system, a foraging insect, trial-and-error learning) and a pair: Organism A learns routes by walking them, and Organism B also keeps a map. He finds a tension in our text between plants that learn without minds and the laws of learning placed under fit, and he splits the conjecture: on the strong reading psychology needs all four conditions and is refuted by its own subject matter; on the weak reading the four conditions give "a particularly rich cluster" and no longer delimit psychology's domain.
+- **From the opening Summalectons.** The rain example "risks importing" a maintained standard into what may be only physical differentiation within experience. Since emulation now suffices, fit and simulation may be "two descriptions of the same adaptive dynamical process", and by our own rule a condition no pair isolates is a candidate for removal. A build environment with a symbol database, a dependency graph and incremental caches meets the four criteria for records (finding, latency, format, reach), so those criteria describe computation generally. And our premise that without mental terms "nothing else groups the cases" is "precisely what remains to be established".
+- **What he waits for.** "The better Stafiniak becomes at articulating mindedness independently of phenomenality, the more conspicuous becomes his remaining insistence that phenomenality requires mindedness." The sequel "will have to explain why experiential hardware cannot operate phenomenally without that architecture." *What Makes an Experience Lived* is that sequel.
+
+Two places where the essay already speaks to this, found by search on 4 December. Its section "What would change my mind" names as the first way the conjecture fails: "Psychology could gain traction that is not idle, parasitic or additive on a system that lacks one of the four conditions on states." The necessity cases are candidates for exactly that. And its section on models says "Finding the mechanism does not make the psychology idle", which is our side of the idleness dilemma and has not been applied to an engine whose mechanism was designed and is fully known.
+
 ### Outside the scope
 
 *Conservancy* (3 December, a 2025 dialogue on economics) does not concern us. A few comments are sociable and need no reply (BASIC on the ZX Spectrum, inertial motion, "Isn't it material for several simpler essays?" under *The Demon Is a Learner*, which the user answered).
@@ -189,7 +227,7 @@ Seven lines of objection recur across the items above. The grouping is mine (Cla
 2. **The identity postulate is detachable.** The theory can be developed "isomorphically" as a theory of what an experience would be like if it were experienced, with real phenomenality left outside as a conjecture. The bit, the experiential zombie and "substrate independence and openness to empirical contingency. Too much" are the same point from three sides. Items 1, 2.
 3. **Cognitive terms inside the physical occurrence of experience.** Simulation, representation and regulation are cognitive notions, and experience includes nonsense; a disposition cannot be a prerequisite of an ongoing actuality. His own sketch: experiential hardware first, cognition as its programming. Item 2. *What Makes an Experience Lived* bears on this directly, since it argues that the conditions for a field bring the conditions for a mind with them.
 4. **Counterexamples we have not run.** The chess engine in a clocked game, Stockfish, the SQL optimizer, the space rock, the star, the galaxy, the university, the Church, capitalism, the amnesiac office, the sensitive army, the two token monasteries; and before any of them, where the system's boundary is drawn and whether minded units count as components or as environment. Items 2, 5, 8, 9, 10.
-5. **Both directions of the equivalence** between our four conditions and psychology's traction. The argument is in the email of 4 December, which has not been read. Item 10.
+5. **Both directions of the equivalence** between our four conditions and psychology's traction. Against sufficiency: Stockfish and the SQL optimizer appear to meet the conditions, or else composition and simulation need sharper statements. Against necessity: the laws of learning hold for model-free learners that simulate nothing. The rival explanation is that psychology has traction on bounded strategy in general, and that the four conditions are four instruments of it. Items 10, 11.
 6. **Ordinity and esse.** Unity of order does the work once given to substantial unity, and esse then seems to matter only for phenomenal consciousness. This continues the disagreement of *Presence and Actuality* and of *What a Description Answers To* (its closing section on the three tiers). Items 1, 8.
 7. **Chatbots: the actor and the mode of the receiver.** A language model is an actor equally satisfied with any role; if it is conscious, the content need not be the content of the output; "emotion" is the wrong word for a mode, and its secondary effects are pathology; "Is it an emotion for ChatGPT to be Thomas Epistemes?" Items 3, 8, 10.
 
@@ -197,14 +235,24 @@ Two further lines concern the engineering essays and may not belong in a philoso
 
 ## Needed before outlining
 
-- The email of 4 December with the fragment of the Epistemes conversation on the equivalence.
-- A decision on the ChatGPT share links: the long conversation on the ontology essay, the podcast transcript, the two conversations on the continual-learning and explicit-memories essays, and the "very long conversation about your framework" into which Epistemes "metabolized" our monastery replies (28 October; no link given). They can be read only if the user saves them, as was done for the last turn of the ontology conversation.
+- A decision on the ChatGPT share links: the long conversation on the ontology essay, the podcast transcript, the two conversations on the continual-learning and explicit-memories essays, and the "very long conversation about your framework" into which Epistemes "metabolized" our monastery replies (28 October; no share link, and item 11 is its Summalectons 147–161). The user can open and save them (user, 4 December). The list, in the order of their use to the essay, is in the next section.
 - A reading of the ordinity dialogue's Summalectons on the passages listed in item 8, and of the Schwitzgebel dialogue's synthesis (from Summalecton 71 on, in German).
 - Michał will have published more by the time the essay is drafted. Repeat the survey then.
+
+## Conversations for the user to save
+
+1. https://chatgpt.com/share/6af46723-9e60-83eb-a3c5-7fba629d406f — the Schwitzgebel reading, with his synthesis of the five theories. This is the same dialogue as the German transcript on apronus.com, so it is needed only if the saved page is easier to read than that transcript.
+2. https://chatgpt.com/share/6afc3414-2b34-83eb-87d2-09e1699e6f38 — the long conversation with Epistemes on the ontology essay. Only its last turn is saved.
+3. https://chatgpt.com/share/6afc31ba-a608-83ed-82ca-5d5dbebd341a — the podcast-style transcript on the ontology essay.
+4. https://chatgpt.com/share/6af590c8-6bb0-83eb-a222-7b1f20e72f9b — Epistemes on the continual-learning trilogy.
+5. https://chatgpt.com/share/6b0b216d-1638-83ed-98d1-851e4e4195b7 — Epistemes on *How LLMs Could Place Explicit Memories*.
+6. The three short stories: https://chatgpt.com/share/6afd87f5-23e8-83ed-8a5e-7679b489d0d3, https://chatgpt.com/share/6afd8894-8f84-83eb-8867-3cbd65ae6de1, https://chatgpt.com/share/6afd88f7-30dc-83ed-9c45-30ab3dddc13a.
+
+Items 2–6 matter only if the essay's scope includes the engineering comments and the ontology dialogue (open question 1). Not a share link, and so Michał's to send: Summalectons 1–146 of the framework conversation, which hold Thomas's response to our monastery replies and to *The Bookmaker Is a Learner* ("the market essay").
 
 ## Open questions for the user
 
 1. Scope. Does the essay answer the philosophical threads only (1–7), or the engineering comments and the ontology dialogue as well? The memory note on the ontology dialogue records the decision of 22 November to postpone that reply until the queue is finished.
-2. Form. *The Grain of the Hard Problem* reread his dialogues and reported agreement. *Is the Monastery Minded?* built paired cases in reply to one challenge. This one has many small objections. A candidate spine is thread 4: run the chess engine, the SQL optimizer and the social ordinities through the four conditions of *A Mind, and One Mind*, and let the other threads come up where the cases raise them.
+2. Form. *The Grain of the Hard Problem* reread his dialogues and reported agreement. *Is the Monastery Minded?* built paired cases in reply to one challenge. This one has many small objections. A candidate spine is threads 4 and 5 together: run Stockfish, the SQL optimizer, the model-free learner and the immune system through the four conditions of *A Mind, and One Mind*, answer Thomas's two questions about Stockfish, and say whether the strategic reading is a rival to the conjecture or a restatement of its mechanism. The other threads come up where the cases raise them.
 3. Whether the essay adopts any of his vocabulary (ordinity, the experiential zombie) or coins terms of its own in answer to thread 1.
 4. Whether the two mindedness essays should be revised in place for the chess engine, or the reaction essay carries it alone.
