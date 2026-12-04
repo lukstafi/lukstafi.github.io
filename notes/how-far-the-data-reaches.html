@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="author" content="Łukasz Stafiniak and Claude (Anthropic)">
+  <meta name="dcterms.date" content="2026-11-30">
+  <meta property="og:title" content="How Far the Data Reaches">
+  <meta property="og:url" content="https://lukstafi.github.io/notes/how-far-the-data-reaches.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="lukstafi&#x27;s blog">
+  <meta name="twitter:card" content="summary">
+  <title>How Far the Data Reaches</title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <link rel="stylesheet" href="/assets/tufte.css">
+  <link rel="stylesheet" href="/assets/pandoc-tufte.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css" />
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  <script>(function(){var t=localStorage.getItem('theme-preference');if(t)document.documentElement.setAttribute('data-theme',t);})()</script>
+  <style>
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.3em 0; }
+  .katex-display > .katex { width: max-content; min-width: 100%; }
+  article table { display: block; max-width: 100%; overflow-x: auto; }
+  </style>
+</head>
+<body>
+<nav class="site-nav">
+  <a href="/">Home</a> &middot; <a href="/study/">Study Guide</a> &middot; <a href="/about.html">About</a> &middot; <a href="https://lukstafi.substack.com">Substack</a>
+</nav>
+<div class="theme-toggle">
+  <button id="theme-btn" aria-label="Toggle dark mode">&#9788;</button>
+</div>
+<article>
+<header>
+<h1 class="title">How Far the Data Reaches</h1>
+<p class="subtitle">A network that can fit random labels still learns
+from real ones. The data act on a spectrum, and each resource of
+training cuts it somewhere</p>
+<p class="byline">2026-11-30 &ndash; Łukasz Stafiniak and Claude
+(Anthropic)</p>
+</header>
+<p><em>The derivations behind this essay are on its <a
+href="https://lukstafi.github.io/notes/how-far-the-data-reaches-mathematics.html">mathematics
+page</a>. The essay builds on <a
+href="https://lukstafi.github.io/notes/the-demon-is-a-learner.html">The
+Demon Is a Learner</a>, which treats gradient descent as motion against
+friction, and it links to that essay’s mathematics page for the tools of
+statistical mechanics.</em></p>
+<p>In 2016 Chiyuan Zhang and four colleagues took the training set of a
+standard image benchmark, kept its images, and replaced every label with
+a random one (<a href="https://arxiv.org/abs/1611.03530">Zhang et
+al. 2017</a>). On such data there is nothing to learn, because the label
+of an image says nothing about the image. The only way to get the labels
+right is to memorize them, one image at a time. The networks did. The
+benchmark was CIFAR-10, with 50,000 training images in ten classes, and
+an Inception network reached 100.0 percent accuracy on the randomly
+labeled images (their Table 1). The authors put the finding in one
+sentence: “Deep neural networks easily fit random labels.” They changed
+nothing else. The optimizer ran “with unchanged hyperparameter
+settings”. Trained the same way on the true labels, the same network
+also reached 100.0 percent on the training images, and it classified
+85.75 percent of the test images correctly.</p>
+<p>The finding is that a perfect fit requires no structure in the data.
+One architecture, trained one way, reaches 100 percent whether the
+labels follow from the images or not. The set of functions the network
+is able to represent is the same in both runs. A guarantee that depends
+only on that set must hold in both, and with random labels a perfect fit
+predicts nothing about new images. So such a guarantee cannot promise
+that a perfect fit predicts anything. It has nothing to say about the
+85.75 percent, which has to come from the structure that the random
+labels lack.</p>
+<p>The best-known guarantee of learning theory is a statement about
+exactly such a set. The theory of Vladimir Vapnik and Leslie Valiant
+gives a class of functions one number, and the number bounds how far the
+error on new data can lie from the error on the training data, for every
+function in the class at once. The experiment exhibits a class for which
+that number bounds nothing. If the data do not act on the class, what do
+they act on?</p>
+<p>The answer this essay follows is a spectrum. Classical theory held
+two descriptions finer than its one number, and both survive the
+experiment. The first is an order over hypotheses, fixed before the data
+arrive. The second, for kernel methods, is a list of directions with a
+weight on each. The theory that works for networks takes up the second,
+and each resource of training cuts the list somewhere: the number of
+samples, the training time, the step size, the width of the network. In
+the one case that is fully solved, a network trained in its kernel
+regime, a single kernel fixes how fast training goes, how large a step
+is stable, and what a sample of a given size can learn. Deep learning
+proper begins where that kernel starts to move, and there the theory is
+unfinished.</p>
+<p>The method that organizes the answer comes from physics. It is the
+renormalization group, and the essay teaches it from two maps that a
+reader can iterate on a calculator, then uses it three times.</p>
+<section id="one-number-for-a-class" class="level2">
+<h2>One number for a class</h2>
+<p>The classical theory starts from a class of hypotheses, the functions
+a learning method may output, and asks how many examples suffice to pick
+a good one. An example is an input together with its label, such as an
+image and the name of what it shows. A hypothesis gives every input a
+label, and it gets an example wrong when its label differs from the
+example’s. Its error is the share of examples it gets wrong, and there
+are two of them: the training error, on the examples it was chosen from,
+and the true error, over all the examples that could be drawn. A good
+hypothesis is one whose true error is small, and only the training error
+can be seen.</p>
+<p>Why the size of the class should matter is easiest to see in a store.
+You walk in with a short list of requirements, which stand for the
+training examples. In a small shop, an item that meets every requirement
+on the list is probably the kind of thing you need. Few items are on
+offer, and it is unlikely that one of them meets the list by accident. A
+warehouse that stocks everything is different. Whatever you write on the
+list, some item on its shelves matches it, so finding a match tells you
+nothing about how the item will serve in the uses you did not list. The
+larger the stock, the longer the list has to be before a match means
+something.</p>
+<p>Valiant’s framework of 1984 is called <em>probably approximately
+correct</em> learning, or PAC learning. A class is PAC learnable if some
+number of examples is enough, with high probability, to bring the error
+of the learned hypothesis within a chosen margin of the best the class
+can do. That number may depend on the margin and on the confidence asked
+for. It may not depend on where the data come from. The definition in
+the standard textbook quantifies over “every distribution D over X” (<a
+href="https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/">Shalev-Shwartz
+and Ben-David 2014</a>, Definition 3.1).</p>
+<p>A guarantee of that strength has a known price. Vapnik and Alexey
+Chervonenkis measured a class by the largest set of points on which it
+can produce every possible labeling. In the store, that is the longest
+list for which the shelves hold a match however the list is filled in.
+The size of that set is the class’s VC dimension. The fundamental
+theorem of statistical learning says that three properties of a class of
+binary classifiers coincide. The class has finite VC dimension. Training
+error is close to true error for all its hypotheses at once, a property
+called uniform convergence. And the class is learnable by the simplest
+rule there is: pick any hypothesis that minimizes the training error.
+The VC dimension “even determines the sample complexity” (Theorems 6.7
+and 6.8): the examples needed grow in proportion to it.</p>
+<p>The one number, then, is a count of what the class can fit on the
+worst arrangement of data.</p>
+<p>For networks the count exceeds the sample. A network of
+piecewise-linear units with <span class="math inline">W</span> weights
+and <span class="math inline">L</span> layers has VC dimension at most
+of order <span class="math inline">WL\log W</span>, and there are
+networks that nearly reach it (<a
+href="https://arxiv.org/abs/1703.02930">Bartlett, Harvey, Liaw and
+Mehrabian 2019</a>, Theorems 6 and 3). Gintare Karolina Dziugaite and
+Daniel Roy tabulated the comparison for small networks on a two-class
+version of the MNIST digits. Against 55,000 training examples, the upper
+bounds on VC dimension ran from 26 million to 187 million (<a
+href="https://arxiv.org/abs/1703.11008">2017</a>, Table 1). A guarantee
+computed from such a number promises nothing at that sample size.</p>
+<p>The random labels show that looser counting is not to blame. A finer
+classical measure, the Rademacher complexity, asks how well the class
+can correlate with random signs placed on the actual sample, on a scale
+from 0 to 1. Zhang and colleagues reason that since the networks fit
+random labels, “we expect” the Rademacher complexity to be about 1,
+which is “a trivial upper bound”. They state an expectation and do not
+measure it, and not every fit was perfect. Two of the CIFAR-10 models
+reached 99.82 and 99.34 percent training accuracy, and the ImageNet
+model 95.20 percent top-1. The short argument from a fit of random
+labels to a complexity near 1 is on the <a
+href="https://lukstafi.github.io/notes/how-far-the-data-reaches-mathematics.html#the-count-and-the-order">mathematics
+page</a>.</p>
+<p>A sharper objection restricts the class as far as it will go.
+Vaishnavh Nagarajan and Zico Kolter keep only the hypotheses that
+gradient descent actually outputs on typical samples, and ask for
+uniform convergence over those (<a
+href="https://arxiv.org/abs/1902.04742">2019</a>). They exhibit settings
+where it still fails: “even the tightest uniform convergence bound is
+nearly vacuous despite good generalization.” The result has limits. It
+is proved for a constructed linear classifier trained by one gradient
+step and for a network whose hidden layer is frozen, and it is shown by
+experiment for a ReLU network. It concerns bounds on the absolute
+difference between training and test error. And it has an answer:
+Jeffrey Negrea, Dziugaite and Roy apply uniform convergence to a
+surrogate predictor close to the learned one and recover a bound (<a
+href="https://arxiv.org/abs/1912.04265">2020</a>).</p>
+<p>None of this refutes the fundamental theorem. The theorem
+characterizes learning that assumes nothing about the distribution, and
+about that kind of learning it is exact. Deep learning is not of that
+kind. Images and sentences are not worst-case data, and a theory of why
+networks generalize on them has to say something about them.</p>
+<p>PAC learning asks a second question: whether the learning can be done
+in feasible time. The textbook’s chapter 8 opens with a definition
+titled “The Computational Complexity of a Learning Algorithm”, and it
+reports that “Valiant (1984) introduced the efficient PAC learning model
+in which the runtime of the algorithm is required to be polynomial in”
+the accuracy, the confidence and the size of the representation. That
+half of the theory produced boosting (<a
+href="https://doi.org/10.1007/BF00116037">Schapire 1990</a>). It also
+produced hardness results: the textbook shows that if trapdoor one-way
+functions exist, there is a class that few examples suffice to learn and
+no efficient algorithm learns (its §8.4). The random labels do not touch
+this half. The section <a href="#when-the-spectrum-moves">When the
+spectrum moves</a> returns to it.</p>
+</section>
+<section id="the-order-that-survived-and-the-spectrum-beside-it"
+class="level2">
+<h2>The order that survived, and the spectrum beside it</h2>
+<p>The count failed, and the order survived. The puzzle behind that
+sentence is older than deep learning. It was first posed for boosting, a
+method that combines many small classifiers by a weighted vote. In 1998
+Robert Schapire, Yoav Freund, Peter Bartlett and Wee Sun Lee reported
+that “the test error of the generated classifier usually does not
+increase as its size becomes very large, and often is observed to
+decrease even after the training error reaches zero” (<a
+href="https://doi.org/10.1214/aos/1024691352">Schapire et al. 1998</a>).
+In their example the training error is zero after five rounds of
+boosting, and “the test error continues to drop” from 8.4 percent at
+round 5 to 3.1 percent at round 1,000. Leo Breiman had asked in 1995, as
+Mikhail Belkin reports, “Why don’t heavily parameterized neural networks
+overfit the data?” (<a href="https://arxiv.org/abs/2105.14368">Belkin
+2021</a>, §3.3).</p>
+<p>The classical reply was the margins theory of the same 1998 paper. It
+bounds the error of a voting classifier by how confidently the vote
+classifies the training examples, in place of how many classifiers vote.
+Carried over to networks, the idea has fared badly. The network version
+multiplies the spectral norms of the layers’ weight matrices, each the
+largest factor by which a layer can stretch its input, and divides by
+the margin. Across more than ten thousand trained networks this bound
+correlates negatively with generalization, with a rank correlation of
+<span class="math inline">-0.537</span>, while the margin itself
+correlates weakly and positively (<a
+href="https://arxiv.org/abs/1912.02178">Jiang et al. 2019</a>, Tables 1
+and 2). The <a
+href="https://lukstafi.github.io/notes/how-far-the-data-reaches-mathematics.html#the-count-and-the-order">mathematics
+page</a> has the definitions.</p>
+<p>The same textbook that proves the fundamental theorem has a chapter
+the random labels do not touch. Fix, before seeing any data, a language
+in which every hypothesis has a description, and write <span
+class="math inline">|h|</span> for the length of the description of
+<span class="math inline">h</span> in bits. Then with probability more
+than <span class="math inline">1-\delta</span> over a sample <span
+class="math inline">S</span> of <span class="math inline">n</span>
+examples, every hypothesis satisfies <span class="math display">L_D(h)\
+\le\ L_S(h)+\sqrt{\frac{|h|+\ln(2/\delta)}{2n}},</span> where <span
+class="math inline">L_S(h)</span> is the training error of <span
+class="math inline">h</span>, the share of the sample’s examples to
+which it gives the wrong label, and <span
+class="math inline">L_D(h)</span> is its true error (Theorem 7.7). The
+bound is Occam’s razor as a theorem, a form it has had since 1987. Its
+Bayesian relative, the PAC-Bayes bound that David McAllester introduced
+in 1998, replaces the description length by the divergence of a
+posterior from a prior, and the <a
+href="https://lukstafi.github.io/notes/the-demon-is-a-learner-mathematics.html#gibbss-variational-principle-is-the-evidence-lower-bound">mathematics
+page of <em>The Demon Is a Learner</em></a> states it and reads it as a
+free energy.</p>
+<p>A bound of this kind judges the hypothesis that was found, by its
+place in an order fixed before the data. The textbook calls it a
+“priority order”. The bound does not care what else the class contains.
+In the store, the shelves were arranged before you came, and the bound
+asks how near the door the match was found, not how much the store
+holds. A network that can fit random labels is no embarrassment to it:
+the fit to random labels has no short description, and the bound
+correctly promises nothing for it. Computed for networks trained on
+shuffled labels, a bound of this family comes out at 100 percent error
+(<a href="https://arxiv.org/abs/2211.13609">Lotfi et al. 2022</a>,
+§6).</p>
+<p>For true labels the bounds are no longer empty. They come in
+generations, and the word “non-vacuous” covers very different
+strengths.</p>
+<ul>
+<li>A stochastic network obtained by optimizing the bound itself: an
+error of at most 0.161 to 0.223 on two-class MNIST (Dziugaite and Roy,
+Table 1).</li>
+<li>A pruned and quantized network: a top-1 error on ImageNet below 96.5
+percent (<a href="https://arxiv.org/abs/1804.05862">Zhou et
+al. 2019</a>, Table 1).</li>
+<li>A language model trained inside a compressed parametrization: a
+top-1 error in predicting the next token of at most 96.41 percent (<a
+href="https://arxiv.org/abs/2312.17173">Lotfi et al. 2024a</a>, Table
+1).</li>
+<li>Quantized copies of deployed language models, bounded “without
+altering the pretraining procedure at all” (<a
+href="https://arxiv.org/abs/2407.18158">Lotfi et al. 2024b</a>). The
+bound “ensures generalization on contexts seen at training when the next
+tokens are resampled, but not on data with contexts that are
+different”.</li>
+</ul>
+<p>Andrew Gordon Wilson has drawn the conclusion that the experiment of
+2016 never called for a new theory: “understanding deep learning does
+not require rethinking generalization, and it never did” (<a
+href="https://arxiv.org/abs/2503.02113">Wilson 2025</a>). His bound is
+the description-length bound with “a Solomonoff prior”, which weights
+each hypothesis by the length of the shortest program for it. <a
+href="https://lukstafi.github.io/notes/before-the-search-settles.html#a-prior-over-theories"><em>Before
+the Search Settles</em></a> describes that prior and its guarantee of
+dominance: on any sequence, its total log loss exceeds that of any
+computable predictor by at most the length of that predictor’s program,
+up to a constant. The description-length bound is the same weighting by
+program length, read for a sample where dominance reads it for a
+sequence.</p>
+<p>We agree with Wilson that the order was in the theory all along. Two
+limits have to be stated with it. The first is in the defenders’ own
+words. The bound “falls short of explaining why the complexity is low”
+(<a href="https://arxiv.org/abs/2504.15208">Finzi et al. 2025</a>, §7).
+“But why do larger models appear to have a stronger compression bias?
+While this is a fascinating open question”, Wilson writes, and he offers
+clues and no answer. A bound certifies a short hypothesis once training
+has found one. It does not say why training finds one.</p>
+<p>The second limit concerns noise. A predictor can fit training labels
+that are partly wrong and still predict well, which is called benign
+overfitting. Belkin argues that no bound of the form training error plus
+a capacity term can account for it. With a fraction <span
+class="math inline">q</span> of the labels randomized, a bound that is
+correct and informative has to land between <span
+class="math inline">q/2</span> and <span class="math inline">1/2</span>
+(his equation 5), so its capacity term would have to know the noise
+level. Good performance of such a predictor “is incompatible with
+WYSIWYG bounds, independently of the nature of the capacity term”, where
+WYSIWYG, what you see is what you get, names the form. The
+description-length bound has that form. So the order survives as a
+guarantee for hypotheses that are short. It does not explain why fitting
+noise can be harmless. Both explanations, of why training finds a short
+hypothesis and of why noise can be fitted safely, are what the rest of
+this essay is after.</p>
+<p>There is a second survivor. The theory of kernel methods never gave a
+class one number. A kernel method predicts with a weighted sum of
+similarities to the training points, where a fixed function <span
+class="math inline">k(x,x&#39;)</span>, the kernel, measures the
+similarity of two inputs. Under the distribution of the data a kernel
+has eigenfunctions <span class="math inline">\phi_i</span> with
+eigenvalues <span
+class="math inline">\lambda_1\ge\lambda_2\ge\dots</span>, which are
+directions in the space of functions and the strength the kernel gives
+each. In 2005 Tong Zhang introduced “a scale-sensitive effective
+dimension” for kernel regression (<a
+href="https://doi.org/10.1162/0899766054323008">Zhang 2005</a>, his
+equation 8). In the kernel’s eigenbasis it reads <span
+class="math display">D_\lambda=\sum_i\frac{\lambda_i}{\lambda_i+\lambda}.</span>
+A direction whose eigenvalue is well above the scale <span
+class="math inline">\lambda</span> contributes nearly 1, and a direction
+well below it contributes nearly 0. The sum counts, softly, the
+directions that are visible at scale <span
+class="math inline">\lambda</span>. Zhang’s bounds for kernel regression
+are stated in terms of this count. Wilson’s paper has the same soft
+count, applied to the curvature of the loss, and does not join it to his
+bound.</p>
+<p>What the classical spectral theory did not yet have in view is this
+essay’s subject: that a network, in a limit, is a kernel method, and
+that the order and the spectrum can be joined.</p>
+<p>The join starts from what the two surviving bounds share. Each rests
+on a prior, a weight on every hypothesis that is fixed before the data.
+In the description-length bound the weight is <span
+class="math inline">2^{-|h|}</span>. Call the ranking of hypotheses by
+that weight the order. The bound holds for whatever hypothesis is found,
+so it cannot say which will be found. That is a different question: how
+far down a prior does a given amount of data reach? For one prior the
+answer can be computed, and there the classical effective dimension
+turns out to be the answer. The computation needs a tool from
+physics.</p>
+</section>
+<section id="a-step-that-can-be-repeated" class="level2">
+<h2>A step that can be repeated</h2>
+<p>A prior ranks more hypotheses than any sample can tell apart. The
+same is true wherever a description has more detail than the data, or an
+observer, can fix. What description remains when the unresolved detail
+is summed out, and which of its parameters still matter? Physics has a
+procedure for exactly this question, the renormalization group. This
+essay uses it three times: for a layer too wide to track neuron by
+neuron, for a sample too small to resolve a kernel, and for a stack of
+layers too deep for its interactions to stay small. Here is the question
+in its smallest case: a row of spins, and an observer who records only
+every other one.</p>
+<p><strong>The chain.</strong> Take a long row of spins, each <span
+class="math inline">+1</span> or <span class="math inline">-1</span>.
+Neighbors prefer to agree: a configuration has probability proportional
+to <span class="math inline">e^{J\sum_i s_is_{i+1}}</span>, where the
+coupling <span class="math inline">J\ge 0</span> says how strongly. This
+is the Ising chain. One number describes it, and a convenient form of
+that number is <span class="math inline">t=\tanh J</span>, because <span
+class="math inline">t</span> is the correlation between neighboring
+spins: 0 when they are independent, 1 when they always agree. Spins
+<span class="math inline">r</span> places apart have correlation <span
+class="math inline">t^r</span>.</p>
+<p>Now sum over the two values of every second spin. Each spin that is
+summed out touched only its two neighbors, so the sum leaves a factor
+that depends on those two alone. That factor has the old form. The
+recorded spins are again an Ising chain with nearest-neighbor coupling,
+of a new strength <span class="math inline">J&#39;</span>: <span
+class="math display">\tanh J&#39;=\tanh^2J.</span> The <a
+href="https://lukstafi.github.io/notes/how-far-the-data-reaches-mathematics.html#decimation-of-the-ising-chain">mathematics
+page</a> does the sum. The result is plain once it is known that the
+form survives: the new neighbors were two places apart, and their
+correlation was <span class="math inline">t^2</span>.</p>
+<p>The step returned a description of the same kind, so it can be
+repeated. Start at <span class="math inline">t=0.9</span> and square:
+0.81, 0.66, 0.43, 0.19, 0.03, 0.001. Each step doubles the spacing
+between recorded spins, and at each the chain looks more weakly coupled.
+The sequence of descriptions is called a flow. The flow has two fixed
+points, descriptions the step leaves unchanged. At <span
+class="math inline">t=0</span> the spins are independent, and every
+chain with <span class="math inline">t&lt;1</span> flows there. At <span
+class="math inline">t=1</span> the spins are locked together, and only a
+chain that starts exactly there stays.</p>
+<p>Near the unstable fixed point the map is almost linear. A chain at
+<span class="math inline">t=1-\varepsilon</span> goes to about <span
+class="math inline">1-2\varepsilon</span>, so its distance from the
+fixed point doubles at each step. The factor 2 turns a distance into a
+number of steps. A chain with <span
+class="math inline">\varepsilon=0.001</span> needs about ten doublings
+to come away from <span class="math inline">t=1</span>, and ten
+doublings of the spacing is a thousand spins. A thousand spins is also
+the distance over which the spins of that chain are correlated, since
+<span class="math inline">t^r</span> falls by a factor <span
+class="math inline">e</span> in about <span
+class="math inline">1/\varepsilon</span> places. The linearized flow at
+a fixed point measures a length, in steps of the flow.</p>
+<p><strong>The sum.</strong> The chain has one parameter, so it cannot
+show the feature of the method that matters most here: some parameters
+grow under the step and others die. The central limit theorem can. Take
+a random quantity <span class="math inline">X</span> with any
+distribution that has finite moments. The step is to add two independent
+copies and divide by <span class="math inline">\sqrt2</span>: <span
+class="math display">X&#39;=\frac{X_1+X_2}{\sqrt2}.</span> A
+distribution is described by its cumulants: the mean <span
+class="math inline">\kappa_1</span>, the variance <span
+class="math inline">\kappa_2</span>, a third cumulant <span
+class="math inline">\kappa_3</span> that measures skewness, a fourth
+that measures the weight of the tails, and so on. Cumulants of
+independent quantities add, and dividing a quantity by <span
+class="math inline">\sqrt2</span> divides its <span
+class="math inline">k</span>-th cumulant by <span
+class="math inline">2^{k/2}</span>. So the step acts on each cumulant
+separately: <span
+class="math display">\kappa_k&#39;=2^{\,1-k/2}\,\kappa_k.</span> The
+mean is multiplied by <span class="math inline">\sqrt2</span>. The
+variance is unchanged. The third cumulant is divided by <span
+class="math inline">\sqrt2</span> and the fourth by 2.</p>
+<figure>
+<img class="fig-light" src="images/data-reaches-two-maps.svg" alt="Left: the map t'=t^2 of the Ising chain, with the staircase that starts at t=0.9. Right: the third and fourth cumulants of a skewed distribution under the add-and-rescale step. Lines are the predicted factors per step and points are measured from samples. The inset shows the density after 0, 2 and 6 steps against a Gaussian. The distribution is an exponential with its mean subtracted." />
+<img class="fig-dark" src="images/data-reaches-two-maps-dark.svg" alt="Left: the map t'=t^2 of the Ising chain, with the staircase that starts at t=0.9. Right: the third and fourth cumulants of a skewed distribution under the add-and-rescale step. Lines are the predicted factors per step and points are measured from samples. The inset shows the density after 0, 2 and 6 steps against a Gaussian. The distribution is an exponential with its mean subtracted." loading="lazy" />
+<figcaption aria-hidden="true">Left: the map <span
+class="math inline"><em>t</em><sup>′</sup> = <em>t</em><sup>2</sup></span>
+of the Ising chain, with the staircase that starts at <span
+class="math inline"><em>t</em> = 0.9</span>. Right: the third and fourth
+cumulants of a skewed distribution under the add-and-rescale step. Lines
+are the predicted factors per step and points are measured from samples.
+The inset shows the density after 0, 2 and 6 steps against a Gaussian.
+The distribution is an exponential with its mean subtracted.</figcaption>
+</figure>
+<p>The fixed points of this step are the distributions with zero mean
+and no cumulant beyond the second. Those are the Gaussians centered at
+zero. The three kinds of behavior have names. A parameter that grows
+under the step is <em>relevant</em>: here the mean, which has to be set
+to zero exactly for the flow to reach a fixed point at all. A parameter
+that the step leaves alone is <em>marginal</em>: here the variance, so
+there is a line of fixed points, one for each variance. A parameter that
+shrinks is <em>irrelevant</em>: the skewness, the tail weight and every
+higher cumulant. After the step has been applied enough times to add
+<span class="math inline">n</span> copies, the third cumulant has fallen
+as <span class="math inline">1/\sqrt n</span> and the fourth as <span
+class="math inline">1/n</span>.</p>
+<p>Every distribution with zero mean and a given variance flows to the
+same Gaussian. The set of starting points that flow to one fixed point
+is a <em>universality class</em>. To predict the sum of many terms, you
+need the relevant and the marginal parameters of one term and nothing
+else about it. The Gaussian is common in nature for this reason: it is
+where a flow ends.</p>
+<p><strong>What makes a step a renormalization group.</strong> Three
+ingredients were at work in both examples. There was a space of
+descriptions that the step maps to itself: chains with a coupling,
+distributions on a line. There was a rescaling, so that the description
+after the step can be compared with the one before: the spacing of the
+recorded spins counted as one, the division by <span
+class="math inline">\sqrt2</span>. And there was a criterion for what is
+kept: every second spin, the sum. Henry Lin, Max Tegmark and David
+Rolnick give nearly the same list for physics: random variables, a
+coarse-graining map, “and a requirement that this operation leaves the
+Hamiltonian invariant except for parameter changes” (<a
+href="https://arxiv.org/abs/1608.08225">2017</a>). Physics applies the
+step to fields, where it sums out fluctuations at short distances. The
+vocabulary is the same there.</p>
+<p>A caution follows from the list. It is tempting to read the layers of
+a network as steps of such a flow, each layer a coarser description of
+the input. For a stack of stochastic layers there is an exact statement
+of this kind, due to Pankaj Mehta and David Schwab, and <a
+href="https://lukstafi.github.io/notes/the-demon-is-a-learner.html#what-forgetting-costs"><em>The
+Demon Is a Learner</em></a> reads its content as the fact that such
+layers form a Markov chain. The three ingredients are missing.
+Successive layers are different maps between different spaces, nothing
+rescales, and nothing says that what a layer keeps is the large scale of
+anything. A network’s depth is not a scale in its data. A later section
+does use a flow in depth, and it is of another kind: a flow of the
+statistics of an ensemble of random networks, in which every layer
+applies the same map. Its authors call the relation to renormalization a
+“parallel”.</p>
+<p>A neuron in a wide layer adds many terms.</p>
+</section>
+<section id="the-solved-case-a-network-that-is-a-kernel" class="level2">
+<h2>The solved case: a network that is a kernel</h2>
+<p>There is one regime in which a network’s training and generalization
+can be computed from start to finish. It is a special case, and practice
+is mostly outside it. It earns its space by showing what a complete
+answer looks like. Its first cutoff is training time.</p>
+<p>Start before training. A neuron in the second layer of a network adds
+the outputs of the first layer, each multiplied by a random weight. If
+the first layer is wide, the neuron adds many independent terms, and
+this is the step of the last section: the sum flows to a Gaussian, and
+of each term only the mean and the variance survive. Applied to the
+outputs at several inputs at once, the argument says that the function a
+wide random network computes is a Gaussian process, a random function
+whose values at any finite set of inputs are jointly Gaussian. Radford
+Neal found this for one hidden layer. For deep networks <a
+href="https://arxiv.org/abs/1711.00165">Lee and colleagues (2018)</a>
+derive it by the same central-limit argument, one layer after another,
+without a proof. Proofs came in parallel work, and <a
+href="https://arxiv.org/abs/1806.07572">Jacot, Gabriel and Hongler
+(2018)</a> give one for their setting. The first use of the
+renormalization group is the central limit theorem with the width of a
+layer as the number of terms.</p>
+<p>Training brings in a second kernel. Write <span
+class="math inline">f(x)</span> for the network’s output and <span
+class="math inline">w</span> for its weights. The <em>tangent
+kernel</em> is <span
+class="math display">\Theta(x,x&#39;)=\nabla_wf(x)\cdot\nabla_wf(x&#39;),</span>
+which measures how much a small step of the weights that changes the
+output at <span class="math inline">x&#39;</span> also changes it at
+<span class="math inline">x</span>. Take <span
+class="math inline">n</span> training points <span
+class="math inline">x_a</span> with targets <span
+class="math inline">y_a</span> and the loss <span
+class="math inline">\frac1{2n}\sum_a(f(x_a)-y_a)^2</span>. Under
+gradient flow the output moves by <span
+class="math display">\frac{d}{dt}f_t(x)=-\frac1n\sum_{a=1}^n\Theta_t(x,x_a)\,\bigl(f_t(x_a)-y_a\bigr).</span>
+In general the kernel changes as the weights do, and the equation is no
+simpler than the network. Arthur Jacot, Franck Gabriel and Clément
+Hongler showed that in the limit of infinite width the kernel “converges
+to an explicit limiting kernel and it stays constant during training”.
+Their theorem takes the widths to infinity one after another, under
+gradient flow, for a smooth activation, on a bounded interval of time.
+<a href="https://arxiv.org/abs/1902.06720">Lee and colleagues (2019)</a>
+give the statement for all time and for discrete steps, with squared
+loss and a small enough learning rate (their Theorem 2.1). The network
+“can be effectively replaced by its first-order Taylor expansion with
+respect to its parameters at initialization”, and with a constant kernel
+the equation above is linear.</p>
+<p>This regime is called lazy, because the weights barely move. It is
+not special to networks. Lénaïc Chizat, Edouard Oyallon and Francis Bach
+showed that laziness “is due to a choice of scaling”: multiply the
+output of almost any model by a large factor, start it near zero, and it
+trains as its own linearization (<a
+href="https://arxiv.org/abs/1812.07956">2019</a>).</p>
+<p><strong>The kernel is a prior.</strong> A linear equation with a
+fixed kernel is kernel regression, and kernel regression has a second
+reading: “the estimator of kernel ridge regression is identical to the
+posterior mean of Gaussian process regression” with the same kernel (<a
+href="https://arxiv.org/abs/1807.02582">Kanagawa et al. 2018</a>, who
+credit Kimeldorf and Wahba, 1970). Fix the convention. With <span
+class="math inline">K</span> the matrix of kernel values on the training
+points, the <em>Gram matrix</em>, the prediction is <span
+class="math inline">k(x,X)(K+\delta)^{-1}y</span>, and the ridge <span
+class="math inline">\delta</span> is the variance of the noise that the
+Gaussian process assumes in the labels. Here the order over hypotheses
+becomes a spectrum. The kernel is a prior over functions, fixed before
+the data. In the kernel’s eigenbasis the prior gives the coefficient of
+mode <span class="math inline">i</span> a variance <span
+class="math inline">\lambda_i</span>, and the norm that kernel
+regression penalizes is <span
+class="math inline">\sum_ic_i^2/\lambda_i</span> for a function with
+coefficients <span class="math inline">c_i</span>. A unit of amplitude
+along mode <span class="math inline">i</span> is priced at <span
+class="math inline">1/(2\lambda_i)</span>. The ranking of hypotheses by
+prior weight is, for this prior, the ranking of the eigenmodes by
+eigenvalue.</p>
+<p>For the tangent kernel the prior is concrete. Put a Gaussian prior of
+unit variance on the displacement of each weight from its initial value.
+The linearized network is then a Gaussian process whose covariance is
+the tangent kernel, and gradient descent from the initial weights
+converges to the fit that displaces them least.</p>
+<p>The identification needs three cautions, and the <a
+href="https://lukstafi.github.io/notes/how-far-the-data-reaches-mathematics.html#the-kernel-as-a-prior">mathematics
+page</a> gives the details. The price <span
+class="math inline">\sum_ic_i^2/(2\lambda_i)</span> is not a code length
+for a function. With infinitely many modes a function drawn from the
+prior has infinite norm with probability one, so the price is a negative
+log density only on finitely many modes or on the training points. Next,
+this prior is not the distribution of the network at initialization,
+which is a Gaussian process with a different kernel. Nor is an ensemble
+of trained networks a Bayesian posterior: “gradient descent does not
+generate samples from the posterior of any probabilistic model” (Lee et
+al. 2019). What is a posterior mean is the prediction averaged over
+initializations. Last, two sets of eigenmodes are in play. The
+population modes <span class="math inline">\phi_i</span>, with
+eigenvalues <span class="math inline">\lambda_i</span>, depend on the
+distribution of inputs and not on the sample. The modes that govern
+training are the eigenvectors of the Gram matrix on the sample, with
+eigenvalues <span class="math inline">\mu_1\ge\dots\ge\mu_n</span>. They
+depend on which inputs were sampled, though not on the labels.</p>
+<p><strong>Two roles of the Gram matrix.</strong> With a constant kernel
+the training equation separates along the eigenvectors of <span
+class="math inline">K</span>. The part of the error along eigenvector
+<span class="math inline">j</span> decays as <span
+class="math inline">e^{-\mu_jt/n}</span>. Mode <span
+class="math inline">j</span> is fitted at the rate <span
+class="math inline">\mu_j/n</span>, the strongest first: “The
+convergence is indeed faster along the eigenspaces corresponding to
+larger eigenvalues” (Jacot et al.). The slowest rate has a second role.
+<a
+href="https://lukstafi.github.io/notes/the-demon-is-a-learner.html#aristotle-was-right-about-a-regime"><em>The
+Demon Is a Learner</em></a> described the Polyak–Łojasiewicz condition,
+under which the squared gradient bounds the loss and descent converges
+at a geometric rate, and it cited the result that wide networks satisfy
+it near their initialization. In the lazy regime <span
+class="math inline">\mu_n/n</span> is the constant of that condition,
+the smallest eigenvalue of the Gram matrix over the number of samples,
+and no larger constant works. Chaoyue Liu, Libin Zhu and Belkin state
+the general fact: the squared loss satisfies the condition wherever “the
+smallest eigenvalue of the kernel matrix” is bounded below (<a
+href="https://arxiv.org/abs/2003.00307">2022</a>).</p>
+<p>Training time is therefore a cutoff on the spectrum. At time <span
+class="math inline">t</span> the modes with <span
+class="math inline">\mu_j/n</span> above <span
+class="math inline">1/t</span> have been fitted and the rest have not.
+Jacot and colleagues see in the decomposition “a motivation for the use
+of early stopping”. The cutoff is soft, and it resembles a ridge:
+stopping at time <span class="math inline">t</span> leaves the fraction
+<span class="math inline">1-e^{-\mu t/n}</span> of a mode fitted, a
+ridge <span class="math inline">\delta</span> leaves <span
+class="math inline">\mu/(\mu+\delta)</span>, and with <span
+class="math inline">\delta</span> about <span
+class="math inline">0.6\,n/t</span> the two fractions never differ by
+more than 0.12. The comparison with a ridge is ours.</p>
+</section>
+<section id="what-n-samples-can-resolve" class="level2">
+<h2>What <span class="math inline">n</span> samples can resolve</h2>
+<p>The second cutoff is the number of samples, and it answers the
+question of how far down a prior the data reach. Blake Bordelon,
+Abdulkadir Canatar and Cengiz Pehlevan state the answer in a sentence:
+“as the size of the training set grows, kernel machines and neural
+networks fit successively higher spectral modes of the target function”
+(<a href="https://arxiv.org/abs/2002.02561">2020</a>).</p>
+<p>To make it a count, ask of each eigenfunction how well the kernel
+learns it. Let the target be the eigenfunction <span
+class="math inline">\phi_i</span> itself, train kernel regression on
+<span class="math inline">n</span> samples of it, and take the
+coefficient of <span class="math inline">\phi_i</span> in the
+prediction. That coefficient is the <em>learnability</em> of mode <span
+class="math inline">i</span>, a number between 0 and 1. James Simon and
+colleagues proved that the learnabilities obey a conservation law: their
+total over all modes “is no greater than the number of training samples,
+with equality at zero ridge parameter” (<a
+href="https://arxiv.org/abs/2110.03922">Simon et al. 2023</a>, Theorem
+3.2). The proof is one line of algebra, the trace of an <span
+class="math inline">n\times n</span> matrix whose eigenvalues are at
+most 1, and it holds for any kernel and any sample. A sample of size
+<span class="math inline">n</span> has <span
+class="math inline">n</span> units of learning to give, however it
+distributes them.</p>
+<p>How it distributes them is the second half of their result. Each mode
+gets <span class="math display">\mathcal
+L_i=\frac{\lambda_i}{\lambda_i+\kappa},\qquad\text{where }\kappa\text{
+solves}\qquad
+n=\sum_i\frac{\lambda_i}{\lambda_i+\kappa}+\frac{\delta}{\kappa}.</span>
+A mode with eigenvalue well above the threshold <span
+class="math inline">\kappa</span> is learned almost fully, and a mode
+well below it almost not at all. More samples lower <span
+class="math inline">\kappa</span>. This half rests on an assumption that
+“the kernel features may be replaced by independent Gaussian features
+with the same statistics”, and its authors say plainly: “Results in this
+section are nonrigorous.” So the count is exact, and the order is not
+proved. The order is well supported. In our own check on MNIST images,
+for the tangent kernel of a ReLU network and for two Gaussian kernels,
+the measured learnabilities lay within about 0.01 to 0.02 of the formula
+on average.</p>
+<figure>
+<img class="fig-light" src="images/data-reaches-learnability.svg" alt="Learnability of each eigenmode at three sample sizes. Points are measured on one draw of the sample, and curves are \lambda_i/(\lambda_i+\kappa) with \kappa from the equation in the text. A vertical tick marks the mode whose eigenvalue equals \kappa, where the learnability is one half. Left: Gaussian features with eigenvalues \lambda_i=i^{-1.5}. Right: the tangent kernel of a ReLU network with three hidden layers on MNIST images, where a set of 6,000 images stands for the population." />
+<img class="fig-dark" src="images/data-reaches-learnability-dark.svg" alt="Learnability of each eigenmode at three sample sizes. Points are measured on one draw of the sample, and curves are \lambda_i/(\lambda_i+\kappa) with \kappa from the equation in the text. A vertical tick marks the mode whose eigenvalue equals \kappa, where the learnability is one half. Left: Gaussian features with eigenvalues \lambda_i=i^{-1.5}. Right: the tangent kernel of a ReLU network with three hidden layers on MNIST images, where a set of 6,000 images stands for the population." loading="lazy" />
+<figcaption aria-hidden="true">Learnability of each eigenmode at three sample sizes. Points are
+measured on one draw of the sample, and curves are <span
+class="math inline"><em>λ</em><sub><em>i</em></sub>/(<em>λ</em><sub><em>i</em></sub> + <em>κ</em>)</span>
+with <span class="math inline"><em>κ</em></span> from the equation in
+the text. A vertical tick marks the mode whose eigenvalue equals <span
+class="math inline"><em>κ</em></span>, where the learnability is one
+half. Left: Gaussian features with eigenvalues <span
+class="math inline"><em>λ</em><sub><em>i</em></sub> = <em>i</em><sup>−1.5</sup></span>.
+Right: the tangent kernel of a ReLU network with three hidden layers on
+MNIST images, where a set of 6,000 images stands for the population.</figcaption>
+</figure>
+<p>The equation for <span class="math inline">\kappa</span> has a
+classical reading. The sum in it is Zhang’s effective dimension at the
+scale <span class="math inline">\kappa</span>, so it says <span
+class="math display">n=D_\kappa+\frac{\delta}{\kappa}.</span> At zero
+ridge the sample size equals the effective dimension at the scale the
+sample itself sets. A hundred examples do not teach a kernel a hundred
+facts. They teach it about a hundred directions, the strongest
+first.</p>
+<p>Not all of this is new. The single threshold is old. Simon and
+colleagues trace the formula for the test error to “Sollich (2001)”, and
+they call the picture that <span class="math inline">n</span> samples
+teach at most <span class="math inline">n</span> functions “recent
+folklore”. Behind both stands the statistical mechanics of learning of
+Elizabeth Gardner and of Seung, Sompolinsky and Tishby, which computed
+learning curves for the typical case where the classical theory bounded
+the worst. What Simon and colleagues add is the conservation law. What
+the last decade added is that a network in a limit is such a kernel.
+What this essay adds is the observation, completed in the next section,
+that one kernel then plays four roles.</p>
+<p>The threshold can be read off the sample, with no knowledge of the
+population. Under the same kind of assumption, <span
+class="math display">\kappa\approx\frac{1}{\operatorname{tr}\,(K+\delta)^{-1}},</span>
+with <span class="math inline">K</span> the Gram matrix. <a
+href="https://arxiv.org/abs/2405.00592">Atanasov, Zavatone-Veth and
+Pehlevan (2025)</a> state the relation as their equation 26, and <a
+href="https://arxiv.org/abs/2203.06176">Wei, Hu and Steinhardt
+(2022)</a> make it a hypothesis that they call the “local
+Marchenko-Pastur law”. It is an asymptotic statement, and at zero ridge
+it can fail badly, for example when two sample points nearly coincide.
+In the MNIST check it held within about 15 percent.</p>
+<p><strong>Where the ridge comes from.</strong> At zero ridge the
+threshold is still positive, and the equation shows why. Multiply it by
+<span class="math inline">\kappa</span> and rearrange: <span
+class="math display">n\,\kappa=\delta+\sum_i\lambda_i\,(1-\mathcal
+L_i).</span> The effective ridge is the explicit ridge plus the
+unlearned part of every eigenvalue. The modes a sample cannot resolve do
+not vanish from the problem. Their eigenvalues add up to a ridge on the
+modes it can resolve.</p>
+<p>This is the second use of the renormalization group, and here it is
+the picture of the chain: sum out what is not resolved, and see what the
+remaining description looks like. Jessica Howard, Ro Jefferson, Anindita
+Maiti and Zohar Ringel carry it out for Gaussian-process regression (<a
+href="https://arxiv.org/abs/2405.06008">2025</a>). They integrate out
+the kernel’s modes beyond a cutoff, one thin shell at a time, and the
+description that remains is the same regression with a larger ridge: the
+ridge grows by the eigenvalues removed. Their cutoff is sharp where the
+formula above is soft. They call their result “similar” to the threshold
+of the learning-curve theory, which “is the original ridge parameter
+plus all the eigenfunctions which are unlearnable”, and the two agree
+exactly only when the soft weights <span class="math inline">1-\mathcal
+L_i</span> are replaced by a step. The <a
+href="https://lukstafi.github.io/notes/how-far-the-data-reaches-mathematics.html#one-wilsonian-step">mathematics
+page</a> works one step of the flow. Atanasov and colleagues speak of
+renormalization in a second sense, which should be kept apart. In their
+account what is absorbed is the fluctuation of the sample around the
+population, and the ridge “is rescaled (or more properly
+renormalized)”.</p>
+<p>The unresolved part of the target returns as well, as noise. In the
+theory’s formula for the test error, the unlearned part of the target is
+added to the label noise <span class="math inline">\epsilon^2</span>,
+and the sum is multiplied by a factor that measures overfitting: <span
+class="math display">\mathcal E=\mathcal E_0\Bigl(\sum_i(1-\mathcal
+L_i)^2v_i^2+\epsilon^2\Bigr),\qquad \mathcal
+E_0=\frac{n}{n-\sum_i\mathcal L_i^2},</span> where <span
+class="math inline">v_i</span> is the target’s coefficient on mode <span
+class="math inline">i</span> (Simon et al., equations 8 and 9).</p>
+<p><strong>What this explains, and how far.</strong> It explains benign
+overfitting in outline. A kernel with a long tail of small eigenvalues
+regularizes itself, so it can fit noisy labels exactly and lose little.
+The theorem on the subject is narrower than that sketch. Peter Bartlett,
+Philip Long, Gábor Lugosi and Alexander Tsigler characterize benign
+overfitting in linear regression by two effective ranks of the tail (<a
+href="https://arxiv.org/abs/1906.11300">2020</a>). For a fixed spectrum
+that decays as a power of the index, their condition holds only at
+exponent 1, and they note that their assumptions “do not apply” to the
+tangent kernel.</p>
+<p>It also explains learning curves that are not monotone in the number
+of samples. The factor <span class="math inline">\mathcal E_0</span>
+grows large when the <span class="math inline">n</span> units of
+learnability sit almost entirely on the first <span
+class="math inline">n</span> modes, which happens when the eigenvalues
+drop sharply near index <span class="math inline">n</span>. Adding
+samples can then raise the test error before lowering it. This peak is
+along the number of samples. The <em>double descent</em> of Belkin and
+colleagues is a different experiment, in which the size of the model
+varies at a fixed sample, and the kernel theory of this section does not
+explain it.</p>
+<figure>
+<img class="fig-light" src="images/data-reaches-sample-peak.svg" alt="Test error against the number of samples for a kernel with 200 equal eigenvalues and noise in the labels. Curves are the formula in the text and points are simulations. At zero ridge the error peaks where the sample size meets the number of modes. A ridge removes the peak. The horizontal axis is the number of samples at a fixed model, so the peak is not the double descent of Belkin and colleagues, where the model grows at a fixed sample." />
+<img class="fig-dark" src="images/data-reaches-sample-peak-dark.svg" alt="Test error against the number of samples for a kernel with 200 equal eigenvalues and noise in the labels. Curves are the formula in the text and points are simulations. At zero ridge the error peaks where the sample size meets the number of modes. A ridge removes the peak. The horizontal axis is the number of samples at a fixed model, so the peak is not the double descent of Belkin and colleagues, where the model grows at a fixed sample." loading="lazy" />
+<figcaption aria-hidden="true">Test error against the number of samples for a kernel with 200 equal
+eigenvalues and noise in the labels. Curves are the formula in the text
+and points are simulations. At zero ridge the error peaks where the
+sample size meets the number of modes. A ridge removes the peak. The
+horizontal axis is the number of samples at a fixed model, so the peak
+is not the double descent of Belkin and colleagues, where the model
+grows at a fixed sample.</figcaption>
+</figure>
+<p>The derivation of the learnability formula uses a method this site
+has met. Remove one mode, and ask what the rest of the kernel looks like
+to it. The mode’s learnability then has the form <span
+class="math inline">\lambda_i/(\lambda_i+\text{threshold})</span>
+exactly, with a threshold of its own, and the assumption is that all the
+thresholds agree. That is the cavity method of the <a
+href="https://lukstafi.github.io/notes/the-demon-is-a-learner-mathematics.html#mean-field-and-the-cavity">toolbox</a>
+in <em>The Demon Is a Learner</em>. Tools of the same family gave <a
+href="https://lukstafi.github.io/notes/every-layer-a-store.html#nonlinearity-suppresses-interference">Hopfield’s
+memory</a> its capacity limit.</p>
+<p>Two spectra have now appeared, and they belong to one kernel. The
+rates of the last section are eigenvalues of the Gram matrix on the
+sample. Learnability is governed by the eigenvalues over the
+distribution of the data. For modes the sample resolves the two agree:
+<span class="math inline">\mu_j/n\approx\lambda_j</span>. Below the
+threshold they part, and the small Gram eigenvalues are set by the
+unresolved bulk. The slowest rate and the threshold are not one number.
+At zero ridge the estimate of <span class="math inline">\kappa</span>
+above lies between <span class="math inline">\mu_n/n</span> and <span
+class="math inline">\mu_n</span>.</p>
+<p>For this prior, then, the question of how far the data reach has an
+answer. The data reach down the prior’s eigenmodes to about the <span
+class="math inline">n</span>-th, softly, in order of prior weight. The
+count is exact, and the order and the softness are the part not
+proved.</p>
+<p>The order and the spectrum meet at one more point. For
+Gaussian-process regression the divergence of the posterior from the
+prior, which is the complexity term of a PAC-Bayes bound, is a function
+of the Gram eigenvalues and the total learnability. The <a
+href="https://lukstafi.github.io/notes/how-far-the-data-reaches-mathematics.html#the-divergence-of-the-posterior-from-the-prior">mathematics
+page</a> derives it and says where the meeting stops. A bound holds for
+every distribution and does not say what will be found. A learning curve
+is computed for one distribution’s spectrum and says what is found. They
+share a prior and are different kinds of statement.</p>
+</section>
+<section id="the-step-size-is-a-cutoff-too" class="level2">
+<h2>The step size is a cutoff too</h2>
+<p>The third cutoff is the step size, and it cuts the same spectrum from
+the other end. It also corrects a simplification that <em>The Demon Is a
+Learner</em> made.</p>
+<p>Start again in the solved case. With squared loss and a constant
+kernel, the loss is a quadratic function of the weights, and its
+curvatures are the eigenvalues of the Gram matrix once more: the nonzero
+eigenvalues of the Hessian are <span class="math inline">\mu_j/n</span>.
+The largest curvature, called the <em>sharpness</em>, is <span
+class="math inline">\mu_1/n</span>. A step of gradient descent with step
+size <span class="math inline">\eta</span> multiplies the error along
+eigenvector <span class="math inline">j</span> by <span
+class="math inline">1-\eta\mu_j/n</span>. The error shrinks along every
+eigenvector only if <span
+class="math display">\frac{\mu_1}{n}&lt;\frac{2}{\eta}.</span> Above
+that threshold the iterate overshoots the valley along its sharpest
+direction by more at every step, and the loss diverges. Outside the
+solved case the same identity holds at any point that fits the data, for
+squared loss. Jeremy Cohen and colleagues put it in a sentence: “for
+square loss, the neural tangent kernel shares eigenvalues with the
+Gauss-Newton matrix, which approximates the Hessian” (<a
+href="https://arxiv.org/abs/2103.00065">Cohen et al. 2021</a>).</p>
+<p>So in the solved case one Gram matrix has three roles. Its smallest
+eigenvalue is the constant that guarantees convergence, its eigenvalues
+are the rates at which the modes are fitted, and its largest eigenvalue
+decides which step sizes are stable. The fourth role belongs to the same
+kernel’s spectrum over the data: it decides what <span
+class="math inline">n</span> samples can learn. No source we read states
+the four together. They are exact only here, for squared loss and a
+kernel that does not move, and the <a
+href="https://lukstafi.github.io/notes/how-far-the-data-reaches-mathematics.html#three-roles-of-the-gram-matrix">mathematics
+page</a> derives them.</p>
+<figure>
+<img class="fig-light" src="images/data-reaches-three-cutoffs.svg" alt="One spectrum and its three cutoffs. Points are the eigenvalues of a Gram matrix on 300 samples, divided by n and sorted, and the line is the kernel’s spectrum over the data distribution. Training for time t fits the modes above 1/t. A sample of size n resolves the modes above \kappa. A step size \eta is stable only if every eigenvalue lies below 2/\eta. Two of the cutoffs select from below, and the third bounds from above." />
+<img class="fig-dark" src="images/data-reaches-three-cutoffs-dark.svg" alt="One spectrum and its three cutoffs. Points are the eigenvalues of a Gram matrix on 300 samples, divided by n and sorted, and the line is the kernel’s spectrum over the data distribution. Training for time t fits the modes above 1/t. A sample of size n resolves the modes above \kappa. A step size \eta is stable only if every eigenvalue lies below 2/\eta. Two of the cutoffs select from below, and the third bounds from above." loading="lazy" />
+<figcaption aria-hidden="true">One spectrum and its three cutoffs. Points are the eigenvalues of a Gram
+matrix on 300 samples, divided by <span
+class="math inline"><em>n</em></span> and sorted, and the line is the
+kernel’s spectrum over the data distribution. Training for time <span
+class="math inline"><em>t</em></span> fits the modes above <span
+class="math inline">1/<em>t</em></span>. A sample of size <span
+class="math inline"><em>n</em></span> resolves the modes above <span
+class="math inline"><em>κ</em></span>. A step size <span
+class="math inline"><em>η</em></span> is stable only if every eigenvalue
+lies below <span class="math inline">2/<em>η</em></span>. Two of the
+cutoffs select from below, and the third bounds from above.</figcaption>
+</figure>
+<p>What real training does with this threshold was a surprise. Cohen and
+colleagues trained networks by full-batch gradient descent, with the
+gradient computed on the whole training set at each step, and tracked
+the sharpness. It rises during training, which they call progressive
+sharpening, until it reaches <span class="math inline">2/\eta</span>.
+Then it stays. In their words, the largest eigenvalue of the Hessian
+“hovers just above the value 2/(step size), and the training loss
+behaves non-monotonically over short timescales, yet consistently
+decreases over long timescales.” They call the regime the edge of
+stability. Training does not avoid the threshold and does not diverge at
+it. It sits on it.</p>
+<figure>
+<img class="fig-light" src="images/data-reaches-edge-of-stability.svg" alt="Full-batch gradient descent on a small tanh network with squared loss, at three step sizes. Top: the sharpness, with a dashed line at 2/\eta for each run. The dotted curve is the same network at a step ten times smaller than the smallest of the three, where nothing holds the sharpness down. Each run follows it up to its own threshold and then stays near it. Bottom: the training loss in a thin line, and its running mean in a thick one. The horizontal axis is the step number times the step size." />
+<img class="fig-dark" src="images/data-reaches-edge-of-stability-dark.svg" alt="Full-batch gradient descent on a small tanh network with squared loss, at three step sizes. Top: the sharpness, with a dashed line at 2/\eta for each run. The dotted curve is the same network at a step ten times smaller than the smallest of the three, where nothing holds the sharpness down. Each run follows it up to its own threshold and then stays near it. Bottom: the training loss in a thin line, and its running mean in a thick one. The horizontal axis is the step number times the step size." loading="lazy" />
+<figcaption aria-hidden="true">Full-batch gradient descent on a small tanh network with squared loss,
+at three step sizes. Top: the sharpness, with a dashed line at <span
+class="math inline">2/<em>η</em></span> for each run. The dotted curve
+is the same network at a step ten times smaller than the smallest of the
+three, where nothing holds the sharpness down. Each run follows it up to
+its own threshold and then stays near it. Bottom: the training loss in a
+thin line, and its running mean in a thick one. The horizontal axis is
+the step number times the step size.</figcaption>
+</figure>
+<p>The evidence is for full-batch training. Under stochastic gradient
+descent, the same authors write, “the sharpness does not flatline at any
+value”, though its course “is heavily influenced by the step size and
+batch size”. Networks that are wide or shallow, and easy data, sharpen
+little. So the claim of this section is that for full-batch descent the
+step size is a cutoff on curvature. For stochastic training it shapes
+the curvature without a clean threshold.</p>
+<p>Why the edge is not a breakdown is partly understood. When the
+sharpness passes <span class="math inline">2/\eta</span>, the iterate
+starts to oscillate across the valley along the sharpest direction. The
+oscillation has a side effect that the quadratic picture misses: through
+the third derivative of the loss, it pushes the iterate toward regions
+of lower sharpness. The sharpness falls back, the oscillation dies down,
+and the cycle starts again. Alex Damian, Eshaan Nichani and Jason Lee
+proved a statement of this kind: near the edge, gradient descent
+“implicitly follows projected gradient descent (PGD) under the
+constraint S(θ) ≤ 2/η” (<a
+href="https://arxiv.org/abs/2209.15594">2022</a>). Their theorem is
+local, covers a single unstable direction, and assumes progressive
+sharpening instead of explaining it.</p>
+<p>A fuller description is supported by experiment and not yet proved.
+Averaged over the oscillations, the trajectory of full-batch descent is
+tracked by a differential equation, the <em>central flow</em>, which is
+gradient flow held inside the region where the sharpness is at most
+<span class="math inline">2/\eta</span> (<a
+href="https://arxiv.org/abs/2410.24206">Cohen, Damian et al. 2024</a>).
+Its authors say that their analysis “is currently nonrigorous and is
+ultimately supported by experiments rather than mathematical proof”, and
+that it does not yet cover stochastic training or momentum.</p>
+<p><em>The Demon Is a Learner</em> said that under gradient descent the
+loss “serves as a Lyapunov function”, a quantity that only decreases.
+That is true of gradient flow, and of descent with a small enough step.
+At the edge of stability the loss of the actual iterates goes up and
+down. Along the central flow a monotone quantity is recovered, and it is
+the loss at the time-averaged weights. The time-averaged loss is a
+different and larger quantity.</p>
+<p>This cutoff differs in kind from the first two. Samples and training
+time decide which modes are learned. The step size bounds where the
+trajectory can stay. In the solved case the bound is idle, since the
+kernel never moves and a stable step stays stable. It becomes active
+when the kernel grows during training.</p>
+<p>One more thing an algorithm does is choose. When many settings of the
+weights fit the data, training lands on one, and which one depends on
+the algorithm. For a linear classifier on separable data, gradient
+descent with a stable step converges in direction to the solution of
+largest margin, and its authors note that an adaptive method “changes
+this implicit bias” (<a href="https://arxiv.org/abs/1710.10345">Soudry
+et al. 2018</a>). A small finite step adds a penalty on the norm of the
+gradient (<a href="https://arxiv.org/abs/2101.12176">Smith et
+al. 2021</a>). That description holds below the threshold, and the
+authors of the central flow report that it “fails in the edge of
+stability regime”. It is tempting to sum up such results as a preference
+for flat minima. The evidence does not support the summary. Across many
+trained models, “sharpness does not correlate well with generalization
+but rather with some training parameters”, the learning rate among them
+(<a href="https://arxiv.org/abs/2302.07011">Andriushchenko et
+al. 2023</a>). <em>The Demon Is a Learner</em> has a related caveat,
+that sharpness depends on the coordinates chosen for the weights, on <a
+href="https://lukstafi.github.io/notes/the-demon-is-a-learner-mathematics.html#laplaces-method-measures-the-width-of-a-basin">its
+mathematics page</a>.</p>
+</section>
+<section id="width-against-depth" class="level2">
+<h2>Width against depth</h2>
+<p>The last cutoff is the width, and with it comes a measure of how far
+a network stands from the solved case. The measure is the ratio of depth
+to width. Getting it takes the renormalization group a third time, on a
+flow that runs through the layers.</p>
+<p>The flow is of the statistics of random networks, as the caution of
+an earlier section promised. Take a wide network with random weights,
+feed it two inputs, and follow the correlation <span
+class="math inline">c</span> between the two signals from layer to
+layer. In the Gaussian limit the correlation after a layer is a function
+of the correlation before it. Ben Poole and colleagues introduced the
+map (<a href="https://arxiv.org/abs/1606.05340">2016</a>). For a tanh
+network it depends on the variance <span
+class="math inline">\sigma_w^2</span> of the weights and <span
+class="math inline">\sigma_b^2</span> of the biases, and it is a
+one-dimensional map like the chain’s: it can be iterated by hand and
+drawn as a staircase.</p>
+<p>The analysis is the chain’s too. The value <span
+class="math inline">c=1</span> is always a fixed point, since identical
+inputs stay identical. Linearize there: a small distance from 1 is
+multiplied at each layer by a slope <span
+class="math inline">\chi_1</span>. If <span
+class="math inline">\chi_1&lt;1</span> the fixed point attracts, any two
+inputs become indistinguishable with depth, and the network forgets what
+it was given. If <span class="math inline">\chi_1&gt;1</span> the fixed
+point repels, nearby inputs are driven apart, and the output is a
+scramble of the input. The two phases are called ordered and chaotic. As
+for the chain, the slope turns a distance into a number of steps: in the
+ordered phase the correlation relaxes over a depth <span
+class="math inline">\xi=-1/\ln\chi_1</span>, and that depth grows
+without bound as <span class="math inline">\chi_1</span> approaches 1.
+On the critical line <span class="math inline">\chi_1=1</span> the
+approach is no longer exponential, and a signal survives through many
+layers.</p>
+<figure>
+<img class="fig-light" src="images/data-reaches-depth.svg" alt="Top: the correlation map of a random tanh network with bias variance 0.05, below, at and above the critical weight variance, each with a staircase. In the ordered phase the staircase runs quickly to 1. At criticality it creeps there. In the chaotic phase it leaves 1 for a fixed point near 0.08. Bottom: the excess of the fourth moment of a deep linear network’s output over its Gaussian value, measured on products of random matrices, against the ratio of depth to width. Thin lines are the exact formula for each width, and they approach the curve e^{2r}-1 as the width grows." />
+<img class="fig-dark" src="images/data-reaches-depth-dark.svg" alt="Top: the correlation map of a random tanh network with bias variance 0.05, below, at and above the critical weight variance, each with a staircase. In the ordered phase the staircase runs quickly to 1. At criticality it creeps there. In the chaotic phase it leaves 1 for a fixed point near 0.08. Bottom: the excess of the fourth moment of a deep linear network’s output over its Gaussian value, measured on products of random matrices, against the ratio of depth to width. Thin lines are the exact formula for each width, and they approach the curve e^{2r}-1 as the width grows." loading="lazy" />
+<figcaption aria-hidden="true">Top: the correlation map of a random tanh network with bias variance
+0.05, below, at and above the critical weight variance, each with a
+staircase. In the ordered phase the staircase runs quickly to 1. At
+criticality it creeps there. In the chaotic phase it leaves 1 for a
+fixed point near 0.08. Bottom: the excess of the fourth moment of a deep
+linear network’s output over its Gaussian value, measured on products of
+random matrices, against the ratio of depth to width. Thin lines are the
+exact formula for each width, and they approach the curve <span
+class="math inline"><em>e</em><sup>2<em>r</em></sup> − 1</span> as the
+width grows.</figcaption>
+</figure>
+<p>Samuel Schoenholz and colleagues drew the practical conclusion that
+random networks “may be trained precisely when information can travel
+through them” (<a href="https://arxiv.org/abs/1611.01232">2017</a>). It
+is a hypothesis, tested by experiment on fully connected networks, where
+the trainable depth came out at about six times the depth scale. The
+calculation is an approximation and not a theorem, and the authors note
+that it “does not apply to unbounded activations, such as rectified
+linear units”. For a ReLU network the facts are simpler. The map for the
+signal’s variance is linear, and the critical point is zero bias
+variance with a weight variance of 2 over the width of the preceding
+layer, the Kaiming initialization in common use (<a
+href="https://arxiv.org/abs/2106.10165">Roberts, Yaida and Hanin
+2022</a>, §5.2). In the terms of the two worked examples, the distance
+of an initialization from criticality is a relevant parameter. It grows
+under the flow unless it is tuned to zero, as the mean had to be.</p>
+<p>All of this is still the Gaussian limit of infinite width. The third
+use of the method concerns what the limit leaves out. At a finite width
+<span class="math inline">N</span> a layer’s signals are not exactly
+Gaussian. The leading deviation, a fourth cumulant, is of order <span
+class="math inline">1/N</span>, as the central limit theorem says it
+should be: in the width direction it is irrelevant. Depth acts the other
+way. Each layer takes the slightly non-Gaussian output of the layer
+before as its input and adds a deviation of its own, so the deviations
+accumulate. Daniel Roberts, Sho Yaida and Boris Hanin describe the
+layer-to-layer recursion as a flow and state the result in its
+vocabulary: “finite-width corrections are relevant under representation
+group flow”.</p>
+<p>One case can be done exactly. In a deep network with no nonlinearity
+at all, the fourth moment of an output after <span
+class="math inline">\ell</span> layers exceeds its Gaussian value by the
+factor <span
+class="math display">\Bigl(1+\frac2N\Bigr)^{\ell-1}-1</span> (their
+equation 3.28; the <a
+href="https://lukstafi.github.io/notes/how-far-the-data-reaches-mathematics.html#the-four-point-function-of-a-deep-linear-network">mathematics
+page</a> derives it). For a shallow network this is about <span
+class="math inline">2(\ell-1)/N</span>, small when the network is wide.
+When depth and width grow together at a fixed ratio <span
+class="math inline">r=L/N</span>, it becomes <span
+class="math inline">e^{2r}-1</span>. One coupling shrinks with width and
+grows with depth, and what survives of the pair is their ratio. A
+network with small <span class="math inline">r</span> is close to the
+Gaussian limit and to the solved case. A network with <span
+class="math inline">r</span> of order one is far from it, however
+wide.</p>
+<p>Two consequences carry the point to the kernel. For a ReLU network at
+initialization, the tangent kernel is itself random at finite width, and
+its fluctuations are controlled by the same ratio: the second moment of
+a diagonal entry, over the square of its mean, grows as <span
+class="math inline">e^{5\beta}</span>, with <span
+class="math inline">\beta</span> the depth over the width, up to
+constants the theorem does not name (<a
+href="https://arxiv.org/abs/1909.05989">Hanin and Nica 2020</a>, Theorem
+1). And in the scaling that Roberts, Yaida and Hanin study, the features
+inside the network do not change in training at infinite width at all.
+They conclude that “there is no representation learning at infinite
+width”, and that it first appears at order <span
+class="math inline">1/N</span>, in proportion to <span
+class="math inline">L/N</span>. The scaling matters: under another, a
+network learns features even at infinite width.</p>
+<p>The last piece of the vocabulary appears here as well. Activation
+functions fall into universality classes, which share the exponents of
+these flows. The coefficients are not shared: the coupling grows as
+<span class="math inline">2\,\ell/N</span> for linear networks, <span
+class="math inline">5\,\ell/N</span> for ReLU and <span
+class="math inline">\tfrac23\,\ell/N</span> for the class of tanh (their
+§5.4).</p>
+</section>
+<section id="when-the-spectrum-moves" class="level2">
+<h2>When the spectrum moves</h2>
+<p>Everything computed so far used a kernel that stays put. In the
+networks that matter it does not, and no finished theory covers what
+happens then.</p>
+<p>Start with the evidence that practice is elsewhere. For convolutional
+networks it is clear. Chizat, Oyallon and Bach forced such networks into
+the lazy regime and found that “the performance of networks trained in
+the lazy regime degrades and in particular does not exceed that of some
+classical linear methods.” On two image tasks, trained convolutional
+networks improve with more data at a better rate than their own kernels,
+an advantage that disappears when the learning rate is made a thousand
+times smaller (<a href="https://arxiv.org/abs/2206.10012">Vyas, Bansal
+and Nakkiran 2022</a>). The picture is not uniform: fully connected
+networks on real data can do better in the lazy regime (<a
+href="https://arxiv.org/abs/1906.08034">Geiger et al. 2020</a>). And
+where the kernel moves, it moves throughout. It changes from the first
+epochs and keeps changing through training (<a
+href="https://arxiv.org/abs/2010.15110">Fort et al. 2020</a>; Vyas et
+al.).</p>
+<p>Why should a moving kernel help? The classical root of the answer is
+a theorem of approximation. A kernel method builds its prediction from
+features fixed in advance, and a network adjusts its features. Andrew
+Barron showed in 1993 that a network with one hidden layer of <span
+class="math inline">n</span> units, with its inner weights adjusted,
+approximates any function whose Fourier transform has a bounded first
+moment to squared error of order <span class="math inline">1/n</span>,
+while “for series expansions with n terms, in which only the parameters
+of linear combination are adjusted”, the error “cannot be made smaller
+than order” <span class="math inline">1/n^{2/d}</span> in <span
+class="math inline">d</span> input dimensions (<a
+href="https://doi.org/10.1109/18.256500">Barron 1993</a>). The dimension
+still hides in the constant of the first bound, as Barron notes. And the
+theorem says that good weights exist, not that training finds them.
+Results about training exist for special cases. For a two-layer network
+trained by one gradient step and then a linear fit, there is “a large
+class of functions which cannot be efficiently learned by kernel methods
+but can be easily learned with gradient descent” (<a
+href="https://arxiv.org/abs/2206.15144">Damian, Lee and Soltanolkotabi
+2022</a>).</p>
+<p><strong>Two measures of distance.</strong> The last section gave one
+measure of distance from the solved case, the ratio of depth to width.
+There is a second, and it shows that “infinite width” does not name one
+limit. How the weights and the learning rate are scaled as the width
+grows is a choice. Greg Yang and Edward Hu proved that across a family
+of such choices, a network in the limit “either admits feature learning
+or has an infinite-width training dynamics given by kernel gradient
+descent, but not both” (<a
+href="https://arxiv.org/abs/2011.14522">2021</a>; the theorem is for
+multilayer perceptrons with a tanh or a smoothed ReLU activation). The
+solved case is one side of the dichotomy. The statement that there is no
+representation learning at infinite width belongs to that side.</p>
+<p><strong>The two departures are one, for squared loss.</strong> A
+moving kernel also puts the step size back to work. In the kernel limit,
+Cohen and colleagues note, the Hessian barely moves, “implying that no
+progressive sharpening occurs”. Near a fit, with squared loss, the
+sharpness is the top eigenvalue of the Gram matrix over <span
+class="math inline">n</span>. Progressive sharpening is then that
+eigenvalue growing as the kernel moves, and the edge of stability is the
+step size capping it at <span class="math inline">2/\eta</span>. Feature
+learning and the edge of stability are two views of one motion. The
+identification holds for squared loss only. With the cross-entropy loss,
+which language models use, the same authors observe that “even as the
+maximum Hessian eigenvalue drops, the maximum NTK eigenvalue still
+increases”.</p>
+<p><strong>What a theory would have to do.</strong> It would have to say
+how the spectrum moves. There are partial answers, of different kinds.
+Other infinite-width limits follow the distribution of a layer’s neurons
+through training in place of a kernel (<a
+href="https://arxiv.org/abs/1804.06561">Mei, Montanari and Nguyen
+2018</a>, for two layers; Yang and Hu). Statistical-mechanical theories
+let the kernel rescale or adapt to the data (<a
+href="https://arxiv.org/abs/2012.04030">Li and Sompolinsky 2021</a>; <a
+href="https://arxiv.org/abs/2112.15383">Seroussi, Naveh and Ringel
+2022</a>). They describe a Bayesian equilibrium and not gradient
+descent, and the first is exact for deep linear networks only. One
+proposal states a mechanism directly: the Gram matrix of a layer’s
+weights becomes proportional to the average outer product of the
+network’s gradient with respect to that layer’s input (<a
+href="https://arxiv.org/abs/2212.13881">Radhakrishnan et al. 2022</a>).
+It is an ansatz supported by correlations. And deep linear networks can
+be solved outright: in them, “the stronger an input-output relationship,
+the quicker it is learned” (<a
+href="https://arxiv.org/abs/1312.6120">Saxe, McClelland and Ganguli
+2014</a>), an ordering like that of the solved case, in a model whose
+kernel moves.</p>
+<p><strong>Equal loss, different functions.</strong> One experiment
+shows what the solved case cannot represent at all. Hong Liu, Sang
+Michael Xie, Zhiyuan Li and Tengyu Ma trained language models on
+synthetic text drawn from known generators, so that the smallest
+achievable loss could be computed (<a
+href="https://arxiv.org/abs/2210.14199">2023</a>). They exhibit models
+with “the same (statistically optimal) pre-training loss but different
+downstream performance”, produced in three ways: by training on after
+the loss has converged, by enlarging the model, and by changing the
+training algorithm. The models predict a missing token equally well and
+differ in what their internal features are good for. A recent preprint
+reports the same pattern at larger scale, with validation losses matched
+to within 0.01 by tuning (<a
+href="https://arxiv.org/abs/2604.09258">Chen et al. 2026</a>). In the
+solved case the kernel and the sample fix the function that training
+returns. Here the loss is the same and the functions differ, and a
+theory that predicts the loss alone cannot see the difference.</p>
+<p><strong>The classical theory that speaks to this regime</strong> is
+the computational half of PAC learning. Its standard example is parity:
+the label is the product of a hidden subset of <span
+class="math inline">k</span> among <span class="math inline">d</span>
+input bits. Few samples determine the subset, and finding it is a
+search. Michael Kearns proved in 1998 that no algorithm that learns only
+from statistical averages over the data can find parities efficiently
+(<a href="https://doi.org/10.1145/293347.293351">Kearns 1998</a>).
+Gradient training is nearly such an algorithm. Gradient methods “can
+always simulate learning with statistical queries”, and when their
+gradients are coarse relative to the batch, “the power of SGD is
+equivalent to that of SQ learning” (<a
+href="https://arxiv.org/abs/2108.04190">Abbe et al. 2021</a>). With fine
+gradients they can do more. In experiments on small instances, networks
+do learn a sparse parity, a problem “statistically easy but
+computationally hard”, after a number of steps that “nearly matches SQ
+lower bounds” (<a href="https://arxiv.org/abs/2207.08799">Barak et
+al. 2022</a>). Under input distributions built to reveal the subset, a
+two-layer network learns sparse parities that “cannot be learned
+efficiently by linear methods”, kernels included (<a
+href="https://arxiv.org/abs/2002.07400">Daniely and Malach 2020</a>). A
+full account of which functions gradient training reaches exists in one
+special case (<a href="https://arxiv.org/abs/2202.08658">Abbe,
+Boix-Adserà and Misiakiewicz 2022</a>). In the solved case the limit on
+learning was the number of samples. Where features are learned, the
+limit that binds is time.</p>
+<p><strong>The limit of the join.</strong> In the solved case the order
+over hypotheses was the kernel’s spectrum, and the data reached down it
+mode by mode. For a trained network the order of the description-length
+bound is a code length for the weights that training found. Nothing
+shows that training descends a prior’s order as kernel regression
+descends its spectrum. The link is an analogy. The nearest evidence is
+from the lazy side: on wide networks, the probability that training
+finds a function and the probability that the fixed-kernel Gaussian
+process assigns it “agree within less than one order of magnitude” (<a
+href="https://arxiv.org/abs/2006.15191">Mingard et al. 2020</a>).</p>
+<p>The machinery of the solved case does return in one place: once the
+kernel is the learned one. Generalized cross-validation, a classical
+estimate built from the training error and the Gram matrix, predicts the
+test risk of regression with the tangent kernels of pretrained residual
+networks (Wei, Hu and Steinhardt). The solved case may extend further
+than its assumptions, as a description of where training has arrived,
+though not of how it got there.</p>
+</section>
+<section id="to-what-degree" class="level2">
+<h2>To what degree</h2>
+<p>To what degree, then, is classical learning theory outdated? One part
+of it is: the count of what a class can fit, taken without regard to the
+distribution, as an explanation of why networks generalize. The rest
+stands. The fundamental theorem stands as a characterization of learning
+that assumes nothing. The order over hypotheses stands as a guarantee
+for whatever short hypothesis is found. The spectrum and its soft count
+stand, and turn out to be the terms in which the solved case is solved.
+The question of feasible time stands, and it is the classical question
+that reaches furthest into the open case.</p>
+<p>The degree has a measure. Each resource of training cuts the spectrum
+of a kernel: the number of samples at <span
+class="math inline">\kappa</span>, the training time at <span
+class="math inline">1/t</span>, the step size at <span
+class="math inline">2/\eta</span>, and the width, through its ratio to
+the depth, decides whether there is a fixed spectrum to cut. Where a
+cutoff lies beyond every eigenvalue that matters, the classical
+asymptotics hold: enough samples to resolve every direction, training
+run to convergence, a step well inside stability. Where a cutoff falls
+inside the spectrum, the theory of the last decade applies, and it is a
+theory of which directions are resolved, in what order, and what the
+unresolved ones leave behind. Where the spectrum itself moves, neither
+theory is finished.</p>
+<p>Two questions are left for later essays. The renormalization group
+was used here on distributions and on kernels. A fixed point and a
+universality class can also be asked for among laws, and an essay on the
+geometry of the space of possible rules will take that up. And which
+regime a network was trained in decides what its features can be: in the
+lazy regime they are the random features of its initialization, and only
+outside it are they learned. An essay on interpretability will start
+from there.</p>
+<p><em>Sources.</em> Textbook and classical theory: Shalev-Shwartz and
+Ben-David, <em>Understanding Machine Learning</em> (Cambridge University
+Press, 2014); Valiant, “A theory of the learnable”, Commun. ACM 27
+(1984); Blumer, Ehrenfeucht, Haussler and Warmuth, “Occam’s razor”, Inf.
+Process. Lett. 24 (1987); McAllester, “Some PAC-Bayesian theorems”, COLT
+1998; Schapire, “The strength of weak learnability”, Mach. Learn. 5
+(1990); Schapire, Freund, Bartlett and Lee, “Boosting the margin”, Ann.
+Statist. 26 (1998); Kearns, “Efficient noise-tolerant learning from
+statistical queries”, J. ACM 45 (1998); Barron, “Universal approximation
+bounds for superpositions of a sigmoidal function”, IEEE Trans. Inf.
+Theory 39 (1993); Zhang, “Learning bounds for kernel regression using
+effective data dimensionality”, Neural Comput. 17 (2005); Kimeldorf and
+Wahba, Ann. Math. Statist. 41 (1970); Gardner, J. Phys. A 21 (1988);
+Seung, Sompolinsky and Tishby, Phys. Rev. A 45 (1992); Sollich,
+“Gaussian process regression with mismatched models”, NIPS 2001; Seeger,
+“PAC-Bayesian generalisation error bounds for Gaussian process
+classification”, JMLR 3 (2002). Generalization of networks: Zhang,
+Bengio, Hardt, Recht and Vinyals, arXiv 1611.03530; Bartlett, Harvey,
+Liaw and Mehrabian, arXiv 1703.02930; Dziugaite and Roy, arXiv
+1703.11008; Nagarajan and Kolter, arXiv 1902.04742; Negrea, Dziugaite
+and Roy, arXiv 1912.04265; Jiang, Neyshabur, Mobahi, Krishnan and
+Bengio, arXiv 1912.02178; Belkin, “Fit without fear”, arXiv 2105.14368;
+Zhou, Veitch, Austern, Adams and Orbanz, arXiv 1804.05862; Lotfi et al.,
+arXiv 2211.13609, 2312.17173 and 2407.18158; Finzi et al., arXiv
+2504.15208; Wilson, arXiv 2503.02113. Renormalization: Mehta and Schwab,
+arXiv 1410.3831; Lin, Tegmark and Rolnick, arXiv 1608.08225; Roberts,
+Yaida and Hanin, <em>The Principles of Deep Learning Theory</em>
+(Cambridge University Press, 2022), arXiv 2106.10165; Howard, Jefferson,
+Maiti and Ringel, arXiv 2405.06008. The kernel regime: Neal, “Priors for
+infinite networks”, technical report CRG-TR-94-1, University of Toronto
+(1994); Lee et al., arXiv 1711.00165 and 1902.06720; Jacot, Gabriel and
+Hongler, arXiv 1806.07572; Chizat, Oyallon and Bach, arXiv 1812.07956;
+Kanagawa, Hennig, Sejdinovic and Sriperumbudur, arXiv 1807.02582; Liu,
+Zhu and Belkin, arXiv 2003.00307. Learning curves: Bordelon, Canatar and
+Pehlevan, arXiv 2002.02561; Canatar, Bordelon and Pehlevan, arXiv
+2006.13198; Simon, Dickens, Karkada and DeWeese, arXiv 2110.03922;
+Atanasov, Zavatone-Veth and Pehlevan, arXiv 2405.00592; Wei, Hu and
+Steinhardt, arXiv 2203.06176; Bartlett, Long, Lugosi and Tsigler, arXiv
+1906.11300; Belkin, Hsu, Ma and Mandal, arXiv 1812.11118. Optimization:
+Cohen, Kaur, Li, Kolter and Talwalkar, arXiv 2103.00065; Damian, Nichani
+and Lee, arXiv 2209.15594; Cohen, Damian, Talwalkar, Kolter and Lee,
+arXiv 2410.24206; Soudry, Hoffer, Nacson, Gunasekar and Srebro, arXiv
+1710.10345; Smith, Dherin, Barrett and De, arXiv 2101.12176;
+Andriushchenko, Croce, Müller, Hein and Flammarion, arXiv 2302.07011.
+Depth and width: Poole, Lahiri, Raghu, Sohl-Dickstein and Ganguli, arXiv
+1606.05340; Schoenholz, Gilmer, Ganguli and Sohl-Dickstein, arXiv
+1611.01232; Hanin and Nica, arXiv 1909.05989; Yang and Hu, arXiv
+2011.14522. Feature learning: Vyas, Bansal and Nakkiran, arXiv
+2206.10012; Fort et al., arXiv 2010.15110; Geiger, Spigler, Jacot and
+Wyart, arXiv 1906.08034; Damian, Lee and Soltanolkotabi, arXiv
+2206.15144; Mei, Montanari and Nguyen, arXiv 1804.06561; Li and
+Sompolinsky, arXiv 2012.04030; Seroussi, Naveh and Ringel, arXiv
+2112.15383; Radhakrishnan, Beaglehole, Pandit and Belkin, arXiv
+2212.13881; Saxe, McClelland and Ganguli, arXiv 1312.6120; Liu, Xie, Li
+and Ma, arXiv 2210.14199 (ICML 2023); Chen, Zhang, Li, Dong, Shen and
+Zhu, arXiv 2604.09258; Abbe, Kamath, Malach, Sandon and Srebro, arXiv
+2108.04190; Barak, Edelman, Goel, Kakade, Malach and Zhang, arXiv
+2207.08799; Daniely and Malach, arXiv 2002.07400; Abbe, Boix-Adserà and
+Misiakiewicz, arXiv 2202.08658; Mingard, Valle-Pérez, Skalse and Louis,
+arXiv 2006.15191. Our research notes for this essay, with the record of
+what was read in each source and what was not, are in the repository
+under <code>notes/research/</code>.</p>
+</section>
+</article>
+<script src="/assets/theme-toggle.js"></script>
+</body>
+</html>

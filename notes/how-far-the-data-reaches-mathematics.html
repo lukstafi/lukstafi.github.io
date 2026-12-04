@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="author" content="Łukasz Stafiniak and Claude (Anthropic)">
+  <meta name="dcterms.date" content="2026-11-30">
+  <meta property="og:title" content="How Far the Data Reaches: The Mathematics">
+  <meta property="og:url" content="https://lukstafi.github.io/notes/how-far-the-data-reaches-mathematics.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="lukstafi&#x27;s blog">
+  <meta name="twitter:card" content="summary">
+  <title>How Far the Data Reaches: The Mathematics</title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <link rel="stylesheet" href="/assets/tufte.css">
+  <link rel="stylesheet" href="/assets/pandoc-tufte.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css" />
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  <script>(function(){var t=localStorage.getItem('theme-preference');if(t)document.documentElement.setAttribute('data-theme',t);})()</script>
+  <style>
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.3em 0; }
+  .katex-display > .katex { width: max-content; min-width: 100%; }
+  article table { display: block; max-width: 100%; overflow-x: auto; }
+  </style>
+</head>
+<body>
+<nav class="site-nav">
+  <a href="/">Home</a> &middot; <a href="/study/">Study Guide</a> &middot; <a href="/about.html">About</a> &middot; <a href="https://lukstafi.substack.com">Substack</a>
+</nav>
+<div class="theme-toggle">
+  <button id="theme-btn" aria-label="Toggle dark mode">&#9788;</button>
+</div>
+<article>
+<header>
+<h1 class="title">How Far the Data Reaches: The Mathematics</h1>
+<p class="subtitle">Derivations for the essay: two bounds by Hoeffding’s
+inequality, two renormalization maps worked by hand, the tangent kernel
+and its three roles, learnability and its conservation law, one
+Wilsonian step for a Gaussian process, the divergence that joins a bound
+to a spectrum, the edge of stability from a cubic term, and the flows in
+depth of random networks</p>
+<p class="byline">2026-11-30 &ndash; Łukasz Stafiniak and Claude
+(Anthropic)</p>
+</header>
+<p><em>This page accompanies <a
+href="https://lukstafi.github.io/notes/how-far-the-data-reaches.html">How
+Far the Data Reaches</a> and follows its order. It derives what the
+essay states. Where a derivation follows a paper, the paper and the
+equation are named. Where it is ours, the page says so. The PAC-Bayes
+bound, Laplace’s method, the cavity method on graphs and the overdamped
+limit are on the <a
+href="https://lukstafi.github.io/notes/the-demon-is-a-learner-mathematics.html">mathematics
+page of The Demon Is a Learner</a> and are not repeated.</em></p>
+<p>Notation. A sample has <span class="math inline">n</span> inputs
+<span class="math inline">x_1,\dots,x_n</span> with targets <span
+class="math inline">y\in\mathbb R^n</span>. A model <span
+class="math inline">f(x;w)</span> has parameters <span
+class="math inline">w\in\mathbb R^p</span>. The loss is <span
+class="math inline">L(w)=\frac1{2n}\sum_a(f(x_a)-y_a)^2</span> unless
+another is named. The Jacobian <span class="math inline">J\in\mathbb
+R^{n\times p}</span> has entries <span class="math inline">\partial
+f(x_a)/\partial w_\alpha</span>, and <span
+class="math inline">K=JJ^\top</span> is the Gram matrix of the tangent
+kernel on the sample, with eigenvalues <span
+class="math inline">\mu_1\ge\dots\ge\mu_n</span>. Over the distribution
+of inputs the kernel has eigenfunctions <span
+class="math inline">\phi_i</span>, orthonormal under that distribution,
+with eigenvalues <span
+class="math inline">\lambda_1\ge\lambda_2\ge\dots</span>. The ridge is
+<span class="math inline">\delta</span>, in the convention where the
+prediction is <span class="math inline">k(x,X)(K+\delta)^{-1}y</span>.
+The step size is <span class="math inline">\eta</span>. The width of a
+network’s hidden layers is <span class="math inline">N</span> and its
+depth is <span class="math inline">L</span>. On this page “the essay”
+means <em>How Far the Data Reaches</em>. The figures and the numbers
+quoted from our own checks come from
+<code>scripts/figures/how_far_the_data_reaches.py</code>, and the
+earlier checks they repeat are in
+<code>scripts/dl_theory_checks/</code>.</p>
+<section id="the-count-and-the-order" class="level2">
+<h2>1. The count and the order</h2>
+<p><strong>A bound for one hypothesis.</strong> Let the loss of a
+hypothesis <span class="math inline">h</span> on an example lie in <span
+class="math inline">[0,1]</span>. Write <span
+class="math inline">L_D(h)</span> for its mean over the distribution and
+<span class="math inline">L_S(h)</span> for its mean over a sample <span
+class="math inline">S</span> of <span class="math inline">n</span>
+independent examples. For a hypothesis fixed before the sample is drawn,
+Hoeffding’s inequality gives <span
+class="math display">\Pr\bigl[L_D(h)-L_S(h)&gt;t\bigr]\le
+e^{-2nt^2}.</span></p>
+<p><strong>A weighted union.</strong> Let the class be countable, and
+give each hypothesis a weight <span class="math inline">w(h)\ge0</span>
+with <span class="math inline">\sum_hw(h)\le1</span>, chosen before the
+sample. Allow hypothesis <span class="math inline">h</span> a failure
+probability <span class="math inline">w(h)\,\delta</span>, which fixes
+its own deviation <span class="math inline">t(h)</span> by <span
+class="math inline">e^{-2nt(h)^2}=w(h)\delta</span>. The failure
+probabilities sum to at most <span class="math inline">\delta</span>. So
+with probability at least <span class="math inline">1-\delta</span>, for
+every <span class="math inline">h</span> at once, <span
+class="math display">L_D(h)\le
+L_S(h)+\sqrt{\frac{\ln\frac1{w(h)}+\ln\frac1\delta}{2n}}.</span> A
+finite class of size <span class="math inline">M</span> with equal
+weights gives the textbook bound with <span class="math inline">\ln
+M</span>. A prefix-free description language gives weights <span
+class="math inline">w(h)=2^{-|h|}</span>, which sum to at most 1 by
+Kraft’s inequality, and <span
+class="math inline">\ln\frac1{w(h)}=|h|\ln2\le|h|</span>. That is
+Theorem 7.7 of Shalev-Shwartz and Ben-David, whose two-sided form has
+<span class="math inline">\ln(2/\delta)</span>. With <span
+class="math inline">|h|</span> replaced by the prefix-free Kolmogorov
+complexity of <span class="math inline">h</span> it is the bound A. G.
+Wilson uses (<a
+href="https://arxiv.org/abs/2503.02113">arXiv:2503.02113</a>, equation
+2). The whole proof is a budget of failure probability spent unevenly,
+and the order over hypotheses is the spending plan.</p>
+<p><strong>Random labels and the Rademacher complexity.</strong> This
+argument is ours. Zhang et al. state its conclusion as an expectation.
+For a class <span class="math inline">H</span> of functions with values
+<span class="math inline">\pm1</span>, the empirical Rademacher
+complexity on inputs <span class="math inline">x_1,\dots,x_n</span> is
+<span class="math display">\hat{\mathfrak R}(H)=\mathbb
+E_\sigma\,\sup_{h\in H}\frac1n\sum_{a=1}^n\sigma_a\,h(x_a),</span> with
+<span class="math inline">\sigma_a</span> independent uniform signs.
+Take the signs as labels. If training on the labels <span
+class="math inline">\sigma</span> returns a hypothesis of the class that
+classifies a fraction <span class="math inline">A(\sigma)</span> of the
+points correctly, then for that <span class="math inline">\sigma</span>
+the supremum is at least <span class="math inline">A-(1-A)=2A-1</span>.
+Averaging over <span class="math inline">\sigma</span>, <span
+class="math display">\hat{\mathfrak R}(H)\ \ge\ 2\,\mathbb
+E_\sigma[A(\sigma)]-1.</span> A training accuracy of 0.99 on random
+binary labels gives a complexity of at least 0.98, against a largest
+possible value of 1. A bound of the form <span
+class="math inline">L_D\le L_S+2\hat{\mathfrak R}+\dots</span> then says
+nothing. Two gaps separate this from the experiment. The experiments of
+Zhang et al. have ten or a thousand classes and not two, and they report
+accuracy for a few draws of the labels and not its mean.</p>
+<p><strong>What moved here from the essay’s outline.</strong> Two notes
+on the bounds that did not fit the essay. The margins theory answered
+for boosting, and its descendants for networks have been tested. In
+Jiang et al. (<a
+href="https://arxiv.org/abs/1912.02178">arXiv:1912.02178</a>, Tables 1
+and 2), the rank correlation with the generalization gap is <span
+class="math inline">-0.537</span> for the spectral bound normalized by
+margin, <span class="math inline">-0.251</span> for the VC dimension,
+and <span class="math inline">+0.124</span> for the inverse margin
+alone. And the non-vacuous bounds of Lotfi et al. (2022) differ by a
+large factor according to the prior: on CIFAR-10 the bound on error is
+58.2 percent with a prior chosen without the data and 16.6 percent with
+a prior that depends on part of the data (their Table 2).</p>
+</section>
+<section id="decimation-of-the-ising-chain" class="level2">
+<h2>2. Decimation of the Ising chain</h2>
+<p>Spins <span class="math inline">s_i=\pm1</span> on a line have
+probability proportional to <span
+class="math inline">\exp\bigl(J\sum_is_is_{i+1}\bigr)</span>. Sum over
+one spin <span class="math inline">s</span> whose neighbors are <span
+class="math inline">a</span> and <span class="math inline">b</span>.
+Only two factors contain it: <span
+class="math display">\sum_{s=\pm1}e^{Js(a+b)}=2\cosh\bigl(J(a+b)\bigr).</span>
+The result takes two values: <span class="math inline">2\cosh2J</span>
+when <span class="math inline">a=b</span>, and <span
+class="math inline">2</span> when <span class="math inline">a\ne
+b</span>. Any function of two spins that depends only on whether they
+agree can be written <span class="math inline">A\,e^{J&#39;ab}</span>.
+Matching the two cases, <span
+class="math display">A\,e^{J&#39;}=2\cosh2J,\qquad
+A\,e^{-J&#39;}=2,\qquad\text{so}\qquad e^{2J&#39;}=\cosh2J.</span>
+Summing out every second spin therefore leaves a chain of the same form
+on the remaining spins, with coupling <span
+class="math inline">J&#39;</span> and a constant factor <span
+class="math inline">A</span> per removed spin, which does not affect
+probabilities. In terms of <span class="math inline">t=\tanh J</span>,
+<span class="math display">\tanh
+J&#39;=\frac{e^{2J&#39;}-1}{e^{2J&#39;}+1}=\frac{\cosh2J-1}{\cosh2J+1}=\tanh^2J.</span></p>
+<p>The correlation between two spins of an open chain <span
+class="math inline">r</span> places apart is <span
+class="math inline">t^r</span>. To see it, expand each factor as <span
+class="math inline">e^{Jss&#39;}=\cosh J\,(1+t\,ss&#39;)</span> and sum
+over the spins: only the product of the bonds between the two spins
+survives. The new neighbors were two places apart, which gives <span
+class="math inline">t&#39;=t^2</span> at once, provided one knows that
+the new chain has no other couplings. The sum above is the proof that it
+has none. In two dimensions the same sum produces couplings between
+next-nearest neighbors and among four spins, and the step no longer
+closes on one parameter.</p>
+<p>The correlation length <span class="math inline">\xi</span>, defined
+by <span class="math inline">t^r=e^{-r/\xi}</span>, is <span
+class="math inline">\xi=-1/\ln t</span>. One step halves it when it is
+measured in the new spacing: <span class="math inline">\xi&#39;=-1/\ln
+t^2=\xi/2</span>. Near <span class="math inline">t=1</span>, with <span
+class="math inline">t=1-\varepsilon</span>, the map is <span
+class="math inline">\varepsilon&#39;=2\varepsilon-\varepsilon^2</span>,
+so the linearized map has eigenvalue 2 and <span
+class="math inline">\xi\approx1/\varepsilon</span>. The number of steps
+needed to bring <span class="math inline">\varepsilon</span> to order
+one is <span
+class="math inline">\log_2(1/\varepsilon)=\log_2\xi</span>.</p>
+</section>
+<section id="the-central-limit-theorem-as-a-fixed-point" class="level2">
+<h2>3. The central limit theorem as a fixed point</h2>
+<p>The cumulants <span class="math inline">\kappa_k</span> of a random
+quantity <span class="math inline">X</span> are the coefficients of its
+cumulant generating function, <span class="math inline">\ln\mathbb
+E\,e^{sX}=\sum_{k\ge1}\kappa_ks^k/k!</span>. Two properties follow from
+the definition. For independent <span class="math inline">X_1,X_2</span>
+the generating functions add, so cumulants add. And <span
+class="math inline">\ln\mathbb E\,e^{s(cX)}</span> is the generating
+function of <span class="math inline">X</span> at <span
+class="math inline">cs</span>, so <span
+class="math inline">\kappa_k(cX)=c^k\kappa_k(X)</span>. For the step
+<span class="math inline">X&#39;=(X_1+X_2)/\sqrt2</span> with
+independent copies, <span
+class="math display">\kappa_k&#39;=2\cdot2^{-k/2}\,\kappa_k=2^{1-k/2}\,\kappa_k.</span>
+The step is linear on the space of cumulant sequences and diagonal in
+these coordinates, with eigenvalues <span class="math inline">\sqrt2,\
+1,\ 1/\sqrt2,\ 1/2,\dots</span> for <span
+class="math inline">k=1,2,3,4,\dots</span> A fixed point has <span
+class="math inline">\kappa_k=0</span> for every <span
+class="math inline">k</span> with eigenvalue different from 1, which
+leaves <span class="math inline">\kappa_2</span> free: the centered
+Gaussians. One direction is relevant, one marginal, the rest
+irrelevant.</p>
+<p>After <span class="math inline">j</span> steps the quantity is <span
+class="math inline">n^{-1/2}\sum_{a=1}^nX_a</span> with <span
+class="math inline">n=2^j</span>, and <span
+class="math inline">\kappa_k=n^{1-k/2}\kappa_k(X)</span>. The skewness
+falls as <span class="math inline">n^{-1/2}</span> and the fourth
+cumulant as <span class="math inline">n^{-1}</span>. The rate <span
+class="math inline">n^{-1/2}</span> is that of the Berry–Esseen theorem,
+which bounds the distance to the Gaussian by the third absolute moment
+over <span class="math inline">\sqrt n</span>.</p>
+<p>The figure in the essay uses the exponential distribution with its
+mean subtracted, whose cumulants are <span
+class="math inline">\kappa_k=(k-1)!</span>, so <span
+class="math inline">\kappa_3=2</span> and <span
+class="math inline">\kappa_4=6</span>. A sum of <span
+class="math inline">n</span> such variables has a gamma distribution,
+which gives the densities exactly.</p>
+<p>Two remarks on scope. The argument through cumulants needs all
+moments to exist. The theorem itself needs only a finite variance, and
+distributions without one flow to other fixed points, the stable laws,
+under a step with a different rescaling. And if the mean is not zero it
+grows as <span class="math inline">\sqrt2</span> per step and the flow
+leaves every fixed point. Centering the variable is the tuning of the
+relevant parameter.</p>
+</section>
+<section id="a-network-that-is-a-kernel" class="level2">
+<h2>4. A network that is a kernel</h2>
+<section id="the-tangent-kernel-and-its-dynamics" class="level3">
+<h3>4.1 The tangent kernel and its dynamics</h3>
+<p>Under gradient flow <span class="math inline">\dot
+w=-\nabla_wL</span> with <span
+class="math inline">\nabla_wL=\frac1nJ^\top r</span> and residual <span
+class="math inline">r=f(X)-y</span>, the output at any input <span
+class="math inline">x</span> moves by the chain rule: <span
+class="math display">\frac{d}{dt}f(x)=\nabla_wf(x)\cdot\dot
+w=-\frac1n\sum_a\Theta(x,x_a)\,r_a,\qquad\Theta(x,x&#39;)=\nabla_wf(x)\cdot\nabla_wf(x&#39;).</span>
+On the training inputs, <span class="math inline">\dot
+r=-\frac1nKr</span>. No approximation has been made. The equation is
+closed only if <span class="math inline">\Theta</span> does not depend
+on <span class="math inline">w</span>. The factor <span
+class="math inline">1/n</span> comes from the mean in the loss and is
+the normalization of Jacot, Gabriel and Hongler (<a
+href="https://arxiv.org/abs/1806.07572">arXiv:1806.07572</a>, §5). Lee
+et al. (<a href="https://arxiv.org/abs/1902.06720">arXiv:1902.06720</a>)
+and Liu, Zhu and Belkin use the summed loss, and their rates have no
+<span class="math inline">1/n</span>.</p>
+<p>If <span class="math inline">J</span> is constant, then <span
+class="math inline">f</span> is affine in <span
+class="math inline">w</span>: <span
+class="math inline">f(x;w)=f(x;w_0)+\nabla_wf(x;w_0)\cdot(w-w_0)</span>.
+In the eigenbasis of <span class="math inline">K</span>, with <span
+class="math inline">r=\sum_jr_ju_j</span>, <span
+class="math display">r_j(t)=e^{-\mu_jt/n}\,r_j(0).</span></p>
+</section>
+<section id="why-the-kernel-stays-constant" class="level3">
+<h3>4.2 Why the kernel stays constant</h3>
+<p>This is a sketch of the argument of Lee et al. (their Theorem G.1 and
+Lemma 1), in the summed-loss normalization they use. We read the
+statements and the structure of the proof and did not check its
+estimates. Scale the Jacobian so that the Gram matrix <span
+class="math inline">\hat\Theta=\frac1NJJ^\top</span> has entries of
+order one at width <span class="math inline">N</span>. Three facts carry
+the proof.</p>
+<ol type="1">
+<li><em>The Jacobian is bounded and Lipschitz near the
+initialization.</em> With high probability over the initial weights,
+<span class="math inline">\frac1{\sqrt N}\lVert J(w)\rVert_F\le C</span>
+and <span class="math inline">\frac1{\sqrt N}\lVert J(w)-J(\tilde
+w)\rVert_F\le C\lVert w-\tilde w\rVert_2</span> for all <span
+class="math inline">w,\tilde w</span> in a ball around <span
+class="math inline">w_0</span> whose radius is of order <span
+class="math inline">N^{-1/2}</span> in their parametrization. This is
+their Lemma 1, and it needs an activation whose derivative is bounded
+and Lipschitz.</li>
+<li><em>While the kernel is close to its initial value, the residual
+decays geometrically.</em> The limiting kernel has a smallest eigenvalue
+<span class="math inline">\lambda_{\min}&gt;0</span> on the training
+set. If <span class="math inline">\hat\Theta_t</span> stays close enough
+to it, each step of gradient descent with rate <span
+class="math inline">\eta_0/N</span> contracts the residual by a factor
+<span class="math inline">1-\eta_0\lambda_{\min}/3</span>.</li>
+<li><em>A geometric decay makes the path short.</em> Each step moves the
+weights by <span class="math inline">\frac{\eta_0}N\lVert J^\top
+r\rVert\le\frac{\eta_0C}{\sqrt N}\lVert r\rVert</span>. Summing the
+geometric series, the total distance traveled is at most <span
+class="math inline">\frac{3CR_0}{\lambda_{\min}}N^{-1/2}</span>, where
+<span class="math inline">R_0</span> bounds the initial residual.</li>
+</ol>
+<p>The three close a circle. By fact 1, a displacement of that size
+changes the kernel by at most <span
+class="math display">\lVert\hat\Theta_t-\hat\Theta_0\rVert_F\le\frac1N\bigl(\lVert
+J_t\rVert+\lVert J_0\rVert\bigr)\lVert J_t-J_0\rVert\le2C^2\lVert
+w_t-w_0\rVert\le\frac{6C^3R_0}{\lambda_{\min}}\,N^{-1/2},</span> which
+is their bound. For large <span class="math inline">N</span> that is
+small enough to keep fact 2 in force, and an induction over the steps
+makes the argument rigorous. The picture behind it: every weight moves
+by an amount that vanishes with the width, the function still changes by
+order one because there are many weights, and the Jacobian, which
+depends on each weight smoothly, hardly changes.</p>
+<p>The conditions are those the essay lists. Squared loss, a learning
+rate below <span
+class="math inline">2/(\lambda_{\min}+\lambda_{\max})</span> for the
+limiting kernel, a positive <span
+class="math inline">\lambda_{\min}</span>, and a smooth activation.
+Jacot et al. prove positive definiteness for inputs on a sphere, a
+non-polynomial activation and at least two layers. Their own constancy
+theorem takes the widths to infinity one after another and covers a
+bounded time. ReLU is outside both theorems, and both groups use it in
+their experiments.</p>
+</section>
+<section id="the-kernel-as-a-prior" class="level3">
+<h3>4.3 The kernel as a prior</h3>
+<p><strong>Ridge regression and the posterior mean.</strong> Let <span
+class="math inline">f</span> be a Gaussian process with mean zero and
+covariance <span class="math inline">k</span>, observed as <span
+class="math inline">y_a=f(x_a)+\xi_a</span> with independent noise of
+variance <span class="math inline">\sigma^2</span>. The vector <span
+class="math inline">(f(x),y)</span> is jointly Gaussian with <span
+class="math inline">\operatorname{Cov}(f(x),y)=k(x,X)</span> and <span
+class="math inline">\operatorname{Cov}(y)=K+\sigma^2I</span>, so <span
+class="math display">\mathbb E[f(x)\mid
+y]=k(x,X)\,(K+\sigma^2I)^{-1}y.</span> Kernel ridge regression minimizes
+<span class="math inline">\sum_a(g(x_a)-y_a)^2+\delta\lVert
+g\rVert_k^2</span> over the kernel’s function space, and its solution is
+<span class="math inline">k(x,X)(K+\delta I)^{-1}y</span>. The two agree
+when <span class="math inline">\delta=\sigma^2</span>. Kanagawa et
+al. (<a href="https://arxiv.org/abs/1807.02582">arXiv:1807.02582</a>,
+Proposition 3.6) average the squared errors in the objective, which
+divides the data term by <span class="math inline">n</span>. Their
+condition is then <span class="math inline">\sigma^2=n\lambda</span> for
+their ridge <span class="math inline">\lambda</span>, the same statement
+with <span class="math inline">\delta=n\lambda</span>.</p>
+<p><strong>The interpolant of least displacement.</strong> This argument
+is ours and is linear algebra. Take the linearized network, <span
+class="math inline">f(x)=f_0(x)+\nabla_wf_0(x)\cdot\omega</span> with
+<span class="math inline">\omega=w-w_0</span>. Gradient descent from
+<span class="math inline">\omega=0</span> changes <span
+class="math inline">\omega</span> only by multiples of the rows of <span
+class="math inline">J</span>, so <span class="math inline">\omega</span>
+stays in the row space of <span class="math inline">J</span>. Among the
+solutions of <span class="math inline">J\omega=y-f_0(X)</span>, exactly
+one lies in the row space, and it is the one of least norm: <span
+class="math display">\omega_\infty=J^\top
+K^{-1}\bigl(y-f_0(X)\bigr),\qquad
+f_\infty(x)-f_0(x)=\Theta(x,X)\,K^{-1}\bigl(y-f_0(X)\bigr).</span> Now
+put the prior <span class="math inline">\omega\sim\mathcal N(0,I)</span>
+on the displacement. Then <span class="math inline">f-f_0</span> is a
+Gaussian process with covariance <span
+class="math inline">\nabla_wf_0(x)\cdot\nabla_wf_0(x&#39;)=\Theta(x,x&#39;)</span>,
+and by the formula above with <span
+class="math inline">\sigma^2=0</span> its posterior mean given the
+residual targets is the same expression. The change that training makes
+to the function is the posterior mean under the tangent kernel. Lee et
+al. give <span class="math inline">\omega_\infty</span> (their equation
+8), and Jacot et al. state the reading as a posterior mean for the limit
+(their §5).</p>
+<p>A single trained network is <span
+class="math inline">f_\infty=f_0+\Theta(\cdot,X)K^{-1}(y-f_0(X))</span>.
+It differs from kernel regression on <span class="math inline">y</span>
+by <span class="math inline">f_0-\Theta(\cdot,X)K^{-1}f_0(X)</span>, a
+term that vanishes on the training inputs and has mean zero over
+initializations. So the prediction averaged over initializations is
+kernel regression, and one network is not.</p>
+<p><strong>Two different kernels.</strong> At initialization <span
+class="math inline">f_0</span> is itself a Gaussian process, with the
+covariance <span class="math inline">\mathcal K</span> of the random
+network, which is not <span class="math inline">\Theta</span>. The
+trained ensemble has mean <span class="math inline">\Theta
+K^{-1}y</span> and a covariance that mixes <span
+class="math inline">\mathcal K</span> and <span
+class="math inline">\Theta</span> (Lee et al., equation 16), and it is
+the posterior of no single prior, except when only the last layer is
+trained, where the two kernels coincide.</p>
+<p><strong>The price of a function.</strong> Mercer’s theorem writes
+<span
+class="math inline">k(x,x&#39;)=\sum_i\lambda_i\phi_i(x)\phi_i(x&#39;)</span>.
+A draw from the prior is <span
+class="math inline">f=\sum_iz_i\sqrt{\lambda_i}\,\phi_i</span> with
+independent standard Gaussian <span class="math inline">z_i</span> (the
+Karhunen–Loève expansion), so the coefficient <span
+class="math inline">c_i</span> of <span
+class="math inline">\phi_i</span> has variance <span
+class="math inline">\lambda_i</span>. The norm of the kernel’s function
+space is <span class="math inline">\lVert
+f\rVert_k^2=\sum_ic_i^2/\lambda_i</span> (Kanagawa et al., Theorem 4.2).
+On finitely many modes the prior density is proportional to <span
+class="math inline">\exp\bigl(-\tfrac12\sum_ic_i^2/\lambda_i\bigr)</span>,
+and half the squared norm is a negative log density up to a constant.
+With infinitely many modes the expected squared norm of a draw is <span
+class="math inline">\sum_i\mathbb E[z_i^2]=\infty</span>, and a draw
+lies in the function space with probability zero (their Corollary 4.10).
+The posterior mean does lie in it. So the norm ranks functions by prior
+weight in the sense that matters for regression, and it is not the code
+length of a function.</p>
+<p>The eigenfunctions and eigenvalues depend on the distribution of
+inputs. The kernel and its norm do not (their Remarks 4.1 and 4.3). The
+ranking of modes is therefore a fact about a kernel and a distribution
+together.</p>
+</section>
+<section id="three-roles-of-the-gram-matrix" class="level3">
+<h3>4.4 Three roles of the Gram matrix</h3>
+<p>All three are exact for squared loss when <span
+class="math inline">J</span> is constant. Where a weaker condition
+suffices it is stated.</p>
+<p><strong>The slowest rate is the PL constant.</strong> At any <span
+class="math inline">w</span> of any model, <span
+class="math display">\tfrac12\lvert\nabla L\rvert^2=\frac{r^\top
+Kr}{2n^2}\ \ge\ \frac{\mu_n}{n}\cdot\frac{\lvert
+r\rvert^2}{2n}=\frac{\mu_n}{n}\,L,</span> with equality when <span
+class="math inline">r</span> is the bottom eigenvector of <span
+class="math inline">K</span>. This is the Polyak–Łojasiewicz inequality
+with constant <span class="math inline">\mu_n/n</span> wherever <span
+class="math inline">\mu_n(K(w))</span> is bounded below, and it has
+content only if <span class="math inline">p\ge n</span>. Liu, Zhu and
+Belkin (<a href="https://arxiv.org/abs/2003.00307">arXiv:2003.00307</a>,
+Theorem 1) state it for the summed loss, where the constant is <span
+class="math inline">\mu_n</span>. Their definition and their proof
+differ by a factor 2 in the inequality, and the form above is the one
+their proof establishes.</p>
+<p><strong>The eigenvalues are the rates.</strong> From §4.1, mode <span
+class="math inline">j</span> of the residual decays as <span
+class="math inline">e^{-\mu_jt/n}</span>. Gradient descent with step
+<span class="math inline">\eta</span> replaces the factor by <span
+class="math inline">(1-\eta\mu_j/n)^t</span>.</p>
+<p><strong>The largest eigenvalue is the sharpness.</strong> The Hessian
+is <span class="math display">\nabla^2L=\frac1nJ^\top
+J+\frac1n\sum_ar_a\,\nabla_w^2f(x_a).</span> The second term vanishes
+when <span class="math inline">f</span> is affine in <span
+class="math inline">w</span>, and in any model at a point where the
+residual is zero. The matrices <span class="math inline">J^\top J</span>
+and <span class="math inline">JJ^\top</span> have the same nonzero
+eigenvalues. So the nonzero eigenvalues of the Hessian are <span
+class="math inline">\mu_j/n</span>, the other <span
+class="math inline">p-n</span> are zero, and the sharpness is <span
+class="math inline">\mu_1/n</span>.</p>
+<p><strong>The stability threshold.</strong> For a quadratic loss with
+Hessian eigenvalues <span class="math inline">h_j</span>, a step of
+gradient descent multiplies the displacement from the minimum along
+eigenvector <span class="math inline">j</span> by <span
+class="math inline">1-\eta h_j</span>. The displacement shrinks if and
+only if <span class="math inline">\lvert1-\eta h_j\rvert&lt;1</span>,
+that is <span class="math inline">h_j&lt;2/\eta</span>. With <span
+class="math inline">h_1=\mu_1/n</span> this is the condition in the
+essay. The ratio of the first role to the third, <span
+class="math inline">\mu_1/\mu_n</span>, is the condition number of <span
+class="math inline">K</span>, and the number of steps to convergence at
+the largest stable step is of that order.</p>
+<p><strong>Early stopping against a ridge.</strong> This comparison is
+ours. Starting from zero, gradient flow has fitted the fraction <span
+class="math inline">1-e^{-\mu t/n}</span> of a mode with Gram eigenvalue
+<span class="math inline">\mu</span> at time <span
+class="math inline">t</span>. Ridge regression fits the fraction <span
+class="math inline">\mu/(\mu+\delta)</span>. Both are functions of <span
+class="math inline">x=\mu t/n</span> if <span
+class="math inline">\delta=c\,n/t</span>: <span
+class="math inline">1-e^{-x}</span> and <span
+class="math inline">x/(x+c)</span>. Their largest difference over all
+<span class="math inline">x</span> is smallest near <span
+class="math inline">c=0.55</span>, where it is 0.11, and it is 0.12 at
+<span class="math inline">c=0.6</span>. The two filters are similar and
+not equal.</p>
+</section>
+</section>
+<section id="what-n-samples-can-resolve" class="level2">
+<h2>5. What <span class="math inline">n</span> samples can resolve</h2>
+<p>The setting is a model linear in its parameters, <span
+class="math inline">f(x)=\psi(x)\cdot w</span>, with features <span
+class="math inline">\psi_i=\sqrt{\lambda_i}\,\phi_i</span>. Kernel
+regression with the kernel <span
+class="math inline">k=\sum_i\lambda_i\phi_i\phi_i</span> is this model.
+Write <span class="math inline">\zeta_i\in\mathbb R^n</span> for the
+eigenfunction <span class="math inline">\phi_i</span> evaluated on the
+sample, so that <span
+class="math inline">K=\sum_i\lambda_i\,\zeta_i\zeta_i^\top</span>.</p>
+<section id="the-sum-rule" class="level3">
+<h3>5.1 The sum rule</h3>
+<p>Let the target be <span class="math inline">\phi_i</span>, so <span
+class="math inline">y=\zeta_i</span>. The fitted weights are <span
+class="math inline">\hat w=J^\top(K+\delta)^{-1}y</span> with <span
+class="math inline">J_{aj}=\sqrt{\lambda_j}\,\zeta_{j,a}</span>, and the
+coefficient of <span class="math inline">\phi_i</span> in the fitted
+function is <span class="math inline">\sqrt{\lambda_i}\,\hat w_i</span>:
+<span class="math display">\hat{\mathcal
+L}_i=\lambda_i\,\zeta_i^\top(K+\delta)^{-1}\zeta_i.</span> This is the
+learnability of mode <span class="math inline">i</span> on this sample.
+Summing over modes, <span class="math display">\sum_i\hat{\mathcal
+L}_i=\operatorname{tr}\Bigl[(K+\delta)^{-1}\sum_i\lambda_i\zeta_i\zeta_i^\top\Bigr]=\operatorname{tr}\bigl[(K+\delta)^{-1}K\bigr]=n-\delta\operatorname{tr}(K+\delta)^{-1}.</span>
+The total is at most <span class="math inline">n</span>, with equality
+at zero ridge when <span class="math inline">K</span> is invertible.
+Nothing was assumed about the features. This is the conservation law of
+Simon et al. (<a
+href="https://arxiv.org/abs/2110.03922">arXiv:2110.03922</a>, Theorem
+3.2), and the middle expression is their equation 53. In our runs it
+held to ten digits. The matrix <span
+class="math inline">(K+\delta)^{-1}K</span> is the hat matrix of a
+linear smoother, and its trace is the classical count of a smoother’s
+effective degrees of freedom.</p>
+</section>
+<section id="one-mode-removed" class="level3">
+<h3>5.2 One mode removed</h3>
+<p>Take mode <span class="math inline">i</span> out of the Gram matrix:
+<span class="math inline">K=K_{-i}+\lambda_i\zeta_i\zeta_i^\top</span>.
+The Sherman–Morrison formula for a rank-one change gives, with <span
+class="math inline">q_i=\zeta_i^\top(K_{-i}+\delta)^{-1}\zeta_i</span>,
+<span
+class="math display">\zeta_i^\top(K+\delta)^{-1}\zeta_i=q_i-\frac{\lambda_iq_i^2}{1+\lambda_iq_i}=\frac{q_i}{1+\lambda_iq_i},\qquad\text{so}\qquad\hat{\mathcal
+L}_i=\frac{\lambda_i}{\lambda_i+1/q_i}.</span> At zero ridge this needs
+more modes than samples, so that <span class="math inline">K_{-i}</span>
+is invertible. The form is exact. Each mode has learnability <span
+class="math inline">\lambda_i/(\lambda_i+\text{threshold})</span>, with
+its own threshold <span class="math inline">1/q_i</span> fixed by how
+the rest of the kernel looks from that mode. In particular <span
+class="math inline">0\le\hat{\mathcal L}_i&lt;1</span>.</p>
+</section>
+<section id="one-threshold" class="level3">
+<h3>5.3 One threshold</h3>
+<p>The step that is not proved is that the thresholds are one number. If
+the vector <span class="math inline">\zeta_i</span> behaves like a
+vector of independent Gaussian entries, independent of the other modes,
+then <span class="math inline">q_i</span> concentrates on <span
+class="math inline">\operatorname{tr}(K_{-i}+\delta)^{-1}</span>, which
+hardly depends on <span class="math inline">i</span>. Simon et al. make
+the assumption that “the kernel features may be replaced by independent
+Gaussian features with the same statistics”, argue the concentration and
+the independence of <span class="math inline">i</span> without proving
+them (their Appendix I.6 and I.7), and call the results nonrigorous.
+Granting one threshold <span class="math inline">\kappa</span> and
+taking expectations, <span class="math inline">\mathcal
+L_i=\lambda_i/(\lambda_i+\kappa)</span>, and the sum rule at zero ridge
+fixes <span class="math inline">\kappa</span>: <span
+class="math display">\sum_i\frac{\lambda_i}{\lambda_i+\kappa}=n.</span>
+A ridge can be restored by a device of theirs. Add <span
+class="math inline">M</span> further modes with eigenvalue <span
+class="math inline">\delta/M</span> each and no target power. As <span
+class="math inline">M</span> grows their contribution to <span
+class="math inline">K</span> tends to <span class="math inline">\delta
+I</span>, and their contribution to the sum is <span
+class="math inline">M\cdot\frac{\delta/M}{\delta/M+\kappa}\to\delta/\kappa</span>.
+So <span
+class="math display">n=\sum_i\frac{\lambda_i}{\lambda_i+\kappa}+\frac\delta\kappa.</span></p>
+<p>Three readings of the equation, all elementary.</p>
+<ul>
+<li><em>As an effective dimension.</em> The sum is T. Zhang’s <span
+class="math inline">D_\kappa</span> (<a
+href="https://doi.org/10.1162/0899766054323008">Neural Comput. 17
+(2005)</a>, equation 8, written in the eigenbasis). The equation is
+<span class="math inline">n=D_\kappa+\delta/\kappa</span>.</li>
+<li><em>As a ridge.</em> Since <span
+class="math inline">\kappa\,\mathcal L_i=\lambda_i(1-\mathcal
+L_i)</span>, multiplying by <span class="math inline">\kappa</span>
+gives <span
+class="math inline">n\kappa=\delta+\sum_i\lambda_i(1-\mathcal
+L_i)</span>.</li>
+<li><em>As a bound.</em> Split the last sum at any index <span
+class="math inline">\ell&lt;n</span>. The first <span
+class="math inline">\ell</span> terms are <span
+class="math inline">\kappa\mathcal L_i\le\kappa</span> each, and the
+rest are at most <span class="math inline">\lambda_i</span>. So <span
+class="math inline">\kappa\le\bigl(\delta+\sum_{i&gt;\ell}\lambda_i\bigr)/(n-\ell)</span>,
+which is Lemma I.1(c) of Simon et al. The threshold is at most the ridge
+plus a tail of the spectrum, shared among the samples not spent on the
+head.</li>
+</ul>
+<p>For a spectrum <span class="math inline">\lambda_i=i^{-\alpha}</span>
+with <span class="math inline">\alpha&gt;1</span> and no ridge,
+replacing the sum by an integral gives <span
+class="math inline">n\approx c_\alpha\,\kappa^{-1/\alpha}</span> with
+<span
+class="math inline">c_\alpha=\frac{\pi/\alpha}{\sin(\pi/\alpha)}</span>,
+so <span class="math inline">\kappa\approx
+c_\alpha^{\alpha}\,n^{-\alpha}</span>. The threshold is the <span
+class="math inline">n</span>-th eigenvalue times a constant, which is
+3.8 at <span class="math inline">\alpha=1.5</span>. That is the precise
+sense of “about <span class="math inline">n</span> directions”.</p>
+</section>
+<section id="the-threshold-from-the-sample" class="level3">
+<h3>5.4 The threshold from the sample</h3>
+<p>Under the same concentration, <span
+class="math inline">1/q_i\approx1/\operatorname{tr}(K+\delta)^{-1}</span>,
+since the two traces differ by a rank-one correction. So <span
+class="math display">\kappa\ \approx\
+\hat\kappa=\frac{1}{\operatorname{tr}(K+\delta)^{-1}}=\Bigl[\sum_{j=1}^n\frac1{\mu_j+\delta}\Bigr]^{-1}.</span>
+Substituted into the exact sum rule of §5.1, this gives back the
+equation for <span class="math inline">\kappa</span>. The relation is in
+the literature in other notation. Atanasov, Zavatone-Veth and Pehlevan
+state it as their equation 26 (<a
+href="https://arxiv.org/abs/2405.00592">arXiv:2405.00592</a>), and Wei,
+Hu and Steinhardt make it half of a hypothesis they call the local
+Marchenko–Pastur law (<a
+href="https://arxiv.org/abs/2203.06176">arXiv:2203.06176</a>, equation
+5). Both state it asymptotically, and the first warn about the limit of
+zero ridge.</p>
+<p>Three conditions carry the derivation: the entries of <span
+class="math inline">\zeta_i</span> have mean zero and are independent of
+the other modes, they have the same variance at every sample point, and
+<span class="math inline">(K+\delta)^{-1}</span> is not dominated by a
+few eigenvalues. Our checks found the relation good where the conditions
+hold and poor where they do not.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Setting, zero ridge</th>
+<th><span class="math inline">\hat\kappa/\kappa</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gaussian features, <span
+class="math inline">\lambda_i=i^{-1.5}</span>, 3,000 modes, <span
+class="math inline">n=30</span>, 100, 300</td>
+<td>0.99, 1.00, 1.00</td>
+</tr>
+<tr>
+<td>ReLU tangent kernel on 6,000 MNIST images, <span
+class="math inline">n=100</span>, 300, 1,000</td>
+<td>1.00, 1.02, 1.15</td>
+</tr>
+<tr>
+<td>Isotropic Gaussian features, 301 modes, <span
+class="math inline">n=300</span></td>
+<td>0.06 to 2.4 over ten seeds</td>
+</tr>
+<tr>
+<td>Gaussian features with each sample scaled by a random factor, <span
+class="math inline">n=300</span></td>
+<td>about 0.08</td>
+</tr>
+<tr>
+<td>Fourier modes on a circle, where sample points nearly coincide,
+<span class="math inline">n=300</span></td>
+<td>about 0.02</td>
+</tr>
+</tbody>
+</table>
+<p>The first two rows are printed by the figure script. The last three
+are from the checks recorded in our research notes. An independent
+reviewer of those notes found the third and fourth, which we reproduced,
+and the fifth is the reviewer’s alone. In the scaled case the measured
+learnabilities still follow the population <span
+class="math inline">\kappa</span>, because the interpolant at zero ridge
+does not change when a sample’s row is rescaled and <span
+class="math inline">\operatorname{tr}K^{-1}</span> does. A ridge well
+above the smallest Gram eigenvalues repairs the relation in all three
+failing cases. On MNIST the drift upward with <span
+class="math inline">n</span> has a simple source: the training points
+are drawn without replacement from the finite set that stands for the
+population. In the toy case of <span class="math inline">M</span> equal
+eigenvalues the ratio is exactly <span
+class="math inline">1/(1-n/M)</span>, which is 1.20 at <span
+class="math inline">n/M=1/6</span>.</p>
+<p>At zero ridge <span class="math inline">\hat\kappa</span> is the
+harmonic mean of the Gram eigenvalues divided by <span
+class="math inline">n</span>, and a harmonic mean of <span
+class="math inline">n</span> positive numbers lies between the smallest
+and <span class="math inline">n</span> times the smallest: <span
+class="math display">\frac{\mu_n}{n}\ \le\ \hat\kappa\ \le\
+\mu_n.</span> The left end is the PL constant of §4.4. For the first row
+of the table at <span class="math inline">n=300</span>, <span
+class="math inline">\mu_n/n=1.6\times10^{-4}</span> against <span
+class="math inline">\hat\kappa=5.3\times10^{-4}</span>, a ratio of 0.30.
+With 301 isotropic modes the ratio was 0.005. The slowest rate of
+training and the threshold of learning are of one order for well-spread
+spectra and are not one number.</p>
+</section>
+<section id="the-test-error" class="level3">
+<h3>5.5 The test error</h3>
+<p>The route is that of Simon et al. (their Appendix I.9), and the
+algebra here is ours. It reproduces their equations 8, 9 and 14. Work at
+zero ridge and zero noise, and restore both at the end. Let <span
+class="math inline">\Phi</span> be the matrix whose rows are the vectors
+<span class="math inline">\zeta_i^\top</span>, and <span
+class="math inline">\Lambda=\operatorname{diag}(\lambda_i)</span>. A
+target with coefficients <span class="math inline">v</span> is fitted
+with coefficients <span class="math inline">\hat v=\Lambda Zv</span>,
+where <span
+class="math display">Z=\Phi\,(\Phi^\top\Lambda\Phi)^{-1}\Phi^\top.</span>
+The result of §5.3 is <span class="math inline">\mathbb
+E[Z]=(\Lambda+\kappa)^{-1}</span>. Here <span
+class="math inline">\kappa</span> is a function of all the
+eigenvalues.</p>
+<p>Second moments come from a derivative. Differentiating the definition
+of <span class="math inline">Z</span> with respect to a diagonal entry
+of <span class="math inline">\Lambda</span> gives <span
+class="math inline">\partial
+Z_{ii}/\partial\lambda_j=-Z_{ij}Z_{ji}=-Z_{ij}^2</span>. Take
+expectations and use the formula for <span class="math inline">\mathbb
+E[Z]</span>: <span class="math display">\mathbb
+E\bigl[Z_{ij}^2\bigr]=-\frac{\partial}{\partial\lambda_j}\frac1{\lambda_i+\kappa}=\frac{\delta_{ij}}{(\lambda_i+\kappa)^2}+\frac{1}{(\lambda_i+\kappa)^2}\frac{\partial\kappa}{\partial\lambda_j}.</span>
+The derivative of <span class="math inline">\kappa</span> follows from
+differentiating its defining equation: <span
+class="math display">\frac{\kappa}{(\lambda_j+\kappa)^2}-\frac{\partial\kappa}{\partial\lambda_j}\sum_m\frac{\lambda_m}{(\lambda_m+\kappa)^2}=0,\qquad\text{so}\qquad\frac{\partial\kappa}{\partial\lambda_j}=\frac{\kappa^2}{(\lambda_j+\kappa)^2}\cdot\frac1q,\quad
+q=\sum_m\frac{\kappa\lambda_m}{(\lambda_m+\kappa)^2}.</span> In terms of
+learnabilities <span class="math inline">q=\sum_m\mathcal L_m(1-\mathcal
+L_m)=n-\sum_m\mathcal L_m^2</span>.</p>
+<p>Flipping the sign of one mode leaves the law of <span
+class="math inline">\Phi</span> unchanged, which makes <span
+class="math inline">\mathbb E[Z_{ij}Z_{ik}]</span> vanish unless <span
+class="math inline">j=k</span>. So <span class="math display">\mathbb
+E\bigl[\hat v_i^2\bigr]=\lambda_i^2\sum_jv_j^2\,\mathbb
+E\bigl[Z_{ij}^2\bigr]=\mathcal L_i^2v_i^2+\frac{\mathcal
+L_i^2}{q}\sum_j(1-\mathcal L_j)^2v_j^2,</span> using <span
+class="math inline">\kappa/(\lambda_j+\kappa)=1-\mathcal L_j</span>. The
+mean is <span class="math inline">\mathbb E[\hat v_i]=\mathcal
+L_iv_i</span>. Write <span class="math inline">B=\sum_j(1-\mathcal
+L_j)^2v_j^2</span>. The variance of <span class="math inline">\hat
+v_i</span> is <span class="math inline">\mathcal L_i^2B/q</span>, and
+the test error is <span class="math display">\mathcal E=\sum_i\mathbb
+E\bigl[(\hat v_i-v_i)^2\bigr]=B+\frac{\sum_i\mathcal
+L_i^2}{q}\,B=\frac{n}{n-\sum_i\mathcal L_i^2}\;B=\mathcal E_0\,B.</span>
+Label noise of variance <span class="math inline">\epsilon^2</span>
+enters as target power on a mode of eigenvalue zero. Such a mode has
+learnability zero and adds <span class="math inline">\epsilon^2</span>
+to <span class="math inline">B</span>, which gives the formula in the
+essay, with the same noise counted in the test targets. A ridge enters
+through <span class="math inline">\kappa</span> as in §5.3 and does not
+change the algebra.</p>
+<p>The factor <span class="math inline">\mathcal E_0</span> is the test
+error on pure noise of unit variance. The first term of <span
+class="math inline">\mathcal E_0B</span> is a bias: each mode is shrunk
+by its learnability. The second is a variance, and it is the bias and
+the noise fed back through the modes that were fitted.</p>
+</section>
+<section id="a-peak-in-the-number-of-samples-and-benign-overfitting"
+class="level3">
+<h3>5.6 A peak in the number of samples, and benign overfitting</h3>
+<p>Since <span class="math inline">0\le\mathcal L_i\le1</span> and <span
+class="math inline">\sum_i\mathcal L_i\le n</span>, the denominator
+<span class="math inline">n-\sum_i\mathcal L_i^2</span> is nonnegative,
+and it is small exactly when nearly every learnability is close to 0 or
+1 and those close to 1 number nearly <span class="math inline">n</span>.
+That happens when the spectrum drops sharply near index <span
+class="math inline">n</span>.</p>
+<p><em>Equal eigenvalues.</em> Take <span class="math inline">M</span>
+modes with one eigenvalue and zero ridge. For <span
+class="math inline">n&lt;M</span> every learnability is <span
+class="math inline">n/M</span>, so <span class="math inline">\mathcal
+E_0=M/(M-n)</span> and <span class="math display">\mathcal
+E=\Bigl(1-\frac nM\Bigr)\lvert
+v\rvert^2+\frac{M}{M-n}\,\epsilon^2.</span> For <span
+class="math inline">n&gt;M</span> the threshold is zero, every
+learnability is 1, and <span class="math inline">\mathcal
+E=\frac{n}{n-M}\epsilon^2</span>. The error diverges at <span
+class="math inline">n=M</span> from both sides. Subtracting the noise in
+the test targets, these are the bias <span class="math inline">\lvert
+v\rvert^2(1-n/M)</span> and the variances <span
+class="math inline">\epsilon^2n/(M-n)</span> and <span
+class="math inline">\epsilon^2M/(n-M)</span> that Hastie, Montanari,
+Rosset and Tibshirani prove for isotropic features (<a
+href="https://arxiv.org/abs/1903.08560">arXiv:1903.08560</a>, Theorem 1
+and Proposition 2). The figure in the essay shows this case with <span
+class="math inline">M=200</span> and <span
+class="math inline">\epsilon^2=0.1</span>, and the simulated points fall
+on the curves. A ridge keeps <span class="math inline">\kappa</span>
+away from zero and removes the divergence. The axis is the number of
+samples at a fixed kernel. The double descent of Belkin, Hsu, Ma and
+Mandal has the number of features on the axis at a fixed sample, and
+their limiting kernel machine has no peak.</p>
+<p><em>A resolved head and a long tail.</em> This estimate is ours, and
+it shows only that two formulas have one form. Suppose the first <span
+class="math inline">k</span> modes are resolved, <span
+class="math inline">\mathcal L_i\approx1</span>, and the rest are far
+below the threshold, <span class="math inline">\mathcal
+L_i\approx\lambda_i/\kappa</span>, with <span class="math inline">k\ll
+n</span> and no ridge. The second reading of §5.3 gives <span
+class="math inline">\kappa\approx\frac1n\sum_{i&gt;k}\lambda_i</span>:
+the tail is the ridge. Then <span class="math display">\sum_i\mathcal
+L_i^2\approx
+k+\frac{n^2\sum_{i&gt;k}\lambda_i^2}{\bigl(\sum_{i&gt;k}\lambda_i\bigr)^2},\qquad\mathcal
+E_0-1\approx\frac kn+\frac{n}{R_k},\qquad
+R_k=\frac{\bigl(\sum_{i&gt;k}\lambda_i\bigr)^2}{\sum_{i&gt;k}\lambda_i^2}.</span>
+The cost of fitting noise is small when few modes are resolved and the
+tail has an effective rank <span class="math inline">R_k</span> much
+larger than <span class="math inline">n</span>: many small directions
+among which the noise is spread thin.</p>
+<p>The theorem of Bartlett, Long, Lugosi and Tsigler (<a
+href="https://arxiv.org/abs/1906.11300">arXiv:1906.11300</a>, Theorem 4)
+is about the interpolant of least norm in linear regression with
+independent subgaussian components, and its variance term is <span
+class="math inline">\frac{k^*}{n}+\frac{n}{R_{k^*}}</span>, with <span
+class="math inline">k^*</span> the smallest <span
+class="math inline">k</span> for which a second effective rank, <span
+class="math inline">r_k=\sum_{i&gt;k}\lambda_i/\lambda_{k+1}</span>, is
+at least a constant times <span class="math inline">n</span>. We did not
+work through its proof. Its consequence for a fixed spectrum is strict:
+with <span
+class="math inline">\lambda_k=k^{-\alpha}\ln^{-\beta}(k+1)</span>,
+overfitting is benign if and only if <span
+class="math inline">\alpha=1</span> and <span
+class="math inline">\beta&gt;1</span> (their Theorem 6). A power law
+steeper than <span class="math inline">1/k</span> has too short a tail.
+Benign overfitting in their sense needs either that borderline decay or
+a spectrum that changes with <span class="math inline">n</span>, and the
+authors say that their assumptions do not hold for the tangent
+kernel.</p>
+</section>
+<section id="conventions-of-five-papers" class="level3">
+<h3>5.7 Conventions of five papers</h3>
+<p>The same threshold and the same ridge appear under different names.
+Here <span class="math inline">P</span> or <span
+class="math inline">p</span> is the number of samples in the papers that
+use those letters.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Its ridge, in terms of <span class="math inline">\delta</span></th>
+<th>Its threshold, in terms of <span
+class="math inline">\kappa</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simon et al. 2023</td>
+<td><span class="math inline">\delta</span></td>
+<td><span class="math inline">\kappa</span></td>
+</tr>
+<tr>
+<td>Bordelon, Canatar and Pehlevan 2020</td>
+<td><span class="math inline">\lambda=\delta</span></td>
+<td><span class="math inline">t+\lambda=n\kappa</span></td>
+</tr>
+<tr>
+<td>Canatar, Bordelon and Pehlevan 2021</td>
+<td><span class="math inline">\lambda=\delta</span></td>
+<td>their <span class="math inline">\kappa</span> is <span
+class="math inline">n\kappa</span></td>
+</tr>
+<tr>
+<td>Atanasov et al. 2025</td>
+<td><span class="math inline">\lambda=\delta/n</span></td>
+<td><span class="math inline">\kappa</span></td>
+</tr>
+<tr>
+<td>Wei, Hu and Steinhardt 2022</td>
+<td><span class="math inline">\lambda=\delta/n</span></td>
+<td><span class="math inline">\kappa</span></td>
+</tr>
+<tr>
+<td>Howard et al. 2025</td>
+<td><span class="math inline">\sigma^2=\delta</span></td>
+<td><span
+class="math inline">\sigma^2_{\mathrm{eff}}/\eta\approx\kappa</span>,
+with <span class="math inline">\eta</span> the mean number of
+samples</td>
+</tr>
+</tbody>
+</table>
+<p>The matching is by a reader’s algebra recorded in our research notes,
+and for the last row it is approximate, as the next section
+explains.</p>
+</section>
+</section>
+<section id="one-wilsonian-step" class="level2">
+<h2>6. One Wilsonian step</h2>
+<p>Howard, Jefferson, Maiti and Ringel (<a
+href="https://arxiv.org/abs/2405.06008">arXiv:2405.06008</a>, §III)
+treat Gaussian-process regression, averaged over data sets, as a field
+theory in which the modes of the process are the fields. They split the
+modes at a cutoff index. In their calculation the feature modes above
+the cutoff are integrated out first, with the features approximated as
+jointly Gaussian. What remains couples the modes below the cutoff to the
+data through the quadratic form <span
+class="math inline">(f_&lt;-y_&lt;)^\top(\sigma^2+C)^{-1}(f_&lt;-y_&lt;)</span>,
+where <span class="math inline">C</span> is built from the process modes
+above the cutoff (their equations 27 and 30). Under the prior those
+modes give <span class="math inline">\langle
+C\rangle=\sum_{k&gt;\text{cutoff}}\lambda_k</span> times the identity
+(equation 31). Take a shell of modes thin enough that its eigenvalues
+sum to <span class="math inline">\delta c\ll\sigma^2</span>, and keep
+the leading order in <span class="math inline">C</span>. That replaces
+<span class="math inline">C</span> by its mean, and the ridge becomes
+<span class="math display">\sigma&#39;^2=\sigma^2+\delta c</span>
+(equation 33). Repeating the step shell by shell gives the flow <span
+class="math inline">\sigma_c^2=\sigma^2+c</span>, with <span
+class="math inline">c</span> the sum of the eigenvalues integrated out
+so far (equation 34). The description after each step is again
+Gaussian-process regression on the remaining modes. Only one parameter
+has moved.</p>
+<p>The same step can be seen without the field theory. This version is
+ours. Write the process as <span
+class="math inline">f=f_&lt;+f_&gt;</span>. On the training inputs the
+part above the cutoff is the vector <span class="math inline">g</span>
+with <span
+class="math inline">g_a=\sum_{k&gt;\text{cutoff}}f_k\,\phi_k(x_a)</span>,
+and under the prior it is Gaussian with covariance <span
+class="math display">\operatorname{Cov}(g_a,g_b)=\sum_{k&gt;\text{cutoff}}\lambda_k\,\phi_k(x_a)\phi_k(x_b).</span>
+Averaged over the draw of the inputs, <span
+class="math inline">\phi_k(x_a)\phi_k(x_b)</span> is <span
+class="math inline">\delta_{ab}</span>, because the eigenfunctions are
+orthonormal and the inputs independent. Replace the covariance by its
+average, <span
+class="math inline">\bigl(\sum_{k&gt;\text{cutoff}}\lambda_k\bigr)I</span>.
+Then <span class="math inline">g</span> is white noise, independent of
+<span class="math inline">f_&lt;</span>, and the observations <span
+class="math inline">y=f_&lt;(X)+g+\xi</span> are observations of <span
+class="math inline">f_&lt;</span> with noise variance <span
+class="math inline">\sigma^2+\sum_{k&gt;\text{cutoff}}\lambda_k</span>.
+The unresolved modes have become noise in the labels, and noise in the
+labels is a ridge. The replacement is good when the fluctuations of the
+covariance around its average are small beside the ridge already
+present, which is the condition of thin shells.</p>
+<p>The flow stops where a mode becomes learnable. With <span
+class="math inline">\eta</span> the mean number of samples, Howard et
+al. take a mode to be learned in the fraction <span
+class="math inline">\lambda_k/(\lambda_k+\sigma^2_{\mathrm{eff}}/\eta)</span>,
+with <span
+class="math inline">\sigma^2_{\mathrm{eff}}=\sigma^2+\sum_{k&gt;\text{cutoff}}\lambda_k</span>
+(their equations 35 to 37). Compare the second reading of §5.3: <span
+class="math display">n\,\kappa=\delta+\sum_i\lambda_i\,(1-\mathcal
+L_i)\qquad\text{against}\qquad\eta\cdot\frac{\sigma^2_{\mathrm{eff}}}{\eta}=\sigma^2+\sum_{k&gt;\text{cutoff}}\lambda_k.</span>
+The two coincide when the weights <span class="math inline">1-\mathcal
+L_i</span> are replaced by a step, 0 below the cutoff and 1 above it.
+The flow has a sharp cutoff and a free threshold for where to place it.
+The learning-curve theory has a soft one and no free threshold. The
+flow’s formula for the error also lacks the factor <span
+class="math inline">\mathcal E_0</span>. The authors call their result
+“similar” to the threshold of Canatar et al., and that is the accurate
+word.</p>
+</section>
+<section id="the-divergence-of-the-posterior-from-the-prior"
+class="level2">
+<h2>7. The divergence of the posterior from the prior</h2>
+<p>For Gaussian-process regression with noise variance <span
+class="math inline">\delta</span>, the prior on the training outputs is
+<span class="math inline">\mathcal N(0,K)</span> and the posterior is
+<span class="math inline">\mathcal N(m,\Sigma)</span> with <span
+class="math display">m=K(K+\delta)^{-1}y,\qquad\Sigma=K-K(K+\delta)^{-1}K=\delta\,K(K+\delta)^{-1}.</span>
+The posterior and the prior processes share the conditional law of the
+function given its values on the training inputs, so their divergence is
+that of these two <span class="math inline">n</span>-dimensional
+Gaussians (M. Seeger, <a
+href="https://www.jmlr.org/papers/v3/seeger02a.html">JMLR 3 (2002)</a>,
+§2.2). The divergence of <span class="math inline">\mathcal
+N(m,\Sigma)</span> from <span class="math inline">\mathcal N(0,K)</span>
+is <span
+class="math display">\tfrac12\bigl[\operatorname{tr}(K^{-1}\Sigma)-n+m^\top
+K^{-1}m+\ln\det K-\ln\det\Sigma\bigr].</span> Term by term: <span
+class="math inline">\operatorname{tr}(K^{-1}\Sigma)=\operatorname{tr}\,\delta(K+\delta)^{-1}=n-\operatorname{tr}K(K+\delta)^{-1}</span>.
+The quadratic term is <span
+class="math inline">y^\top(K+\delta)^{-1}K(K+\delta)^{-1}y</span>. And
+<span class="math inline">\ln\det
+K-\ln\det\Sigma=\ln\det\bigl((K+\delta)/\delta\bigr)</span>. So <span
+class="math display">D(\text{posterior}\,\Vert\,\text{prior})=\tfrac12\Bigl[\sum_{j=1}^n\ln\Bigl(1+\frac{\mu_j}{\delta}\Bigr)-\sum_i\hat{\mathcal
+L}_i+y^\top(K+\delta)^{-1}K(K+\delta)^{-1}y\Bigr].</span> The first term
+counts, on a logarithmic scale, the Gram eigenvalues that stand above
+the ridge. The second is the total learnability of §5.1. The third is
+the squared norm of the fitted function in the kernel’s function space.
+The formula is Seeger’s equation 11 with the regression posterior put
+in, and it agrees with a direct numerical evaluation.</p>
+<p>Where the meeting of the bound and the spectrum stops:</p>
+<ul>
+<li>Seeger’s theorem, in which this divergence is the complexity term,
+is for classification with a bounded loss. For regression he claims no
+bound, and writes that the extension to unbounded losses is open “even
+in the special case of Gaussian process regression”.</li>
+<li>The divergence is infinite at zero ridge, since <span
+class="math inline">\ln(1+\mu_j/\delta)\to\infty</span>. A predictor
+that interpolates has no finite divergence from the prior, and a bound
+of this family then needs a posterior with some width. The essay’s
+second section met the same limit: a description-length bound has
+nothing to say about a predictor that fits noise exactly.</li>
+<li>A Gaussian prior on functions gives a single function no code length
+(§4.3). The divergence takes the place that <span
+class="math inline">\lvert h\rvert</span> has in the description-length
+bound, and it is a property of a posterior and not of a hypothesis.</li>
+<li>A bound holds for every distribution of data and says nothing of
+what will be found. The learning curve of §5 is computed for the
+spectrum of one distribution and says what is found. They share the
+prior.</li>
+</ul>
+</section>
+<section id="the-edge-of-stability" class="level2">
+<h2>8. The edge of stability</h2>
+<p>The threshold <span class="math inline">2/\eta</span> is in §4.4.
+Here is the mechanism that holds training at it, following Damian,
+Nichani and Lee (<a
+href="https://arxiv.org/abs/2209.15594">arXiv:2209.15594</a>, §4.1), who
+mark this part of their paper as a heuristic. Their theorem is a local
+statement about a neighborhood of a constrained trajectory, with a
+single unstable eigenvalue and with progressive sharpening assumed.</p>
+<p>Let <span class="math inline">S(w)</span> be the sharpness, the top
+eigenvalue of the Hessian, with unit eigenvector <span
+class="math inline">u</span>. If the top eigenvalue is simple, its
+gradient is a third derivative of the loss: <span
+class="math inline">\nabla S=\nabla^3L(u,u)</span> (their Lemma 2). Now
+expand the loss to third order around a point on the trajectory. Let
+<span class="math inline">x</span> be the displacement along <span
+class="math inline">u</span>, and let <span
+class="math inline">y=S-2/\eta</span> be the excess of the sharpness
+over the threshold. Two things happen in one step.</p>
+<p>Along <span class="math inline">u</span> the loss is a parabola of
+curvature <span class="math inline">S</span>, so the step multiplies the
+displacement by <span class="math inline">1-\eta S=-(1+\eta y)</span>:
+<span class="math display">x_{t+1}\approx-(1+\eta y_t)\,x_t.</span> The
+sign flips every step, and the size grows while <span
+class="math inline">y&gt;0</span> and shrinks while <span
+class="math inline">y&lt;0</span>.</p>
+<p>The sharpness changes for two reasons. The motion along the valley
+changes it at the rate <span class="math inline">\alpha=-\nabla
+L\cdot\nabla S</span> per unit of step size, and <span
+class="math inline">\alpha&gt;0</span> is progressive sharpening. The
+oscillation changes it too. The loss contains the term <span
+class="math inline">\tfrac12S(w)x^2</span>, whose gradient with respect
+to the position is <span class="math inline">\tfrac12x^2\nabla S</span>.
+A gradient step therefore moves the weights by <span
+class="math inline">-\eta\tfrac12x^2\nabla S</span>, which lowers <span
+class="math inline">S</span> by <span
+class="math inline">\eta\tfrac12x^2\lvert\nabla S\rvert^2</span>. With
+<span class="math inline">\beta=\lvert\nabla S\rvert^2</span>, <span
+class="math display">y_{t+1}\approx
+y_t+\eta\Bigl(\alpha-\frac{\beta}{2}x_t^2\Bigr).</span> These are their
+equation 3. An oscillation of size <span class="math inline">\lvert
+x\rvert</span> is a force that pushes the sharpness down, in proportion
+to <span class="math inline">x^2</span>.</p>
+<p>In continuous time, with <span class="math inline">X=\lvert
+x\rvert</span>, the pair becomes <span
+class="math inline">X&#39;=XY</span>, <span
+class="math inline">Y&#39;=\alpha-\tfrac\beta2X^2</span>, up to the
+scale of time. It has the fixed point <span
+class="math inline">Y=0</span>, <span
+class="math inline">X=\delta=\sqrt{2\alpha/\beta}</span>, and a
+conserved quantity, <span class="math display">g=h\Bigl(\frac{\beta
+X^2}{2\alpha}\Bigr)+\frac{Y^2}{\alpha},\qquad h(z)=z-\ln z-1,</span> as
+differentiation confirms: <span class="math inline">g&#39;=\frac{\beta
+X^2Y}{\alpha}-2Y+\frac{2Y}{\alpha}\bigl(\alpha-\frac\beta2X^2\bigr)=0</span>.
+The orbits are closed curves around the fixed point. The sharpness rises
+above <span class="math inline">2/\eta</span>, the oscillation grows,
+the oscillation pushes the sharpness below <span
+class="math inline">2/\eta</span>, the oscillation decays, and the cycle
+repeats. The discrete map spirals where the flow cycles.</p>
+<p>Averaging over a cycle gives the central flow of Cohen, Damian,
+Talwalkar, Kolter and Lee for one unstable direction (<a
+href="https://arxiv.org/abs/2410.24206">arXiv:2410.24206</a>, equations
+11 to 15). An oscillation of variance <span
+class="math inline">\sigma^2</span> adds <span
+class="math inline">\tfrac12\sigma^2\nabla S</span> to the mean
+gradient: <span class="math display">\frac{dw}{dt}=-\eta\Bigl[\nabla
+L+\tfrac12\sigma^2\,\nabla S\Bigr].</span> At the edge the sharpness
+must not change, <span class="math inline">\nabla
+S\cdot\frac{dw}{dt}=0</span>, which fixes <span
+class="math display">\sigma^2=\frac{2\,\langle\nabla S,-\nabla
+L\rangle}{\lvert\nabla S\rvert^2}=\frac{2\alpha}{\beta}.</span> That is
+<span class="math inline">\delta^2</span>, the fixed point above. With
+this value the flow is gradient flow with the component of <span
+class="math inline">\nabla L</span> along <span
+class="math inline">\nabla S</span> removed, a projection onto the
+surface of constant sharpness. Along the central flow the loss at the
+averaged weights does not increase (their Proposition 1). The average of
+the loss over the oscillation is larger by <span
+class="math inline">\sigma^2/\eta</span> in this one-direction case,
+which is the oscillation’s own contribution <span
+class="math inline">\tfrac12S\sigma^2</span> at <span
+class="math inline">S=2/\eta</span>.</p>
+<p>What is proved and what is not. The stability threshold of a
+quadratic is elementary. The coupling of gradient descent to a
+constrained trajectory is a theorem under the conditions named above.
+The central flow is derived by informal averaging and checked against
+experiments on small networks. Its authors call it nonrigorous, and it
+is for full-batch training without momentum. In the figure of the essay,
+the network has ten tanh units, twenty points on a line and targets
+given by a Chebyshev polynomial of degree 6. At a step of 0.1 its
+sharpness rises from 0.21 to 3.6 and settles at 2.2. At steps of 2 and
+4/3 the sharpness in the second half of training averages 1.005 and
+1.486, against thresholds of 1 and 1.5, and the loss rises on 39 and 13
+percent of the steps.</p>
+<p><strong>The modified loss of a small step.</strong> Below the
+threshold a different expansion applies. One step of gradient descent
+with step <span class="math inline">\varepsilon</span> on a loss <span
+class="math inline">C</span> is <span class="math inline">w+\varepsilon
+f(w)</span> with <span class="math inline">f=-\nabla C</span>. Look for
+a vector field <span class="math inline">\tilde f=f+\varepsilon
+f_1</span> whose flow for time <span
+class="math inline">\varepsilon</span> gives the same point to second
+order. The flow gives <span class="math inline">w+\varepsilon\tilde
+f+\tfrac12\varepsilon^2(\nabla\tilde f)\tilde f+\dots=w+\varepsilon
+f+\varepsilon^2\bigl(f_1+\tfrac12(\nabla f)f\bigr)+\dots</span>, so
+<span class="math inline">f_1=-\tfrac12(\nabla
+f)f=-\tfrac12\nabla^2C\,\nabla C=-\tfrac14\nabla\lvert\nabla
+C\rvert^2</span>. Gradient descent follows, to this order, the gradient
+flow of <span class="math display">\tilde
+C=C+\frac\varepsilon4\,\lvert\nabla C\rvert^2.</span> This is the
+full-batch result that Smith, Dherin, Barrett and De restate (<a
+href="https://arxiv.org/abs/2101.12176">arXiv:2101.12176</a>, equations
+10 and 11) and extend to shuffled stochastic gradient descent, where the
+mean over orderings of an epoch of <span class="math inline">m</span>
+batches adds <span
+class="math inline">\frac{\varepsilon}{4m}\sum_k\lvert\nabla\hat
+C_k\rvert^2</span> over the batch losses <span class="math inline">\hat
+C_k</span>. The expansion assumes a small step. Cohen, Damian et
+al. tested the modified flow and report that it fails at the edge of
+stability.</p>
+</section>
+<section id="depth" class="level2">
+<h2>9. Depth</h2>
+<section id="the-correlation-map-of-a-random-tanh-network"
+class="level3">
+<h3>9.1 The correlation map of a random tanh network</h3>
+<p>A layer computes <span
+class="math inline">z&#39;_i=\sum_jW_{ij}\phi(z_j)+b_i</span> with
+independent <span class="math inline">W_{ij}\sim\mathcal
+N(0,\sigma_w^2/N)</span> and <span class="math inline">b_i\sim\mathcal
+N(0,\sigma_b^2)</span>. For large <span class="math inline">N</span> the
+preactivations <span class="math inline">z_j</span> of a layer are
+treated as independent Gaussians. This is the mean-field approximation
+of Poole et al. (<a
+href="https://arxiv.org/abs/1606.05340">arXiv:1606.05340</a>) and
+Schoenholz et al. (<a
+href="https://arxiv.org/abs/1611.01232">arXiv:1611.01232</a>), and
+everything in this subsection is conditional on it. The variance <span
+class="math inline">q</span> of a preactivation then obeys <span
+class="math display">q&#39;=\sigma_w^2\int\!\mathcal Dz\ \phi\bigl(\sqrt
+q\,z\bigr)^2+\sigma_b^2,</span> with <span class="math inline">\mathcal
+Dz</span> the standard Gaussian measure. For <span
+class="math inline">\phi=\tanh</span> the map has a fixed point <span
+class="math inline">q^*</span>, which iteration reaches. For two inputs
+whose preactivations both have variance <span
+class="math inline">q^*</span> and correlation <span
+class="math inline">c</span>, <span
+class="math display">c&#39;=\frac1{q^*}\Bigl[\sigma_w^2\int\!\mathcal
+Dz_1\mathcal Dz_2\ \phi(u_1)\,\phi(u_2)+\sigma_b^2\Bigr],\qquad
+u_1=\sqrt{q^*}z_1,\quad
+u_2=\sqrt{q^*}\bigl(cz_1+\sqrt{1-c^2}\,z_2\bigr).</span> At <span
+class="math inline">c=1</span> the bracket is the variance map at its
+fixed point, so <span class="math inline">c=1</span> is a fixed
+point.</p>
+<p>The derivative of the map follows from a fact about Gaussian
+expectations: for jointly Gaussian <span
+class="math inline">u_1,u_2</span>, the derivative of <span
+class="math inline">\mathbb E[F(u_1)G(u_2)]</span> with respect to their
+covariance is <span class="math inline">\mathbb
+E[F&#39;(u_1)G&#39;(u_2)]</span>. The covariance here is <span
+class="math inline">q^*c</span>, so <span
+class="math display">\frac{dc&#39;}{dc}=\sigma_w^2\int\!\mathcal
+Dz_1\mathcal Dz_2\
+\phi&#39;(u_1)\,\phi&#39;(u_2),\qquad\chi_1=\frac{dc&#39;}{dc}\Big|_{c=1}=\sigma_w^2\int\!\mathcal
+Dz\ \phi&#39;\bigl(\sqrt{q^*}z\bigr)^2.</span> This is equation 5 of
+Schoenholz et al. Near <span class="math inline">c=1</span>, with <span
+class="math inline">\varepsilon=1-c</span>, the map is <span
+class="math inline">\varepsilon&#39;=\chi_1\varepsilon+\dots</span> In
+the ordered phase, <span class="math inline">\chi_1&lt;1</span>, the
+correlation approaches 1 as <span
+class="math inline">e^{-\ell/\xi}</span> with <span
+class="math inline">\xi=-1/\ln\chi_1</span>, and <span
+class="math inline">\xi\to\infty</span> as <span
+class="math inline">\chi_1\to1</span> (their equation 9). The same <span
+class="math inline">\chi_1</span> is the factor by which the squared
+norm of a backpropagated gradient changes per layer, under a further
+approximation of theirs, so in the ordered phase gradients vanish over
+the same depth.</p>
+<p>At the critical line the linear term does nothing and the next term
+decides. Applying the Gaussian fact twice, <span
+class="math display">\frac{d^2c&#39;}{dc^2}\Big|_{c=1}=q^*\sigma_w^2\int\!\mathcal
+Dz\ \phi&#39;&#39;\bigl(\sqrt{q^*}z\bigr)^2=:a&gt;0,</span> so <span
+class="math inline">\varepsilon&#39;=\varepsilon-\tfrac
+a2\varepsilon^2+\dots</span>, whose solution is <span
+class="math inline">\varepsilon_\ell\approx2/(a\,\ell)</span>. The
+approach is a power law. This step is ours. For bias variance 0.05 the
+critical weight variance is 1.761, the fixed variance is 0.570 and <span
+class="math inline">a=0.324</span>. The formula gives <span
+class="math inline">1-c=0.031</span> after 200 layers, and iterating the
+map from <span class="math inline">c=0.05</span> gives 0.032.</p>
+<p>The measured statement of Schoenholz et al. is that fully connected
+networks train up to a depth of about <span
+class="math inline">6\,\xi</span>. It is an experimental finding with an
+unexplained factor, and the analysis does not cover unbounded
+activations.</p>
+</section>
+<section id="relu" class="level3">
+<h3>9.2 ReLU</h3>
+<p>For <span class="math inline">\phi(z)=\max(z,0)</span> the Gaussian
+integral is exact and linear: <span class="math inline">\int\!\mathcal
+Dz\,\phi(\sqrt qz)^2=q/2</span>. The variance map is <span
+class="math inline">q&#39;=\tfrac12\sigma_w^2\,q+\sigma_b^2</span>, with
+multiplier <span class="math inline">\chi=\sigma_w^2/2</span>. For <span
+class="math inline">\chi&gt;1</span> the variance explodes, and for
+<span class="math inline">\chi&lt;1</span> it contracts to <span
+class="math inline">\sigma_b^2/(1-\chi)</span>. At <span
+class="math inline">\sigma_w^2=2</span> and <span
+class="math inline">\sigma_b^2=0</span> every <span
+class="math inline">q</span> is a fixed point. That is the critical
+initialization of Roberts, Yaida and Hanin (<a
+href="https://arxiv.org/abs/2106.10165">arXiv:2106.10165</a>, equation
+5.67), a weight variance of 2 over the width of the layer below.</p>
+<p>At that point the angle <span class="math inline">\psi</span> between
+two inputs obeys <span
+class="math display">\cos\psi&#39;=\cos\psi+\frac1\pi\bigl(\sin\psi-\psi\cos\psi\bigr)</span>
+(their equation 5.162 with <span class="math inline">\rho=1/\pi</span>).
+It is the arc-cosine formula for <span class="math inline">2\,\mathbb
+E[\phi(u_1)\phi(u_2)]</span> with unit Gaussians at angle <span
+class="math inline">\psi</span>, which the figure script checks by
+sampling. For small angles, <span
+class="math inline">\psi&#39;=\psi-\psi^2/(3\pi)+\dots</span>, so <span
+class="math inline">\psi_\ell\approx3\pi/\ell</span>: again a power law
+at criticality, and the angle between any two inputs closes slowly with
+depth.</p>
+</section>
+<section id="the-four-point-function-of-a-deep-linear-network"
+class="level3">
+<h3>9.3 The four-point function of a deep linear network</h3>
+<p>Let <span
+class="math inline">z^{(\ell+1)}=W^{(\ell+1)}z^{(\ell)}</span> with
+independent entries <span class="math inline">W_{ij}\sim\mathcal
+N(0,C_W/N)</span> and all hidden layers of width <span
+class="math inline">N</span>. The result is equation 3.28 of Roberts,
+Yaida and Hanin, who obtain it by Wick contractions. The derivation here
+is ours and uses one fact: given <span
+class="math inline">z^{(\ell)}</span>, the vector <span
+class="math inline">z^{(\ell+1)}</span> is Gaussian with independent
+components of variance <span class="math inline">C_W\lvert
+z^{(\ell)}\rvert^2/N</span>.</p>
+<p>Define <span class="math inline">G_2^{(\ell)}=\mathbb E[z_i^2]</span>
+in layer <span class="math inline">\ell</span>. By symmetry among the
+neurons the fourth moments of a layer have the form <span
+class="math inline">\mathbb
+E[z_iz_jz_kz_l]=(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk})\,G_4^{(\ell)}</span>,
+so <span class="math inline">\mathbb E[z_i^4]=3G_4</span> and <span
+class="math inline">\mathbb E[z_i^2z_j^2]=G_4</span> for <span
+class="math inline">i\ne j</span>. A Gaussian layer would have <span
+class="math inline">G_4=G_2^2</span>.</p>
+<p>Second moments: <span class="math inline">G_2^{(\ell+1)}=C_W\,\mathbb
+E\lvert z^{(\ell)}\rvert^2/N=C_W\,G_2^{(\ell)}</span>.</p>
+<p>Fourth moments: for a Gaussian of variance <span
+class="math inline">s</span>, the fourth moment is <span
+class="math inline">3s^2</span>. So <span
+class="math display">3\,G_4^{(\ell+1)}=3\,C_W^2\,\frac{\mathbb
+E\bigl[\lvert z^{(\ell)}\rvert^4\bigr]}{N^2},\qquad\mathbb E\bigl[\lvert
+z\rvert^4\bigr]=\sum_{j,k}\mathbb
+E[z_j^2z_k^2]=3N\,G_4+N(N-1)\,G_4=N(N+2)\,G_4.</span> Hence <span
+class="math display">G_4^{(\ell+1)}=C_W^2\Bigl(1+\frac2N\Bigr)G_4^{(\ell)}.</span>
+The first layer acts on a fixed input and is exactly Gaussian, <span
+class="math inline">G_4^{(1)}=(G_2^{(1)})^2</span>. Therefore <span
+class="math display">\frac{G_4^{(\ell)}}{\bigl(G_2^{(\ell)}\bigr)^2}-1=\Bigl(1+\frac2N\Bigr)^{\ell-1}-1.</span>
+At fixed depth this is <span
+class="math inline">2(\ell-1)/N+O(1/N^2)</span>. With <span
+class="math inline">\ell,N\to\infty</span> at fixed <span
+class="math inline">r=\ell/N</span> it tends to <span
+class="math inline">e^{2r}-1</span>. The source of the factor is plain
+in the derivation: the squared norm of a layer of <span
+class="math inline">N</span> Gaussians fluctuates by a relative amount
+of order <span class="math inline">1/\sqrt N</span>, each layer
+multiplies the next layer’s scale by that fluctuating norm, and the
+fluctuations compound. The simulation in the essay’s figure multiplies
+random matrices and measures <span class="math inline">\mathbb
+E[z^4]/(3\,\mathbb E[z^2]^2)-1</span> at the outputs. At width 32 and
+depth 20 it found 2.15 against the exact 2.16.</p>
+<p>For nonlinear networks at criticality, the corresponding quantity
+grows as <span class="math inline">\nu\,\ell/N</span> to leading order,
+with <span class="math inline">\nu=2</span> for linear networks, 5 for
+ReLU and <span class="math inline">2/3</span> for tanh (their equations
+5.128 to 5.131). We did not rederive those coefficients.</p>
+<p><em>Sources.</em> Those of the essay, listed at its end, and in
+addition: Hastie, Montanari, Rosset and Tibshirani, “Surprises in
+high-dimensional ridgeless least squares interpolation”, arXiv
+1903.08560; Seeger, “PAC-Bayesian generalisation error bounds for
+Gaussian process classification”, JMLR 3 (2002) 233–269. The research
+notes, with the record of what was read in each source, are in the
+repository under <code>notes/research/</code>:
+<code>deep-learning-theory-dossier.md</code> (its Appendix B has the
+four roles and the first numerical checks),
+<code>deep-learning-theory-reading-pass.md</code> and
+<code>deep-learning-theory-essay-outline.md</code> (its section 7a has
+the check on MNIST).</p>
+</section>
+</section>
+</article>
+<script src="/assets/theme-toggle.js"></script>
+</body>
+</html>

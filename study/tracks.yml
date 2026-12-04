@@ -182,6 +182,10 @@ tracks:
       revises understanding-without-knowledge.
     stages:
       - title: Start here
+        note: >
+          *Minds by Degrees* was superseded on 3 December 2026 by *A Mind, and
+          One Mind*, in the stage "Mind and experience kept apart". Read that
+          essay for the conditions on a mind as they now stand.
         essays:
           - slug: minds-by-degrees-draft-v2   # "A restatement of our Philosophy of Mind work"
             check: >
@@ -210,8 +214,9 @@ tracks:
             check: >
               Added 3 Dec 2026, while the essay is still tagged Draft in the
               index. Its companion, what-makes-an-experience-lived, has no
-              sidecar yet and belongs in this stage. When Minds by Degrees is
-              marked superseded, revisit the "Start here" stage.
+              sidecar yet and belongs in this stage. Minds by Degrees was
+              marked superseded on 3 Dec 2026; whether "Start here" should
+              now hold this essay is the author's call.
       - title: The spring 2026 framework
         note: >
           The framework as it stood in spring 2026. The October essays revise

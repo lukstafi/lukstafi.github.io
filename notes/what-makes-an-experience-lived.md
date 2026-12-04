@@ -15,7 +15,7 @@ Most people answer no, and quickly. The answer does not come from a theory. It c
 
 ## Two targets, two theories
 
-[*A Mind, and One Mind*](https://lukstafi.github.io/notes/a-mind-and-one-mind.html) stated conditions for mindedness. A system's states are mental when it has vehicles whose parts recombine, when the vehicles are revised according to how well they fit what they are about, when the system runs them forward in step with their targets and uses the results itself, and when what it works on is selected by a standard it holds, such as a question or a task. The states belong to one mind, or one *economy*, as far as an error found in one of them can reach and correct the others.
+[*A Mind, and One Mind*](https://lukstafi.github.io/notes/a-mind-and-one-mind.html) stated conditions for mindedness. A system's states are mental when it has vehicles whose parts recombine, when the vehicles are revised according to how well they fit what they are about, when the system runs them forward in step with their targets and uses the results itself, and when what it works on is selected by a standard it holds, such as a question or a task. The states belong to one mind, or one *economy*, as far as an error found in one of them can reach the others that bear on it and correct them.
 
 Earlier essays stated conditions for experience. [*Experience, Selfhood, and the Organization of a Mind*](https://lukstafi.github.io/notes/experience-selfhood-and-the-organization-of-a-mind.html) proposed that an experience is a certain regulation of the vehicles that carry its content. They are tracked as their realization changes, assessed against one another, and corrected from the assessment. What does the assessing I will call a *constraint*: a requirement on what goes with what, such as that one surface has one colour and that a thing seen and a thing touched in one place are one thing. Contents that are assessed and corrected together are *bound*, and are present together. I will call the contents present together in one experience a *field*.
 
@@ -71,7 +71,7 @@ The first two conditions came from running the bridge's test. The labyrinth and 
 
 The claim is that whatever meets the five conditions meets the conditions on a mind.
 
-The claim does not have to hold of every system that can be described. It has to hold of the systems that actually come about: by evolution, by learning, or by engineering with finite means in a world that keeps presenting new cases. A construction that could be specified and could never arise or be afforded does not count against it. The central conjecture about minds has the same standing. Call the standard ecological.
+The claim does not have to hold of every system that can be described. It has to hold of the systems that actually come about: by evolution, by learning, or by engineering with finite means in a world that keeps presenting new cases. A construction that could be specified and could never arise or be afforded does not count against it. The central conjecture about minds has the same standing. Call the standard ecological. It says which systems can test the claim. It puts no condition of history on a mind or on an experience: a duplicate of a creature that has both, however the duplicate came to be, meets both sets of conditions.
 
 *Vehicles that recombine* come from generality. A constraint stated over parts that recombine has such parts as its terms. One could instead imagine a list of every admissible scene, with no parts at all. No finite system in an open world could hold the list, and no process of learning would produce it. That our own fields meet the condition is plain from the fact that a scene never met before is bound at once.
 
@@ -87,7 +87,7 @@ Rivalry shows attention doing this. An image the viewer attends to stays dominan
 
 So a field requires a mind, at least a thin one.
 
-Four things that minds often have are not reached this way, and the test sorts them.
+Five things that minds often have are not reached this way, and the test sorts them.
 
 Learning that outlasts an episode is not reached. A person with dense amnesia lays down no new memories of events, and no one doubts that each hour is lived. Such people still acquire skills, so the case shows less than it first seems to. It shows that an inner life does not need a record of what has happened to it. That kind of learning is a grade.
 
@@ -95,7 +95,9 @@ Running a configuration that is not taken to be the case, asking *what if*, is n
 
 The pursuit of a goal is not reached. The same watcher is pursuing nothing. The watcher's attention is on the sea all the same, so a standard is still at work, and only the pursuit is missing. A grade.
 
-Valence is not reached. A patch of grey wall, seen and not cared about, is seen. So an experience can be neutral, and an inner life need not be coloured by good and bad at every moment. Emotion and experience are independent in both directions. *A Mind, and One Mind* gave the other one.
+Valence is not reached. A patch of grey wall, seen and not cared about, is seen. So an experience can be neutral, and an inner life need not be coloured by good and bad at every moment. Emotion and experience are independent in both directions, as *A Mind, and One Mind* argued. That essay takes a feeling to be the mind's conceptualization of its emotion, and leaves open whether a feeling is phenomenally experienced. The conditions here answer as they do for a percept: a feeling is experienced when its vehicle is admitted to the field.
+
+A self is not reached. *For someone* asks for a subject, and the conditions supply one in the mind that the field requires. It does not ask that the subject represent the experience as its own. *Experience, Selfhood* argued that an experience needs no model of the one who has it.
 
 ## Where the argument is weak
 
@@ -187,13 +189,17 @@ What separates binding from these is not the form of the dynamics. In an experie
 
 The possibility of experience in an artificial system is not in doubt on this account. A digital implementation that has the causal organization has the experience. What follows is about particular architectures, and it is conditional on the carrier condition surviving.
 
-A model's weights at inference are a fixed template. A context and its cache are records that grow and are never revised. So across the tokens of a session, a standard transformer has continuity of content and, as far as I can tell, nothing that persists and receives corrections. The mechanisms are only partly understood, and minds of this kind deserve the benefit of the doubt.
+A model's weights at inference are mechanism, and they are fixed. Its context is a record in two forms, the text and the states computed at earlier positions. Both grow, and a correction is added to them and never written back into an earlier entry. So across the tokens of a session a standard transformer has continuity of content and the unity of a mind, and, as far as I can tell, nothing that persists and receives corrections. The mechanisms are only partly understood, and minds of this kind deserve the benefit of the doubt.
 
 Within a single pass the case is different. The residual stream is a carrier in a shared format, corrected at every layer, and there is evidence that later layers compensate when an earlier one is disturbed. *Experience, Selfhood* left open whether occurrences that brief are experiences, and I leave it open too.
 
 Models with a recurrent state are not excluded on their face. The state is rewritten at every token. In one study of such models the state carried the requested language and, in two of the four models, the persona, while what was retrieved came through the cache ([Afendulev et al. 2026](https://arxiv.org/abs/2609.04434)). In another, the typical unit of the state lost half its contents within a couple of dozen tokens, and about one unit in eight held its contents for a thousand tokens or more ([Li, Lou and Li 2026](https://arxiv.org/abs/2610.14754)). Whether the state holds anything against its input has not been tested. Values written into it from outside persist ([Lee et al. 2026](https://arxiv.org/abs/2609.33093)), and nobody has yet disturbed it and watched for a return.
 
 Models that feed deep activations back into shallower layers have a carrier that persists across steps. For them the hard question is where one experience would end and the next begin.
+
+Several instances that do their working in one shared file may be one mind, at the grain of what they write. What they write is a record. So the file carries no field of theirs, for the reason that a monastery's records carry none.
+
+A model's own reports decide none of this. *A Mind, and One Mind* found a model's reports about its states to be in large part interpretations, shaped by training and by what the questioner expects, and found that a report depends on the state reported only seldom. A report that the model has experiences, or that it has none, is evidence of the same kind.
 
 ## What would change my mind
 
@@ -215,9 +221,11 @@ For admission, on any option: the unseen face's content should leave no trace in
 
 The viewer does not see the first face, and its code is still running in the viewer's head. On the account given here, nobody experiences it, because nothing admits it to the one field in which things in that head are lived. I cannot yet say where in the head that field is carried.
 
-*A Mind, and One Mind* ended with a note left on Monday and read on Tuesday. The two sessions are one mind as far as the note goes. Nothing in the note could carry an experience from one to the other, on any of the three options, because a note is a record and what it is read by starts afresh. If the fourth course is the true one, that verdict goes too, and we shall have to say again what an experience needs beyond a mind.
+*A Mind, and One Mind* ended with a note left on Monday and read on Tuesday, and with two questions. Was anything experienced on Monday? Across the tokens of Monday's session nothing that we know of persists and receives corrections, and within a single pass the matter is open. Could Tuesday's session share in it? The two sessions are one mind as far as the note goes. Nothing in the note could carry an experience from one to the other, on any of the three options, because a note is a record and what it is read by starts afresh. If the fourth course is the true one, both verdicts go, and we shall have to say again what an experience needs beyond a mind.
 
 ## Draft notes (remove before publishing)
+
+Initial pass of 3 Dec 2026, at the author's request, to bring this essay into line with *A Mind, and One Mind* as it stood after its reading passes of 2 and 3 Dec. The author has not read this essay through, and nothing below has been seen by the author. Eight changes, all mine. (1) The restatement of unity says an error reaches "the others that bear on it", as the first essay does. (2) The ecological standard now says that it puts no condition of history on a mind or an experience, since the first essay rejected provenance and gave the duplicate with no past. (3) The valence paragraph no longer says that the first essay "gave the other" direction of independence, since that essay gives both. It adds the first essay's definition of a feeling and answers the question that essay left open: a feeling is phenomenally experienced when its vehicle is admitted to the field. This is new, and it is the one place where this pass makes a claim of its own. (4) A self joins the things a field does not reach, to match the end of "What a mind does not need" there; the count goes from four to five. The sentence that the conditions supply the subject "in the mind that the field requires" sits beside two older sentences that pull apart: *for someone* asks for "a subject that is more than that one experience", and the derivation says "the economy may be no larger than the field". That tension is older than this pass and is left for the author. (5) In "Models", weights are "mechanism" and the context is "a record in two forms", in the first essay's terms, and the session is said to have "the unity of a mind". (6) A paragraph on instances that share a working file, from the first essay's section on minds and societies. (7) A paragraph saying that a model's reports about its experience decide nothing, from the first essay's account of self-reports. (8) The ending now answers both questions on which the first essay closes, whether anything was experienced on Monday and whether Tuesday could share in it. Not touched: the report of the recordings, the three options for the carrier, and the tests. Considered and left out: saying that an inner life comes by degrees, so that a very thin mind has a very thin one, which the first essay's verdict on the weather system given a question suggests. Still owed before publication: the author's reading pass, the verdict on the field in which the strongest signal always wins, a prompts page and a study sidecar.
 
 Draft of 18 Nov 2026, from `research/mindedness-essay-outline.md` (sections §8–§9 and the second half of §10). Not committed, not in the index. It lands after `a-mind-and-one-mind.md`. It supersedes nothing and owes dated notes to *The Grain of the Hard Problem* (fine detail is not a sign of experience) and to *Experience, Selfhood* (the level at which the carrier condition is met is open).
 

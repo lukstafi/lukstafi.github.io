@@ -4,6 +4,8 @@
 
 *Writing of this article was interrupted by the ban of Claude Fable.*
 
+*Superseded, 3 December 2026.* [*A Mind, and One Mind*](https://lukstafi.github.io/notes/a-mind-and-one-mind.html) replaces this essay and restates what it keeps. Three of the five conditions remain as conditions on what makes a system's states mental, and a fourth is added, that standards steer the mind's work. That content exists at several levels is no longer a condition. Unity becomes a separate question, what makes mental states the states of one mind. The claim that our account is "homeostatic all the way up" is withdrawn. So is the picture of grades nested one inside another, from representational mentality to evaluative mentality to a reflexive closure, with experience and agency as achievements inside it. Experience and personhood each ask for something that a mind can lack, and neither is a higher grade of mind. The essay is kept for the record.
+
 ---
 
 ## 1. The Question, and Why It Keeps Going Wrong
