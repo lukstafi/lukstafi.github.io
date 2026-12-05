@@ -208,15 +208,21 @@ tracks:
         note: >
           *A Mind, and One Mind* restates the conditions on a mind and
           replaces *Minds by Degrees*. It keeps them apart from the conditions
-          on an experience.
+          on an experience. *What Makes an Experience Lived* then argues that
+          a field of experience requires a mind and asks for more.
         essays:
           - slug: a-mind-and-one-mind
             check: >
-              Added 3 Dec 2026, while the essay is still tagged Draft in the
-              index. Its companion, what-makes-an-experience-lived, has no
-              sidecar yet and belongs in this stage. Minds by Degrees was
-              marked superseded on 3 Dec 2026; whether "Start here" should
-              now hold this essay is the author's call.
+              Added 3 Dec 2026. Minds by Degrees was marked superseded on
+              3 Dec 2026; whether "Start here" should now hold this essay is
+              the author's call.
+          - slug: what-makes-an-experience-lived
+            check: >
+              Added 6 Dec 2026, while the essay is still tagged Draft in the
+              index. Its sidecar was written after the author's reading pass
+              and has not been reviewed. The essay revises a verdict of
+              experience-selfhood-and-the-organization-of-a-mind ("consulted,
+              not regulated"), and that essay's sidecar does not say so yet.
       - title: The spring 2026 framework
         note: >
           The framework as it stood in spring 2026. The October essays revise

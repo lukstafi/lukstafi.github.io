@@ -63,7 +63,7 @@ Three essays reject a categorical nature beneath structure and address Russellia
 
 ## Mind and experience kept apart
 
-Questions whose answers draw on more than one essay. Attempt them after *A Mind, and One Mind*. The answers state what the essays argue.
+Questions whose answers draw on more than one essay. Attempt the first three after *A Mind, and One Mind*, and the last three after *What Makes an Experience Lived*. The answers state what the essays argue.
 
 ### From five conditions to four and one {kind=connect}
 
@@ -98,4 +98,34 @@ For experience the question stays open. Our account asks for something that pers
 The earlier essay used the case for experience. The later one says it settles a question about minds too. The receivers are not parts of a mind that includes the source, because nothing they find returns to it. What unifies is a broadcast that returns ([one mind](/notes/a-mind-and-one-mind.html#what-makes-it-one-mind)).
 
 The note that Monday's session leaves for Tuesday's looks like a broadcast in one direction, since nothing Tuesday finds returns to Monday. But Monday's session is over. The return that unity needs is to what goes on operating, and here that is the notes, which Tuesday corrects and Wednesday will read. In the case of the source, the source goes on operating and nothing ever reaches it ([the note](/notes/a-mind-and-one-mind.html#the-note)).
+:::
+
+### The carrier, three times {kind=connect}
+
+Follow the persistent carrier through three essays. Where is it introduced, which essay says a mind does not need it, and what does the last essay keep and revise?
+
+::: answer
+- *Experience, Selfhood* introduces it in reply to the unfolding argument. Laid out in time every causal process is acyclic, so what a recurrent process has and some feedforward equivalents lack is a carrier whose later states receive the corrections computed from its earlier ones. A network whose layers each encode the content differently has no shared format for that, and a residual stream has one ([implementation](/notes/experience-selfhood-and-the-organization-of-a-mind.html#implementation-without-indifference)). Across the positions of a text it judged that earlier vehicles are "consulted, not regulated" ([current AI](/notes/experience-selfhood-and-the-organization-of-a-mind.html#what-the-account-says-about-current-ai)).
+- *A Mind, and One Mind* says a mind does not need a carrier that persists. Unity is the propagation of error, and records can carry that ([does not need](/notes/a-mind-and-one-mind.html#what-a-mind-does-not-need)).
+- *What Makes an Experience Lived* keeps the carrier as a condition on a field, and says that to persist is to keep one format ([field](/notes/what-makes-an-experience-lived.html#what-a-field-requires)). It revises the verdict on transformers: in the causal graph, chains of corrections cross positions and are bounded by depth, and whether a chain that short is long enough for one experience is open ([models](/notes/what-makes-an-experience-lived.html#models)). And it puts the condition under test from recordings in which the code for a steadily seen face is interrupted many times a second ([carrier](/notes/what-makes-an-experience-lived.html#the-carrier)).
+:::
+
+### Autonomy, three times {kind=connect}
+
+Three essays use the idea of a whole kept apart from its surroundings by its own activity. What does each do with it?
+
+::: answer
+- *What a Description Answers To* makes autonomy one of three ways in which a whole can be one, beside integration and closure, each by degrees ([one thing](/notes/what-a-description-answers-to.html#what-makes-a-thing-one)).
+- *A Mind, and One Mind* separates three senses. An organism sustains itself and a person governs itself. Between them a whole keeps its boundary by its own activity, and a mind needs only some of that. A patient in intensive care sustains nothing, and what the patient attends to is still the patient's own doing ([one mind](/notes/a-mind-and-one-mind.html#what-makes-it-one-mind)).
+- *What Makes an Experience Lived* uses the middle sense for the someone an experience is for. The owner is the system taken as such a whole, and not a watcher or a feeling of ownership. A living cell is autonomous and is no mind, so the mark does not ask for a mind. A circuit inside a head is no owner, since nothing it does keeps it apart from the rest of the brain ([lived](/notes/what-makes-an-experience-lived.html#lived)).
+:::
+
+### What a mind does not need, and a field {kind=connect}
+
+*A Mind, and One Mind* names three things a mind does not need: coherence, a carrier that persists, and a self. Where does each land in *What Makes an Experience Lived*?
+
+::: answer
+- *Coherence.* A field has it. Its corrections enforce agreement among its contents, which the condition on minds does not ask for ([from a field](/notes/what-makes-an-experience-lived.html#from-a-field-to-a-mind)).
+- *A carrier.* It is a condition on a field, and the one in trouble. If nothing in a brain persists and receives corrections at any level, it cannot be a condition on experience either ([carrier](/notes/what-makes-an-experience-lived.html#the-carrier)).
+- *A self.* A field does not reach one. *For someone* asks for an owner, and the owner is the system. It does not ask that the system represent the experience as its own, though a model of the system's own attention is not excluded ([from a field](/notes/what-makes-an-experience-lived.html#from-a-field-to-a-mind)).
 :::
