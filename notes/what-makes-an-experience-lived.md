@@ -246,3 +246,13 @@ For admission, on any option: the unseen face may compete with the seen one, and
 The viewer does not see the first face, and its code is still running in the viewer's head. On the account given here, nobody experiences it, because nothing admits it to the one field in which things in that head are lived. I cannot yet say where in the head that field is carried.
 
 *A Mind, and One Mind* ended with a note left on Monday and read on Tuesday, and with two questions. Was anything experienced on Monday? Through Monday's session nothing that we know of persists and receives corrections for longer than the model is deep, and for chains that short the matter is open. Could Tuesday's session share in it? The two sessions are one mind as far as the note goes. Nothing in the note could carry an experience from one to the other, on any of the three options, because a note is a record and what it is read by starts afresh. If the fourth course is the true one, both answers go, and we shall have to say again what an experience needs beyond a mind.
+
+## Postscript: hardware first
+
+Michał Wójcik [has proposed](https://lukstafi.substack.com/p/is-the-monastery-minded/comments) the opposite order. "Perhaps animal experience runs on a physically implemented assembly language with special registers for each sensual modality plus abstract annotations. It's first a physical dynamical system. Only secondly, an engine for cognition when properly programmed." On that proposal a system with a mind and no experience would gain experience by running on the right hardware, and the hardware could run with no mind at all. His interlocutor Thomas Epistemes asked the question this essay answers: why should a condition on minds "be a prerequisite for phenomenal actuality?"
+
+The answer given here meets the proposal at one premise, the bridge. Hardware running with no mind would produce experiences that nobody lives. I assumed that there are none, and someone who begins from the hardware need not.
+
+One thing can be added. Michał called it a mismatch that a disposition should be required for something that actually occurs. In a field the conditions on a mind are not dispositions standing behind the experience. They are met in its occurrence: the constraint is supplying content now, and attention is settling now which vehicles are terms.
+
+A reply to their other objections follows in the next essay.

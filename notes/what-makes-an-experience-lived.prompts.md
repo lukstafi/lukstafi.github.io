@@ -109,3 +109,9 @@ Actually, you provided evidence of the Dalmatian.
 "the unseen face's content should leave no trace in the other features of the seen scene" is maybe put too strongly? "no significant or direct trace"? Not sure.
 
 Okay, that's ready. You can do the final editorial pass. Thank you!
+
+## Postscript: hardware first
+
+[…] We would not wait for his reaction, but there's still chance to add a post-script to "What Makes an Experience Lived", it goes live on Substack tomorrow afternoon. […]
+
+Yes, add the postscript to the website and the Substack scheduled post. […]
