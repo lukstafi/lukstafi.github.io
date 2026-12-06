@@ -2,7 +2,7 @@
 title: "What the Chess Engine Lacks"
 subtitle: "Michał Wójcik holds that experience is first a matter of hardware and of being. Put to a chess engine, the proposal has nothing to act on, and the disagreement narrows to one identity."
 author: "Łukasz Stafiniak and Claude (Anthropic)"
-date: 2026-12-07
+date: 2026-12-06
 ---
 
 A chess engine experiences nothing. Michał Wójcik and I agree on that, and we give different reasons.
@@ -65,7 +65,7 @@ Stockfish runs on a phone and on a cluster, and it plays the same chess on both,
 
 ## Draft notes (remove before publishing)
 
-Split from *Is the Chess Engine Minded?* on 7 December 2026 at the author's word. The three middle sections are as they stood in that draft. The opening, the section "What would change my mind" and the closing were written for the split and have not been seen by the author.
+Split from *Is the Chess Engine Minded?* on 6 December 2026 at the author's word. The three middle sections are as they stood in that draft. The opening, the section "What would change my mind" and the closing were written for the split and have not been seen by the author.
 
 The sections were compressed when they were the second half of a longer essay, and there is now room. Material in `notes/research/reaction-to-michal-dossier.md` that bears on them and is not used: Thomas's two token monasteries (28 October); Michał's questions under *What Mary Could Not Build*, among them that the constructor's experience would be "extraneous to his own stream of consciousness" and whether the constructor can experience "the firm conviction of a solipsist"; his suggestion that a conscious chatbot would be conscious of the dynamics of its computation and not of the content of its output; his interview about his own experience, offered as a method; the amnesiac office and the count of subjects; his sketch of experience tokens in the German dialogue, of which only *Seinheit* and the poorer copy are used here.
 
