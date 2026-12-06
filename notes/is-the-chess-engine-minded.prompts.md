@@ -21,3 +21,9 @@ Q1: explore ways of excluding the weather system, Stockfish etc. as minds before
 Yes, joint realization
 
 Does the outline already explore "closure at the strategic versus the psychological level"? It's something we need a grasp on to not beg the question.
+
+## The engine as it is
+
+Is our account of Stockfish realistic/accurate? Aren't engines doing variable-depth search these days?
+
+Actually, now that you're checking Stockfish details, let's add a box about Stockfish.

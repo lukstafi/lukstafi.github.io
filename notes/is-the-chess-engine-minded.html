@@ -70,6 +70,33 @@ four, with a doubt about one. Michał’s reply was one line: “I hesitate
 whether it has composable mental units.” I think the hesitation is
 right. The engine meets the four conditions as I printed them, and it is
 not a mind. What it shows is something the conditions left unsaid.</p>
+<blockquote>
+<p><strong>How Stockfish chooses a move.</strong> This describes the
+development version of late 2026 (<a
+href="https://github.com/official-stockfish/Stockfish/blob/96b1f64ec4b4bf725e6e5443fe99d14bac003f81/src/search.cpp">source</a>).</p>
+<p>The engine makes passes of increasing stated depth. In a pass it
+walks the tree of moves from the present position. It keeps two bounds
+on the score, and abandons a line as soon as the line’s score is known
+to lie outside them.</p>
+<p>At each position it first looks the position up, under a hash key, in
+a table of positions already searched, and it may take its answer from
+there. It then evaluates the position with a neural network and adjusts
+the result by corrections learned earlier in the game. If the evaluation
+is far enough above what is needed, it stops. It may let the side to
+move pass, to see whether the position holds anyway.</p>
+<p>Otherwise it tries the moves in an order: the move the table
+recommends, then the captures that win material, then the rest, ranked
+by how such moves have fared so far. Moves late in the order are skipped
+at shallow depth, or searched to a reduced depth and searched again in
+full if they do better than expected. A move that proves much better
+than every alternative is searched deeper. When the stated depth runs
+out, captures are still played out until the position is quiet.</p>
+<p>On leaving a position it writes the result in the table, credits the
+move that proved best, debits the others, and records how far its
+evaluation was from what the search found.</p>
+<p>The network, the rules and their thresholds are fixed before the
+game. The tables are filled during it.</p>
+</blockquote>
 <section id="the-four-conditions-put-to-the-engine" class="level2">
 <h2>The four conditions, put to the engine</h2>
 <section id="composing" class="level3">
@@ -854,16 +881,18 @@ of a pass is nominal; and the search’s own pruning rules test kinds of
 move, so it was false that only the generator and the network are
 sensitive to a position’s parts. The correction tables entered Stockfish
 with the commit “Introduce static evaluation correction history” of 31
-December 2023. Still unchecked: Simon’s sentence about the inner
-environment showing at the limits of adaptation (the wording and the
-edition); that de Groot’s finding was “a few years earlier” than
-Shannon’s paper in a form Shannon could have known (the Dutch thesis is
-1946, the English book 1965); “ten days” in the Tolman and Honzik design
-(the report says the reward came on day 11). Two cautions from the
-reports: de Groot compared grandmasters with strong experts, not with
-novices; and no study was found that runs the paradigms of chess
-psychology across engines, which the section “What would change my mind”
-says.</p>
+December 2023. The box “How Stockfish chooses a move” was added at the
+author’s request and written from the numbered steps of
+<code>search.cpp</code> and from <code>movepick.cpp</code>. Still
+unchecked: Simon’s sentence about the inner environment showing at the
+limits of adaptation (the wording and the edition); that de Groot’s
+finding was “a few years earlier” than Shannon’s paper in a form Shannon
+could have known (the Dutch thesis is 1946, the English book 1965); “ten
+days” in the Tolman and Honzik design (the report says the reward came
+on day 11). Two cautions from the reports: de Groot compared
+grandmasters with strong experts, not with novices; and no study was
+found that runs the paradigms of chess psychology across engines, which
+the section “What would change my mind” says.</p>
 <p>Not used, from the dossier: the two token monasteries (Thomas, 28
 October); the questions under <em>What Mary Could Not Build</em>; the
 amnesiac office; the interview about his own experience.</p>
