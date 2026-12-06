@@ -27,3 +27,9 @@ Does the outline already explore "closure at the strategic versus the psychologi
 Is our account of Stockfish realistic/accurate? Aren't engines doing variable-depth search these days?
 
 Actually, now that you're checking Stockfish details, let's add a box about Stockfish.
+
+## Two repairs and a split
+
+How do you feel about this? Any major open questions?
+
+Fix both, split

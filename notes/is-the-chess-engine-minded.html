@@ -300,13 +300,22 @@ conditions. The proofs, if there are to be any, come after.</p>
 <h2>Parts that do not hear back</h2>
 <p>Go back to the four processes that are sensitive to the parts of a
 position.</p>
-<p>The move generator is never corrected by anything. The evaluation
-network was trained beforehand, and during play its weights are fixed.
-The search consults it many thousands of times a second, and nothing the
-search finds changes it. The rules about what to skip were written by
-the engine’s authors and tuned in test games, and no game they are used
-in corrects them. Each of the three is a source that sends and does not
-receive.</p>
+<p>The move generator is never corrected by anything. The rules about
+what to skip were written by the engine’s authors and tuned in test
+games, and no game they are used in corrects them.</p>
+<p>The evaluation network needs more care. Its weights are fixed during
+play, and that cannot be the point. The weights of a language model are
+fixed through a session too, and <em>What Makes an Experience Lived</em>
+called them the session’s mechanism and not something outside it. The
+point is what comes across. Inside the network the pieces and squares of
+a position are combined, in states that have many parts. The search
+receives one number. Nothing else in the engine reads the states in
+which the combining was done, and nothing corrects them. In a language
+model the states that the weights compute are what later layers read and
+correct, and what is read again through the context. Those states are
+the model’s vehicles. The network’s states are vehicles of nothing.</p>
+<p>So each of the three is a source that sends and does not receive, and
+what the network sends is a number.</p>
 <p><em>A Mind, and One Mind</em> had a criterion for cases of that
 shape, which it used for a different purpose. One mind extends over the
 vehicles among which errors propagate, an <em>economy</em>. “What
@@ -391,17 +400,6 @@ pursues nothing, passes as before. Her attention is held by something
 among her contents, and a noise that matters can take it. A model given
 a task in its context passes too. The task is text that it reads,
 interprets and can find to be inconsistent.</p>
-<p>There is a prediction here. A chess player in which the looking
-ahead, the revising and the selecting run in one learned network should
-be more of a mind than Stockfish, and play worse. Such players exist.
-The network that guides the search of Leela Chess Zero, examined without
-the search, has been found to represent in some positions the moves it
-expects to be played later (<a
-href="https://arxiv.org/abs/2406.00877">Jenner et al. 2024</a>). Another
-network, trained to imitate Stockfish’s judgments, reaches grandmaster
-strength at fast time controls with no explicit search at all (<a
-href="https://arxiv.org/abs/2402.04494">Ruoss et al. 2024</a>). Michał
-specified a classical engine, and the specification matters.</p>
 </section>
 <section id="strategists" class="level2">
 <h2>Strategists</h2>
@@ -524,6 +522,21 @@ departures from the strategic description are entangled. The conjecture
 is that the two go together, and that psychology’s own laws, of
 interference, of order and framing, of moods that carry over, are the
 entangled ones.</p>
+<p>Michał specified a classical engine, and the specification matters,
+because there are chess players of another make. In them the evaluating,
+the looking ahead and the choosing are done by one learned network, on
+states that its later layers read and correct. The network that guides
+the search of Leela Chess Zero, examined without the search, has been
+found to represent in some positions the moves it expects to be played
+later (<a href="https://arxiv.org/abs/2406.00877">Jenner et
+al. 2024</a>). Another network, trained to imitate Stockfish’s
+judgments, reaches grandmaster strength at fast time controls with no
+explicit search at all (<a href="https://arxiv.org/abs/2402.04494">Ruoss
+et al. 2024</a>). The aim of such a player is fixed from outside, as
+Stockfish’s is, so it is no mind either. But three of the conditions may
+be met in it by common vehicles, and then the conjecture predicts
+something. Its blind spots should be harder to remove one at a time than
+Stockfish’s are.</p>
 <p>It has a rival. Resource-rational analysis holds that the departures
 are themselves optimal once the cost of computing is counted (<a
 href="https://doi.org/10.1017/S0140525X1900061X">Lieder and Griffiths
@@ -648,152 +661,6 @@ One Mind</em> said that a character is “a pattern within one economy and
 not a second economy”. The essay’s test for a state that is had and not
 played was whether its effects cross the frame of the role.</p>
 </section>
-<section id="why-no-hardware-would-help" class="level2">
-<h2>Why no hardware would help</h2>
-<p>The engine has no experience, and we agree on that as well. We
-disagree about what it lacks.</p>
-<p>Michał’s proposal is that experience is first a physical matter.
-“Perhaps animal experience runs on a physically implemented assembly
-language with special registers for each sensual modality plus abstract
-annotations,” he <a
-href="https://lukstafi.substack.com/p/is-the-monastery-minded/comments">wrote</a>.
-“It’s first a physical dynamical system. Only secondly, an engine for
-cognition when properly programmed.” In a later <a
-href="https://www.apronus.com/philosophy/dialogues/schwitzgebel">dialogue</a>,
-conducted in German, he gave it more shape. The present experience is a
-token with a physical unity of its own, for which he coined the word
-<em>Seinheit</em>. Cognition receives a version of the token that “may
-be poorer”. A system with a mind and no experience would gain experience
-by running on hardware of the right kind. Thomas has said that the
-sequel to <em>A Mind, and One Mind</em> would have to explain why such
-hardware could not run without the mind.</p>
-<p>Put it to the engine. What would it be to run Stockfish on
-experiential hardware? On his view the question has an answer that waits
-on physics. On ours it has none. What an experience needs, according to
-<em>What Makes an Experience Lived</em>, is an organization: contents
-held against one another by a constraint, something that persists and
-receives the corrections, and the admission of a content as one of the
-terms the rest are checked against. The engine has none of this at any
-grain. Its memory is a table of records. No hardware gives a program an
-organization that the program does not have.</p>
-<p>Some of his sketch we already hold. That cognition gets a poorer
-version of the experience is the claim of <a
-href="https://lukstafi.github.io/notes/the-grain-of-the-hard-problem.html"><em>The
-Grain of the Hard Problem</em></a>. That an experience is a whole whose
-parts bear on one another is what binding is. And a field asks for more
-than a mind does, so a mind with no experience is what our account
-expects to find.</p>
-<p>He has two objections to the order in which we take things. One is
-that we make a disposition the prerequisite of something that actually
-occurs, “a mismatch of modes of being.” I answered this in a postscript
-to <em>What Makes an Experience Lived</em>: in a field the conditions on
-a mind are met in the occurrence, by what the constraint and attention
-are doing now. The other is that “human phenomenal experience includes
-nonsense.” It does. The condition is that the constraint supplies
-content, and nothing requires the content to be right. A dream is the
-constraint running with the input taken away.</p>
-<p>Two things I concede. The premise that joins the accounts, that what
-is lived is lived in an inner life, is assumed, and someone who starts
-from the hardware need not grant it. And Thomas’s objection to my
-example of a listener to rain, that what differs within an experience
-need not have been selected by a standard, falls on the step that the
-essay itself called its least secure.</p>
-</section>
-<section id="the-identity-and-the-bit" class="level2">
-<h2>The identity, and the bit</h2>
-<p>A second proposal of Michał’s is about the form of the theory. Our
-definition of an experience, he said, “attempts to solve the problem how
-it would be like if it were actually experienced. It’s cleaner than
-stipulating your identity. You can develop your theory isomorphically
-without your identity postulate.” And: “The real phenomenality can
-remain outside.” His <a
-href="https://michalryszardwojcik.substack.com/p/whether-there-is-a-well-defined-hard">mischievous
-bit</a> was the same wedge: a single further fact of physics that says
-whether the organization we describe is accompanied by experience.</p>
-<p>I accept the cleaning, and <em>What Makes an Experience Lived</em>
-was written that way. <em>Field</em> is the theory’s term,
-<em>experience</em> is the thing, and that fields are experiences is a
-conjecture stated as one. In conversation I called the creature he has
-in mind an experiential zombie: a system with a field and no experience.
-He has complained that I overload old words where I should coin new
-ones, and this one is his to keep.</p>
-<p>What is owed, then, is the reason for the conjecture, and I have
-three. If physics describes structure and nothing lies beneath the
-structure, there is nothing for the bit to be. Whoever had the bit could
-not know its value, since every judgment would be the same either way,
-and that takes away the certainty from which his own inquiry starts. He
-has argued that side himself: “Say half the human population are
-zombies. They will never know.” And the identity can be tested by
-construction, which was the argument of <a
-href="https://lukstafi.github.io/notes/what-mary-could-not-build.html"><em>What
-Mary Could Not Build</em></a>.</p>
-<p>He finds it too much that I assert independence of substrate and
-openness to evidence together. The independence is conditional. Whatever
-has the organization has the experience. Which substrates can have the
-organization is the empirical part, and it is where our essays on models
-have spent their effort.</p>
-<p>He keeps a place open and calls it <em>esse</em>. I close it with an
-identity. Neither of us has derived his position.</p>
-</section>
-<section id="ordinity-and-esse" class="level2">
-<h2>Ordinity and esse</h2>
-<p>On unities of order we have converged, short of experience.</p>
-<p>He <a
-href="https://www.apronus.com/philosophy/dialogues/ordinity">holds</a>
-that substantial unity cannot be recovered in modern terms, and that
-what we get in its place are unities of order of increasing robustness:
-“this kind of metaphysics is viable with substantial unity being a
-particularly robust ordinity as a matter of conventional threshold.”
-<em>What a Description Answers To</em> said that a whole can be one by
-integration, by autonomy and by closure, each in degrees, and that what
-the tradition calls a substantial unity is high on all three. His
-Thomist interlocutor there declines to give a university an act of being
-over and above its members and their order, and distinguishes the
-phenomenal descriptions that are legitimate from the phenomenal
-actualities there are. We said that ownership adds no experience to the
-world. The engine is an ordinity on both accounts. It is closed at the
-grain of its computation, it is integrated in the degree described
-above, and it maintains nothing.</p>
-<p>What remains is narrow. For him the one thing that still needs esse
-is phenomenal consciousness. An experience occurs or it does not, a
-threshold drawn by convention cannot make one occur, and so
-“phenomenality is a challenge because it seems to introduce esse as a
-mystery unless phenomenality is ubiquitous.”</p>
-<p>Two different things are called degrees here, and the dilemma needs
-them run together.</p>
-<p>One is how much of a field occurs. That is a matter of the
-organization, and it comes in degrees with a zero. Nobody draws a
-threshold, because wherever some of the organization occurs there is
-that much of a field, and where no vehicle is a term of any constraint
-there is none. <a
-href="https://lukstafi.github.io/notes/minds-by-degrees-draft-v2.html"><em>Minds
-by Degrees</em></a> had already given up the claim that experience, when
-present, is present definitely, as one that “confuses a feature of the
-concept with a feature of the phenomenon.” This commits me to very thin
-experiences. It does not commit me to experience everywhere.</p>
-<p>The other is how determinate it is that our concept applies. The
-concept of experience was fixed in our own case, and it is all or
-nothing. Peter Carruthers concludes that for most animals there is no
-fact of the matter whether they are phenomenally conscious (<a
-href="https://doi.org/10.1093/oso/9780198843702.001.0001"><em>Human and
-Animal Minds</em></a>, 2019). I do not follow him to the conclusion, and
-<a
-href="https://lukstafi.github.io/notes/redness_is_an_experience.html"><em>Redness
-Is an Experience</em></a> said why. But the indeterminacy he describes
-is real, and it belongs to the reach of a concept. Michał’s “occurs or
-does not” speaks for the concept. Where the concept gives no verdict
-about a thin field, there is no boundary that someone had to draw and no
-further fact that went missing.</p>
-<p>He asks how many sentient subjects one brain hosts at a moment, and
-says that nobody knows. Which contents are bound together is an
-objective relation, and it need not be transitive, so where unity is
-partial there may be no one count. His interlocutor allows the same:
-objective relations of compresence without a unique inventory of
-individuals. On this we do not differ.</p>
-<p>After all this, the disagreement about esse and the disagreement
-about the bit are one disagreement. He said so first: “Esse is the name
-of this conundrum.”</p>
-</section>
 <section id="what-would-change-my-mind" class="level2">
 <h2>What would change my mind</h2>
 <p>The claim that the engine is an assembly fails if psychology finds in
@@ -813,9 +680,9 @@ only separably, each bias removable with the rest unmoved. Or an
 assembly could show entangled departures.</p>
 <p>The rival wins if one fixed account of the costs of computation
 restores invariance in people’s choices.</p>
-<p>And the prediction about learned players fails if a network that
-plays without search is no better a subject for psychology than
-Stockfish is.</p>
+<p>And the prediction about learned players fails if the blind spots of
+a network that plays without search can be removed one at a time, as
+Stockfish’s can.</p>
 </section>
 <section id="the-clock" class="level2">
 <h2>The clock</h2>
@@ -826,6 +693,10 @@ wiped.</p>
 ahead and selects, and it shows that a system can do all four and have
 no mind. What gives a system one is that the four are done in one place,
 to the same things, for an aim that is among them.</p>
+<p>The engine has no experience either. Michał and I agree on that, and
+we disagree about what it lacks. <a
+href="https://lukstafi.github.io/notes/what-the-chess-engine-lacks.html"><em>What
+the Chess Engine Lacks</em></a> takes up his answer.</p>
 </section>
 <section id="draft-notes-remove-before-publishing" class="level2">
 <h2>Draft notes (remove before publishing)</h2>
@@ -838,6 +709,13 @@ engine, with the weather-system verdict withdrawn; compositionality
 taken from the literature; the strategy sciences as the sciences of the
 cluster; a field by degrees, with occurrent degree kept apart from the
 determinacy of the concept; past essays are not revised.</p>
+<p>On 7 December the sections on experience (hardware first, the
+identity and the bit, ordinity and esse) were split off into
+<code>notes/what-the-chess-engine-lacks.md</code> at the author’s word.
+Two arguments were corrected the same day: the evaluation network is
+outside the search’s economy because one number comes across, not
+because its weights are fixed; and a learned chess player is no mind
+either, though the conjecture predicts entangled blind spots in it.</p>
 <p>Positions not yet confirmed, all Claude’s:</p>
 <ol type="1">
 <li>The section “Where the strategy shows through”: the definition of
@@ -854,8 +732,22 @@ level).</li>
 the claim that the engine’s own sub-questions do not meet it because
 they are pairs of numbers.</li>
 <li>The statement of what <em>thin</em> measures.</li>
-<li>“I do not follow him to the conclusion” about Carruthers.</li>
 </ol>
+<p>Open questions that the text does not settle:</p>
+<ul>
+<li>Whether the clause about standards is principled. It now carries
+most of the exclusion, and the engine’s own sub-questions are dismissed
+in one sentence.</li>
+<li>Whether <em>built in</em> is about origin or about legibility. Every
+copy of one model shares its weights as every copy of Stockfish shares
+its program.</li>
+<li>Whether the test of separable against entangled departures survives
+a shared budget. A check added to one pruning rule costs time and
+changes the depth reached everywhere. Coupling through a budget has to
+be told apart from coupling through shared vehicles.</li>
+<li>What the thinnest mind is, now that the weather system is withdrawn,
+and where animals fall.</li>
+</ul>
 <p>Quotation. Michał’s lines beginning “I hesitate”, “Mathematicians
 think”, “The class seems to be about strategy”, “In SQL there is an
 engine”, “If the immune system fails to simulate” and “What about those
