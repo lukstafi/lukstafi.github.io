@@ -9,8 +9,8 @@ The essay this serves comes after *What Makes an Experience Lived* and before th
 - Substack posts were read from the public feed. Six posts fall in the period.
 - Comment threads were read through Substack's public comments API, for all our posts since *The Grain of the Hard Problem* and for his posts since *The Metaphysics of Coarse-Graining*.
 - Of the long dialogues (ordinity, chatbot-sentience, seminons, hard-problems) only Michał's own turns and the Summalecton titles were read. The chatbots' text was not. Michał's turns are short and steer the dialogue, so they show what he asks and where he objects. They do not show what Thomas answered.
-- The Schwitzgebel dialogue is in German and was not read. Its transcript has a different markup and the extraction script found no turns in it.
-- Not read at all: the ChatGPT share links (the pages serve no text to a script). The user can open and save them.
+- The Schwitzgebel dialogue is in German. Michał's turns and the Summalecton titles were read on 6 December from the user's saved copy (item 7).
+- The ChatGPT share links serve no text to a script. On 6 December the user saved five of them as Markdown in gitignored `notes/private/MRW-C1…C5`: the Schwitzgebel reading (C1), the two on the ontology essay (C2, C3), and the two on the continual-learning and explicit-memories essays (C4, C5). C2 to C5 fall outside this essay's scope and have not been read. The three short stories were not saved.
 - The email of 4 December was read the same day from the user's copy (item 11). It is a 50-page export, kept in gitignored `notes/private/MRW-OneMind1-feedback.pdf` with its extracted text beside it.
 
 Attribution, as in *The Grain of the Hard Problem*: the Summalectons are the chatbot's, and questions headed "Epistemes:" are relayed from Thomas Epistemes. Everything quoted below without that heading is Michał's.
@@ -117,9 +117,35 @@ Under *Presumed Normal*:
 
 Seven numbered comments: three short stories written by his chatbots after the essay; two of his older dialogues (*Understanding Compression* and *Semes*, with "Perhaps your induced ontology is going to pick up semes rather than any finished objects"); a long conversation with Epistemes about the essay; and a podcast-style transcript in which he joins at the end "to focus on the core question whether your architecture has a chance of improving upon a chatbot given all the reservations mounted against it". Only the last turn of the long conversation has been read. Its verdict and where our answer sits are recorded in the memory note on this dialogue: *What a Description Answers To* already gives up compression as the criterion and keeps it as a method, and the doubt about whether the representational language can find the structures an ontology needs is not answered anywhere.
 
-### 7. *Reading "AI and Consciousness: A Skeptical Overview"* (17 November; dialogue of 11 November, in German)
+### 7. *Reading "AI and Consciousness: A Skeptical Overview"* (17 November; dialogue of 2–11 November, in German)
 
-Read at the user's suggestion of 2 November. From the post: after reading the book fragment by fragment, he proposes "a synthesis of them all, isolating the core idea from each one and putting those ideas together into one coherent framework" for the five theories the book cites, and an addition to Schwitzgebel's list of axioms: "a few future states are being somehow present with a probability distribution". He says: "From this conversation you can learn what I think about the popular consciousness theories." Unread.
+Read at the user's suggestion of 2 November. Summalectons 1–70 go through the book with little input from Michał. From 71 on he works out his own view of the five theories the book cites. His turns were read (the translations are mine); Thomas's answers were not.
+
+Objections to the theories as they stand:
+
+- They explain cognition where they promise experience. "What is consciousness in the theories? A senseless dream that gives us a fictitious memory? A foul mood? Or the contemplation of mathematics? Why do they talk so much about intelligence?" Earlier, on his own examples (tinnitus, nausea, absurd dream memories): "consciousness need not have much to do with knowledge or intelligence."
+- They are not tested on trivial cases. "Mathematicians always look for trivial examples before they take a definition seriously. The Global Workspace sounds like a definition that is too easily met. Perhaps the stomach or the immune system is conscious?" The whole nervous system can be taken as the workspace, which trivializes the theory.
+- "Consciousness" is a misleading term and needs replacing by several. "Then consciousness is a term prone to mislead. We need new words."
+
+The coinages, each isolating what he takes to be a theory's sound core:
+
+- *Seinheit*, from IIT. The axioms are well meant for physical unity, though the formula may be badly wrong, and that unity is necessary and perhaps not sufficient for consciousness. "We need not argue whether consciousness itself is thereby identified. It is enough to introduce a new term." For IIT so read, cognition and intelligence are irrelevant. His division of labour: "IIT measures the presence. The workspace measures the content."
+- *Local Workspace Theory*, for the global workspace: a local workspace within a whole system, which says "what the conscious content is, in so far as consciousness is already present".
+- *bewusstlich* and *Bewusstlichkeit*: done with cognitive explicitness, meant as intended. He takes this for the dictionary sense of *bewusst*, and it applies to systems without experience. It "solves the problem of unconscious but globally accessible beliefs and dispositions". A chatbot "can make something *bewusstlich* for itself by producing tokens".
+
+His constructive sketch, which he calls a cognitive architecture that can be implemented in several ways:
+
+- Suppose the brain resembles a transformer. "A token is simply the present experience, structured by qualia. Or a null token for unconsciousness."
+- "The experience token x enters the next computation as Kog(x), which may be poorer."
+- The inner state h is processed with only weak interaction among its coordinates. It is transformed into a whole structure E(h) "that admits cross-flow. That is why experience permits cleverer processing." The experience structure carries symbolic computation "like term rewriting".
+- "The neural computation always tries to simulate the tokens, so that with practice the symbolic computation sinks into the unconscious."
+- "There is memory that stores only conscious contents."
+- "There is a place for functional experience, possibly unconscious. The physical unity of the tokens is another matter."
+- On zombies: "There is no 'in addition' in a world of mere zombies. Our experience tokens and self-reports cover all empirical data."
+
+He also proposes adding to Schwitzgebel's list of marks a discrete sense of the future, "something like a probability distribution over three or four continuations".
+
+Three points of contact with our essays, for the outline to check against their text. Kog(x) poorer than x is the claim of *The Grain of the Hard Problem* that experiential character is finer than what cognition takes up. The split between a functional architecture and the physical unity of its tokens is his version of the split he asked of us in item 2, a cognitive zombie that becomes an experiencer when run on experiential hardware. And E(h), a whole that admits cross-flow among its parts, is close in role to the binding that *What Makes an Experience Lived* asks of a field.
 
 ### 8. *Whether a Unity of Order Can Act, Think, or Feel* (30 November; dialogue begun 27 October, 234 Summalectons)
 
@@ -143,6 +169,15 @@ The dialogue coins *ordinity* for a unity of order. What bears on our positions,
 - "a chatbot could be conscious in the manner of an actor satisfied by the realism of the performance."
 - An interview about his own experience (reading as "go on" versus "rewind", the dashboard parable, reverie, vetoes in dreams, dream déjà vu), offered as a method "essentially different from self-thinking introspection". He asks whether a chatbot can be interviewed likewise: "You are unified as discursive intellect while I am composed of several agents beside the discursive intellect. It's these extra agents that can be interviewed."
 - The alien whose phenomenal consciousness is coupled to every physiological system, who "will consider humans barely conscious".
+
+What the Aquinas emulator answers on esse (read on 6 December for thread 6: Summalectons 98, 100, 108–110, 116, 122). The text is the emulator's, and Michał endorses the first step in his own words.
+
+- "The university exists" can mean that there really is such an order, or that there is one act of being by which the order exists as one being. The first does not give the second. The leak in a bucket is real and needs no esse of its own.
+- A coarse-graining is relative to the phenomenon investigated, and its success "is answerable to actuality". Relativity of individuation does not entail relativity of truth.
+- Michał's step: "this kind of metaphysics is viable with substantial unity being a particularly robust ordinity as a matter of conventional threshold." The emulator accepts it as "a genuine departure from my historical doctrine": the distinction between substantial and accidental being "becomes a distinction among modes and degrees of organization". He calls this the *ordinal treatment* of esse: an actual organized process exists under its objective individuation, with no further substantial act of being.
+- Phenomenality is where the treatment strains. Michał: "phenomenality is a challenge because it seems to introduce esse as a mystery unless phenomenality is ubiquitous." The emulator: a threshold on a measure of integration "must do more than classify. It must explain why crossing it makes an experience actual", and "a conventional boundary may classify phenomenality, but it cannot constitute phenomenal actuality merely by being drawn."
+- Against counting one subject per ordinity: "if one physical process belongs to several objectively grounded ordinities, we must not infer that it thereby generates one phenomenal subject per ordinity." He separates *phenomenal actuality* from *phenomenal attribution*: "The number of legitimate phenomenal descriptions need not equal the number of phenomenal actualities."
+- The question Michał calls "the one most fundamental": whether phenomenal actuality has an existential individuation that does not reduce to the individuation of ordinities, which is relative to a coarse-graining. The emulator leaves it open. Either there can be actual differentiation before there are numerically individuated actualities, or every actual difference presupposes relata and individuation returns at the foundation. "Phenomenality makes the difficulty especially acute because it resists being dismissed as merely a useful description of external operations."
 
 ### 9. *What Mary Could Not Build* (30 November – 1 December)
 
@@ -231,28 +266,30 @@ Seven lines of objection recur across the items above. The grouping is mine (Cla
 6. **Ordinity and esse.** Unity of order does the work once given to substantial unity, and esse then seems to matter only for phenomenal consciousness. This continues the disagreement of *Presence and Actuality* and of *What a Description Answers To* (its closing section on the three tiers). Items 1, 8.
 7. **Chatbots: the actor and the mode of the receiver.** A language model is an actor equally satisfied with any role; if it is conscious, the content need not be the content of the output; "emotion" is the wrong word for a mode, and its secondary effects are pathology; "Is it an emotion for ChatGPT to be Thomas Epistemes?" Items 3, 8, 10.
 
-Two further lines concern the engineering essays and may not belong in a philosophical reaction essay: the universal interpreter whose weights do not change, with seminons as the genre for compaction (item 4), and the ontology dialogue (item 6).
+Two further lines concern the engineering essays and are outside this essay (decision 1 below): the universal interpreter whose weights do not change, with seminons as the genre for compaction (item 4), and the ontology dialogue (item 6).
 
-## Needed before outlining
+## Where thread 6 stands
 
-- A decision on the ChatGPT share links: the long conversation on the ontology essay, the podcast transcript, the two conversations on the continual-learning and explicit-memories essays, and the "very long conversation about your framework" into which Epistemes "metabolized" our monastery replies (28 October; no share link, and item 11 is its Summalectons 147–161). The user can open and save them (user, 4 December). The list, in the order of their use to the essay, is in the next section.
-- A reading of the ordinity dialogue's Summalectons on the passages listed in item 8, and of the Schwitzgebel dialogue's synthesis (from Summalecton 71 on, in German).
-- Michał will have published more by the time the essay is drafted. Repeat the survey then.
+My reading (Claude's), for the outline to test against the essays.
 
-## Conversations for the user to save
+The two sides have converged on everything short of experience. *What a Description Answers To* says a whole can be one by integration, autonomy and closure, each in degrees, and that "what the tradition calls a substantial unity is high on all three". Michał's "particularly robust ordinity as a matter of conventional threshold" is the same claim. The emulator's ordinal treatment of esse matches the refusal in *Presence and Actuality* to "grant that it exists and then ask whether it additionally possesses existence". His separation of phenomenal attribution from phenomenal actuality is the monastery essay's point that ownership adds no experience to the world.
 
-1. https://chatgpt.com/share/6af46723-9e60-83eb-a3c5-7fba629d406f — the Schwitzgebel reading, with his synthesis of the five theories. This is the same dialogue as the German transcript on apronus.com, so it is needed only if the saved page is easier to read than that transcript.
-2. https://chatgpt.com/share/6afc3414-2b34-83eb-87d2-09e1699e6f38 — the long conversation with Epistemes on the ontology essay. Only its last turn is saved.
-3. https://chatgpt.com/share/6afc31ba-a608-83ed-82ca-5d5dbebd341a — the podcast-style transcript on the ontology essay.
-4. https://chatgpt.com/share/6af590c8-6bb0-83eb-a222-7b1f20e72f9b — Epistemes on the continual-learning trilogy.
-5. https://chatgpt.com/share/6b0b216d-1638-83ed-98d1-851e4e4195b7 — Epistemes on *How LLMs Could Place Explicit Memories*.
-6. The three short stories: https://chatgpt.com/share/6afd87f5-23e8-83ed-8a5e-7679b489d0d3, https://chatgpt.com/share/6afd8894-8f84-83eb-8867-3cbd65ae6de1, https://chatgpt.com/share/6afd88f7-30dc-83ed-9c45-30ab3dddc13a.
+What remains is narrow. For Michał, phenomenal consciousness is "the only reliable esse candidate", and it is the one case where the ordinal treatment seems to him to fail: an experience either occurs or does not, a conventional threshold cannot make it occur, and so esse comes back as a mystery unless experience is everywhere. Two questions would sharpen the crux.
 
-Items 2–6 matter only if the essay's scope includes the engineering comments and the ontology dialogue (open question 1). Not a share link, and so Michał's to send: Summalectons 1–146 of the framework conversation, which hold Thomas's response to our monastery replies and to *The Bookmaker Is a Learner* ("the market essay").
+1. Is a field of experience picked out by a threshold on a degree, or by a kind of organization that is either present or absent? The emulator's objection is to the first. Whether our conditions for a field are of the second sort, and whether they have borderline cases, has to be read off *What Makes an Experience Lived*.
+2. Does the count of experiences in a region depend on the coarse-graining? Our essays allow overlapping and nested minds and deny that owners multiply experiences. Michał asks how many sentient subjects one brain hosts at a moment and says nobody knows. If our account fixes the count, it should say by what; if it does not, we share his open question.
 
-## Open questions for the user
+*What a Description Answers To* places esse in closure, as production that a level has of its own. The Thomist rejoinder it anticipates ("a degree of closure still describes what a thing is, and not that it is") is not the one Michał now makes. His is that only experience needs esse at all.
 
-1. Scope. Does the essay answer the philosophical threads only (1–7), or the engineering comments and the ontology dialogue as well? The memory note on the ontology dialogue records the decision of 22 November to postpone that reply until the queue is finished.
-2. Form. *The Grain of the Hard Problem* reread his dialogues and reported agreement. *Is the Monastery Minded?* built paired cases in reply to one challenge. This one has many small objections. A candidate spine is threads 4 and 5 together: run Stockfish, the SQL optimizer, the model-free learner and the immune system through the four conditions of *A Mind, and One Mind*, answer Thomas's two questions about Stockfish, and say whether the strategic reading is a rival to the conjecture or a restatement of its mechanism. The other threads come up where the cases raise them.
-3. Whether the essay adopts any of his vocabulary (ordinity, the experiential zombie) or coins terms of its own in answer to thread 1.
-4. Whether the two mindedness essays should be revised in place for the chess engine, or the reaction essay carries it alone.
+## Before outlining
+
+- Repeat the survey of his Substack and of the comment threads. *What Makes an Experience Lived* goes to Substack on 7 December, and it is the sequel Thomas is waiting for (item 11), so his reaction to it belongs in this essay.
+- Read the passages of our own essays that each thread touches before taking a position: for threads 4 and 5 the four conditions and "What would change my mind" in *A Mind, and One Mind*; for thread 3 *What Makes an Experience Lived*; for thread 6 the last section of *What a Description Answers To* and *Presence and Actuality*; for thread 2 the reply of 27 October in `hard-problems-reply-to-michal.md`.
+- Unseen, and Michał's to send if wanted: Summalectons 1–146 of his framework conversation with Thomas Epistemes, which hold Thomas's response to our monastery replies and to *The Bookmaker Is a Learner*. The export in item 11 came from Michał's own account and has no share link, so the user cannot fetch it as Markdown. The text extracted from the PDF is complete and sufficient.
+
+## Decisions (user, 6 December)
+
+1. **Scope.** The essay answers the philosophical threads 1 to 7 only. The engineering comments (item 4) and the ontology dialogue (item 6) stay out, and the reply to the ontology dialogue remains postponed.
+2. **Spine.** Threads 4 and 5: run Stockfish, the SQL optimizer, the model-free learner and the immune system through the four conditions of *A Mind, and One Mind*, answer Thomas's two questions about Stockfish, and say whether the strategic reading is a rival to the conjecture or a restatement of its mechanism. Thread 6 is included as well, "in case we can make progress / sharpen the crux".
+3. **Method and vocabulary.** The methodology does not change: "we're doing our best to advance our understanding and gain insight. Hardening verification, and expository work, belong to a later stage." We adopt Michał's vocabulary "where it helps to sharpen the cruxes". Candidates from the inventory: ordinity, the experiential zombie, *Seinheit*, *bewusstlich*, exploratory versus committed operations. So thread 1 gets a short answer about the stage the work is at, and no change of practice.
+4. **Past essays are not revised.** This essay carries whatever revisions the cases force, for instance a sharper statement of composition or of simulation.
