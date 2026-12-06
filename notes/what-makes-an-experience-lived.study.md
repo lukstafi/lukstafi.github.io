@@ -2,7 +2,7 @@
 title: "Study notes: What Makes an Experience Lived"
 essay: what-makes-an-experience-lived
 track: mind-and-experience
-reviewed-against: "b4b1b21"
+reviewed-against: "0ff34a7"
 requires:
   - {at: a-mind-and-one-mind#what-makes-its-states-mental, for: "the four conditions on mental states, which this essay derives from the conditions on a field"}
   - {at: a-mind-and-one-mind#what-makes-it-one-mind, for: "an economy, and the sense of autonomy in which a whole keeps its boundary by its own activity"}
