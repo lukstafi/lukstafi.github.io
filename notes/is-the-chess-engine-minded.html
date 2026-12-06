@@ -49,13 +49,16 @@ until you learn to naturally think of it.” He had asked once already, <a
 href="https://lukstafi.substack.com/p/presumed-normal/comments">under
 another essay</a>: “How do you treat the rationality of a classical
 chess engine in a clocked game?”</p>
-<p>Watch Stockfish spend its time on one move. It searches every line
-one move deep, then two, then deeper, and at each depth it settles on a
-move. At some depth the move it has preferred turns out worse than it
-expected. The score falls outside the range the engine had allowed for,
-and it searches again with the range widened. Its choice changes.
-Because the choice has changed and the score has dropped, it takes more
-of its clock for this move than it had set aside. Then it plays.</p>
+<p>Watch Stockfish spend its time on one move. It searches to a depth of
+one move, then of two, then deeper, and after each pass it has a
+preferred move. The depth is nominal. On every pass the engine cuts most
+lines short, follows a few well beyond the stated depth, and at the end
+of each line plays out the captures until the position is quiet. On some
+pass the move it has preferred turns out worse than it expected. The
+score falls below the range the engine had allowed for, and it searches
+again with the range widened. Its choice changes. Because the choice has
+changed and the score has dropped, it takes more of its clock for this
+move than it had set aside. Then it plays.</p>
 <p>Of a person we would say that she looked ahead, was surprised,
 thought again, and took her time because the position had turned out to
 be hard. <em>A Mind, and One Mind</em> stated four conditions under
@@ -106,17 +109,19 @@ and Cognitive Architecture”</a>, 1988). Structure in what is represented
 is not enough, and structure in the representation is not enough either.
 Some process of the system has to treat the parts as parts.</p>
 <p>So ask which of the engine’s processes are sensitive to the parts of
-a position. There are three. The move generator works from pieces and
+a position. There are four. The move generator works from pieces and
 squares. The evaluation, a neural network, takes as its inputs facts
 such as which piece stands on which square relative to the king, and in
-recent versions which piece attacks which. And the search keeps tables
-of statistics that are indexed by parts: by the piece that moves and the
-square it moves to, and by the pawn structure. A position is also more a
-map than a sentence. Elisabeth Camp has argued that maps compose without
-predication (<a
+recent versions which piece attacks which. The rules by which the search
+decides what to skip test the kind of move in hand: whether it captures,
+whether it gives check, whether the exchange it begins loses material.
+And the search keeps tables of statistics that are indexed by parts: by
+the piece that moves and the square it moves to, and by the pawn
+structure. A position is also more a map than a sentence. Elisabeth Camp
+has argued that maps compose without predication (<a
 href="https://doi.org/10.1111/j.1520-8583.2007.00124.x">“Thinking with
 Maps”</a>, 2007), and nothing here needs more than that.</p>
-<p>Hold on to the list of three. It matters which of them hears from the
+<p>Hold on to the list of four. It matters which of them hears from the
 others.</p>
 </section>
 <section id="revising" class="level3">
@@ -193,9 +198,14 @@ Adriaan de Groot had found a few years earlier that strong players do
 not look at more moves than weaker ones. They look at better ones
 (<em>Thought and Choice in Chess</em>, 1965). A Type A program treats
 the tree as the first weather system of <em>A Mind, and One Mind</em>
-treats the atmosphere, every region alike. A modern engine is Type B all
-the way down. It orders moves, prunes, shortens some lines and lengthens
-others, and budgets its clock by how unsettled its choice has been.</p>
+treats the atmosphere, every region alike. Stockfish keeps the outline
+of Type A, since each pass has a stated depth, and inside the pass it is
+Type B throughout. It orders the moves and drops some unsearched. It
+searches the moves it ranks low to a reduced depth, and looks again at
+full depth if one of them surprises it. It extends a move that stands
+out as the only good one. How deep a move is searched depends on how
+moves like it have fared so far in the game. And the engine budgets its
+clock by how unsettled its choice has been.</p>
 <p>So the engine composes, revises, looks ahead and selects. <em>A Mind,
 and One Mind</em> accepted that a weather system given one question,
 whether there will be frost in one valley on one night, and steered by
@@ -212,18 +222,21 @@ mechanism described by the conditions runs in it. Traction was to be the
 evidence. So the next question is what psychology finds in the
 engine.</p>
 <p>It finds things that sound right. The engine is blind to what its
-selection sets aside. Its sharpest pruning rule assumes that passing the
-move is never best, so it overlooks positions in which every move loses
-ground, and chess players have a word for those, zugzwang (<a
+selection sets aside. One of its pruning rules lets the side to move
+pass, and stops looking if the position still seems good enough. The
+rule assumes that passing is never the best move, so it overlooks
+positions in which every move loses ground, and chess players have a
+word for those, zugzwang (<a
 href="https://doi.org/10.3233/ICG-2002-25305">Tabibi and Netanyahu
 2002</a>). It is slowed by surprise, as people respond more slowly after
 an error (<a href="https://doi.org/10.1037/h0022853">Rabbitt 1966</a>).
 It gets worse under time pressure, and the deep lines go first.</p>
 <p>Every one of these is a line in its source. The pruning rule is
 there, with the exceptions its authors added for positions where
-zugzwang is likely. The extra time after a falling score is a factor in
-a formula, and so is the extra time when the best move keeps changing
-(<a
+zugzwang is likely: it is not applied when the side to move has only its
+king and pawns, and at high depths its verdict is checked by a second
+search. The extra time after a falling score is a factor in a formula,
+and so is the extra time when the best move keeps changing (<a
 href="https://github.com/official-stockfish/Stockfish/blob/96b1f64ec4b4bf725e6e5443fe99d14bac003f81/src/search.cpp#L576-L631"><code>search.cpp</code></a>).
 The psychological description predicts nothing that the program does not
 say.</p>
@@ -258,36 +271,39 @@ conditions. The proofs, if there are to be any, come after.</p>
 </section>
 <section id="parts-that-do-not-hear-back" class="level2">
 <h2>Parts that do not hear back</h2>
-<p>Go back to the three processes that are sensitive to the parts of a
+<p>Go back to the four processes that are sensitive to the parts of a
 position.</p>
 <p>The move generator is never corrected by anything. The evaluation
 network was trained beforehand, and during play its weights are fixed.
 The search consults it many thousands of times a second, and nothing the
-search finds changes it. Each is a source that sends and does not
+search finds changes it. The rules about what to skip were written by
+the engine’s authors and tuned in test games, and no game they are used
+in corrects them. Each of the three is a source that sends and does not
 receive.</p>
 <p><em>A Mind, and One Mind</em> had a criterion for cases of that
 shape, which it used for a different purpose. One mind extends over the
 vehicles among which errors propagate, an <em>economy</em>. “What
 unifies is a broadcast that returns.” A source that broadcasts and hears
 nothing back is not part of the mind that receives it. By that criterion
-the generator and the network are outside the economy of the search.
-They are its instruments, and the same essay had a sentence for the
-relation: “An agent that sends a problem to an outside solver and pastes
-in the answer has delegated.”</p>
-<p>Inside the search a position is a sixty-four-bit key. The table of
-positions already searched files each result under a hash of the
-position, and the keys of two positions that differ by one pawn tell
-nothing of how much they share. Michał’s hesitation was exact. The
-search does not have composable units. Its instruments do, and they are
-not corrected by what it learns.</p>
-<p>One thing in the engine does hear back. The tables of statistics are
-indexed by parts, they are revised by what the search finds, they are
-used in the looking ahead, and they steer the selection. In them the
-four conditions are met by the same vehicles. A position never seen
-before gets a correction put together from what was learned about its
-pawns and its pieces. This is a small place, and it has been growing.
-The table that corrects the evaluation was added in recent years because
-it made the engine stronger.</p>
+the generator, the network and the rules are outside the economy of the
+search. They are its instruments, and the same essay had a sentence for
+the relation: “An agent that sends a problem to an outside solver and
+pastes in the answer has delegated.”</p>
+<p>What the search finds out about a position it files under a
+sixty-four-bit key, a hash of the position, and the keys of two
+positions that differ by one pawn tell nothing of how much they share.
+Michał’s hesitation was exact. What the search learns about a position
+does not compose. What composes in the engine was fixed beforehand, and
+is not corrected by what the search learns.</p>
+<p>There is one exception. The tables of statistics are indexed by
+parts, they are revised by what the search finds, they are used in the
+looking ahead, and they steer the selection, since how far a move’s
+search is reduced depends on them. In them the four conditions are met
+by the same vehicles. A position never seen before gets a correction
+that is the sum of what was learned about its pawn structure, its minor
+pieces and each side’s other pieces. This is a small place, and it has
+been growing. The tables that correct the evaluation entered the engine
+at the end of 2023, because they made it stronger.</p>
 <p>So this is what the conditions left unsaid. They are conditions on
 one economy. The vehicles that compose have to be the vehicles that are
 revised, run forward and selected among. <em>A Mind, and One Mind</em>
@@ -319,7 +335,7 @@ asked of it.</p>
 <p>And it says what <em>thin</em> measures. A mind is thinner the less
 of a system’s work passes through the loop on which all four conditions
 are met together. For the engine that is the work done through its
-tables. The rest is done by instruments.</p>
+tables, and the rest is done by instruments.</p>
 </section>
 <section id="an-aim-nothing-in-it-can-touch" class="level2">
 <h2>An aim nothing in it can touch</h2>
@@ -351,13 +367,14 @@ interprets and can find to be inconsistent.</p>
 <p>There is a prediction here. A chess player in which the looking
 ahead, the revising and the selecting run in one learned network should
 be more of a mind than Stockfish, and play worse. Such players exist.
-One network trained to choose moves without any search has been found to
-represent, in some positions, moves it expects to be played later (<a
-href="https://arxiv.org/abs/2406.00877">Jenner et al. 2024</a>), and
-another reaches grandmaster strength at fast time controls with no
-explicit search at all (<a href="https://arxiv.org/abs/2402.04494">Ruoss
-et al. 2024</a>). Michał specified a classical engine, and the
-specification matters.</p>
+The network that guides the search of Leela Chess Zero, examined without
+the search, has been found to represent in some positions the moves it
+expects to be played later (<a
+href="https://arxiv.org/abs/2406.00877">Jenner et al. 2024</a>). Another
+network, trained to imitate Stockfish’s judgments, reaches grandmaster
+strength at fast time controls with no explicit search at all (<a
+href="https://arxiv.org/abs/2402.04494">Ruoss et al. 2024</a>). Michał
+specified a classical engine, and the specification matters.</p>
 </section>
 <section id="strategists" class="level2">
 <h2>Strategists</h2>
@@ -827,16 +844,26 @@ with Stockfish read at commit 96b1f64. The citations in philosophy,
 psychology and immunology were checked the same day
 (<code>notes/research/citecheck-chess-engine-philosophy-2026-12-06.md</code>);
 Evans, Marr, Fodor 1983 and Carruthers 2019 only through abstracts and
-secondary quotation. Still unchecked: Simon’s sentence about the inner
+secondary quotation. The account of the engine was checked again on 7
+December against <code>search.cpp</code> and <code>history.h</code> at
+the same commit, after the author asked whether it was realistic. Two
+things were wrong and are corrected: the search is variable-depth
+throughout (reductions that depend on the history tables, extensions,
+forward pruning, a quiescence search at the leaves), so the stated depth
+of a pass is nominal; and the search’s own pruning rules test kinds of
+move, so it was false that only the generator and the network are
+sensitive to a position’s parts. The correction tables entered Stockfish
+with the commit “Introduce static evaluation correction history” of 31
+December 2023. Still unchecked: Simon’s sentence about the inner
 environment showing at the limits of adaptation (the wording and the
-edition); when the correction table entered Stockfish; that de Groot’s
-finding was “a few years earlier” than Shannon’s paper in a form Shannon
-could have known (the Dutch thesis is 1946, the English book 1965); “ten
-days” in the Tolman and Honzik design (the report says the reward came
-on day 11). Two cautions from the reports: de Groot compared
-grandmasters with strong experts, not with novices; and no study was
-found that runs the paradigms of chess psychology across engines, which
-the section “What would change my mind” says.</p>
+edition); that de Groot’s finding was “a few years earlier” than
+Shannon’s paper in a form Shannon could have known (the Dutch thesis is
+1946, the English book 1965); “ten days” in the Tolman and Honzik design
+(the report says the reward came on day 11). Two cautions from the
+reports: de Groot compared grandmasters with strong experts, not with
+novices; and no study was found that runs the paradigms of chess
+psychology across engines, which the section “What would change my mind”
+says.</p>
 <p>Not used, from the dossier: the two token monasteries (Thomas, 28
 October); the questions under <em>What Mary Could Not Build</em>; the
 amnesiac office; the interview about his own experience.</p>
