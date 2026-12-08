@@ -15,3 +15,23 @@
 How do you feel about this? Any major open questions?
 
 Fix both, split
+
+## After Michał's dialogue on the two essays about structure
+
+Let's continue working through our response to Michal. Read Michal's discussion we haven't yet seen […]
+
+Can you restate what the biggest open problems are for us?
+
+About P1, maybe it's worth stating the alternatives exhaustively and what they entail? On substance dualism, isn't experience a matter of the organization of the mental substrate? On property dualism, what is experience? On intrinsic nature's view, is it the point that there is a mental vocabulary that's instantiated as a brute fact? If it's not a brute fact, isn't it still an identity to an organization? And if it is a brute fact, what distinguishes it from Platonism?
+
+For problem 4, what do you mean by "The account commits us to very thin experiences"? The bridge goes to mind rather than to experiences.
+
+Let's maybe explore who's on the other side from us on the assumption. Are the natures of neutral monism experiences, and therefore, is neutral monism on the same side as panpsychism? Possibly, panprotopsychism does not commit to being on the other side. Does property dualism entail free-floating properties, which would commit it to be on the other side?
+
+So there is lots of tension in this dichotomy. IIT and some panpsychists would say there is inner life, as they define it. Views on which quality is not experience have a further problem of explaining experience.
+
+Let's triangulate Michal's position. Which camp is he in?
+
+How do the "independentist" views (our view is a separation but a dependence) account for the quality acquiring a representation? Are they all functionalists about representation?
+
+Can you work any other insights from our exploration in this session into the drafts?

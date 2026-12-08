@@ -71,6 +71,8 @@ It finds things that sound right. The engine is blind to what its selection sets
 
 Every one of these is a line in its source. The pruning rule is there, with the exceptions its authors added for positions where zugzwang is likely: it is not applied when the side to move has only its king and pawns, and at high depths its verdict is checked by a second search. The extra time after a falling score is a factor in a formula, and so is the extra time when the best move keeps changing ([`search.cpp`](https://github.com/official-stockfish/Stockfish/blob/96b1f64ec4b4bf725e6e5443fe99d14bac003f81/src/search.cpp#L576-L631)). The psychological description predicts nothing that the program does not say.
 
+Michał has [asked](https://lukstafi.substack.com/p/what-mary-could-not-build/comments) whether we ever know everything there is to know about Stockfish, which is "a rather short piece of code compared to complete physical knowledge." We do not. Everything the engine does follows from its program, and most of it can be learned only by running the program. What is learned that way is its chess: how it handles this opening or that ending. The three effects above are of another sort. Each follows from one rule, and can be read off that rule without playing a game.
+
 Thomas made this a dilemma for us. If a complete computational explanation makes psychology idle, then a finished neuroscience would leave people without minds. If it does not, the engine is a candidate. *A Mind, and One Mind* took the second horn for language models, and gave a reason: "the finer description belongs to one set of weights, while a psychological regularity has to hold across models whose weights differ." The reason cuts the other way for the engine. The description that holds across every copy of Stockfish is the program, and it is as general as any psychology of Stockfish could be. A finished neuroscience would not be in that position. No two brains share a specification.
 
 The essay listed three ways in which traction can be spurious. It can be idle, parasitic or merely additive. The engine shows a fourth. A system built to a rule has the rule true of it by construction. If the rule was first found by psychologists, as the rule that an estimate moves toward what arrived in proportion to the surprise was found in the study of conditioning (Rescorla and Wagner, 1972), the system will pass for a subject of psychology, and the psychology will be restating its design. Call such traction *built in*. The remedy is the one for the parasitic case: the construct has to predict something that was not put there.
@@ -206,6 +208,8 @@ Positions not yet confirmed, all Claude's:
 3. The qualification *built in*, and the names *strategist* and *assembly*.
 4. The clause that the standard must be a content among the others, and the claim that the engine's own sub-questions do not meet it because they are pairs of numbers.
 5. The statement of what *thin* measures.
+
+Added on 8 December, at the author's word and unseen by him: the paragraph in "Nothing left over" that begins "Michał has asked whether we ever know everything there is to know about Stockfish". It meets an objection that his own comment of 30 November invites, and it makes "a line in its source" mean a consequence of one rule that can be read off without running the program. The dossier has nine further points from that day's reading that bear on this draft and are not worked in (section "What item 12 and the session of 8 December add").
 
 Open questions that the text does not settle:
 

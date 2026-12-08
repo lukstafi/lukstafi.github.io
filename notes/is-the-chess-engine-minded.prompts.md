@@ -33,3 +33,7 @@ Actually, now that you're checking Stockfish details, let's add a box about Stoc
 How do you feel about this? Any major open questions?
 
 Fix both, split
+
+## After Michał's dialogue on the two essays about structure
+
+Anything you read or thought through in this session bear on the first draft around Stockfish? In the sense that maybe it has not surfaced in the discussion, but would be good to preserve in the dossier or the outline.
