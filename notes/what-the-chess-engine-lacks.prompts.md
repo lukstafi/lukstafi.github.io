@@ -35,3 +35,5 @@ Let's triangulate Michal's position. Which camp is he in?
 How do the "independentist" views (our view is a separation but a dependence) account for the quality acquiring a representation? Are they all functionalists about representation?
 
 Can you work any other insights from our exploration in this session into the drafts?
+
+It's better to postpone an account of intentionality/semantics so that we can have a good feel for the discourse around it first. But what I think we owe already is an account of the necessity of intentionality for experience. Are the drafts deficient on this?

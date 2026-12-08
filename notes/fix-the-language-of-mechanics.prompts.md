@@ -42,3 +42,11 @@ The semantics essay might also need to touch on this topic. Yes, add the sentenc
 Isn't it a category error to say that a proof occurs as a generation? There is a map from some generation structure into the structure of a proof in question. But that's a trivial statement. In particular, there is no one for whom that map (going all the way to a base) is available.
 
 Certainly not a proof, but "structure" is a slippery word, meaning that generation structures exist in the Ruliad if we don't take "generation structures" to mean structures as descriptions, but as somehow delineated parts.
+
+## Without Mary
+
+where my pre-engagement posture and considering the knowledge argument, meet is in how I approached "the given" of experience. Before I encountered Kammerer on one side and Alter on the other side, I wanted to express theoretically my intuition that experience presents us with the fact of existence of occurrences.
+
+## A theory of content, postponed
+
+So, point 3 commits us to opinions on intentionality/semantics before we had the chance to fully work it out in the dedicated essay?
