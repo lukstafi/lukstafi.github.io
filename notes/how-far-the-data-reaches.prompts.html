@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="description" content="The prompts behind the essay “How Far the Data Reaches”.">
+  <meta property="og:title" content="Prompts: How Far the Data Reaches">
+  <meta property="og:description" content="The prompts behind the essay “How Far the Data Reaches”.">
+  <meta property="og:url" content="https://lukstafi.github.io/notes/how-far-the-data-reaches.prompts.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="lukstafi&#x27;s blog">
+  <meta name="twitter:card" content="summary">
+  <title>Prompts for How Far the Data Reaches</title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <link rel="stylesheet" href="/assets/tufte.css">
+  <link rel="stylesheet" href="/assets/pandoc-tufte.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  <script>(function(){var t=localStorage.getItem('theme-preference');if(t)document.documentElement.setAttribute('data-theme',t);})()</script>
+</head>
+<body>
+<nav class="site-nav">
+  <a href="/">Home</a> &middot; <a href="/study/">Study Guide</a> &middot; <a href="/about.html">About</a> &middot; <a href="https://lukstafi.substack.com">Substack</a>
+</nav>
+<div class="theme-toggle">
+  <button id="theme-btn" aria-label="Toggle dark mode">&#9788;</button>
+</div>
+<article>
+<section id="prompts-for-how-far-the-data-reaches" class="level1">
+<h1>Prompts for How Far the Data Reaches</h1>
+<p><em>The human-side prompts that developed and steered the draft, in
+conversation order, from six sessions between 27 November and 10
+December 2026. Assistant responses, button replies, short approvals,
+interface metadata, and the briefs that one Claude session wrote for
+another are omitted. The same prompts steered the essay’s <a
+href="how-far-the-data-reaches-mathematics.html">mathematics page</a>.
+The research record, with what was read in each source, is in the
+repository under <a
+href="https://github.com/lukstafi/lukstafi.github.io/tree/main/notes/research">notes/research</a>,
+in the files whose names begin with <code>deep-learning-theory</code>.
+“[…]” marks a prompt quoted in part.</em></p>
+<section id="the-seed-27-nov-2026" class="level2">
+<h2>The seed (27 Nov 2026)</h2>
+<p>I have a rough idea about how to progress. The next essay to be
+written is the Ruliad geometry one. Then the renormalization one. Then
+the interpretability synthesis. Then agency and personhood. Then minds
+in the Ruliad. Then the ethics one. What do you think? This is tentative
+and can be changed depending on my inclinations in the moment.</p>
+<p>Start the renormalization dossier, thanks! […]</p>
+<p>Teaching the renormalization group is a value of its own if we can
+make any use of it. For scope within the theory essay, I had in mind
+things like the neural tangent kernel, possibly some results from
+optimization theory, explaining why and to what degree old-school
+machine learning theory seems outdated (VC dimension, PAC etc.).</p>
+<p>Is the mashup of deep learning theory and metaphysics a winning move
+or a hazard?</p>
+<p>We could fold the metaphysical implications into the Ruliad physics
+essay. That’s already in progress but could land right after the machine
+learning theory one.</p>
+<p>I’ve given the renormalization session a go at deriving the spine it
+proposed.</p>
+<p>Adopt the spine […]</p>
+</section>
+<section id="classical-learning-theory-30-nov-2026" class="level2">
+<h2>Classical learning theory (30 Nov 2026)</h2>
+<p>I seeded this session with VC and PAC, but is that most that there is
+to classical learning theory?</p>
+<p>Yes, fold in the roots. We have the statistical mechanics connection
+in earlier essays, including the math companion.</p>
+<p>Add the Barron sentence […]</p>
+<p>We could move some more parts to the companion when the essay grows
+too big.</p>
+<p>Ah, yes, do the reading pass before drafting. […]</p>
+</section>
+<section id="the-opening" class="level2">
+<h2>The opening</h2>
+<p>Good job! A subtitle shouldn’t be a blurb, let’s start by shortening
+it. Is something around “mystery of overparameterization” on point or
+silly?</p>
+<p>“On CIFAR-10, with its 50,000 training images in ten classes, an
+Inception network reached 100.0 percent training accuracy, and its
+accuracy on test images was 9.78 percent” – Was it trained on a mix of
+the random data and the training set for CIFAR?</p>
+<p>It’s absolutely unsurprising that it was random if it was not trained
+on the targets.</p>
+<p>“its accuracy fell by 14 points on new images once and by 90 the
+other time” the 10% or the 90% gives no information. This is obvious. Is
+exactly what it says on the tin.</p>
+<p>Agreed. The finding is that there is no structure to a distribution
+required to get to 100%.</p>
+</section>
+<section id="one-number-for-a-class" class="level2">
+<h2>One number for a class</h2>
+<p>By “learnable by the simplest rule there is, which returns any
+hypothesis that minimizes the training error” do you mean “learnable by
+the simplest rule there is: pick a hypothesis minimizing the training
+error” ?</p>
+<p>At risk of offending some readers’ intelligence, can we give a bit of
+intuition for why large hypothesis classes feel bad for generalization?
+Maybe like an image of walking into a store?</p>
+<p>Too much editorializing: “PAC learning asks a second question, and
+this section has been about the first. The second is whether the
+learning can be done in feasible time.” -&gt; “PAC learning asks a
+second question: whether the learning can be done in feasible time.”</p>
+<p>“a bound built from the spectral norms” do we have spectral norms
+defined anywhere on the website? Probably not. Maybe let’s add the
+definition to the companion page.</p>
+<p>“the error on the sample” maybe add “(how much unlike the hypothesis
+it is)”?</p>
+<p>What does it mean that the hypothesis gets an example wrong?</p>
+</section>
+<section id="scope-7-dec-2026" class="level2">
+<h2>Scope (7 Dec 2026)</h2>
+<p>Is this article in scope for our upcoming deep learning theory essay?
+https://francisbach.com/asymptotic-analyses-of-sgd/ Also, add the essay
+entry as a draft to the index, thanks!</p>
+</section>
+<section id="a-seminar-by-lenka-zdeborová-9-and-10-dec-2026"
+class="level2">
+<h2>A seminar by Lenka Zdeborová (9 and 10 Dec 2026)</h2>
+<p>What do you think of this video? […]</p>
+<p>Let’s incorporate the contents of this talk into the deep learning
+theory essay. Don’t worry about the essay length, we will publish it in
+two parts to Substack. […]</p>
+<p>Are there any more recent results from Zdeborová given the talk was
+near the beginning of the year?</p>
+<p>Any nice connections to point out between the Rules-and-Facts paper
+and our Algebraic Mind essay?</p>
+</section>
+</section>
+</article>
+<section class="prompts-link"><p><em>From the prompts back to the essay: 
+<a href="how-far-the-data-reaches.html">how-far-the-data-reaches.html &rarr;</a></em></p></section>
+<script src="/assets/theme-toggle.js"></script>
+</body>
+</html>

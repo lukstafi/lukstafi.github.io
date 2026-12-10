@@ -33,6 +33,8 @@ Budgets are unchanged. The corrections add qualifications, so the thin margin is
 
 Later on 30 Nov 2026, at the author's request: one sentence on Barron's approximation theorem in §8, as the classical root of the claim that networks escape the curse of dimensionality where fixed features do not. §8 moves to 1,300 and the total to about 10,300.
 
+**10 Dec 2026.** At the author's request two sections were added to the drafted essay from a seminar by Lenka Zdeborová: "Data from a teacher" and "A spectrum that is learned", placed after §8, with sections 10 and 11 of the companion page and a seventh figure. The author lifted the length ceiling for this ("we will publish it in two parts to Substack"). Sources, discrepancies between the seminar and the papers, and what is ours are in `deep-learning-theory-teacher-student-sources.md`. The section list below was not rewritten.
+
 Word budgets are estimates for one purpose: to test whether the essay fits under about 11,000 words. They are not targets. Length follows content.
 
 ## Decisions this outline follows (author, 27 Nov 2026)

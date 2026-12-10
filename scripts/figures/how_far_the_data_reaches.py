@@ -4,7 +4,7 @@ Run from the repository root:
 
     uv run --with matplotlib --with numpy python scripts/figures/how_far_the_data_reaches.py
 
-Six figures:
+Seven figures:
 
 1. data-reaches-two-maps.svg. The decimation map t' = t^2 of the Ising chain as a
    staircase, and the third and fourth cumulants of a skewed distribution under
@@ -22,6 +22,10 @@ Six figures:
 6. data-reaches-depth.svg. The correlation map of a random tanh network below, at
    and above criticality, and the fourth moment of a deep linear network's
    output against depth over width.
+7. data-reaches-learned-spectrum.svg. A quadratic student fitted to a quadratic
+   teacher with weight decay on its weights (a trace penalty on the matrix the
+   weights build) and with weight decay on that matrix itself: the eigenvalues
+   each one learns, and the test error of each against the number of samples.
 
 The right panel of figure 2 needs the MNIST training images (9.9 MB), which are
 not in the repository. The script reads the file named by the environment
@@ -597,6 +601,117 @@ def figure_depth():
     plt.close(fig)
 
 
+# --- Figure 7: a spectrum that is learned -------------------------------------
+#
+# Teacher: y = <S*, x x^T - I> + noise, with S* symmetric positive semidefinite.
+# Factored student: f = x^T W W^T x - tr(W W^T) with weight decay lam |W|_F^2. With
+# at least d columns in W its global minimum is the minimum over S >= 0 of
+#     (1/2n) sum (y - <S, x x^T - I>)^2 + lam tr S,
+# which is convex and is solved here by accelerated proximal gradient: a gradient
+# step, then eigenvalues lowered by step * lam and cut at zero.
+# Product student: the same loss over symmetric S with (lam/2) |S|_F^2, a ridge
+# regression, solved in closed form.
+
+
+def sense(x, s):
+    return np.sum((x @ s) * x, axis=1) - np.trace(s)
+
+
+def sense_adjoint(x, r):
+    return (x * r[:, None]).T @ x - r.sum() * np.eye(x.shape[1])
+
+
+def fit_factored(x, y, lam, iters=500):
+    n, d = x.shape
+    v = np.eye(d) / math.sqrt(d)
+    for _ in range(30):                       # power iteration for the step size
+        v = sense_adjoint(x, sense(x, v)) / n
+        lip = np.linalg.norm(v)
+        v /= lip
+    step = 1.0 / lip
+    s = np.zeros((d, d))
+    z, t = s, 1.0
+    for _ in range(iters):
+        m = z - step * sense_adjoint(x, sense(x, z) - y) / n
+        ev, u = np.linalg.eigh((m + m.T) / 2)
+        s_new = (u * np.maximum(ev - step * lam, 0.0)) @ u.T
+        t_new = (1 + math.sqrt(1 + 4 * t * t)) / 2
+        z = s_new + (t - 1) / t_new * (s_new - s)
+        s, t = s_new, t_new
+    return s
+
+
+def fit_product(x, y, lam):
+    n, d = x.shape
+    feats = (x[:, :, None] * x[:, None, :]).reshape(n, d * d) - np.eye(d).reshape(1, d * d)
+    a = np.linalg.solve(feats @ feats.T + n * lam * np.eye(n), y)
+    return (feats.T @ a).reshape(d, d)
+
+
+def figure_learned_spectrum():
+    d, rank, noise = 48, 12, 0.25
+    rng = np.random.default_rng(3)
+    u, _ = np.linalg.qr(rng.standard_normal((d, d)))
+    spec = np.where(np.arange(1, d + 1) <= rank, 1.0 / np.arange(1, d + 1), 0.0)
+    teacher = (u * spec) @ u.T
+
+    def test_error(s):                        # E <D, x x^T - I>^2 = 2 |D|_F^2, over the teacher's
+        return np.sum((s - teacher) ** 2) / np.sum(teacher**2)
+
+    lams_factored = (0.01, 0.02, 0.04, 0.08, 0.16, 0.32)
+    lams_product = (0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0)
+    ratios = (0.05, 0.08, 0.12, 0.2, 0.3, 0.5, 0.8)
+    shown = 0.2
+    errs, spectra = {"factored": [], "product": []}, {}
+    for ratio in ratios:
+        n = int(ratio * d * d)
+        x = rng.standard_normal((n, d))
+        y = sense(x, teacher) + noise * rng.standard_normal(n)
+        best_f = min((fit_factored(x, y, lam) for lam in lams_factored), key=test_error)
+        best_p = min((fit_product(x, y, lam) for lam in lams_product), key=test_error)
+        errs["factored"].append(test_error(best_f))
+        errs["product"].append(test_error(best_p))
+        if ratio == shown:
+            spectra["factored"] = np.sort(np.linalg.eigvalsh(best_f))[::-1]
+            spectra["product"] = np.sort(np.linalg.eigvalsh((best_p + best_p.T) / 2))[::-1]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.0, 3.4), constrained_layout=True)
+    tidy(ax1)
+    tidy(ax2)
+    idx = np.arange(1, 25)
+    ax1.axhline(0, color=GRID, lw=1.0, zorder=0)
+    ax1.plot(idx, spec[:24], "o", ms=6.5, mfc="none", mec=INK, mew=1.0, label="teacher")
+    ax1.plot(idx, spectra["factored"][:24], "o", ms=3.8, color=TEAL, mew=0,
+             label="weight decay on the factor")
+    ax1.plot(idx, spectra["product"][:24], "s", ms=3.4, color=ORANGE, mew=0,
+             label="weight decay on the product")
+    ax1.set_xlabel("eigenvalue, in order of size")
+    ax1.set_ylabel("eigenvalue of the learned matrix")
+    ax1.set_title(f"n = {shown:g} d²", fontsize=9.5, color=MUTED)
+    ax1.legend(frameon=False, fontsize=8.5)
+    ax2.plot(ratios, errs["factored"], "o-", ms=4, lw=1.6, color=TEAL, label="weight decay on the factor")
+    ax2.plot(ratios, errs["product"], "s-", ms=3.8, lw=1.6, color=ORANGE, label="weight decay on the product")
+    ax2.set_xscale("log")
+    ax2.set_yscale("log")
+    ax2.set_xticks([0.05, 0.1, 0.2, 0.4, 0.8])
+    ax2.set_xticklabels(["0.05", "0.1", "0.2", "0.4", "0.8"])
+    ax2.minorticks_off()
+    ax2.set_yscale("log")
+    ax2.set_xlabel("samples over d²")
+    ax2.set_ylabel("test error, relative to predicting zero")
+    ax2.legend(frameon=False, fontsize=8.5, loc="lower left")
+    fig.savefig(OUT / "data-reaches-learned-spectrum.svg")
+    plt.close(fig)
+    print("learned spectrum, d =", d, "teacher rank", rank, "noise", noise)
+    print("  ratios", ratios)
+    print("  factored", [round(float(e), 4) for e in errs["factored"]])
+    print("  product ", [round(float(e), 4) for e in errs["product"]])
+    print("  at n =", shown, "d^2: factored rank", int((spectra["factored"] > 1e-6).sum()),
+          "top eigenvalues", np.round(spectra["factored"][:6], 2),
+          "| product top", np.round(spectra["product"][:6], 2),
+          "smallest", round(float(spectra["product"][-1]), 2))
+
+
 FIGURES = {
     "1": figure_two_maps,
     "2": figure_learnability,
@@ -604,6 +719,7 @@ FIGURES = {
     "4": figure_three_cutoffs,
     "5": figure_edge_of_stability,
     "6": figure_depth,
+    "7": figure_learned_spectrum,
 }
 
 if __name__ == "__main__":

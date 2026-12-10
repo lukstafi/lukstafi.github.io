@@ -1,6 +1,6 @@
 ---
 title: "How Far the Data Reaches: The Mathematics"
-subtitle: "Derivations for the essay: two bounds by Hoeffding's inequality, two renormalization maps worked by hand, the tangent kernel and its three roles, learnability and its conservation law, one Wilsonian step for a Gaussian process, the divergence that joins a bound to a spectrum, the edge of stability from a cubic term, and the flows in depth of random networks"
+subtitle: "Derivations for the essay: two bounds by Hoeffding's inequality, two renormalization maps worked by hand, the tangent kernel and its three roles, learnability and its conservation law, one Wilsonian step for a Gaussian process, the divergence that joins a bound to a spectrum, the edge of stability from a cubic term, the flows in depth of random networks, and a teacher's matrix recovered under a penalty on its spectrum"
 author: "Łukasz Stafiniak and Claude (Anthropic)"
 date: 2026-11-30
 header-includes:
@@ -338,4 +338,106 @@ At fixed depth this is $2(\ell-1)/N+O(1/N^2)$. With $\ell,N\to\infty$ at fixed $
 
 For nonlinear networks at criticality, the corresponding quantity grows as $\nu\,\ell/N$ to leading order, with $\nu=2$ for linear networks, 5 for ReLU and $2/3$ for tanh (their equations 5.128 to 5.131). We did not rederive those coefficients.
 
-*Sources.* Those of the essay, listed at its end, and in addition: Hastie, Montanari, Rosset and Tibshirani, "Surprises in high-dimensional ridgeless least squares interpolation", arXiv 1903.08560; Seeger, "PAC-Bayesian generalisation error bounds for Gaussian process classification", JMLR 3 (2002) 233–269. The research notes, with the record of what was read in each source, are in the repository under `notes/research/`: `deep-learning-theory-dossier.md` (its Appendix B has the four roles and the first numerical checks), `deep-learning-theory-reading-pass.md` and `deep-learning-theory-essay-outline.md` (its section 7a has the check on MNIST).
+## 10. A teacher that squares
+
+The teacher is $y=(w^*\cdot x)^2$ with $\lVert w^*\rVert=1$, the inputs have independent standard Gaussian coordinates, and $n=\alpha d$. The thresholds $1/2$, $1$ and $1.128$ are quoted in the essay from Mondelli and Montanari ([arXiv:1708.05932](https://arxiv.org/abs/1708.05932)) and Barbier et al. ([arXiv:1708.03395](https://arxiv.org/abs/1708.03395), §3.2), and we did not rederive them. A later paper of the same group prints the last as 1.12 and another as 1.13.
+
+### 10.1 What a fixed kernel sees of the teacher
+
+This argument is ours. It applies a theorem of Ghorbani, Mei, Misiakiewicz and Montanari ([arXiv:1904.12191](https://arxiv.org/abs/1904.12191), Theorem 3), which is stated for inputs uniform on the sphere $\lVert x\rVert^2=d$ and not for Gaussian inputs. On that sphere
+$$(w^*\cdot x)^2=1+\Bigl((w^*\cdot x)^2-\frac{\lVert x\rVert^2}{d}\Bigr).$$
+The bracket is a homogeneous polynomial of degree 2, and its Laplacian is $2\lVert w^*\rVert^2-2=0$. A homogeneous harmonic polynomial restricts to the sphere as a spherical harmonic of its degree, so the bracket is orthogonal, under the uniform distribution, to the constants and to every linear function. The teacher has a mean and a part of degree exactly 2, and nothing of degree 1.
+
+A kernel that depends on $x\cdot x'$ alone has the spherical harmonics for eigenfunctions, one eigenvalue for each degree. The space of degree 1 has dimension $d$ and the space of degree 2 has dimension $d(d+1)/2-1$. The theorem says that with $n\le d^{2-\delta}$ samples the test error of any predictor of the form $\sum_aa_a\,k(x_a,x)$ is at least the squared norm of the part of the target above degree 1, up to terms that vanish as $d$ grows. For this teacher that part is the bracket, whose variance is close to 2, the variance of the labels. So with $n$ proportional to $d$ a kernel of this kind predicts no better than the mean label.
+
+### 10.2 The wide student is a positive semidefinite matrix
+
+A student with $m$ hidden units that square is
+$$f(x)=\frac1m\sum_{k=1}^m(w_k\cdot x)^2=x^\top Sx,\qquad S=\frac1mW^\top W,$$
+with the $w_k$ as the rows of $W$. Every positive semidefinite matrix of rank at most $m$ is of this form, so for $m\ge d$ the student ranges over all of them. The output is linear in $S$ and the squared error is convex in $S$. The teacher is $A^*=w^*w^{*\top}$.
+
+Sarao Mannelli, Vanden-Eijnden and Zdeborová ([arXiv:2006.15459](https://arxiv.org/abs/2006.15459)) prove two things. Gradient flow on $W$ from a generic start converges to a global minimizer of the training loss (their Theorem 4.1). And with $n=\lfloor\alpha d\rfloor$ and $d\to\infty$, the probability that the set of positive semidefinite minimizers is other than $\{A^*\}$ tends to 1 for $\alpha\le2$, while the probability that it is exactly $\{A^*\}$ has a positive limit for $\alpha>2$ (their Theorem 3.1). The second statement gives a positive probability and not probability one. A symmetric matrix has $d(d+1)/2$ entries, so $2d$ linear equations leave a space of solutions of dimension about $d^2/2$. What singles out the teacher is the constraint $S\succeq0$. For a teacher with $m^*$ units the authors give the threshold $\alpha=m^*+1$, by a heuristic argument and simulation.
+
+### 10.3 Rules and facts
+
+In the model of Farné, Boncoraglio and Zdeborová ([arXiv:2603.25579](https://arxiv.org/abs/2603.25579)) the inputs are standard Gaussian, a label is $\operatorname{sign}(w^*\cdot x)$ with probability $1-\varepsilon$ and a fair coin with probability $\varepsilon$, and $n=\alpha d$. The formulas below are transcribed from the paper, which derives them by the replica method. We did not rederive them.
+
+A kernel $K(x\cdot x'/d)$ enters the solution through two numbers (their equation 31),
+$$\mu_1^2=K'(0),\qquad\mu_\star^2=K(1)-K(0)-K'(0),$$
+and only through the angle $\gamma=\arctan(\mu_1/\mu_\star)$. Any kernel with $\mu_\star>0$ recalls every fact as the ridge tends to zero. Kernel ridge regression at its best ridge recalls every fact exactly when the angle is at most
+$$\gamma^{\rm opt}(\varepsilon)=\arctan\Bigl[\Bigl(\frac{\pi}{2(1-\varepsilon)^2}-1\Bigr)^{-1/2}\Bigr]$$
+(their equation 40), a value that does not depend on $\alpha$. At that angle the best ridge is zero, so the fit that recalls everything is also the best for the rule. At a larger angle the best ridge is positive and some facts are lost. At a smaller one the facts are kept and the error on the rule is higher than it need be. With the best ridge the error on the rule falls as $\alpha^{-1/2}$ for the square loss, whatever the kernel (their equation 42), against $1/\alpha$ for the Bayes-optimal learner.
+
+*Where the cells come from.* This reading is ours. It rests on a classical fact about kernel matrices in high dimension, due to El Karoui (Ann. Statist. 38, 2010), which we cite from memory and checked by simulation. For inputs with independent standard Gaussian coordinates and $n$ proportional to $d$, the off-diagonal arguments $x_a\cdot x_b/d$ are of order $1/\sqrt d$ and the diagonal ones are close to 1. Expanding $K$ to first order off the diagonal gives, in operator norm,
+$$K\Bigl(\frac{XX^\top}{d}\Bigr)\ \approx\ \Bigl(K(0)+\frac{K''(0)}{2d}\Bigr)\mathbf 1\mathbf 1^\top+K'(0)\,\frac{XX^\top}{d}+\bigl(K(1)-K(0)-K'(0)\bigr)\,I.$$
+The Gram matrix is that of a linear kernel of strength $\mu_1^2$, plus a constant, plus $\mu_\star^2$ times the identity. Everything in the kernel above first order has collapsed into the identity. For $K(t)=e^t$ and $n=2d$ the operator norm of the difference between the two sides was 0.67 at $d=400$ and 0.25 at $d=1600$, where the identity term has norm 0.72 and the matrix itself about $2d$.
+
+The identity term is a ridge of size $\mu_\star^2$ on a linear regression. This is §5's statement that the unlearned part of every eigenvalue adds to the ridge, in the case where all of the kernel beyond its linear level is unlearned. An identity in the Gram matrix is also a feature that is nonzero at one training point and nowhere else. Its coefficient can be set to fit that point's label at no cost to any other prediction, on the training set or off it. Those features are the cells. The angle $\gamma$ compares the strength of the linear kernel with the size of the ridge the cells bring with them.
+
+## 11. Attention as a matrix to be recovered
+
+### 11.1 A bilinear score is a trace
+
+The score of a pair of tokens is
+$$x_a^\top W_Q^\top W_K\,x_b=\operatorname{tr}\bigl(M\,x_bx_a^\top\bigr),\qquad M=W_Q^\top W_K,$$
+a linear measurement of $M$ by the matrix $x_bx_a^\top$. With tied weights $W_Q=W_K=W$ the product is $S=W^\top W$, symmetric and positive semidefinite. Tokens with independent standard Gaussian coordinates have $\mathbb E[x_bx_a^\top]=\delta_{ab}I$, and the attention-indexed model of Boncoraglio et al. ([arXiv:2506.01582](https://arxiv.org/abs/2506.01582), equations 1 and 2) subtracts that mean and rescales:
+$$h_{ab}=\frac{x_a^\top Sx_b-\delta_{ab}\operatorname{tr}S}{\sqrt d}.$$
+For one token this is $\operatorname{tr}(SZ)$ with $Z=(xx^\top-I)/\sqrt d$, the form in which Maillard et al. ([arXiv:2408.03733](https://arxiv.org/abs/2408.03733), equation 10) write the quadratic network of the last section. The matrix $Z$ is symmetric with mean zero, and its entries are far from independent. The solutions replace it by a symmetric matrix of independent Gaussian entries. Maillard et al. state as their Conjecture 4.1 that the replacement leaves the free entropy unchanged to leading order. Erba et al. ([arXiv:2505.17958](https://arxiv.org/abs/2505.17958), Appendix A.2) cite a theorem to that effect for the minimum of a convex training loss, under conditions on the target and the penalty that we did not check.
+
+### 11.2 Weight decay on the factors
+
+*Tied weights.* For $S=W^\top W$,
+$$\lVert W\rVert_F^2=\operatorname{tr}W^\top W=\operatorname{tr}S=\sum_i s_i,$$
+the sum of the eigenvalues of $S$, which are its singular values because $S\succeq0$. So
+$$\min_W\ \Bigl[\ell(W^\top W)+\lambda\lVert W\rVert_F^2\Bigr]=\min_{S\succeq0,\ \operatorname{rank}S\le m}\ \Bigl[\ell(S)+\lambda\operatorname{tr}S\Bigr]$$
+for any loss $\ell$ that depends on the weights through the product. When $m\ge d$ and $\ell$ is convex in $S$, the right side is a convex problem. The left side is not convex in $W$, and the equality is of the minimal values, not a statement about what gradient descent on $W$ finds.
+
+*Separate keys and queries.* The nuclear norm $\lVert M\rVert_*$ is the sum of the singular values of $M$. The claim is
+$$\lVert M\rVert_*=\min_{M=A^\top B}\ \tfrac12\bigl(\lVert A\rVert_F^2+\lVert B\rVert_F^2\bigr),$$
+over factors with at least $\operatorname{rank}M$ rows. The nuclear norm is dual to the operator norm: $\lVert M\rVert_*=\max_{\lVert C\rVert_{\rm op}\le1}\operatorname{tr}(C^\top M)$. For any factorization and any such $C$,
+$$\operatorname{tr}(C^\top A^\top B)=\langle AC,B\rangle\le\lVert AC\rVert_F\,\lVert B\rVert_F\le\lVert A\rVert_F\,\lVert B\rVert_F\le\tfrac12\bigl(\lVert A\rVert_F^2+\lVert B\rVert_F^2\bigr),$$
+so the nuclear norm is at most the right side. For equality take the singular value decomposition $M=U\Sigma V^\top$ and the factors $A=\Sigma^{1/2}U^\top$, $B=\Sigma^{1/2}V^\top$, each with squared norm $\operatorname{tr}\Sigma$. The statement is Lemma 1 of Srebro, Rennie and Jaakkola (2004), given there without proof, and it is inside the proof of Lemma 5.1 of Recht, Fazel and Parrilo ([arXiv:0706.4138](https://arxiv.org/abs/0706.4138)).
+
+### 11.3 A flat rate and a proportional one
+
+The two penalties differ already when the matrix is observed directly. Let $A$ be symmetric with eigenvalues $a_i$, and minimize $\tfrac12\lVert S-A\rVert_F^2$ plus a penalty. Both penalties below depend on $S$ through its eigenvalues only, so the minimizer shares the eigenvectors of $A$, and its eigenvalues $s_i$ are found one at a time.
+
+| Penalty | Arises from | $s_i$ | Fraction of $a_i$ kept |
+|---|---|---|---|
+| $\lambda\operatorname{tr}S$, with $S\succeq0$ | weight decay on the factor | $\max(a_i-\lambda,\,0)$ | $\max(1-\lambda/a_i,\,0)$ |
+| $\tfrac\lambda2\lVert S\rVert_F^2$ | weight decay on the product | $a_i/(1+\lambda)$ | $1/(1+\lambda)$ |
+
+The first charges $\lambda$ for each unit of eigenvalue. An eigenvalue below $\lambda$ is not worth its price and is set to zero, and one well above $\lambda$ is kept almost whole. The second charges in proportion to the square, keeps the same fraction of every eigenvalue, and sets none to zero. For comparison, kernel regression keeps the fraction $\lambda_i/(\lambda_i+\kappa)$ of mode $i$ (§5.3). That fraction grows with the eigenvalue as the first row's does, and it never reaches zero.
+
+With measurements in place of direct observation, the trace-penalized problem is solved by alternating a gradient step on the loss with the first row's map. In the analysis of Erba et al. the corresponding step lowers each eigenvalue by a constant, cuts at zero and rescales (their equation 48). The description of the learned weights in Boncoraglio et al. ([arXiv:2509.24914](https://arxiv.org/abs/2509.24914), Claim 4.1) has the same shape: the matrix the weights build is distributed as
+$$\eta\,\operatorname{ReLU}\bigl(S_0+\delta Z-\epsilon I\bigr),$$
+where $S_0$ is the teacher's matrix, $Z$ is a symmetric Gaussian matrix, and the function acts on eigenvalues. We transcribed the formula from the paper's source and did not rederive it.
+
+### 11.4 A spike in noise
+
+Which of the teacher's eigenvalues survive in $S_0+\delta Z$ is a classical question about random matrices. Normalize $Z$ so that its eigenvalues fill the interval $[-2,2]$ as $d$ grows, with off-diagonal entries of variance $1/d$. Let $S_0=s\,vv^\top$ for a unit vector $v$. Then the largest eigenvalue of $S_0+\delta Z$, and the squared overlap of its eigenvector with $v$, converge to
+$$\begin{cases}s+\dfrac{\delta^2}{s}\quad\text{and}\quad 1-\dfrac{\delta^2}{s^2},&s>\delta,\\[2ex]2\delta\quad\text{and}\quad0,&s\le\delta.\end{cases}$$
+A spike weaker than the noise strength leaves no trace: the top eigenvalue sits at the edge of the bulk and its eigenvector is unrelated to $v$. A stronger spike appears above the bulk, pushed up by $\delta^2/s$, with an eigenvector tilted away from $v$. The same holds for finitely many spikes, each by its own strength. The transition is named after Baik, Ben Arous and Péché, who found it for covariance matrices (Ann. Probab. 33, 2005), and the form used here is in Benaych-Georges and Nadakuditi ([arXiv:0910.2120](https://arxiv.org/abs/0910.2120)). We cite both from memory and checked the formula by simulation. At $d=1500$ and $\delta=0.5$, a spike of $s=1$ gave an eigenvalue of 1.232 against the predicted 1.25 and an overlap of 0.744 against 0.75, a spike of $s=2$ gave 2.104 against 2.125 and 0.936 against 0.938, and a spike of $s=0.3$ gave 1.007, at the edge, with an overlap of 0.002.
+
+Joined with the formula of §11.3, and the joining is ours, this says when the student has learned an eigenvalue $s$ of the teacher. The spike must exceed $\delta$, and its outlier must clear the threshold, $s+\delta^2/s>\epsilon$. The learned value is then $\eta\,(s+\delta^2/s-\epsilon)$, in a direction whose squared overlap with the teacher's is $1-\delta^2/s^2$.
+
+### 11.5 The figure
+
+The essay's figure solves both problems of §11.3 with measurements. The teacher is a symmetric matrix in dimension $d=48$ with eigenvalues $1,\tfrac12,\dots,\tfrac1{12}$ in random directions and zero elsewhere. The labels are $y=\operatorname{tr}\bigl(S^*(xx^\top-I)\bigr)$ plus Gaussian noise of standard deviation 0.25, where the labels themselves have standard deviation about 1.8. The factored student minimizes $\frac1{2n}\sum_\mu\bigl(y_\mu-\operatorname{tr}S(x_\mu x_\mu^\top-I)\bigr)^2+\lambda\operatorname{tr}S$ over $S\succeq0$, by the alternation described above with acceleration. By §11.2 its minimum is that of a student with at least $d$ hidden units and weight decay $\lambda$ on its weights. The product student minimizes the same loss with $\tfrac\lambda2\lVert S\rVert_F^2$ over symmetric $S$, a ridge regression solved in closed form. For each student and each sample size, $\lambda$ was taken from a grid as the value with the lowest test error, which is a choice no learner could make and favors neither. The test error is $\lVert S-S^*\rVert_F^2/\lVert S^*\rVert_F^2$, the error on fresh inputs relative to predicting zero.
+
+| $n/d^2$ | 0.05 | 0.08 | 0.12 | 0.2 | 0.3 | 0.5 | 0.8 |
+|---|---|---|---|---|---|---|---|
+| factor | 0.59 | 0.48 | 0.29 | 0.13 | 0.055 | 0.022 | 0.011 |
+| product | 0.88 | 0.84 | 0.80 | 0.63 | 0.48 | 0.14 | 0.042 |
+
+These are single draws at one dimension, and they illustrate the mechanism without testing the asymptotic formulas. At $n=0.2\,d^2$ the factored student's matrix has rank 17, with the teacher's twelve directions and five small spurious ones, and the product student's has all 48 eigenvalues nonzero, the smallest at $-0.14$.
+
+### 11.6 The width as a cut in rank
+
+A quadratic student with $p<d$ hidden units builds a positive semidefinite matrix of rank at most $p$ (§10.2). Let the teacher's matrix have eigenvalues $s_i$ proportional to $i^{-\gamma}$ with $\gamma>1/2$. The matrix of rank $p$ nearest to it in Frobenius norm keeps the $p$ largest eigenvalues and their directions, and the squared distance is the tail
+$$\sum_{i>p}s_i^2\ \propto\ \sum_{i>p}i^{-2\gamma}\ \approx\ \int_p^\infty x^{-2\gamma}\,dx=\frac{p^{\,1-2\gamma}}{2\gamma-1}.$$
+At $\gamma=1.5$ the sum is 0.00452 for $p=10$ against 0.005 from the integral, and $4.95\times10^{-5}$ for $p=100$ against $5\times10^{-5}$. With the eigenvalues normalized to unit sum of squares, this is the error that Girardin et al. ([arXiv:2606.28242](https://arxiv.org/abs/2606.28242), their equation 71) find for a student with ample data, $n\gg d\,p^{2\gamma}$. That the trained student attains the best approximation of its rank is their result and not a consequence of this calculation.
+
+For fewer samples, $pd\ll n\ll p^{2\gamma}d$, with small weight decay, they find $\Delta\,pd/n$ (their equation 89), where $\Delta$ is the variance of the label noise and $pd$ the number of weights. The two terms balance at $p^{2\gamma}\sim n/d$, the best width, and the error there is of order $(n/d)^{-1+1/(2\gamma)}$ up to the noise factor. That is the rate at the best weight decay in Defilippis et al. The balancing is our arithmetic, and it agrees with their equations 18 and 19.
+
+*Sources.* Those of the essay, listed at its end, and in addition: Hastie, Montanari, Rosset and Tibshirani, "Surprises in high-dimensional ridgeless least squares interpolation", arXiv 1903.08560; Seeger, "PAC-Bayesian generalisation error bounds for Gaussian process classification", JMLR 3 (2002) 233–269; Baik, Ben Arous and Péché, "Phase transition of the largest eigenvalue for nonnull complex sample covariance matrices", Ann. Probab. 33 (2005); Benaych-Georges and Nadakuditi, "The eigenvalues and eigenvectors of finite, low rank perturbations of large random matrices", arXiv 0910.2120; El Karoui, "The spectrum of kernel random matrices", Ann. Statist. 38 (2010). The research notes, with the record of what was read in each source, are in the repository under `notes/research/`: `deep-learning-theory-dossier.md` (its Appendix B has the four roles and the first numerical checks), `deep-learning-theory-reading-pass.md` and `deep-learning-theory-essay-outline.md` (its section 7a has the check on MNIST).
