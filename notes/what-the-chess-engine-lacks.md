@@ -7,7 +7,7 @@ date: 2026-12-06
 
 A chess engine experiences nothing. Michał Wójcik and I agree on that, and we give different reasons.
 
-[*Is the Chess Engine Minded?*](https://lukstafi.github.io/notes/is-the-chess-engine-minded.html) argued that the engine has no mind either. It composes, revises, looks ahead and selects, and it does these in separate parts that do not hear back from one another, for an aim that nothing in it can touch. Suppose that were repaired, and the engine had a mind. Would it then have experience? Our essays say not yet. Michał says that we are looking in the wrong place.
+[*Is the Chess Engine Minded?*](https://lukstafi.github.io/notes/is-the-chess-engine-minded.html) argued that the engine has next to nothing of a mind. It composes, revises, looks ahead and selects, and it does these in separate parts that do not hear back from one another. Suppose that were repaired, and the engine had a mind. Would it then have experience? Our essays say not yet. Michał says that we are looking in the wrong place.
 
 ## Why no hardware would help
 

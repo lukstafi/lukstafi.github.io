@@ -95,6 +95,8 @@ Rivalry shows attention doing this. An image the viewer attends to stays dominan
 
 *One economy* comes from return. Vehicles that are checked against one another and corrected from the result are vehicles among which errors propagate. The economy may be no larger than the field.
 
+[*Added December 2026.* [*Is the Chess Engine Minded?*](https://lukstafi.github.io/notes/is-the-chess-engine-minded.html) withdraws error as the mark of an economy and puts a state that the parts have in common in its place. The step stands, since vehicles that are checked against one another have a state in common.]
+
 So a field requires a mind, at least a thin one.
 
 Five things that minds often have are not reached this way, and the test sorts them.
