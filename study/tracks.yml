@@ -209,7 +209,9 @@ tracks:
           *A Mind, and One Mind* restates the conditions on a mind and
           replaces *Minds by Degrees*. It keeps them apart from the conditions
           on an experience. *What Makes an Experience Lived* then argues that
-          a field of experience requires a mind and asks for more.
+          a field of experience requires a mind and asks for more. *Is the
+          Chess Engine Minded?* puts the conditions to a chess engine and
+          revises them: they have to be met in one economy.
         essays:
           - slug: a-mind-and-one-mind
             check: >
@@ -222,6 +224,14 @@ tracks:
               reading pass and has not been reviewed. The essay revises a verdict of
               experience-selfhood-and-the-organization-of-a-mind ("consulted,
               not regulated"), and that essay's sidecar does not say so yet.
+          - slug: is-the-chess-engine-minded
+            check: >
+              Added 14 Dec 2026. Its sidecar was written by Claude at
+              publication and has not been reviewed. The essay withdraws error
+              as the mark of an economy and corrects the definition of an
+              emotion in a-mind-and-one-mind, and that essay's sidecar still
+              gives the old gloss for "economy", "unity as propagation of
+              error", "mode (of an economy)" and "appraisal".
       - title: The spring 2026 framework
         note: >
           The framework as it stood in spring 2026. The October essays revise
