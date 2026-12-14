@@ -121,6 +121,38 @@ local function merge_text(nodes)
   return out
 end
 
+-- Substack's editor has no superscript or subscript mark, so <sup>…</sup>,
+-- <sub>…</sub> and pandoc's own Superscript/Subscript are written with Unicode
+-- characters: 10<sup>44</sup> becomes 10⁴⁴. Text with a character that has no
+-- such form falls back to ^text or _text, so that an exponent is never read
+-- as part of the number before it.
+local SUP = {
+  ["0"]="⁰", ["1"]="¹", ["2"]="²", ["3"]="³", ["4"]="⁴", ["5"]="⁵", ["6"]="⁶",
+  ["7"]="⁷", ["8"]="⁸", ["9"]="⁹", ["+"]="⁺", ["-"]="⁻", ["−"]="⁻", ["="]="⁼",
+  ["("]="⁽", [")"]="⁾",
+  a="ᵃ", b="ᵇ", c="ᶜ", d="ᵈ", e="ᵉ", f="ᶠ", g="ᵍ", h="ʰ", i="ⁱ", j="ʲ", k="ᵏ",
+  l="ˡ", m="ᵐ", n="ⁿ", o="ᵒ", p="ᵖ", r="ʳ", s="ˢ", t="ᵗ", u="ᵘ", v="ᵛ", w="ʷ",
+  x="ˣ", y="ʸ", z="ᶻ",
+  A="ᴬ", B="ᴮ", D="ᴰ", E="ᴱ", G="ᴳ", H="ᴴ", I="ᴵ", J="ᴶ", K="ᴷ", L="ᴸ", M="ᴹ",
+  N="ᴺ", O="ᴼ", P="ᴾ", R="ᴿ", T="ᵀ", U="ᵁ", V="ⱽ", W="ᵂ",
+}
+local SUB = {
+  ["0"]="₀", ["1"]="₁", ["2"]="₂", ["3"]="₃", ["4"]="₄", ["5"]="₅", ["6"]="₆",
+  ["7"]="₇", ["8"]="₈", ["9"]="₉", ["+"]="₊", ["-"]="₋", ["−"]="₋", ["="]="₌",
+  ["("]="₍", [")"]="₎",
+  a="ₐ", e="ₑ", h="ₕ", i="ᵢ", j="ⱼ", k="ₖ", l="ₗ", m="ₘ", n="ₙ", o="ₒ", p="ₚ",
+  r="ᵣ", s="ₛ", t="ₜ", u="ᵤ", v="ᵥ", x="ₓ",
+}
+local function script_text(text, map, prefix)
+  local out = {}
+  for _, cp in utf8.codes(text) do
+    local m = map[utf8.char(cp)]
+    if not m then return prefix .. text end
+    out[#out + 1] = m
+  end
+  return table.concat(out)
+end
+
 -- Pandoc passes raw HTML inline tags (<code>, </code>, etc.) as RawInline
 -- elements when they appear inside raw-HTML blocks. Convert <code>...</code>
 -- sequences into proper Code inlines so the rest of the pipeline handles them.
@@ -147,6 +179,24 @@ local function preprocess_inlines(inlines)
           i = i + 1
         end
         out[#out + 1] = pandoc.Code(table.concat(buf))
+      elseif tag == "<sup>" or tag == "<sub>" then
+        local close = tag == "<sup>" and "</sup>" or "</sub>"
+        i = i + 1
+        local buf = {}
+        while i <= #inlines do
+          local inner = inlines[i]
+          if inner.tag == "RawInline" and inner.format == "html"
+              and inner.text:match("^%s*(.-)%s*$"):lower() == close then
+            i = i + 1; break
+          end
+          buf[#buf + 1] = inner.tag == "Space" and " " or stringify(inner)
+          i = i + 1
+        end
+        if tag == "<sup>" then
+          out[#out + 1] = pandoc.Str(script_text(table.concat(buf), SUP, "^"))
+        else
+          out[#out + 1] = pandoc.Str(script_text(table.concat(buf), SUB, "_"))
+        end
       else
         -- other raw HTML inlines (e.g. <br />) — skip the tag itself
         i = i + 1
@@ -225,6 +275,10 @@ inlines_to_nodes = function(inlines, marks)
       for _, n in ipairs(inlines_to_nodes(el.content, marks)) do
         nodes[#nodes + 1] = n
       end
+    elseif t == "Superscript" then
+      push_text(nodes, script_text(stringify(el), SUP, "^"), marks)
+    elseif t == "Subscript" then
+      push_text(nodes, script_text(stringify(el), SUB, "_"), marks)
     elseif t == "Note" then
       -- No footnote node in this pipeline: inline the content parenthetically.
       push_text(nodes, " (", marks)
