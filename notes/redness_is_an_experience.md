@@ -72,6 +72,8 @@ This is powerful, and we draw on it. But notice the tension. Carruthers affirms 
 
 From our perspective, the right response is: Carruthers is correct that the ethical questions can be separated from the phenomenal consciousness question. He is correct that sympathy, grounded in third-person understanding, is the appropriate moral response to creatures whose inner lives we cannot fully access. He is correct that desire-like and evaluative states are real and morally relevant regardless of phenomenal status. If phenomenality is instead a mode of being — the sheer fact that experience is undergone — then the question of whether it obtains in a given creature is a genuine question, even if we cannot answer it. We simply don't know. And not knowing is different from there being nothing to know.
 
+[*Added December 2026.* [*What the Chess Engine Lacks*](https://lukstafi.github.io/notes/what-the-chess-engine-lacks.html) withdraws this. There is a fact about how much of a field occurs in a creature. Whether our all-or-nothing concept applies to a thin one may have no answer.]
+
 ## What Mental States Are
 
 Carruthers' argument depends on the reality of non-phenomenal mental states — desires, evaluative attitudes, functional pain — in creatures whose phenomenal status is indeterminate. But what exactly makes something a mental state? This question deserves more care than it usually receives, because the answer determines whether AI systems can have mental states at all.

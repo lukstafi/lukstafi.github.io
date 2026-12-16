@@ -276,4 +276,4 @@ The engine runs out of time or it does not, and nothing in the engine minds. Its
 
 Michał was right to keep bringing it up. It composes, revises, looks ahead and selects, and it shows that a system can do all four and have next to nothing of a mind. What gives a system one is that the four are done in one place, to the same things, and that those things are about something for it.
 
-The engine has no experience either. Michał and I agree on that, and we disagree about what it lacks. [*What the Chess Engine Lacks*](https://lukstafi.github.io/notes/what-the-chess-engine-lacks.html) takes up his answer.
+The engine has no experience either, as I see it. Michał keeps that question apart from anything the program does, and [*What the Chess Engine Lacks*](https://lukstafi.github.io/notes/what-the-chess-engine-lacks.html) takes up his reasons.
