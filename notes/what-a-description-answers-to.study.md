@@ -2,7 +2,7 @@
 title: "Study notes: What a Description Answers To"
 essay: what-a-description-answers-to
 track: physics-and-reality
-reviewed-against: "225e496"
+reviewed-against: "0136eaf"
 requires:
   - {at: the-grain-of-the-hard-problem#what-a-coarse-graining-is, for: "the intervention criterion: a coarse variable earns reality when interventions and interactions respect it"}
   - {at: causation-computation-indexicality#real-patterns-and-constitutive-grounding, for: "the morphism criterion and the dust man", strength: helpful}
@@ -21,7 +21,6 @@ introduces:
   - {term: requirement on physics, at: bases-and-where-we-are, gloss: "physics must be the same pattern over each base of the region an observer spans; unproved", related: ["universality conjecture", "passive and active invariance"]}
   - {term: causal abstraction, at: the-criterion, gloss: "a coarse model related to a fine one by a map on states and a map on interventions that commute"}
   - {term: family of interventions, at: the-criterion, gloss: "the interactions relative to which a pattern is real; its members register differences and also act"}
-  - {term: admissible map, at: three-trivialities-one-cure, gloss: "a map that is stable under any shift of the lower level that the family of interventions cannot detect", related: ["structural stability"]}
   - {term: respect, at: whose-interventions, gloss: "an interaction respects a variable when its effect, or the chances of its effects, depend on the finer state only through that variable"}
   - {term: a system's own typing, at: whose-interventions, gloss: "a typing that the system's parts respect in one another across a range of finer conditions", related: ["content-sensitive regulation"]}
   - {term: production and difference-making, at: causes-above-the-base, gloss: "Hall's two senses of cause: production belongs to bases, difference-making to patterns"}
@@ -77,7 +76,7 @@ A counterfactual holds something fixed and varies something else, and both need 
 The Humean agrees that what the lowest description answers to is not modal. Where does the essay part with the Humean, and why is its claim not a counterfactual in disguise?
 
 ::: answer
-For the Humean there are occurrences in an arrangement, each a distinct existence, and laws are the best summary. The essay adds that the occurrences come from one another. An application of a rule takes these inputs and yields these outputs, and the outputs are individuated as its products. This cannot mean that the product would not have existed without the producer, since that is a counterfactual and belongs to a description. It means that what the occurrence is depends on what it came from. The essay does not assert necessary connections between distinct existences. It denies that occurrences at a base are distinct existences.
+For the Humean there are occurrences in an arrangement, each a distinct existence, and laws are the best summary. The essay adds that the occurrences come from one another. An application of a rule takes these inputs and yields these outputs, and the outputs are individuated as its products. This cannot mean that the product would not have existed without the producer, since that is a counterfactual and belongs to a description. The essay does not assert necessary connections between distinct existences. It denies that occurrences at a base are distinct existences.
 :::
 
 ### What a base lacks {kind=explain at=counterfactuals-come-with-descriptions}
@@ -93,7 +92,7 @@ It has no counterfactuals and no types of pattern, and its occurrences carry no 
 Van Fraassen argues that "if there is no non-structure, there is no structure either". State his dilemma and the essay's reply, and say why the same reply serves against Newman.
 
 ::: answer
-The contrast he asks for is between a structure and something's having it. Either nothing marks the world off from its mathematics, and the world is a mathematical object, or something does, and that something is not structure; the second option, he says, leads back to a bearer that has existence and no other properties. The essay accepts what the second option demands and denies what it is said to cost. What is not structure is production, and production is not a bearer. A bearer is what it is apart from the structure laid over it. An occurrence individuated by what it came from is nothing apart from the generation. So the world's structure is always the structure of generation, and the world is not the record of it. Newman's objection needs relations that are arbitrary sets of pairs, laid over a collection whose members are what they are apart from them. At a base the generating relations are not laid over the occurrences.
+The contrast he asks for is between a structure and something's having it. Either nothing marks the world off from its mathematics, and the world is a mathematical object, or something does, and that something is not structure; the second option, he says, leads back to a bearer that has existence and no other properties. The essay accepts what the second option demands and denies what it is said to cost. What is not structure is production, and production is not a bearer. A bearer is what it is apart from the structure laid over it. So the world's structure is always the structure of generation, and the world is not the record of it. Newman's objection needs relations that are arbitrary sets of pairs, laid over a collection whose members are what they are apart from them. At a base the generating relations are not laid over the occurrences.
 :::
 
 ### Frames and the one real base {kind=object at=bases-and-where-we-are}
@@ -130,10 +129,10 @@ A pattern is real, relative to a family of interventions, when a model of it is 
 
 ### Three trivialities, one cure {kind=connect at=three-trivialities-one-cure}
 
-Which three literatures found that structure-preserving maps are cheap? State the essay's admissibility clause, and say why using a modal notion to say which modal structures are real is not a circle.
+Which three literatures found that structure-preserving maps are cheap? What did each do about it?
 
 ::: answer
-Newman found it for structure, Putnam for computation, and Sutter and colleagues for causal abstraction: with unrestricted maps any algorithm is an abstraction of any neural network meeting mild conditions. Each literature restricts which maps count, by independence of parts, physical similarity, simplicity, information, linearity or generalization. The essay proposes one clause these approximate: a map is admissible when it is stable under any shift of the lower level that the family of interventions cannot detect. The dust man's table is rewritten at every nudge, and a map fitted to one network's weights says nothing about the next. Simplicity is taken as evidence of stability, and stability as the criterion. The clause is a recursion: the shifts are shifts of the lower level, whose modal facts are constructed from the level below it, and the descent ends in the repetition of a rule's applications.
+Newman found it for structure, Putnam for computation, and Sutter and colleagues for causal abstraction: with unrestricted maps any algorithm is an abstraction of any neural network meeting mild conditions. Each literature restricts which maps count, by independence of parts, physical similarity, simplicity, information, linearity or generalization. The dust man's table is rewritten at every nudge, and a map fitted to one network's weights says nothing about the next.
 :::
 
 ### Compression, detecting and acting {kind=object at=whose-interventions}
@@ -181,7 +180,7 @@ Integration: the parts are not closed off from one another. Autonomy: the whole 
 The essay removes Lewis's principle of free recombination and keeps three things apart about the stone that missed the window. What removes the principle, and what are the three things?
 
 ::: answer
-Recombination needs items that are what they are apart from their relations, so that a duplicate can be lifted out and set down elsewhere. An occurrence individuated by what it comes from cannot be lifted out, and since existence comes by generation, describing a combination does not make one. The three things: what would have happened, which is fixed by the modal structure of stone and glass; what is possible, which holds if a support for the situation could be rebuilt, level by level, down to a base; and what occurs somewhere, since the rebuilt situation may be generated in some region. The counterfactual is true and the situation is not actual, and whether it occurs elsewhere bears on neither. How much it would count for is a question of measure that the essay does not answer.
+Recombination needs items that are what they are apart from their relations, so that a duplicate can be lifted out and set down elsewhere. An occurrence cannot be lifted out, and since existence comes by generation, describing a combination does not make one. The three things: what would have happened, which is fixed by the modal structure of stone and glass; what is possible, which holds if a support for the situation could be rebuilt, level by level, down to a base; and what occurs somewhere, since the rebuilt situation may be generated in some region. The counterfactual is true and the situation is not actual, and whether it occurs elsewhere bears on neither. How much it would count for is a question of measure that the essay does not answer.
 :::
 
 ### Thesis or stance {kind=object at=a-thesis-with-a-hostage}

@@ -2,7 +2,7 @@
 title: "Study notes: What Mary Could Not Build"
 essay: what-mary-could-not-build
 track: physics-and-reality
-reviewed-against: "48fa5e4"
+reviewed-against: "0136eaf"
 requires:
   - {at: what-a-description-answers-to#counterfactuals-come-with-descriptions, for: "production, the postulate that what descriptions answer to is not one more description, and modality constructed from below"}
   - {at: the-grain-of-the-hard-problem#why-zombies-are-conceivable, for: "the three grains, and why a concept cannot say the grain of what it refers to"}
@@ -33,7 +33,7 @@ uses:
   - {term: production, from: what-a-description-answers-to}
   - {term: postulate of the described, from: what-a-description-answers-to}
   - {term: modality constructed from below, from: what-a-description-answers-to}
-  - {term: admissible map, from: what-a-description-answers-to}
+  - {term: admissible map, from: fix-the-language-of-mechanics}
   - {term: a system's own typing, from: what-a-description-answers-to}
   - {term: three grains, from: the-grain-of-the-hard-problem}
   - {term: grain dependency, from: the-grain-of-the-hard-problem}
@@ -69,7 +69,7 @@ The first step is an epistemic gap: Mary learns the complete physical truth, can
 The essay calls its answer unusual in how much it grants. List what it grants, and say why the reply the earlier essay made to Chalmers does not reach Alter.
 
 ::: answer
-Beneath structure there is no nature: production is not structure, but an occurrence is nothing apart from what it came from, so it has no character that a lesson could leave out. Mary learns something. Some truths are not structural, namely those stated with concepts applied by recognition, although every truth about what occurs is reducible and every reduction is structural. There are no primitive necessities. Introspection does not reveal how an experience is constituted. And having an experience is not the only way to know what it is like, as Hume's missing shade of blue shows. The earlier reply said that Chalmers's objection assumes that phenomenal concepts reveal the full nature of their referents. Alter disowns that assumption and argues that his principle stands without it, so a better reply is needed.
+Beneath structure there is no nature that a lesson could leave out. Mary learns something. Some truths are not structural, although every truth about what occurs is reducible and every reduction is structural. There are no primitive necessities. Introspection does not reveal how an experience is constituted. And having an experience is not the only way to know what it is like, as Hume's missing shade of blue shows. The earlier reply said that Chalmers's objection assumes that phenomenal concepts reveal the full nature of their referents. Alter disowns that assumption and argues that his principle stands without it, so a better reply is needed.
 :::
 
 ### The conditional about the kind {kind=explain at=what-a-necessity-needs}

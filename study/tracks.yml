@@ -308,6 +308,13 @@ tracks:
         essays:
           - slug: what-a-description-answers-to
           - slug: what-mary-could-not-build
+          - slug: fix-the-language-of-mechanics
+            check: >
+              Added 16 Dec 2026. Its sidecar is short by the author's choice,
+              was written by Claude at publication and has not been reviewed.
+              At the author's word the notes that conflict with it were taken
+              out of the sidecars of the two essays above, and the term
+              "admissible map" was moved into it.
     cross-track:
       - presence-and-actuality        # withdraws indexical actuality
       - the-demon-is-a-learner        # sequel to The Standard of Motion

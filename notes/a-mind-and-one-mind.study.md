@@ -57,7 +57,7 @@ uses:
   - {term: content-sensitive regulation, from: presence-and-actuality}
   - {term: causal abstraction, from: what-a-description-answers-to}
   - {term: family of interventions, from: what-a-description-answers-to}
-  - {term: admissible map, from: what-a-description-answers-to}
+  - {term: admissible map, from: fix-the-language-of-mechanics}
   - {term: "integration, autonomy and closure", from: what-a-description-answers-to}
   - {term: residual integration, from: is-the-monastery-minded}
   - {term: broadcast that returns, from: experience-selfhood-and-the-organization-of-a-mind}
