@@ -211,7 +211,9 @@ tracks:
           on an experience. *What Makes an Experience Lived* then argues that
           a field of experience requires a mind and asks for more. *Is the
           Chess Engine Minded?* puts the conditions to a chess engine and
-          revises them: they have to be met in one economy.
+          revises them: they have to be met in one economy. *What the Chess
+          Engine Lacks* turns to experience, defends the identity of a field
+          with an experience, and asks what a field is for.
         essays:
           - slug: a-mind-and-one-mind
             check: >
@@ -232,6 +234,13 @@ tracks:
               emotion in a-mind-and-one-mind, and that essay's sidecar still
               gives the old gloss for "economy", "unity as propagation of
               error", "mode (of an economy)" and "appraisal".
+          - slug: what-the-chess-engine-lacks
+            check: >
+              Added 16 Dec 2026. Its sidecar was written by Claude at
+              publication and has not been reviewed. The essay withdraws a
+              claim of redness_is_an_experience, and says that closure belongs
+              to levels and not to things; the sidecar of
+              what-a-description-answers-to still speaks of closed wholes.
       - title: The spring 2026 framework
         note: >
           The framework as it stood in spring 2026. The October essays revise
