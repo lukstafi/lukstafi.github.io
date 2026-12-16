@@ -33,9 +33,13 @@ He claims no more for the argument than the balance of evidence. "When I describ
 
 *Beneath structure there is no nature.* The previous essay did say that structure is not all there is. What a description answers to is production, one occurrence coming from another, and production is not structure. But it is not a nature either. An occurrence is nothing apart from what it came from, so it has no character of its own that a lesson could leave out. I cannot escape Alter by finding something at the bottom that Mary was not taught.
 
+[*Added December 2026.* An occurrence is nothing apart from what it comes from and what comes from it, both together. [*Fix the Language of Mechanics*](https://lukstafi.github.io/notes/fix-the-language-of-mechanics.html) gives the reason. The point made here stands.]
+
 *Mary learns something.* [*The Grain of the Hard Problem*](https://lukstafi.github.io/notes/the-grain-of-the-hard-problem.html) said so. An ideal reasoner with the complete physics "can derive the organization at the grain of experience. Chalmers will say that it still cannot derive what that organization is like. We agree, and deny that this shows a gap in the world."
 
 *Some truths are not structural.* They are the truths stated with concepts that are applied by recognition. [*What Phenomenal Intuition Gets Right*](https://lukstafi.github.io/notes/what-phenomenal-intuition-gets-right.html) put it this way: "structure cannot deliver *like this*, because *like this* is available only to a system that has undergone the occurrence." Every truth about what occurs is reducible, and every reduction is structural. That is not the same as every truth being stated in structural terms.
+
+[*Added December 2026.* [*Fix the Language of Mechanics*](https://lukstafi.github.io/notes/fix-the-language-of-mechanics.html) extends this, in degrees, to truths stated in the words of any level above the lowest.]
 
 *There are no primitive necessities.* The previous essay listed brute necessities among the six things its view rules out.
 
