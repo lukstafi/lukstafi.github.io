@@ -45,10 +45,10 @@ Egan shows the first from the inside. She is a realist about computational struc
 
 ### Selective, structural realism {kind=explain at=selective-structural-realism}
 
-Realism about the psychology of 1940 would have delivered behaviorist kinds. What form of realism answers this? What does that form make of Carruthers's doubt about belief, desire and intention? Name the two guard rails.
+Realism about the psychology of 1940 would have delivered behaviorist kinds. What form of realism answers this? What does that form make of Carruthers's doubt about belief and desire? Name the two guard rails.
 
 ::: answer
-Commitment attaches to the working posits of the cumulative core: the structures that figure indispensably in deriving psychology's stable, replicable, projectible successes. What survives theoretical succession is structure, the relational organization recoverable in the successor framework. Carruthers argues that the folk typology may not carve human cognition at its joints. Selective realism absorbs this as realism about the kind and agnosticism about the typology. Guard rails: psychology's success is evidence for the kind and does not constitute it, so minds would exist unrecognized had no psychology developed. And the kind is a homeostatic property cluster in Boyd's sense, with graded and fuzzy membership native to it.
+Commitment attaches to the working posits of the cumulative core: the structures that figure indispensably in deriving psychology's stable, replicable, projectible successes. What survives theoretical succession is structure, the relational organization recoverable in the successor framework. Carruthers argues that belief and desire do not carve human cognition at its joints. (The essay adds intention, and a note under the passage corrects that.) Selective realism absorbs this as realism about the kind and agnosticism about the typology. Guard rails: psychology's success is evidence for the kind and does not constitute it, so minds would exist unrecognized had no psychology developed. And the kind is a homeostatic property cluster in Boyd's sense, with graded and fuzzy membership native to it.
 :::
 
 ### Five conditions {kind=recall at=a-framework-for-mentality}
