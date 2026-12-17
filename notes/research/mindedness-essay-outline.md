@@ -448,7 +448,7 @@ Corrections that change this outline:
 
 ## Mind and agency (24 Nov 2026)
 
-Occasion: Nicholas Shea, "Agency, AI, and acting for a purpose of the agent's own" (*Mind & Language* 2026, doi:10.1111/mila.70065), read in full, and Peter Carruthers, *Explaining Our Actions* (2025), sections 4.3, 4.4, 4.6, 4.7 and chapter 7, which the author supplied. Not read: Carruthers 4.1 (his criterion for action), 4.2, 4.5 (mind-wandering) and chapters 1–3, 5, 6, 8. Everything below is Claude's proposal unless marked as the author's. No draft has been changed for it.
+Occasion: Nicholas Shea, "Agency, AI, and acting for a purpose of the agent's own" (*Mind & Language* 2026, doi:10.1111/mila.70065), read in full, and Peter Carruthers, *Explaining Our Actions* (2025), sections 4.3, 4.4, 4.6, 4.7 and chapter 7, which the author supplied. Not read: Carruthers 4.1 (his criterion for action), 4.2, 4.5 (mind-wandering) and chapters 1–3, 5, 6, 8. Everything below is Claude's proposal unless marked as the author's. No draft has been changed for it. [*17 December:* the whole book has now been read, and has [a dossier](explaining-our-actions-dossier.md). Section 4.1 gives no single test for action, so "Carruthers's test for action" in proposal 3 is our question and not his.]
 
 **The author's position (24 Nov).** Mindedness is orthogonal to agency by postulate. The draft exists to redraw boundaries within the framework, so this boundary may move. The weather system is a poor builder of intuition. Phenomenal cases (a locked-in patient, a meditating monk) are better, though they do not show that dispositional agency is not constitutive. Carruthers's book is to be covered at some point, probably in a separate essay on agency and personhood.
 
