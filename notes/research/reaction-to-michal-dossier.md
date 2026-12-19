@@ -583,6 +583,22 @@ Open, for the author:
 
 Added the same day: Block's *The Border Between Seeing and Thinking* was read for these questions. Section 3 of its [dossier](border-between-seeing-and-thinking-dossier.md) takes them one by one. In short: Block answers the chess case directly (pp. 79–80), has three layers for colour where Michał has two, defends the "electric current" view in his reply to Chalmers, and does not deny that thought is felt.
 
+Answered by a comment from the author on 19 December, drafted with Claude and finished by him. As sent:
+
+> Michał, I read your dialogue with the Doctor on Carruthers. He is right that I owe a reason of my own for keeping concepts out of experience, and "I follow Carruthers" was not one. The theoretical reason is in the conditions on a field: a concept is not a vehicle that is corrected with the others in the field. It has nothing to do with the hard problem. A later essay will dig deeper into the role and place of concepts. The motivating reason is that when I catch a thought, what I find is a voice, an image and a feeling tone, and nothing further that is the meaning. This topic (whether thought is phenomenal) is a long dispute in phenomenology.
+>
+> On the Dalmatian [the black blobs photograph]: what is experienced is a particular, a body in a pose with a contour nobody drew. The concept is general and works as a constraint, like "one surface has one colour", and a constraint is not itself seen. So the concept selects the constraint, and what gets into the seeing is what the constraint supplies. The particular dog is a content of the experience. The experience itself is dog-shaped.
+
+What the author changed in the drafts, with his reasons:
+
+- "Persists" was dropped from the reason, "since concepts arguably persist". "With the others in the field" was added, since "concepts evolve (on a slower timescale than experience)". So the reason is stated by which correction a vehicle takes part in, and not by whether it lasts or changes at all.
+- He separates a theoretical reason (the conditions on a field) from a motivating one (what he finds when he catches a thought). The second sentence is Claude's, put in the first person. The counter-reports are on record (the Würzburg "imageless thought", Hurlburt's "unsymbolized thinking", Strawson and Pitt on understanding), which the comment covers with "a long dispute in phenomenology".
+- The promise is of a later essay on "the role and place of concepts". An earlier draft named chess as its test, and that was left out.
+- The account of the Dalmatian is the one settled the same day (section 3 of the Block dossier). Claude had closed it with "The experience itself is how such contents are checked and corrected together", and the author replaced that with "The experience itself is dog-shaped", since a sentence that opens on the experience itself should show it and not recite the theory.
+- Not in the comment, and corrected by him the same day: Claude's claim that the regulation is the experience. The experience is the vehicles under regulation, and the regulation fixes its content. *What Makes an Experience Lived* got two bracketed notes to that effect.
+
+No reply essay is planned for this dialogue.
+
 ### Outside the scope
 
 *Conservancy* (3 December, a 2025 dialogue on economics) does not concern us. A few comments are sociable and need no reply (BASIC on the ZX Spectrum, inertial motion, "Isn't it material for several simpler essays?" under *The Demon Is a Learner*, which the user answered).
