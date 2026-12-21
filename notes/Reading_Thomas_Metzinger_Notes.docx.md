@@ -80,7 +80,7 @@ This constrains my earlier understanding of attentional availability. Since glob
 
 The PSM is distinguished in representational space by high invariability. Attention may be drawn to places where model output and sensory input differ most, but background self-awareness persists. All properties of the system are represented in one integrated data format—the PSM is "holistic."
 
-Metzinger writes: *"The nervous system... is not so much a top-down controller, but more a system whose task consists in generating adequate patterns within \[the body–nervous system–environment\] overall dynamics... if an internal self-model is to be a successful instrument in predicting the future behavioral dynamics of an individual system, it must in some way mirror or reflect important functional characteristics of precisely that part of its internal dynamics, which in the end will cause the overt actions in question."*
+Metzinger writes: *"The nervous system... is not so much a top-down controller, but more a system whose task consists in generating adequate patterns within [the body–nervous system–environment] overall dynamics... if an internal self-model is to be a successful instrument in predicting the future behavioral dynamics of an individual system, it must in some way mirror or reflect important functional characteristics of precisely that part of its internal dynamics, which in the end will cause the overt actions in question."*
 
 ### 3.4 The Paradox of a Grounded Self-Model
 
