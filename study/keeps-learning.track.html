@@ -167,13 +167,11 @@ stores what to do, the other stores what would happen.</p>
 </section>
 <section id="the-open-frontier" class="level2">
 <h2>The open frontier</h2>
-<p>Questions whose answers draw on more than one essay of the stage, and
-on the continual-learning trilogy where the essays themselves make the
-link. Attempt them after <em>How LLMs Could Place Explicit
-Memories</em>.</p>
-<section id="one-selector-three-essays" class="level3"
+<p>Attempt these questions after <em>What the Lookup Leaves
+Behind</em>.</p>
+<section id="one-selector-four-essays" class="level3"
 data-kind="connect">
-<h3 data-kind="connect">One selector, three essays</h3>
+<h3 data-kind="connect">One selector, four essays</h3>
 <div class="study-meta">
 <span class="study-kind">connect</span>
 </div>
@@ -201,6 +199,12 @@ key, and the student only has to learn where the teacher would look. An
 indexer that scores every key makes finding the bottleneck, and Latent
 Sparse Attention replaces the scan with an index. A later weight update
 would stale that index along with the keys.</li>
+<li>In <a
+href="/notes/what-the-lookup-leaves-behind.html#a-reward-for-looking"><em>What
+the Lookup Leaves Behind</em></a>, Link first learns to imitate the
+attention it replaces. Then the selector can earn a share of the reward
+for a good answer. The same reward trains the choice of words, so the
+gain attributable to rewarding the reads remains open.</li>
 </ul>
 </details>
 </section>
@@ -322,6 +326,31 @@ consolidates while it keeps a cache <a
 href="/notes/how-llms-could-place-explicit-memories.html#staleness-returns">meets
 stale keys</a>: a store written by old weights can undo what
 consolidation taught the new ones.</p>
+</details>
+</section>
+<section id="two-pupils-for-one-lookup" class="level3"
+data-kind="connect">
+<h3 data-kind="connect">Two pupils for one lookup</h3>
+<div class="study-meta">
+<span class="study-kind">connect</span>
+</div>
+<p>Full attention finds a passage saying that <em>zup</em> means green.
+What can it teach the selector? What can a model that read the passage
+teach a copy that missed it? Give a test each pupil could pass while the
+other fails.</p>
+<details class="answer"><summary>Answer</summary>
+<p>The <a
+href="/notes/filling-the-stores.html#selectors-cannot-learn-through-top-k">selector</a>
+learns where the attention went. With the log present, it can find the
+right chunk every time while the unaided model still guesses the colour.
+In <a
+href="/notes/who-teaches-the-weights.html#the-model-with-privileged-context-as-teacher">self-distillation
+with privileged context</a>, the pupil learns what to predict. It can
+give the right colour <a
+href="/notes/what-the-lookup-leaves-behind.html#a-good-memory-can-make-a-poor-learner">after
+the log is gone</a> even if its selector cannot find the passage. To
+test the selector, inspect the chunks it chose. The right answer alone
+could have come from the weights.</p>
 </details>
 </section>
 </section>

@@ -47,7 +47,7 @@ together.</p>
 <p>Essays that belong to no track are listed on the <a href="/">home
 page</a>.</p>
 <ul>
-<li><a href="#keeps-learning">How a model keeps learning</a>: 8
+<li><a href="#keeps-learning">How a model keeps learning</a>: 9
 essays</li>
 <li><a href="#learners-and-uncertainty">Learners, bets and heat</a>: 7
 essays</li>
@@ -71,56 +71,67 @@ essays</li>
 <h2>How a model keeps learning</h2>
 <p>From a reward signal to a deployed model that learns from its own
 work: values and policy gradients, policy improvement as inference, the
-continual-learning trilogy, then the stores of the 2026 open models.</p>
+continual-learning trilogy, the stores of the 2026 open models and what
+a model learns from looking something up.</p>
 <figure class="study-map">
-<svg viewBox="0 0 516 332" width="516" height="332" role="img" aria-label="Reading order and prerequisites of the track How a model keeps learning">
-<path class="arc" d="M 134 46 C 105 46, 105 76, 134 76"/>
-<path class="arc" d="M 134 46 C 79 46, 79 136, 134 136"/>
-<path class="arc" d="M 134 76 C 92 76, 92 136, 134 136"/>
-<path class="arc" d="M 134 46 C 66 46, 66 166, 134 166"/>
-<path class="arc" d="M 134 136 C 105 136, 105 166, 134 166"/>
-<path class="arc" d="M 134 136 C 92 136, 92 196, 134 196"/>
-<path class="arc" d="M 134 166 C 105 166, 105 196, 134 196"/>
-<path class="arc" d="M 134 46 C 53 46, 53 196, 134 196"/>
-<path class="arc" d="M 134 76 C 66 76, 66 196, 134 196"/>
-<path class="arc helpful" d="M 134 196 C 92 196, 92 256, 134 256"/>
-<path class="arc" d="M 134 256 C 105 256, 105 286, 134 286"/>
-<path class="arc helpful" d="M 134 76 C 27 76, 27 286, 134 286"/>
-<path class="arc helpful" d="M 134 46 C 14 46, 14 286, 134 286"/>
-<path class="arc helpful" d="M 134 136 C 53 136, 53 286, 134 286"/>
-<path class="arc helpful" d="M 134 196 C 79 196, 79 286, 134 286"/>
-<path class="arc" d="M 134 256 C 92 256, 92 316, 134 316"/>
-<path class="arc" d="M 134 286 C 105 286, 105 316, 134 316"/>
-<path class="arc" d="M 134 196 C 66 196, 66 316, 134 316"/>
-<path class="arc" d="M 134 166 C 53 166, 53 316, 134 316"/>
-<path class="arc helpful" d="M 134 136 C 40 136, 40 316, 134 316"/>
-<text class="stage" x="154" y="21">Learning from consequences</text>
-<circle class="node" cx="134" cy="46" r="10"/>
-<text class="num" x="134" y="50">1</text>
-<a href="/notes/how-can-a-reward-train-a-neural-network.html"><text class="label" x="154" y="51">How Can a Reward Train a Neural Network?</text></a>
-<circle class="node" cx="134" cy="76" r="10"/>
-<text class="num" x="134" y="80">2</text>
-<a href="/notes/how-does-a-policy-improve.html"><text class="label" x="154" y="81">How Does a Policy Improve?</text></a>
-<text class="stage" x="154" y="111">Continual learning</text>
-<circle class="node" cx="134" cy="136" r="10"/>
-<text class="num" x="134" y="140">3</text>
-<a href="/notes/who-teaches-the-weights.html"><text class="label" x="154" y="141">Who Teaches the Weights?</text></a>
-<circle class="node" cx="134" cy="166" r="10"/>
-<text class="num" x="134" y="170">4</text>
-<a href="/notes/learning-about-what-you-do-not-do.html"><text class="label" x="154" y="171">Learning About What You Do Not Do</text></a>
-<circle class="node" cx="134" cy="196" r="10"/>
-<text class="num" x="134" y="200">5</text>
-<a href="/notes/where-experience-goes.html"><text class="label" x="154" y="201">Where Experience Goes</text></a>
-<text class="stage" x="154" y="231">The open frontier</text>
-<circle class="node" cx="134" cy="256" r="10"/>
-<text class="num" x="134" y="260">6</text>
-<a href="/notes/every-layer-a-store.html"><text class="label" x="154" y="261">Every Layer a Store</text></a>
-<circle class="node" cx="134" cy="286" r="10"/>
-<text class="num" x="134" y="290">7</text>
-<a href="/notes/filling-the-stores.html"><text class="label" x="154" y="291">Filling the Stores</text></a>
-<circle class="node" cx="134" cy="316" r="10"/>
-<text class="num" x="134" y="320">8</text>
-<a href="/notes/how-llms-could-place-explicit-memories.html"><text class="label" x="154" y="321">How LLMs Could Place Explicit Memories</text></a>
+<svg viewBox="0 0 542 362" width="542" height="362" role="img" aria-label="Reading order and prerequisites of the track How a model keeps learning">
+<path class="arc" d="M 160 46 C 131 46, 131 76, 160 76"/>
+<path class="arc" d="M 160 46 C 105 46, 105 136, 160 136"/>
+<path class="arc" d="M 160 76 C 118 76, 118 136, 160 136"/>
+<path class="arc" d="M 160 46 C 92 46, 92 166, 160 166"/>
+<path class="arc" d="M 160 136 C 131 136, 131 166, 160 166"/>
+<path class="arc" d="M 160 136 C 118 136, 118 196, 160 196"/>
+<path class="arc" d="M 160 166 C 131 166, 131 196, 160 196"/>
+<path class="arc" d="M 160 46 C 79 46, 79 196, 160 196"/>
+<path class="arc" d="M 160 76 C 92 76, 92 196, 160 196"/>
+<path class="arc helpful" d="M 160 196 C 118 196, 118 256, 160 256"/>
+<path class="arc" d="M 160 256 C 131 256, 131 286, 160 286"/>
+<path class="arc helpful" d="M 160 76 C 53 76, 53 286, 160 286"/>
+<path class="arc helpful" d="M 160 46 C 40 46, 40 286, 160 286"/>
+<path class="arc helpful" d="M 160 136 C 79 136, 79 286, 160 286"/>
+<path class="arc helpful" d="M 160 196 C 105 196, 105 286, 160 286"/>
+<path class="arc" d="M 160 256 C 118 256, 118 316, 160 316"/>
+<path class="arc" d="M 160 286 C 131 286, 131 316, 160 316"/>
+<path class="arc" d="M 160 196 C 92 196, 92 316, 160 316"/>
+<path class="arc" d="M 160 166 C 79 166, 79 316, 160 316"/>
+<path class="arc helpful" d="M 160 136 C 66 136, 66 316, 160 316"/>
+<path class="arc" d="M 160 256 C 105 256, 105 346, 160 346"/>
+<path class="arc" d="M 160 286 C 118 286, 118 346, 160 346"/>
+<path class="arc" d="M 160 136 C 53 136, 53 346, 160 346"/>
+<path class="arc helpful" d="M 160 316 C 131 316, 131 346, 160 346"/>
+<path class="arc helpful" d="M 160 196 C 79 196, 79 346, 160 346"/>
+<path class="arc helpful" d="M 160 46 C 14 46, 14 346, 160 346"/>
+<path class="arc helpful" d="M 160 166 C 66 166, 66 346, 160 346"/>
+<text class="stage" x="180" y="21">Learning from consequences</text>
+<circle class="node" cx="160" cy="46" r="10"/>
+<text class="num" x="160" y="50">1</text>
+<a href="/notes/how-can-a-reward-train-a-neural-network.html"><text class="label" x="180" y="51">How Can a Reward Train a Neural Network?</text></a>
+<circle class="node" cx="160" cy="76" r="10"/>
+<text class="num" x="160" y="80">2</text>
+<a href="/notes/how-does-a-policy-improve.html"><text class="label" x="180" y="81">How Does a Policy Improve?</text></a>
+<text class="stage" x="180" y="111">Continual learning</text>
+<circle class="node" cx="160" cy="136" r="10"/>
+<text class="num" x="160" y="140">3</text>
+<a href="/notes/who-teaches-the-weights.html"><text class="label" x="180" y="141">Who Teaches the Weights?</text></a>
+<circle class="node" cx="160" cy="166" r="10"/>
+<text class="num" x="160" y="170">4</text>
+<a href="/notes/learning-about-what-you-do-not-do.html"><text class="label" x="180" y="171">Learning About What You Do Not Do</text></a>
+<circle class="node" cx="160" cy="196" r="10"/>
+<text class="num" x="160" y="200">5</text>
+<a href="/notes/where-experience-goes.html"><text class="label" x="180" y="201">Where Experience Goes</text></a>
+<text class="stage" x="180" y="231">The open frontier</text>
+<circle class="node" cx="160" cy="256" r="10"/>
+<text class="num" x="160" y="260">6</text>
+<a href="/notes/every-layer-a-store.html"><text class="label" x="180" y="261">Every Layer a Store</text></a>
+<circle class="node" cx="160" cy="286" r="10"/>
+<text class="num" x="160" y="290">7</text>
+<a href="/notes/filling-the-stores.html"><text class="label" x="180" y="291">Filling the Stores</text></a>
+<circle class="node" cx="160" cy="316" r="10"/>
+<text class="num" x="160" y="320">8</text>
+<a href="/notes/how-llms-could-place-explicit-memories.html"><text class="label" x="180" y="321">How LLMs Could Place Explicit Memories</text></a>
+<circle class="node" cx="160" cy="346" r="10"/>
+<text class="num" x="160" y="350">9</text>
+<a href="/notes/what-the-lookup-leaves-behind.html"><text class="label" x="180" y="351">What the Lookup Leaves Behind</text></a>
 </svg>
 <figcaption>An arc joins an essay to an earlier one it builds on; a dashed arc marks helpful background.</figcaption>
 </figure>
@@ -233,6 +244,25 @@ href="/notes/algebraic-mind-meets-neural-world.html">The Algebraic Mind
 Meets the Neural World</a>, <a
 href="/notes/dispersed-minds-simulated-selves.html">Dispersed Minds,
 Simulated Selves</a>.</span></p></li>
+<li><p><a href="/notes/what-the-lookup-leaves-behind.html">What the
+Lookup Leaves Behind</a> <a
+href="/notes/what-the-lookup-leaves-behind.study.html"
+class="study-badge">study ↗</a><br />
+<span class="study-desc">How Link chooses what to read, what CLA-1
+recalls later, and an experiment to tell whether looking up a fact
+helped teach it to the weights.</span><br />
+<span class="study-builds">Builds on <a
+href="/notes/every-layer-a-store.html">Every Layer a Store</a>, <a
+href="/notes/filling-the-stores.html">Filling the Stores</a>, <a
+href="/notes/who-teaches-the-weights.html">Who Teaches the Weights?</a>.
+Helpful: <a
+href="/notes/how-llms-could-place-explicit-memories.html">How LLMs Could
+Place Explicit Memories</a>, <a
+href="/notes/where-experience-goes.html">Where Experience Goes</a>, <a
+href="/notes/how-can-a-reward-train-a-neural-network.html">How Can a
+Reward Train a Neural Network?</a>, <a
+href="/notes/learning-about-what-you-do-not-do.html">Learning About What
+You Do Not Do</a>.</span></p></li>
 </ol>
 <p><a href="keeps-learning.track.html">Questions across this track
 →</a></p>

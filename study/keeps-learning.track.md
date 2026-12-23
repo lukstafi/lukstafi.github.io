@@ -58,9 +58,9 @@ For self-distillation the candidates are the student's samples, the evaluation i
 
 ## The open frontier
 
-Questions whose answers draw on more than one essay of the stage, and on the continual-learning trilogy where the essays themselves make the link. Attempt them after *How LLMs Could Place Explicit Memories*.
+Attempt these questions after *What the Lookup Leaves Behind*.
 
-### One selector, three essays {kind=connect}
+### One selector, four essays {kind=connect}
 
 A selector appears in each essay of the stage. What does each say about it?
 
@@ -68,6 +68,7 @@ A selector appears in each essay of the stage. What does each say about it?
 - [*Every Layer a Store*](/notes/every-layer-a-store.html#selection-is-learned-retrieval): a selector is a second, cheaper store placed in front of the cache. Its choice is a hard top-$k$, so no gradient flows through it, and it brings a new failure, the miss.
 - [*Filling the Stores*](/notes/filling-the-stores.html#selectors-cannot-learn-through-top-k): the selector gets a teacher, the attention it replaces. The KL sits behind stop-gradients so that the student does not teach the teacher. Selection has been added at every point from the first token to a released, frozen checkpoint.
 - [The memory essay](/notes/how-llms-could-place-explicit-memories.html#who-teaches-the-index): the teacher meets both conditions of *Who Teaches the Weights?* in a clean form. Dense attention has looked at every key, and the student only has to learn where the teacher would look. An indexer that scores every key makes finding the bottleneck, and Latent Sparse Attention replaces the scan with an index. A later weight update would stale that index along with the keys.
+- In [*What the Lookup Leaves Behind*](/notes/what-the-lookup-leaves-behind.html#a-reward-for-looking), Link first learns to imitate the attention it replaces. Then the selector can earn a share of the reward for a good answer. The same reward trains the choice of words, so the gain attributable to rewarding the reads remains open.
 :::
 
 ### Reading everything hurts {kind=connect}
@@ -100,4 +101,12 @@ The trilogy described consolidation as self-distillation and as an M-step split 
 
 ::: answer
 [*Filling the Stores*](/notes/filling-the-stores.html#post-training-edits-the-stores) shows the release cycle's consolidation from the inside. Specialists are distilled on-policy into one checkpoint, cheaply, with students falling below the base model outside the teachers' domains. Self-distillation on a run's own rollouts can copy a policy too exactly and can erase long-context behaviour. It also [repairs a collapsed run](/notes/filling-the-stores.html#what-the-weights-keep), because it copies what the model does and leaves the weights behind. The [memory essay](/notes/how-llms-could-place-explicit-memories.html#consolidation) splits the argument in two. Cheap reading raises the break-even of the amortization case, which is the right account of explicit memories. It leaves untouched what consolidation builds beyond them: representations no retrieved item contains. And a model that consolidates while it keeps a cache [meets stale keys](/notes/how-llms-could-place-explicit-memories.html#staleness-returns): a store written by old weights can undo what consolidation taught the new ones.
+:::
+
+### Two pupils for one lookup {kind=connect}
+
+Full attention finds a passage saying that *zup* means green. What can it teach the selector? What can a model that read the passage teach a copy that missed it? Give a test each pupil could pass while the other fails.
+
+::: answer
+The [selector](/notes/filling-the-stores.html#selectors-cannot-learn-through-top-k) learns where the attention went. With the log present, it can find the right chunk every time while the unaided model still guesses the colour. In [self-distillation with privileged context](/notes/who-teaches-the-weights.html#the-model-with-privileged-context-as-teacher), the pupil learns what to predict. It can give the right colour [after the log is gone](/notes/what-the-lookup-leaves-behind.html#a-good-memory-can-make-a-poor-learner) even if its selector cannot find the passage. To test the selector, inspect the chunks it chose. The right answer alone could have come from the weights.
 :::

@@ -36,7 +36,8 @@ tracks:
     blurb: >
       From a reward signal to a deployed model that learns from its own work:
       values and policy gradients, policy improvement as inference, the
-      continual-learning trilogy, then the stores of the 2026 open models.
+      continual-learning trilogy, the stores of the 2026 open models and
+      what a model learns from looking something up.
     stages:
       - title: Learning from consequences
         essays:
@@ -71,6 +72,8 @@ tracks:
               third frontier essay: its closing returns to the series. Every
               Layer a Store needs nothing from the trilogy and could be an
               entry point to this stage.
+          - slug: what-the-lookup-leaves-behind
+            gives: How Link chooses what to read, what CLA-1 recalls later, and an experiment to tell whether looking up a fact helped teach it to the weights.
     cross-track:
       - the-given-and-the-found       # cited by all three trilogy parts (§6, §7)
       - what-should-a-program-inherit # cited by Parts 1, 2, 3
