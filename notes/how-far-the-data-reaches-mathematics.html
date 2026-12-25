@@ -107,8 +107,21 @@ class="math inline">[0,1]</span>. Write <span
 class="math inline">L_D(h)</span> for its mean over the distribution and
 <span class="math inline">L_S(h)</span> for its mean over a sample <span
 class="math inline">S</span> of <span class="math inline">n</span>
-independent examples. For a hypothesis fixed before the sample is drawn,
-Hoeffding’s inequality gives <span
+independent examples. <a
+href="https://en.wikipedia.org/wiki/Hoeffding%27s_inequality">Hoeffding’s
+inequality</a> bounds how far a mean of independent bounded quantities
+falls below its expectation. If <span
+class="math inline">X_1,\dots,X_n</span> are independent with values in
+<span class="math inline">[0,1]</span> and <span
+class="math inline">\bar X</span> is their mean, then for every <span
+class="math inline">t&gt;0</span> <span
+class="math display">\Pr\bigl[\mathbb E\bar X-\bar X\ge t\bigr]\le
+e^{-2nt^2},</span> and the same bound holds for <span
+class="math inline">\bar X-\mathbb E\bar X</span>. For a hypothesis
+fixed before the sample is drawn, its losses on the <span
+class="math inline">n</span> examples are such quantities, with mean
+<span class="math inline">L_S(h)</span> and expectation <span
+class="math inline">L_D(h)</span>. So <span
 class="math display">\Pr\bigl[L_D(h)-L_S(h)&gt;t\bigr]\le
 e^{-2nt^2}.</span></p>
 <p><strong>A weighted union.</strong> Let the class be countable, and
@@ -213,13 +226,17 @@ one spin <span class="math inline">s</span> whose neighbors are <span
 class="math inline">a</span> and <span class="math inline">b</span>.
 Only two factors contain it: <span
 class="math display">\sum_{s=\pm1}e^{Js(a+b)}=2\cosh\bigl(J(a+b)\bigr).</span>
-The result takes two values: <span class="math inline">2\cosh2J</span>
-when <span class="math inline">a=b</span>, and <span
-class="math inline">2</span> when <span class="math inline">a\ne
-b</span>. Any function of two spins that depends only on whether they
-agree can be written <span class="math inline">A\,e^{J&#39;ab}</span>.
-Matching the two cases, <span
-class="math display">A\,e^{J&#39;}=2\cosh2J,\qquad
+The neighbors are <span class="math inline">\pm1</span>, so <span
+class="math inline">a+b</span> is <span class="math inline">\pm2</span>
+when they agree and <span class="math inline">0</span> when they differ.
+Since <span class="math inline">\cosh</span> is even and <span
+class="math inline">\cosh0=1</span>, the result takes two values: <span
+class="math inline">2\cosh2J</span> when <span
+class="math inline">a=b</span>, and <span class="math inline">2</span>
+when <span class="math inline">a\ne b</span>. Any function of two spins
+that depends only on whether they agree can be written <span
+class="math inline">A\,e^{J&#39;ab}</span>. Matching the two cases,
+<span class="math display">A\,e^{J&#39;}=2\cosh2J,\qquad
 A\,e^{-J&#39;}=2,\qquad\text{so}\qquad e^{2J&#39;}=\cosh2J.</span>
 Summing out every second spin therefore leaves a chain of the same form
 on the remaining spins, with coupling <span
@@ -398,7 +415,15 @@ class="math inline">\operatorname{Cov}(y)=K+\sigma^2I</span>, so <span
 class="math display">\mathbb E[f(x)\mid
 y]=k(x,X)\,(K+\sigma^2I)^{-1}y.</span> Kernel ridge regression minimizes
 <span class="math inline">\sum_a(g(x_a)-y_a)^2+\delta\lVert
-g\rVert_k^2</span> over the kernel’s function space, and its solution is
+g\rVert_k^2</span> over the kernel’s function space. The second term is
+the penalty, or regularizer: of two functions that fit the sample
+equally well, the one of smaller norm is chosen. The norm is written out
+under “The price of a function” below. The minimizer is a combination
+<span class="math inline">\sum_a\alpha_a\,k(\cdot,x_a)</span> of the
+kernel at the training points. For such a function the objective is
+<span class="math inline">\lVert K\alpha-y\rVert^2+\delta\,\alpha^\top
+K\alpha</span>, which is least at <span
+class="math inline">\alpha=(K+\delta I)^{-1}y</span>, so the solution is
 <span class="math inline">k(x,X)(K+\delta I)^{-1}y</span>. The two agree
 when <span class="math inline">\delta=\sigma^2</span>. Kanagawa et
 al. (<a href="https://arxiv.org/abs/1807.02582">arXiv:1807.02582</a>,
@@ -462,13 +487,20 @@ space is <span class="math inline">\lVert
 f\rVert_k^2=\sum_ic_i^2/\lambda_i</span> (Kanagawa et al., Theorem 4.2).
 On finitely many modes the prior density is proportional to <span
 class="math inline">\exp\bigl(-\tfrac12\sum_ic_i^2/\lambda_i\bigr)</span>,
-and half the squared norm is a negative log density up to a constant.
-With infinitely many modes the expected squared norm of a draw is <span
-class="math inline">\sum_i\mathbb E[z_i^2]=\infty</span>, and a draw
-lies in the function space with probability zero (their Corollary 4.10).
-The posterior mean does lie in it. So the norm ranks functions by prior
-weight in the sense that matters for regression, and it is not the code
-length of a function.</p>
+and half the squared norm, the essay’s price, is a negative log density
+up to a constant. The agreement of ridge regression with the posterior
+mean then has a reason. Divided by <span
+class="math inline">2\delta</span>, the ridge objective is the squared
+error over <span class="math inline">2\delta</span>, which is the
+negative log likelihood under noise of variance <span
+class="math inline">\delta</span>, plus the price. Its minimizer is the
+most probable function given the data, and for a Gaussian the most
+probable is the mean. With infinitely many modes the expected squared
+norm of a draw is <span class="math inline">\sum_i\mathbb
+E[z_i^2]=\infty</span>, and a draw lies in the function space with
+probability zero (their Corollary 4.10). The posterior mean does lie in
+it. So the norm ranks functions by prior weight in the sense that
+matters for regression, and it is not the code length of a function.</p>
 <p>The eigenfunctions and eigenvalues depend on the distribution of
 inputs. The kernel and its norm do not (their Remarks 4.1 and 4.3). The
 ranking of modes is therefore a fact about a kernel and a distribution

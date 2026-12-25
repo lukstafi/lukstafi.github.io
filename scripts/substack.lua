@@ -212,6 +212,17 @@ end
 -- Convert a list of Pandoc inlines into ProseMirror inline nodes. `marks` is the
 -- stack of active marks (each a table like {type="strong"} or a link).
 local inlines_to_nodes
+
+-- A caption's inline nodes, kept beside its plain string when it has math, so
+-- that Python writes the math as it does in running text. The plain string
+-- alone would carry the raw TeX.
+local function caption_nodes(inlines)
+  local has_math = false
+  inlines:walk({ Math = function() has_math = true end })
+  if not has_math then return nil end
+  return inlines_to_nodes(inlines, {})
+end
+
 inlines_to_nodes = function(inlines, marks)
   inlines = preprocess_inlines(inlines)
   marks = marks or {}
@@ -263,7 +274,8 @@ inlines_to_nodes = function(inlines, marks)
       nodes[#nodes + 1] = node
     elseif t == "Image" then
       nodes[#nodes + 1] = { type = "export_image", src = el.src,
-                           alt = stringify(el.caption), title = el.title }
+                           alt = stringify(el.caption), title = el.title,
+                           alt_nodes = caption_nodes(el.caption) }
     elseif t == "Quoted" then
       local q = el.quotetype == "SingleQuote" and "'" or '"'
       push_text(nodes, q, marks)
@@ -461,7 +473,11 @@ blocks_to_nodes = function(blocks)
     elseif t == "Figure" then
       local figures = blocks_to_nodes(blk.content)
       for _, n in ipairs(figures) do
-        if n.type == "export_image" then n.caption = stringify(blk.caption) end
+        if n.type == "export_image" then
+          n.caption = stringify(blk.caption)
+          n.caption_nodes = caption_nodes(
+            pandoc.utils.blocks_to_inlines(blk.caption.long))
+        end
         nodes[#nodes + 1] = n
       end
     elseif t == "HtmlTable" or t == "Table" then

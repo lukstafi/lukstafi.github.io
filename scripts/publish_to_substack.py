@@ -237,6 +237,18 @@ def substackify(body: dict, inline_mode: str = "unicode",
             if marks:
                 result["marks"] = marks
             return [result] if result.get("text", "nonempty") else []
+        if kind == "export_image":
+            # A caption or alt text with math also arrives as inline nodes.
+            # Write its math as in running text: the plain string has raw TeX.
+            node = dict(node)
+            for key in ("caption", "alt"):
+                parts = node.pop(f"{key}_nodes", None)
+                if parts:
+                    node[key] = "".join(
+                        n["text"] if n["type"] == "text" else part.get("latex", "")
+                        for part in parts for n in walk(part)
+                        if n["type"] in {"text", "latex_block", "inline_latex"})
+            return [node]
         if "content" not in node:
             return [dict(node)]
         children = [n for child in node["content"] for n in walk(child)]

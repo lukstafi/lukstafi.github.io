@@ -1,6 +1,6 @@
 # Prompts for How Far the Data Reaches
 
-*The human-side prompts that developed and steered the draft, in conversation order, from six sessions between 27 November and 10 December 2026. Assistant responses, button replies, short approvals, interface metadata, and the briefs that one Claude session wrote for another are omitted. The same prompts steered the essay's [mathematics page](how-far-the-data-reaches-mathematics.html). The research record, with what was read in each source, is in the repository under [notes/research](https://github.com/lukstafi/lukstafi.github.io/tree/main/notes/research), in the files whose names begin with `deep-learning-theory`. "[…]" marks a prompt quoted in part.*
+*The human-side prompts that developed and steered the draft, in conversation order, from seven sessions between 27 November and 25 December 2026. Assistant responses, button replies, short approvals, interface metadata, and the briefs that one Claude session wrote for another are omitted. The same prompts steered the essay's [mathematics page](how-far-the-data-reaches-mathematics.html). The research record, with what was read in each source, is in the repository under [notes/research](https://github.com/lukstafi/lukstafi.github.io/tree/main/notes/research), in the files whose names begin with `deep-learning-theory`. "[…]" marks a prompt quoted in part.*
 
 ## The seed (27 Nov 2026)
 
@@ -69,3 +69,27 @@ Let's incorporate the contents of this talk into the deep learning theory essay.
 Are there any more recent results from Zdeborová given the talk was near the beginning of the year?
 
 Any nice connections to point out between the Rules-and-Facts paper and our Algebraic Mind essay?
+
+## A read-through of Part I (25 Dec 2026)
+
+I'm continuing a read-through of notes/how-far-the-data-reaches.md . I'm at the Ising model section. "That factor has the old form." Which? What does "old" refer to?
+
+"The result takes two values: 2cosh2J when a=b, and 2 when a≠b" How come it simplifies to 2?
+
+What's the motivation to call such a dramatic step as halving the number of spins, a step in a description flow? And why "The sequence of descriptions is called a flow", is it just to use the language of fixed points?
+
+"Its first cutoff is training time." Meaning?
+
+"a Gaussian process, a random function whose values at any finite set of inputs are jointly Gaussian" -- This is good but maybe worth another sentence to make it more precise that the inputs are points in the input space of the network, and the distribution is over networks?
+
+I mean the measure space is over networks IIUC?
+
+"and the norm that kernel regression penalizes is" -- this is too jargony. Is it explained in the math companion? What's the sense of "penalizes"?
+
+Actually for the specific hiccup I encountered this would be enough for me: "and the norm that kernel regression penalizes, i.e. the regularizer, is". "The sum is called the function's squared norm." How does it relate to the spectral norm?
+
+Can your longer version make the math companion clearer, or is the explanation there already good enough?
+
+A bit of a dilemma: it's unlikely I'll manage to finish the read-through of part 1 within an hour, and our next essay is due on Substack... What do you suggest? Should we publish and update later if needed? Do an editorial pass over part 1 first please, thanks.
+
+Yes, publish Part 1 now, with an index entry update and prompts file update. We can keep the study sidecar, concepts update etc. for when part 2 is ready.

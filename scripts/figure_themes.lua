@@ -35,7 +35,13 @@ function Figure(fig)
     return nil
   end
   local alt = escape(pandoc.utils.stringify(fig.caption.long))
-  local caption = pandoc.write(pandoc.Pandoc(fig.caption.long), "html"):gsub("%s+$", "")
+  -- Math in the caption must be written the way the page writes it (TeX left
+  -- for KaTeX). The default writes it as HTML tags, and the page's KaTeX loop
+  -- stops at the first such span, leaving the rest of the page unrendered.
+  local opts = pandoc.WriterOptions({
+    html_math_method = PANDOC_WRITER_OPTIONS.html_math_method,
+  })
+  local caption = pandoc.write(pandoc.Pandoc(fig.caption.long), "html", opts):gsub("%s+$", "")
   local id = fig.identifier ~= "" and (' id="' .. escape(fig.identifier) .. '"') or ""
   return pandoc.RawBlock("html",
     "<figure" .. id .. ">\n" ..

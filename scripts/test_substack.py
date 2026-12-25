@@ -67,6 +67,18 @@ class ExportTest(unittest.TestCase):
         self.assertEqual(_expression(r'x\% + y'), r'x\% + y')
         self.assertEqual(_expression("x \\\\% row comment\n y"), r'x \\ y')
 
+    def test_caption_math_is_unicode(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'article.md'
+            path.write_text(r'![Curves are $\lambda_i/(\lambda_i+\kappa)$ at step $\eta$.](diagram.svg)')
+            body = substackify(convert(path)['body'])
+            image = next(n for n in nodes(body) if n['type'] == 'export_image')
+            for key in ('caption', 'alt'):
+                self.assertNotIn('\\', image[key])
+                self.assertIn('κ', image[key])
+                self.assertIn('η', image[key])
+                self.assertNotIn(key + '_nodes', image)
+
     def test_figures_and_upload(self):
         with tempfile.TemporaryDirectory() as folder:
             folder = Path(folder)
