@@ -1,6 +1,6 @@
 # Prompts for How Far the Data Reaches
 
-*The human-side prompts that developed and steered the draft, in conversation order, from seven sessions between 27 November and 25 December 2026. Assistant responses, button replies, short approvals, interface metadata, and the briefs that one Claude session wrote for another are omitted. The same prompts steered the essay's [mathematics page](how-far-the-data-reaches-mathematics.html). The research record, with what was read in each source, is in the repository under [notes/research](https://github.com/lukstafi/lukstafi.github.io/tree/main/notes/research), in the files whose names begin with `deep-learning-theory`. "[…]" marks a prompt quoted in part.*
+*The human-side prompts that developed and steered the draft, in conversation order, from seven sessions between 27 November and 28 December 2026. Assistant responses, button replies, short approvals, interface metadata, and the briefs that one Claude session wrote for another are omitted. The same prompts steered the essay's [mathematics page](how-far-the-data-reaches-mathematics.html). The research record, with what was read in each source, is in the repository under [notes/research](https://github.com/lukstafi/lukstafi.github.io/tree/main/notes/research), in the files whose names begin with `deep-learning-theory`. "[…]" marks a prompt quoted in part.*
 
 ## The seed (27 Nov 2026)
 
@@ -93,3 +93,41 @@ Can your longer version make the math companion clearer, or is the explanation t
 A bit of a dilemma: it's unlikely I'll manage to finish the read-through of part 1 within an hour, and our next essay is due on Substack... What do you suggest? Should we publish and update later if needed? Do an editorial pass over part 1 first please, thanks.
 
 Yes, publish Part 1 now, with an index entry update and prompts file update. We can keep the study sidecar, concepts update etc. for when part 2 is ready.
+
+## The rest of Part I (26 Dec 2026)
+
+Maybe add a parenthetical pointer "f_t (x_a)−y_a is r_a in the math companion" where tangent kernel is introduced.
+
+What is the capital X in k(x, X)?
+
+And what's lowercase y?
+
+Why is it lowercase rather than uppercase?
+
+What's the derivation of J-transpose times K-inverse for solving "the interpolant of least displacement"?
+
+Let's hyperlink Mercer’s theorem and the Karhunen–Loève expansion in the math companion.
+
+What's the intuition behind n times scale being a ridge? Or am I getting this wrong?
+
+"the two agree exactly only when the soft weights 1−L_i are replaced by a step" -- does it mean that the weights are replaced by the cutoff indicator?
+
+For the double descent explanation, is there more samples than modes when the error starts falling again?
+
+So is that the regularizing effect of the sample surplus over label learnability converting to effective ridge?
+
+Is there a connection between local and global optimization, in preference for regions with flatness above the 2 / learning_rate scale?
+
+What does "order 1/N, in proportion to L/N" mean?
+
+What's "another" in the next sentence? If scale, which one lets learn?
+
+## A read-through of Part II (26 to 28 Dec 2026)
+
+"The formulas behind the three values are proved, for labels that carry at least a little noise, and the values come from evaluating them numerically." This is somewhat imprecise, what are the formulas?
+
+Would it make sense to add a box with a brief description of approximate message passing? (Boxes are for interesting but non-central or otherwise skippable content.)
+
+Is the paragraph "The softmax is not decoration either" related to the essay where we characterize attention as storage-efficient memory?
+
+Do you have questions to me related to part 2? I think we're ready to publish, although it's somewhat over my head...

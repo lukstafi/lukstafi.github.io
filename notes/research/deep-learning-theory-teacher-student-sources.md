@@ -25,7 +25,7 @@ The session had the auto-generated captions only (`notes/private/Zdeborova-gener
 
 Phase retrieval:
 
-- Barbier, Krzakala, Macris, Miolane, Zdeborová, arXiv 1708.03395 (PNAS 2019). Thresholds 1/2, 1, 1.128. "hard phase" defined in §3.1. Theorems 1 and 2 need noise Δ > 0 for a continuous output. The noiseless values are numerical evaluations. Optimality of message passing among efficient algorithms is a conjecture.
+- Barbier, Krzakala, Macris, Miolane, Zdeborová, arXiv 1708.03395 (PNAS 2019). Thresholds 1/2, 1, 1.128. "hard phase" defined in §3.1. Theorems 1 and 2 need noise Δ > 0 for a continuous output. The noiseless values are numerical evaluations. Optimality of message passing among efficient algorithms is a conjecture. Read again on 26 Dec 2026 (arXiv v3, pp. 5–11) for the two formulas the essay now names: the replica-symmetric free entropy (equations 3 to 6, Theorem 1) with its maximizer q* as the overlap (equations 7 to 9), and the state evolution of message passing (equation 10), whose proofs the paper cites from earlier work; its fixed points are the critical points of the potential (§2.4). α_c = 1/2 is the stability of the q = 0 fixed point (equation 11), α_IT = ρ, α_AMP(ρ=1) ≈ 1.128. The channel is φ(z) = |z|, "quadratic (or equivalently sign-less) measurements". The hypothesis on Δ was taken from the earlier reading and from a fetched copy of §4.1, not reread in the PDF.
 - Mondelli and Montanari, arXiv 1708.05932. Weak recovery at 1/2 in the real case, in remarks to proved theorems.
 - Sarao Mannelli, Biroli, Cammarota, Krzakala, Urbani, Zdeborová, arXiv 2006.06997. See item 2 above.
 - Sarao Mannelli, Vanden-Eijnden, Zdeborová, arXiv 2006.15459. Theorems 3.1 and 4.1. The general threshold α = m* + 1 is heuristic.

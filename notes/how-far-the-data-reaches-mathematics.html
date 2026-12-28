@@ -75,7 +75,11 @@ href="https://lukstafi.github.io/notes/the-demon-is-a-learner-mathematics.html">
 page of The Demon Is a Learner</a> and are not repeated.</em></p>
 <p>Notation. A sample has <span class="math inline">n</span> inputs
 <span class="math inline">x_1,\dots,x_n</span> with targets <span
-class="math inline">y\in\mathbb R^n</span>. A model <span
+class="math inline">y\in\mathbb R^n</span>. The inputs taken together
+are <span class="math inline">X</span>, so <span
+class="math inline">f(X)\in\mathbb R^n</span> is the vector of outputs
+on the sample and <span class="math inline">k(x,X)</span> is the row of
+kernel values <span class="math inline">k(x,x_a)</span>. A model <span
 class="math inline">f(x;w)</span> has parameters <span
 class="math inline">w\in\mathbb R^p</span>. The loss is <span
 class="math inline">L(w)=\frac1{2n}\sum_a(f(x_a)-y_a)^2</span> unless
@@ -439,15 +443,29 @@ class="math inline">f(x)=f_0(x)+\nabla_wf_0(x)\cdot\omega</span> with
 <span class="math inline">\omega=0</span> changes <span
 class="math inline">\omega</span> only by multiples of the rows of <span
 class="math inline">J</span>, so <span class="math inline">\omega</span>
-stays in the row space of <span class="math inline">J</span>. Among the
-solutions of <span class="math inline">J\omega=y-f_0(X)</span>, exactly
-one lies in the row space, and it is the one of least norm: <span
-class="math display">\omega_\infty=J^\top
+stays in the row space of <span class="math inline">J</span>. A vector
+in the row space is <span class="math inline">J^\top\alpha</span> for
+some <span class="math inline">\alpha\in\mathbb R^n</span>. It fits the
+data when <span
+class="math inline">JJ^\top\alpha=K\alpha=y-f_0(X)</span>, and for an
+invertible <span class="math inline">K</span> that fixes <span
+class="math inline">\alpha=K^{-1}(y-f_0(X))</span>. Any other solution
+of <span class="math inline">J\omega=y-f_0(X)</span> differs from this
+one by a vector <span class="math inline">v</span> with <span
+class="math inline">Jv=0</span>. Such a <span
+class="math inline">v</span> is orthogonal to the row space, so the
+squared norm of the other solution is larger by <span
+class="math inline">\lVert v\rVert^2</span>. Among the solutions, then,
+exactly one lies in the row space, and it is the one of least norm:
+<span class="math display">\omega_\infty=J^\top
 K^{-1}\bigl(y-f_0(X)\bigr),\qquad
-f_\infty(x)-f_0(x)=\Theta(x,X)\,K^{-1}\bigl(y-f_0(X)\bigr).</span> Now
-put the prior <span class="math inline">\omega\sim\mathcal N(0,I)</span>
-on the displacement. Then <span class="math inline">f-f_0</span> is a
-Gaussian process with covariance <span
+f_\infty(x)-f_0(x)=\Theta(x,X)\,K^{-1}\bigl(y-f_0(X)\bigr).</span> The
+second formula is the first put into the linearized network, since <span
+class="math inline">\nabla_wf_0(x)\cdot J^\top</span> is the row <span
+class="math inline">\Theta(x,X)</span>. Now put the prior <span
+class="math inline">\omega\sim\mathcal N(0,I)</span> on the
+displacement. Then <span class="math inline">f-f_0</span> is a Gaussian
+process with covariance <span
 class="math inline">\nabla_wf_0(x)\cdot\nabla_wf_0(x&#39;)=\Theta(x,x&#39;)</span>,
 and by the formula above with <span
 class="math inline">\sigma^2=0</span> its posterior mean given the
@@ -473,15 +491,17 @@ class="math inline">\mathcal K</span> and <span
 class="math inline">\Theta</span> (Lee et al., equation 16), and it is
 the posterior of no single prior, except when only the last layer is
 trained, where the two kernels coincide.</p>
-<p><strong>The price of a function.</strong> Mercer’s theorem writes
-<span
+<p><strong>The price of a function.</strong> <a
+href="https://en.wikipedia.org/wiki/Mercer%27s_theorem">Mercer’s
+theorem</a> writes <span
 class="math inline">k(x,x&#39;)=\sum_i\lambda_i\phi_i(x)\phi_i(x&#39;)</span>.
 A draw from the prior is <span
 class="math inline">f=\sum_iz_i\sqrt{\lambda_i}\,\phi_i</span> with
 independent standard Gaussian <span class="math inline">z_i</span> (the
-Karhunen–Loève expansion), so the coefficient <span
-class="math inline">c_i</span> of <span
-class="math inline">\phi_i</span> has variance <span
+<a
+href="https://en.wikipedia.org/wiki/Kosambi%E2%80%93Karhunen%E2%80%93Lo%C3%A8ve_theorem">Karhunen–Loève
+expansion</a>), so the coefficient <span class="math inline">c_i</span>
+of <span class="math inline">\phi_i</span> has variance <span
 class="math inline">\lambda_i</span>. The norm of the kernel’s function
 space is <span class="math inline">\lVert
 f\rVert_k^2=\sum_ic_i^2/\lambda_i</span> (Kanagawa et al., Theorem 4.2).
@@ -1027,13 +1047,13 @@ class="math inline">\sigma^2_{\mathrm{eff}}=\sigma^2+\sum_{k&gt;\text{cutoff}}\l
 class="math display">n\,\kappa=\delta+\sum_i\lambda_i\,(1-\mathcal
 L_i)\qquad\text{against}\qquad\eta\cdot\frac{\sigma^2_{\mathrm{eff}}}{\eta}=\sigma^2+\sum_{k&gt;\text{cutoff}}\lambda_k.</span>
 The two coincide when the weights <span class="math inline">1-\mathcal
-L_i</span> are replaced by a step, 0 below the cutoff and 1 above it.
-The flow has a sharp cutoff and a free threshold for where to place it.
-The learning-curve theory has a soft one and no free threshold. The
-flow’s formula for the error also lacks the factor <span
-class="math inline">\mathcal E_0</span>. The authors call their result
-“similar” to the threshold of Canatar et al., and that is the accurate
-word.</p>
+L_i</span> are replaced by a step, 0 for each mode kept and 1 for each
+mode beyond the cutoff. The flow has a sharp cutoff and a free threshold
+for where to place it. The learning-curve theory has a soft one and no
+free threshold. The flow’s formula for the error also lacks the factor
+<span class="math inline">\mathcal E_0</span>. The authors call their
+result “similar” to the threshold of Canatar et al., and that is the
+accurate word.</p>
 </section>
 <section id="the-divergence-of-the-posterior-from-the-prior"
 class="level2">
@@ -1382,6 +1402,44 @@ Barbier et al. (<a
 href="https://arxiv.org/abs/1708.03395">arXiv:1708.03395</a>, §3.2), and
 we did not rederive them. A later paper of the same group prints the
 last as 1.12 and another as 1.13.</p>
+<p>Two formulas of Barbier et al. stand behind the thresholds. In their
+notation the dimension is <span class="math inline">n</span>, the number
+of samples is <span class="math inline">m=\alpha n</span>, and <span
+class="math inline">\rho</span> is the second moment of a weight of the
+teacher, here 1. The first formula is the limit of the free entropy, the
+logarithm of the posterior’s normalizing constant <span
+class="math inline">\mathcal Z</span> per weight (their equations 3 to 6
+and Theorem 1): <span class="math display">\frac1n\ln\mathcal Z\ \to\
+\sup_{q\in[0,\rho]}\ \inf_{r\ge0}\ f_{\rm RS}(q,r),\qquad f_{\rm
+RS}(q,r)=\psi_{P_0}(r)+\alpha\,\Psi_{P_{\rm
+out}}(q;\rho)-\frac{rq}{2}.</span> The functions <span
+class="math inline">\psi_{P_0}</span> and <span
+class="math inline">\Psi_{P_{\rm out}}</span> are the free entropies of
+two scalar problems: one weight seen through Gaussian noise, and one
+label. The maximizer <span class="math inline">q^*</span> is the overlap
+between the teacher and a sample from the posterior (their equation 7),
+and the best possible errors follow from it. The mean squared error on
+the weights is <span class="math inline">\rho-q^*</span> (equation 8),
+and equation 9 gives the test error. The second formula is the state
+evolution of message passing (equation 10), <span
+class="math display">q^t=2\,\psi&#39;_{P_0}(r^t),\qquad
+r^t=2\alpha\,\Psi&#39;_{P_{\rm out}}(q^{t-1};\rho),</span> which tracks
+the overlap between the teacher and the algorithm’s estimate after <span
+class="math inline">t</span> steps. They cite its proofs from earlier
+work. The fixed points of the recursion are the critical points of <span
+class="math inline">f_{\rm RS}</span>, so message passing is optimal
+when it converges to the maximizer and suboptimal otherwise.</p>
+<p>The three thresholds are read off these formulas. Below <span
+class="math inline">1/2</span> the fixed point <span
+class="math inline">q=0</span> of the recursion is stable (their
+equation 11). From 1 on, the maximizer is <span
+class="math inline">q^*=\rho</span>. Above 1.128 the recursion reaches
+<span class="math inline">q=\rho</span>. Theorem 1 needs Gaussian noise
+of variance <span class="math inline">\Delta&gt;0</span> in the labels
+when the output is continuous, and the authors evaluate the formulas
+numerically for the case without noise. Their channel is <span
+class="math inline">y=\lvert w^*\cdot x\rvert</span>, which carries the
+same information as the square.</p>
 <section id="what-a-fixed-kernel-sees-of-the-teacher" class="level3">
 <h3>10.1 What a fixed kernel sees of the teacher</h3>
 <p>This argument is ours. It applies a theorem of Ghorbani, Mei,

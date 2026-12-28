@@ -567,13 +567,15 @@ class="math inline">y_a</span> and the loss <span
 class="math inline">\frac1{2n}\sum_a(f(x_a)-y_a)^2</span>. Under
 gradient flow the output moves by <span
 class="math display">\frac{d}{dt}f_t(x)=-\frac1n\sum_{a=1}^n\Theta_t(x,x_a)\,\bigl(f_t(x_a)-y_a\bigr).</span>
-In general the kernel changes as the weights do, and the equation is no
-simpler than the network. Arthur Jacot, Franck Gabriel and Clément
-Hongler showed that in the limit of infinite width the kernel “converges
-to an explicit limiting kernel and it stays constant during training”.
-Their theorem takes the widths to infinity one after another, under
-gradient flow, for a smooth activation, on a bounded interval of time.
-<a href="https://arxiv.org/abs/1902.06720">Lee and colleagues (2019)</a>
+(The mathematics page writes <span class="math inline">r_a</span> for
+the residual <span class="math inline">f_t(x_a)-y_a</span>.) In general
+the kernel changes as the weights do, and the equation is no simpler
+than the network. Arthur Jacot, Franck Gabriel and Clément Hongler
+showed that in the limit of infinite width the kernel “converges to an
+explicit limiting kernel and it stays constant during training”. Their
+theorem takes the widths to infinity one after another, under gradient
+flow, for a smooth activation, on a bounded interval of time. <a
+href="https://arxiv.org/abs/1902.06720">Lee and colleagues (2019)</a>
 give the statement for all time and for discrete steps, with squared
 loss and a small enough learning rate (their Theorem 2.1). The network
 “can be effectively replaced by its first-order Taylor expansion with
@@ -590,15 +592,20 @@ fixed kernel is kernel regression, and kernel regression has a second
 reading: “the estimator of kernel ridge regression is identical to the
 posterior mean of Gaussian process regression” with the same kernel (<a
 href="https://arxiv.org/abs/1807.02582">Kanagawa et al. 2018</a>, who
-credit Kimeldorf and Wahba, 1970). Fix the convention. With <span
-class="math inline">K</span> the matrix of kernel values on the training
-points, the <em>Gram matrix</em>, the prediction is <span
-class="math inline">k(x,X)(K+\delta)^{-1}y</span>, and the ridge <span
-class="math inline">\delta</span> is the variance of the noise that the
-Gaussian process assumes in the labels. Here the order over hypotheses
-becomes a spectrum. The kernel is a prior over functions, fixed before
-the data. In the kernel’s eigenbasis the prior gives the coefficient of
-mode <span class="math inline">i</span> a variance <span
+credit Kimeldorf and Wahba, 1970). Fix the convention. Write <span
+class="math inline">X</span> for the training points taken together,
+<span class="math inline">y</span> for the vector of their targets, and
+<span class="math inline">K</span> for the matrix of kernel values
+between them, the <em>Gram matrix</em>. The prediction at an input <span
+class="math inline">x</span> is <span
+class="math inline">k(x,X)(K+\delta)^{-1}y</span>, where <span
+class="math inline">k(x,X)</span> is the row of kernel values between
+<span class="math inline">x</span> and each training point. The ridge
+<span class="math inline">\delta</span> is the variance of the noise
+that the Gaussian process assumes in the labels. Here the order over
+hypotheses becomes a spectrum. The kernel is a prior over functions,
+fixed before the data. In the kernel’s eigenbasis the prior gives the
+coefficient of mode <span class="math inline">i</span> a variance <span
 class="math inline">\lambda_i</span>, and the squared norm that kernel
 regression penalizes, i.e. the regularizer, is <span
 class="math inline">\sum_ic_i^2/\lambda_i</span> for a function with
@@ -757,14 +764,20 @@ threshold is still positive, and the equation for <span
 class="math inline">\kappa</span> shows why. Multiply it by <span
 class="math inline">\kappa</span> and rearrange: <span
 class="math display">n\,\kappa=\delta+\sum_i\lambda_i\,(1-\mathcal
-L_i).</span> The left side acts as a ridge: on Gram eigenvalues near
-<span class="math inline">n\lambda_i</span>, a ridge of <span
-class="math inline">n\kappa</span> would leave the fraction <span
-class="math inline">\lambda_i/(\lambda_i+\kappa)</span> of each mode.
-This effective ridge is the explicit ridge plus the unlearned part of
-every eigenvalue. The modes a sample cannot resolve do not vanish from
-the problem. Their eigenvalues add up to a ridge on the modes it can
-resolve.</p>
+L_i).</span> The factor <span class="math inline">n</span> converts
+units. The Gram matrix sums over the <span class="math inline">n</span>
+samples, so its eigenvalues are near <span
+class="math inline">n\lambda_i</span>, and the ridge <span
+class="math inline">\delta</span> is added on that scale. A ridge of
+<span class="math inline">n\kappa</span> there leaves the fraction <span
+class="math inline">n\lambda_i/(n\lambda_i+n\kappa)=\mathcal L_i</span>
+of each mode, so <span class="math inline">n\kappa</span> is the ridge
+the sample effectively has. It is the explicit ridge plus the unlearned
+part of every eigenvalue. The modes a sample cannot resolve do not
+vanish from the problem. Their values are nearly uncorrelated from one
+sample point to the next, so together they add to the Gram matrix nearly
+the identity times the sum of their eigenvalues. That is a ridge on the
+modes the sample can resolve.</p>
 <p>This is the second use of the renormalization group, and here it is
 the picture of the chain: sum out what is not resolved, and see what the
 remaining description looks like. Jessica Howard, Ro Jefferson, Anindita
@@ -777,7 +790,8 @@ formula above is soft. They call their result “similar” to the threshold
 of the learning-curve theory, which “is the original ridge parameter
 plus all the eigenfunctions which are unlearnable”, and the two agree
 exactly only when the soft weights <span class="math inline">1-\mathcal
-L_i</span> are replaced by a step. The <a
+L_i</span> are replaced by a step: 0 for each mode kept and 1 for each
+mode beyond the cutoff. The <a
 href="https://lukstafi.github.io/notes/how-far-the-data-reaches-mathematics.html#one-wilsonian-step">mathematics
 page</a> works one step of the flow. Atanasov and colleagues speak of
 renormalization in a second sense, which should be kept apart. In their
@@ -808,12 +822,14 @@ of samples. The factor <span class="math inline">\mathcal E_0</span>
 grows large when the <span class="math inline">n</span> units of
 learnability sit almost entirely on the first <span
 class="math inline">n</span> modes, which happens when the eigenvalues
-drop sharply near index <span class="math inline">n</span>. Adding
-samples can then raise the test error before lowering it. This peak is
-along the number of samples. The <em>double descent</em> of Belkin and
-colleagues is a different experiment, in which the size of the model
-varies at a fixed sample, and this kernel theory does not explain
-it.</p>
+drop sharply near index <span class="math inline">n</span>. Little is
+then left unlearned to serve as a ridge. Adding samples can then raise
+the test error before lowering it. The error falls again once the
+samples outnumber the strong modes, because the surplus samples average
+the noise. This peak is along the number of samples. The <em>double
+descent</em> of Belkin and colleagues is a different experiment, in
+which the size of the model varies at a fixed sample, and this kernel
+theory does not explain it.</p>
 <figure>
 <img class="fig-light" src="images/data-reaches-sample-peak.svg" alt="Test error against the number of samples for a kernel with 200 equal eigenvalues and noise in the labels. Curves are the formula in the text and points are simulations. At zero ridge the error peaks where the sample size meets the number of modes. A ridge removes the peak. The horizontal axis is the number of samples at a fixed model, so the peak is not the double descent of Belkin and colleagues, where the model grows at a fixed sample." />
 <img class="fig-dark" src="images/data-reaches-sample-peak-dark.svg" alt="Test error against the number of samples for a kernel with 200 equal eigenvalues and noise in the labels. Curves are the formula in the text and points are simulations. At zero ridge the error peaks where the sample size meets the number of modes. A ridge removes the peak. The horizontal axis is the number of samples at a fixed model, so the peak is not the double descent of Belkin and colleagues, where the model grows at a fixed sample." loading="lazy" />
@@ -1095,10 +1111,14 @@ href="https://arxiv.org/abs/1909.05989">Hanin and Nica 2020</a>, Theorem
 1). And in the scaling that Roberts, Yaida and Hanin study, the features
 inside the network do not change in training at infinite width at all.
 They conclude that “there is no representation learning at infinite
-width”, and that it first appears at order <span
-class="math inline">1/N</span>, in proportion to <span
-class="math inline">L/N</span>. The scaling matters: under another, a
-network learns features even at infinite width.</p>
+width”. It first appears in the correction of order <span
+class="math inline">1/N</span>, and that correction grows with the
+depth, as <span class="math inline">L/N</span>. The scaling is the way
+the weights and the learning rate are made to depend on the width, and
+it matters. Under another choice of it, called mean-field or
+maximal-update, a network learns features even at infinite width. <a
+href="#when-the-spectrum-moves">When the spectrum moves</a> takes that
+up.</p>
 <p>The last piece of the vocabulary appears here as well. Activation
 functions fall into universality classes, which share the exponents of
 these flows. The coefficients are not shared: the deviation grows as
@@ -1134,12 +1154,14 @@ al.).</p>
 a theorem of approximation. A kernel method builds its prediction from
 features fixed in advance, and a network adjusts its features. Andrew
 Barron showed in 1993 that a network with one hidden layer of <span
-class="math inline">n</span> units, with its inner weights adjusted,
-approximates any function whose Fourier transform has a bounded first
-moment to squared error of order <span class="math inline">1/n</span>,
-while “for series expansions with n terms, in which only the parameters
-of linear combination are adjusted”, the error “cannot be made smaller
-than order” <span class="math inline">1/n^{2/d}</span> in <span
+class="math inline">n</span> units (his <span
+class="math inline">n</span> counts units, not samples), with its inner
+weights adjusted, approximates any function whose Fourier transform has
+a bounded first moment to squared error of order <span
+class="math inline">1/n</span>, while “for series expansions with n
+terms, in which only the parameters of linear combination are adjusted”,
+the error “cannot be made smaller than order” <span
+class="math inline">1/n^{2/d}</span> in <span
 class="math inline">d</span> input dimensions (<a
 href="https://doi.org/10.1109/18.256500">Barron 1993</a>). The dimension
 still hides in the constant of the first bound, as Barron notes. And the
@@ -1335,9 +1357,43 @@ class="math inline">\alpha\approx1.128</span> (Barbier et al.).</li>
 values: “We will call <em>hard phase</em> the region of parameters
 where” the error of message passing lies strictly above the optimal one.
 Whether any efficient algorithm does better there is open. The authors
-“tend to conjecture that there is none”. The formulas behind the three
-values are proved, for labels that carry at least a little noise, and
-the values come from evaluating them numerically.</p>
+“tend to conjecture that there is none”.</p>
+<p>Two formulas stand behind the three values, and both are about one
+number, the overlap between a learner’s estimate and the teacher. The
+first gives the overlap of the best possible learner as the maximizer of
+an explicit function, and Barbier and colleagues prove it for labels
+that carry at least a little noise. The second is a recursion that
+tracks the overlap of message passing from one step to the next, proved
+in earlier work that they cite. The fixed points of the recursion are
+the critical points of the same function, and in the hard phase message
+passing stops at one that is not the maximizer. The three values come
+from evaluating the two formulas numerically with the noise removed. The
+<a
+href="https://lukstafi.github.io/notes/how-far-the-data-reaches-mathematics.html#a-teacher-that-squares">mathematics
+page</a> states both.</p>
+<blockquote>
+<p><strong>Approximate message passing.</strong> The algorithm keeps an
+estimate of each of the teacher’s weights, with an uncertainty, and
+improves them all in rounds. In a round it predicts, from its current
+estimates, what the teacher would compute on each training input. It
+compares each prediction with the label, using the teacher’s known rule,
+and gets a correction for each example. It sends the corrections back
+through the inputs. What arrives at each weight behaves like the true
+weight plus Gaussian noise, and the algorithm cleans it with what it
+knows about how the weights are distributed. One term sets a round apart
+from a gradient step: the prediction has the echo of the previous
+round’s corrections subtracted, a term physicists call the Onsager
+reaction. With the echo removed, the errors of successive rounds stay
+nearly independent, and the central limit theorem keeps them Gaussian.
+One number, the overlap, is then enough to follow the algorithm in high
+dimension, and the recursion above is the rule for that number. The name
+records the derivation. In belief propagation every weight and every
+example exchange messages, and the approximation is the same Gaussian
+limit applied to them. A round costs two multiplications by the matrix
+of inputs, about what a gradient step costs. The algorithm has to be
+told the teacher’s rule and the distribution of its weights, and a
+network trained by gradient descent is told neither.</p>
+</blockquote>
 <p>These thresholds are phase transitions in the sense in which the
 melting of ice is one. The hard phase, Barbier and colleagues write, “is
 associated to a first order phase transition”, the discontinuous kind.
@@ -1478,17 +1534,17 @@ like “sang”. The model’s facts have no neighbors. The <a
 href="https://lukstafi.github.io/notes/how-far-the-data-reaches-mathematics.html#rules-and-facts">mathematics
 page</a> shows where the cells come from.</p>
 <p>Fixed features pay a price all the same. In the model “no choice of
-kernel or regularization can beat the α^{-1/2} rate” at which the error
-on the rule falls, where the best possible learner’s error falls as
-<span class="math inline">1/\alpha</span>. The authors also tried
-images, with cats against dogs as the rule and randomly labeled cars as
-the facts. Fixed kernels show the model’s trade-off. On the
-representation of a trained convolutional network of four layers, “the
-readout attaining the minimum test error still classifies every
-randomized example correctly.” They add that the experiment “does not
-explain how neural-network training constructs such representations”.
-The model’s results come from the replica method and none is a
-theorem.</p>
+kernel or regularization can beat the <span
+class="math inline">\alpha^{-1/2}</span> rate” at which the error on the
+rule falls, where the best possible learner’s error falls as <span
+class="math inline">1/\alpha</span>. The authors also tried images, with
+cats against dogs as the rule and randomly labeled cars as the facts.
+Fixed kernels show the model’s trade-off. On the representation of a
+trained convolutional network of four layers, “the readout attaining the
+minimum test error still classifies every randomized example correctly.”
+They add that the experiment “does not explain how neural-network
+training constructs such representations”. The model’s results come from
+the replica method and none is a theorem.</p>
 </section>
 <section id="a-spectrum-that-is-learned" class="level3">
 <h3>A spectrum that is learned</h3>
@@ -1734,11 +1790,16 @@ reaches perfect prediction for all <span class="math inline">L</span>”
 Proposition 4.2 and Corollary 4.3). The statements are proved, the
 second for linear students of a restricted form. The reason is plain
 once stated. A softmax can point at one token. A linear weighting
-averages over all of them, and every other token adds noise. The authors
-cite measurements on language models that fit the result: models that
-replace softmax attention by a state-space layer or a kernelized
-attention “consistently underperform softmax attention on retrieval
-tasks”.</p>
+averages over all of them, and every other token adds noise. <a
+href="https://lukstafi.github.io/notes/every-layer-a-store.html#softmax-attention-uses-every-power"><em>Every
+Layer a Store</em></a> met the same noise as the interference among the
+keys of a store: read linearly, a store recalls about as many items as
+it has dimensions, and the exponential in the softmax suppresses the
+competing keys. There it was a count for random keys, and here it is a
+theorem about what a trained student can reach. The authors cite
+measurements on language models that fit the result: models that replace
+softmax attention by a state-space layer or a kernelized attention
+“consistently underperform softmax attention on retrieval tasks”.</p>
 <p><strong>What is not solved.</strong> These are solved models and not
 a solved theory of attention. The tokens are independent Gaussian
 vectors with no structure among them. The sequence length stays fixed.
@@ -1837,14 +1898,10 @@ samples per weight for the teacher that squares. And the spectrum the
 data reach down is the teacher’s own, as far as its eigenvalues stand
 above the noise of a finite sample, and no deeper in rank than the
 student is wide.</p>
-<p>Two questions are left for later essays. The renormalization group
-was used here on distributions and on kernels. A fixed point and a
-universality class can also be asked for among laws, and an essay on the
-geometry of the space of possible rules will take that up. And which
-regime a network was trained in decides what its features can be: in the
-lazy regime they are the random features of its initialization, and only
-outside it are they learned. An essay on interpretability will start
-from there.</p>
+<p>One question is left for a later essay. Which regime a network was
+trained in decides what its features can be: in the lazy regime they are
+the random features of its initialization, and only outside it are they
+learned. An essay on interpretability will start from there.</p>
 <p><em>Sources.</em> Textbook and classical theory: Shalev-Shwartz and
 Ben-David, <em>Understanding Machine Learning</em> (Cambridge University
 Press, 2014); Valiant, “A theory of the learnable”, Commun. ACM 27
