@@ -106,6 +106,18 @@ tracks:
           - slug: the-demon-is-a-learner-mathematics
             depth: optional
           - slug: before-the-search-settles
+          - slug: how-far-the-data-reaches
+            assumes: The Demon Is a Learner, on which the essay says it builds (gradient descent as motion against friction, the Polyak–Łojasiewicz condition); Before the Search Settles for Solomonoff's prior.
+            check: >
+              Added 28 Dec 2026. The placement is provisional. This is a
+              learning-theory essay, and it could instead anchor a stage of
+              its own. It cross-links Every Layer a Store (softmax and
+              interference) and The Algebraic Mind Meets the Neural World
+              (rules and facts). Its sidecar and that of its mathematics page
+              were written by Claude at publication and have not been
+              reviewed.
+          - slug: how-far-the-data-reaches-mathematics
+            depth: optional
     cross-track:
       - the-standard-of-motion        # prerequisite of The Demon Is a Learner
       - the-standard-of-motion-mathematics  # prerequisite of the Demon's mathematics page
@@ -114,6 +126,8 @@ tracks:
       - the-given-and-the-found       # cited by Before the Search Settles (§6)
       - how-does-a-policy-improve     # cited by four pages of this track
       - who-teaches-the-weights
+      - every-layer-a-store           # softmax and interference, cited by How Far the Data Reaches
+      - algebraic-mind-meets-neural-world  # Pinker's rule and memory, cited by How Far the Data Reaches
 
   - id: which-intelligence
     title: Which intelligence

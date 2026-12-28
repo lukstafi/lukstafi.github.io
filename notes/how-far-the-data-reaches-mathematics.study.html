@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta property="og:title" content="Study notes: How Far the Data Reaches: The Mathematics">
+  <meta property="og:url" content="https://lukstafi.github.io/notes/how-far-the-data-reaches-mathematics.study.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="lukstafi&#x27;s blog">
+  <meta name="twitter:card" content="summary">
+  <title>Study notes: How Far the Data Reaches: The Mathematics</title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <link rel="stylesheet" href="/assets/tufte.css">
+  <link rel="stylesheet" href="/assets/pandoc-tufte.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css" />
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  <script>(function(){var t=localStorage.getItem('theme-preference');if(t)document.documentElement.setAttribute('data-theme',t);})()</script>
+</head>
+<body>
+<nav class="site-nav">
+  <a href="/">Home</a> &middot; <a href="/study/">Study Guide</a> &middot; <a href="/about.html">About</a> &middot; <a href="https://lukstafi.substack.com">Substack</a>
+</nav>
+<div class="theme-toggle">
+  <button id="theme-btn" aria-label="Toggle dark mode">&#9788;</button>
+</div>
+<article>
+<header>
+<h1 class="title">Study notes: How Far the Data Reaches: The
+Mathematics</h1>
+</header>
+<p>Recall questions for <a
+href="/notes/how-far-the-data-reaches-mathematics.html"><em>How Far the
+Data Reaches: The Mathematics</em></a>. Answer each from memory, then
+open the answer to compare. The link under a question leads to the
+section it draws on.</p>
+<section id="before-reading" class="level2">
+<h2>Before reading</h2>
+<p>Helpful, not required:</p>
+<ul>
+<li><a href="/notes/how-far-the-data-reaches.html"><em>How Far the Data
+Reaches</em></a>: what the derivations are for.</li>
+<li><a
+href="/notes/the-demon-is-a-learner-mathematics.html#gibbss-variational-principle-is-the-evidence-lower-bound"><em>The
+Demon Is a Learner: The Mathematics</em>, “12.2 Gibbs’s variational
+principle is the evidence lower bound”</a>: the PAC-Bayes bound, which
+this page does not repeat.</li>
+<li><a
+href="/notes/the-demon-is-a-learner-mathematics.html#mean-field-and-the-cavity"><em>The
+Demon Is a Learner: The Mathematics</em>, “12.9 Mean field and the
+cavity”</a>: the cavity method on graphs.</li>
+<li><a
+href="/notes/the-demon-is-a-learner-mathematics.html#laplaces-method-measures-the-width-of-a-basin"><em>The
+Demon Is a Learner: The Mathematics</em>, “12.4 Laplace’s method
+measures the width of a basin”</a>: Laplace’s method and the caveat on
+flat minima.</li>
+<li><a
+href="/notes/the-demon-is-a-learner-mathematics.html#the-overdamped-limit"><em>The
+Demon Is a Learner: The Mathematics</em>, “7. The overdamped limit”</a>:
+gradient flow as the overdamped limit.</li>
+</ul>
+</section>
+<section id="questions" class="level2">
+<h2>Questions</h2>
+<p>These questions follow the order of the page. Where the page marks a
+derivation as its authors’ own, as transcribed from a paper, or as cited
+without a check, the answers keep the mark, and the last question asks
+for the marks together.</p>
+<section id="a-budget-of-failure-probability" class="level3"
+data-kind="derive">
+<h3 data-kind="derive">A budget of failure probability</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-count-and-the-order">1.
+The count and the order ↗</a>
+</div>
+<p>Derive the description-length bound from Hoeffding’s inequality.
+Where does the order over hypotheses enter the proof? For a finite class
+of 1,024 hypotheses with equal weights, evaluate the second term of the
+bound at <span class="math inline">n=1{,}000</span> and <span
+class="math inline">\delta=0.05</span>.</p>
+<details class="answer"><summary>Answer</summary>
+<p>For a hypothesis fixed before the sample is drawn, Hoeffding’s
+inequality gives <span class="math inline">\Pr[L_D(h)-L_S(h)&gt;t]\le
+e^{-2nt^2}</span>. Give each hypothesis of a countable class a weight
+<span class="math inline">w(h)\ge0</span> with <span
+class="math inline">\sum_hw(h)\le1</span>, chosen before the sample, and
+allow it a failure probability <span
+class="math inline">w(h)\,\delta</span>. That fixes its own deviation by
+<span class="math inline">e^{-2nt(h)^2}=w(h)\delta</span>. The failure
+probabilities sum to at most <span class="math inline">\delta</span>, so
+with probability at least <span class="math inline">1-\delta</span>, for
+every <span class="math inline">h</span> at once, <span
+class="math display">L_D(h)\le
+L_S(h)+\sqrt{\frac{\ln\frac1{w(h)}+\ln\frac1\delta}{2n}}.</span> A
+prefix-free description language gives the weights <span
+class="math inline">2^{-|h|}</span>, which sum to at most 1 by Kraft’s
+inequality, and <span
+class="math inline">\ln\frac1{w(h)}=|h|\ln2\le|h|</span>.</p>
+<p>The order enters as the weights: “The whole proof is a budget of
+failure probability spent unevenly, and the order over hypotheses is the
+spending plan.”</p>
+<p>With equal weights <span class="math inline">1/1024</span> the term
+is <span
+class="math inline">\sqrt{(\ln1024+\ln20)/2000}=\sqrt{(6.93+3.00)/2000}=0.070</span>.</p>
+</details>
+</section>
+<section id="random-labels-and-the-rademacher-complexity" class="level3"
+data-kind="compute">
+<h3 data-kind="compute">Random labels and the Rademacher complexity</h3>
+<div class="study-meta">
+<span class="study-kind">compute</span> <a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-count-and-the-order">1.
+The count and the order ↗</a>
+</div>
+<p>Training on random binary labels returns a hypothesis of the class
+that gets a fraction <span class="math inline">A</span> of them right.
+Bound the empirical Rademacher complexity of the class from below, and
+evaluate the bound for a mean accuracy of <span
+class="math inline">0.95</span>. Which two gaps separate the argument
+from the experiment of Zhang et al.?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The complexity is <span class="math inline">\hat{\mathfrak
+R}(H)=\mathbb E_\sigma\,\sup_{h\in
+H}\frac1n\sum_a\sigma_a\,h(x_a)</span>, with <span
+class="math inline">\sigma_a</span> independent uniform signs. Take the
+signs as labels. A hypothesis that classifies a fraction <span
+class="math inline">A(\sigma)</span> of the points correctly makes the
+sum <span class="math inline">A-(1-A)=2A-1</span>, so the supremum is at
+least that. Averaging over <span class="math inline">\sigma</span>,
+<span class="math display">\hat{\mathfrak R}(H)\ \ge\ 2\,\mathbb
+E_\sigma[A(\sigma)]-1.</span> A mean accuracy of <span
+class="math inline">0.95</span> gives a complexity of at least <span
+class="math inline">0.90</span>, against a largest possible value of 1.
+A bound of the form <span class="math inline">L_D\le L_S+2\hat{\mathfrak
+R}+\dots</span> then says nothing.</p>
+<p>The experiments have ten or a thousand classes and not two, and they
+report accuracy for a few draws of the labels and not its mean.</p>
+</details>
+</section>
+<section id="decimation" class="level3" data-kind="derive">
+<h3 data-kind="derive">Decimation</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/how-far-the-data-reaches-mathematics.html#decimation-of-the-ising-chain">2.
+Decimation of the Ising chain ↗</a>
+</div>
+<p>Sum over one spin <span class="math inline">s</span> of the Ising
+chain whose neighbors are <span class="math inline">a</span> and <span
+class="math inline">b</span>, and derive the new coupling. Check <span
+class="math inline">\tanh J&#39;=\tanh^2J</span> at <span
+class="math inline">J=1</span>. What does the sum prove that the
+correlation <span class="math inline">t^2</span> of spins two places
+apart does not?</p>
+<details class="answer"><summary>Answer</summary>
+<p>Only two factors contain <span class="math inline">s</span>: <span
+class="math display">\sum_{s=\pm1}e^{Js(a+b)}=2\cosh\bigl(J(a+b)\bigr).</span>
+The neighbors are <span class="math inline">\pm1</span>, so the result
+is <span class="math inline">2\cosh2J</span> when <span
+class="math inline">a=b</span> and <span class="math inline">2</span>
+when <span class="math inline">a\ne b</span>. Any function of two spins
+that depends only on whether they agree can be written <span
+class="math inline">A\,e^{J&#39;ab}</span>. Matching the two cases gives
+<span class="math inline">A\,e^{J&#39;}=2\cosh2J</span> and <span
+class="math inline">A\,e^{-J&#39;}=2</span>, so <span
+class="math inline">e^{2J&#39;}=\cosh2J</span> and <span
+class="math display">\tanh
+J&#39;=\frac{\cosh2J-1}{\cosh2J+1}=\tanh^2J.</span></p>
+<p>At <span class="math inline">J=1</span>: <span
+class="math inline">\cosh2=3.762</span>, so <span
+class="math inline">J&#39;=\tfrac12\ln3.762=0.6625</span>, and <span
+class="math inline">\tanh0.6625=0.580=0.7616^2</span>.</p>
+<p>The new neighbors were two places apart, which gives <span
+class="math inline">t&#39;=t^2</span> at once, provided one knows that
+the new chain has no other couplings. The sum is the proof that it has
+none.</p>
+</details>
+</section>
+<section id="the-central-limit-theorem-as-a-fixed-point" class="level3"
+data-kind="compute">
+<h3 data-kind="compute">The central limit theorem as a fixed point</h3>
+<div class="study-meta">
+<span class="study-kind">compute</span> <a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-central-limit-theorem-as-a-fixed-point">3.
+The central limit theorem as a fixed point ↗</a>
+</div>
+<p>From the cumulant generating function, derive how the step <span
+class="math inline">X&#39;=(X_1+X_2)/\sqrt2</span> acts on the
+cumulants, and find its fixed points. The exponential distribution with
+its mean subtracted has cumulants <span
+class="math inline">\kappa_k=(k-1)!</span>. Compute its third and fourth
+cumulants after four steps. What does the argument need that the theorem
+does not?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The cumulants are the coefficients of <span
+class="math inline">\ln\mathbb
+E\,e^{sX}=\sum_{k\ge1}\kappa_ks^k/k!</span>. For independent quantities
+the generating functions add, so cumulants add. And <span
+class="math inline">\ln\mathbb E\,e^{s(cX)}</span> is the generating
+function of <span class="math inline">X</span> at <span
+class="math inline">cs</span>, so <span
+class="math inline">\kappa_k(cX)=c^k\kappa_k(X)</span>. Hence <span
+class="math inline">\kappa_k&#39;=2\cdot2^{-k/2}\kappa_k=2^{1-k/2}\kappa_k</span>.
+A fixed point has <span class="math inline">\kappa_k=0</span> for every
+<span class="math inline">k\ne2</span>, which leaves <span
+class="math inline">\kappa_2</span> free: the centered Gaussians.</p>
+<p>Here <span class="math inline">\kappa_3=2</span> and <span
+class="math inline">\kappa_4=6</span>. After four steps <span
+class="math inline">n=16</span> and <span
+class="math inline">\kappa_k=n^{1-k/2}\kappa_k(X)</span>, so <span
+class="math inline">\kappa_3=2/4=0.5</span> and <span
+class="math inline">\kappa_4=6/16=0.375</span>.</p>
+<p>The argument through cumulants needs all moments to exist. The
+theorem itself needs only a finite variance, and distributions without
+one flow to other fixed points, the stable laws, under a step with a
+different rescaling.</p>
+</details>
+</section>
+<section id="the-interpolant-of-least-displacement" class="level3"
+data-kind="derive">
+<h3 data-kind="derive">The interpolant of least displacement</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-kernel-as-a-prior">4.3
+The kernel as a prior ↗</a>
+</div>
+<p>For the linearized network <span
+class="math inline">f(x)=f_0(x)+\nabla_wf_0(x)\cdot\omega</span>, show
+that gradient descent from <span class="math inline">\omega=0</span>
+converges to the fit of least norm. Check the formula with one training
+point, two weights, <span class="math inline">J=(3,4)</span> and a
+residual target of 5, against the solution <span
+class="math inline">(5/3,\,0)</span>. Under which prior is the change of
+the function a posterior mean?</p>
+<details class="answer"><summary>Answer</summary>
+<p>Gradient descent changes <span class="math inline">\omega</span> only
+by multiples of the rows of <span class="math inline">J</span>, so <span
+class="math inline">\omega</span> stays in the row space of <span
+class="math inline">J</span>. A vector in the row space is <span
+class="math inline">J^\top\alpha</span>. It fits the data when <span
+class="math inline">K\alpha=y-f_0(X)</span>, which for an invertible
+<span class="math inline">K</span> fixes <span
+class="math inline">\alpha</span>. Any other solution differs by a
+vector <span class="math inline">v</span> with <span
+class="math inline">Jv=0</span>, which is orthogonal to the row space,
+so its squared norm is larger by <span class="math inline">\lVert
+v\rVert^2</span>. Hence <span class="math display">\omega_\infty=J^\top
+K^{-1}\bigl(y-f_0(X)\bigr),\qquad
+f_\infty(x)-f_0(x)=\Theta(x,X)\,K^{-1}\bigl(y-f_0(X)\bigr).</span></p>
+<p>In the example <span class="math inline">K=25</span>, <span
+class="math inline">\alpha=0.2</span> and <span
+class="math inline">\omega_\infty=(0.6,\,0.8)</span>, of norm 1. The
+vector <span class="math inline">(5/3,\,0)</span> also fits, since <span
+class="math inline">3\times5/3=5</span>, and its norm is <span
+class="math inline">1.67</span>.</p>
+<p>Put the prior <span class="math inline">\omega\sim\mathcal
+N(0,I)</span> on the displacement. Then <span
+class="math inline">f-f_0</span> is a Gaussian process with covariance
+<span class="math inline">\Theta</span>, and its posterior mean given
+the residual targets, at zero noise, is the same expression. The
+argument is the page’s own.</p>
+</details>
+</section>
+<section id="three-roles-of-the-gram-matrix" class="level3"
+data-kind="derive">
+<h3 data-kind="derive">Three roles of the Gram matrix</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/how-far-the-data-reaches-mathematics.html#three-roles-of-the-gram-matrix">4.4
+Three roles of the Gram matrix ↗</a>
+</div>
+<p>From the Gram matrix <span class="math inline">K=JJ^\top</span>,
+derive the Polyak–Łojasiewicz constant of the squared loss and the
+sharpness. A sample of <span class="math inline">n=2</span> has Gram
+eigenvalues 6 and 2. Give the constant, the two rates, the sharpness and
+the largest stable step.</p>
+<details class="answer"><summary>Answer</summary>
+<p>At any <span class="math inline">w</span> of any model <span
+class="math inline">\nabla L=\frac1nJ^\top r</span>, with <span
+class="math inline">r</span> the residual, so <span
+class="math display">\tfrac12\lvert\nabla L\rvert^2=\frac{r^\top
+Kr}{2n^2}\ \ge\ \frac{\mu_n}{n}\cdot\frac{\lvert
+r\rvert^2}{2n}=\frac{\mu_n}{n}\,L,</span> with equality when <span
+class="math inline">r</span> is the bottom eigenvector of <span
+class="math inline">K</span>. The constant is <span
+class="math inline">\mu_n/n</span>, wherever <span
+class="math inline">\mu_n</span> is bounded below.</p>
+<p>The Hessian is <span class="math inline">\frac1nJ^\top
+J+\frac1n\sum_ar_a\nabla_w^2f(x_a)</span>. The second term vanishes when
+<span class="math inline">f</span> is affine in <span
+class="math inline">w</span>, and in any model at a point where the
+residual is zero. <span class="math inline">J^\top J</span> and <span
+class="math inline">JJ^\top</span> have the same nonzero eigenvalues, so
+the nonzero eigenvalues of the Hessian are <span
+class="math inline">\mu_j/n</span>, and the sharpness is <span
+class="math inline">\mu_1/n</span>.</p>
+<p>In the example the constant is <span class="math inline">1</span>.
+The residual obeys <span class="math inline">\dot r=-\frac1nKr</span>,
+so the rates are <span class="math inline">3</span> and <span
+class="math inline">1</span>. The sharpness is <span
+class="math inline">3</span>, and a step multiplies the displacement
+along the sharpest direction by <span
+class="math inline">1-3\eta</span>, which shrinks it only for <span
+class="math inline">\eta&lt;2/3</span>.</p>
+</details>
+</section>
+<section id="the-sum-rule" class="level3" data-kind="compute">
+<h3 data-kind="compute">The sum rule</h3>
+<div class="study-meta">
+<span class="study-kind">compute</span> <a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-sum-rule">5.1
+The sum rule ↗</a>
+</div>
+<p>Write the learnability of mode <span class="math inline">i</span> on
+a given sample, and derive the sum rule. A sample of three points has
+Gram eigenvalues 9, 3 and 1. With ridge <span
+class="math inline">\delta=1</span>, compute the total learnability in
+two ways. At zero ridge, compute the estimate <span
+class="math inline">\hat\kappa=1/\operatorname{tr}K^{-1}</span> of the
+threshold and check it against its two bounds.</p>
+<details class="answer"><summary>Answer</summary>
+<p>Let the target be <span class="math inline">\phi_i</span>, so that
+<span class="math inline">y=\zeta_i</span>, the eigenfunction evaluated
+on the sample. The coefficient of <span
+class="math inline">\phi_i</span> in the fitted function is <span
+class="math inline">\hat{\mathcal
+L}_i=\lambda_i\,\zeta_i^\top(K+\delta)^{-1}\zeta_i</span>. Since <span
+class="math inline">K=\sum_i\lambda_i\zeta_i\zeta_i^\top</span>, summing
+over modes gives <span class="math display">\sum_i\hat{\mathcal
+L}_i=\operatorname{tr}\bigl[(K+\delta)^{-1}K\bigr]=n-\delta\operatorname{tr}(K+\delta)^{-1}.</span>
+Nothing was assumed about the features.</p>
+<p>In the example <span
+class="math inline">\sum_j\mu_j/(\mu_j+1)=0.9+0.75+0.5=2.15</span>, and
+<span class="math inline">3-(0.1+0.25+0.5)=2.15</span>.</p>
+<p>At zero ridge <span
+class="math inline">\hat\kappa=1/(\tfrac19+\tfrac13+1)=0.69</span>, the
+harmonic mean of the Gram eigenvalues divided by <span
+class="math inline">n</span>. A harmonic mean of <span
+class="math inline">n</span> positive numbers lies between the smallest
+and <span class="math inline">n</span> times the smallest, so <span
+class="math inline">\mu_n/n\le\hat\kappa\le\mu_n</span>: here <span
+class="math inline">0.33\le0.69\le1</span>. The left end is the PL
+constant, so the slowest rate of training and the threshold of learning
+are not one number.</p>
+</details>
+</section>
+<section id="one-mode-removed-one-threshold" class="level3"
+data-kind="derive">
+<h3 data-kind="derive">One mode removed, one threshold</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/how-far-the-data-reaches-mathematics.html#one-mode-removed">5.2
+One mode removed ↗</a>
+</div>
+<p>Take mode <span class="math inline">i</span> out of the Gram matrix
+and derive the exact form of its learnability. Which step toward a
+single threshold <span class="math inline">\kappa</span> is not proved?
+For the spectrum <span class="math inline">\lambda_i=i^{-2}</span> at
+zero ridge, replace the sum by an integral and find <span
+class="math inline">\kappa</span> in terms of <span
+class="math inline">n</span>.</p>
+<details class="answer"><summary>Answer</summary>
+<p>Write <span
+class="math inline">K=K_{-i}+\lambda_i\zeta_i\zeta_i^\top</span> and
+<span
+class="math inline">q_i=\zeta_i^\top(K_{-i}+\delta)^{-1}\zeta_i</span>.
+The Sherman–Morrison formula for a rank-one change gives <span
+class="math inline">\zeta_i^\top(K+\delta)^{-1}\zeta_i=q_i/(1+\lambda_iq_i)</span>,
+so <span class="math display">\hat{\mathcal
+L}_i=\frac{\lambda_i}{\lambda_i+1/q_i}.</span> The form is exact. Each
+mode has its own threshold <span class="math inline">1/q_i</span>, fixed
+by how the rest of the kernel looks from that mode.</p>
+<p>The step that is not proved is that the thresholds are one number. If
+<span class="math inline">\zeta_i</span> behaves like a vector of
+independent Gaussian entries, independent of the other modes, then <span
+class="math inline">q_i</span> concentrates on <span
+class="math inline">\operatorname{tr}(K_{-i}+\delta)^{-1}</span>, which
+hardly depends on <span class="math inline">i</span>. Simon et al. argue
+this without proving it and call the results nonrigorous. Granting one
+threshold, the sum rule at zero ridge fixes it: <span
+class="math inline">\sum_i\lambda_i/(\lambda_i+\kappa)=n</span>.</p>
+<p>For <span class="math inline">\lambda_i=i^{-2}</span>, <span
+class="math display">n\approx\int_0^\infty\frac{dx}{1+\kappa
+x^2}=\frac\pi2\,\kappa^{-1/2},\qquad\text{so}\qquad\kappa\approx\Bigl(\frac\pi2\Bigr)^2n^{-2}\approx2.5\,n^{-2}.</span>
+The threshold is the <span class="math inline">n</span>-th eigenvalue
+times a constant.</p>
+</details>
+</section>
+<section id="the-test-error-and-its-peak" class="level3"
+data-kind="compute">
+<h3 data-kind="compute">The test error and its peak</h3>
+<div class="study-meta">
+<span class="study-kind">compute</span> <a
+href="/notes/how-far-the-data-reaches-mathematics.html#a-peak-in-the-number-of-samples-and-benign-overfitting">5.6
+A peak in the number of samples, and benign overfitting ↗</a>
+</div>
+<p>The test error is <span class="math inline">\mathcal E=\mathcal
+E_0B</span>, with <span class="math inline">B=\sum_j(1-\mathcal
+L_j)^2v_j^2+\epsilon^2</span> and <span class="math inline">\mathcal
+E_0=n/(n-\sum_i\mathcal L_i^2)</span>. Which part is a bias and which a
+variance? For <span class="math inline">M=200</span> equal eigenvalues
+at zero ridge, with <span class="math inline">\lvert v\rvert^2=1</span>
+and <span class="math inline">\epsilon^2=0.1</span>, compute the error
+at <span class="math inline">n=100</span>, <span
+class="math inline">180</span>, <span class="math inline">300</span> and
+<span class="math inline">400</span>. Then estimate <span
+class="math inline">\mathcal E_0-1</span> for <span
+class="math inline">k=10</span> resolved modes, <span
+class="math inline">n=1{,}000</span> and a tail of effective rank <span
+class="math inline">R_k=100{,}000</span>.</p>
+<details class="answer"><summary>Answer</summary>
+<p><span class="math inline">B</span> itself is a bias: each mode is
+shrunk by its learnability. The rest, <span
+class="math inline">(\mathcal E_0-1)B</span>, is a variance: the bias
+and the noise fed back through the modes that were fitted.</p>
+<p>For <span class="math inline">n&lt;M</span> every learnability is
+<span class="math inline">n/M</span>, so <span
+class="math inline">\mathcal E_0=M/(M-n)</span> and <span
+class="math inline">\mathcal E=(1-\tfrac nM)\lvert
+v\rvert^2+\tfrac{M}{M-n}\epsilon^2</span>. That is <span
+class="math inline">0.5+0.2=0.7</span> at <span
+class="math inline">n=100</span> and <span
+class="math inline">0.1+1.0=1.1</span> at <span
+class="math inline">n=180</span>. For <span
+class="math inline">n&gt;M</span> the threshold is zero, every
+learnability is 1, and <span class="math inline">\mathcal
+E=\tfrac{n}{n-M}\epsilon^2</span>: <span class="math inline">0.3</span>
+at <span class="math inline">n=300</span> and <span
+class="math inline">0.2</span> at <span
+class="math inline">n=400</span>. The error diverges at <span
+class="math inline">n=M</span> from both sides.</p>
+<p>With the first <span class="math inline">k</span> modes resolved and
+the rest far below the threshold, the tail is the ridge, and <span
+class="math display">\mathcal E_0-1\approx\frac kn+\frac{n}{R_k},\qquad
+R_k=\frac{\bigl(\sum_{i&gt;k}\lambda_i\bigr)^2}{\sum_{i&gt;k}\lambda_i^2}.</span>
+Here that is <span class="math inline">0.01+0.01=0.02</span>. Fitting
+noise is cheap when few modes are resolved and the tail has an effective
+rank much larger than <span class="math inline">n</span>.</p>
+</details>
+</section>
+<section id="one-wilsonian-step" class="level3" data-kind="derive">
+<h3 data-kind="derive">One Wilsonian step</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/how-far-the-data-reaches-mathematics.html#one-wilsonian-step">6.
+One Wilsonian step ↗</a>
+</div>
+<p>Without the field theory, show why the modes above a cutoff act as
+noise in the labels. The noise variance is <span
+class="math inline">0.1</span>, and the modes beyond the cutoff have
+eigenvalues that sum to <span class="math inline">0.4</span>. What
+fraction of a mode with eigenvalue <span class="math inline">0.01</span>
+is learned from a mean of 100 samples in the formula of Howard et al.?
+When does that formula coincide with the learning-curve theory?</p>
+<details class="answer"><summary>Answer</summary>
+<p>Write the process as <span
+class="math inline">f=f_&lt;+f_&gt;</span>. On the training inputs the
+part above the cutoff is a vector <span class="math inline">g</span>,
+and under the prior it is Gaussian with covariance <span
+class="math inline">\sum_{k&gt;\text{cutoff}}\lambda_k\,\phi_k(x_a)\phi_k(x_b)</span>.
+Averaged over the draw of the inputs, <span
+class="math inline">\phi_k(x_a)\phi_k(x_b)</span> is <span
+class="math inline">\delta_{ab}</span>, because the eigenfunctions are
+orthonormal and the inputs independent. Replace the covariance by its
+average, <span
+class="math inline">\bigl(\sum_{k&gt;\text{cutoff}}\lambda_k\bigr)I</span>.
+Then <span class="math inline">g</span> is white noise, independent of
+<span class="math inline">f_&lt;</span>, and the observations are
+observations of <span class="math inline">f_&lt;</span> with noise
+variance <span
+class="math inline">\sigma^2+\sum_{k&gt;\text{cutoff}}\lambda_k</span>.
+Noise in the labels is a ridge.</p>
+<p>Here the ridge becomes <span class="math inline">0.1+0.4=0.5</span>,
+and the mode is learned in the fraction <span
+class="math inline">0.01/(0.01+0.5/100)=2/3</span>.</p>
+<p>The formula coincides with <span
+class="math inline">n\kappa=\delta+\sum_i\lambda_i(1-\mathcal
+L_i)</span> when the weights <span class="math inline">1-\mathcal
+L_i</span> are replaced by a step, 0 for each mode kept and 1 for each
+mode beyond the cutoff.</p>
+</details>
+</section>
+<section id="the-divergence-of-the-posterior-from-the-prior"
+class="level3" data-kind="compute">
+<h3 data-kind="compute">The divergence of the posterior from the
+prior</h3>
+<div class="study-meta">
+<span class="study-kind">compute</span> <a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-divergence-of-the-posterior-from-the-prior">7.
+The divergence of the posterior from the prior ↗</a>
+</div>
+<p>For Gaussian-process regression with noise variance <span
+class="math inline">\delta</span>, give the divergence of the posterior
+from the prior in terms of the Gram eigenvalues, and name its three
+terms. Evaluate it for <span class="math inline">n=2</span>, Gram
+eigenvalues 3 and 1, <span class="math inline">\delta=1</span>, and
+targets with components 2 and 1 along the two eigenvectors. What happens
+at zero ridge?</p>
+<details class="answer"><summary>Answer</summary>
+<p><span
+class="math display">D(\text{posterior}\,\Vert\,\text{prior})=\tfrac12\Bigl[\sum_{j=1}^n\ln\Bigl(1+\frac{\mu_j}{\delta}\Bigr)-\sum_i\hat{\mathcal
+L}_i+y^\top(K+\delta)^{-1}K(K+\delta)^{-1}y\Bigr].</span> The first term
+counts, on a logarithmic scale, the Gram eigenvalues that stand above
+the ridge. The second is the total learnability. The third is the
+squared norm of the fitted function in the kernel’s function space.</p>
+<p>In the example the first term is <span
+class="math inline">\ln4+\ln2=2.08</span>. The second is <span
+class="math inline">\tfrac34+\tfrac12=1.25</span>. The third is <span
+class="math inline">\sum_jy_j^2\,\mu_j/(\mu_j+\delta)^2=4\times\tfrac3{16}+1\times\tfrac14=1</span>.
+So <span class="math inline">D=\tfrac12(2.08-1.25+1)=0.91</span>
+nats.</p>
+<p>At zero ridge the divergence is infinite, since <span
+class="math inline">\ln(1+\mu_j/\delta)\to\infty</span>. A predictor
+that interpolates has no finite divergence from the prior, and a bound
+of this family then needs a posterior with some width.</p>
+</details>
+</section>
+<section id="the-edge-of-stability-from-a-cubic-term" class="level3"
+data-kind="derive">
+<h3 data-kind="derive">The edge of stability from a cubic term</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-edge-of-stability">8.
+The edge of stability ↗</a>
+</div>
+<p>Let <span class="math inline">x</span> be the displacement along the
+top eigenvector of the Hessian, and <span
+class="math inline">y=S-2/\eta</span> the excess of the sharpness over
+the threshold. Derive the two-variable map of Damian, Nichani and Lee.
+With <span class="math inline">\alpha=0.02</span> and <span
+class="math inline">\beta=4</span>, find the size of the oscillation at
+the fixed point of its continuous-time form. By how much does the
+average of the loss then exceed the loss at the averaged weights when
+<span class="math inline">\eta=0.5</span>?</p>
+<details class="answer"><summary>Answer</summary>
+<p>Along the top eigenvector the loss is a parabola of curvature <span
+class="math inline">S</span>, so a step multiplies the displacement by
+<span class="math inline">1-\eta S=-(1+\eta y)</span>: <span
+class="math display">x_{t+1}\approx-(1+\eta y_t)\,x_t.</span> The
+sharpness changes for two reasons. The motion along the valley changes
+it at the rate <span class="math inline">\alpha=-\nabla L\cdot\nabla
+S</span> per unit of step size, and <span
+class="math inline">\alpha&gt;0</span> is progressive sharpening. The
+loss also contains the term <span
+class="math inline">\tfrac12S(w)x^2</span>, whose gradient with respect
+to the position is <span class="math inline">\tfrac12x^2\nabla S</span>,
+so a gradient step lowers <span class="math inline">S</span> by <span
+class="math inline">\eta\tfrac12x^2\lvert\nabla S\rvert^2</span>. With
+<span class="math inline">\beta=\lvert\nabla S\rvert^2</span>, <span
+class="math display">y_{t+1}\approx
+y_t+\eta\Bigl(\alpha-\frac\beta2x_t^2\Bigr).</span></p>
+<p>In continuous time, with <span class="math inline">X=\lvert
+x\rvert</span>, the pair becomes <span
+class="math inline">X&#39;=XY</span>, <span
+class="math inline">Y&#39;=\alpha-\tfrac\beta2X^2</span>, with the fixed
+point <span class="math inline">Y=0</span>, <span
+class="math inline">X=\sqrt{2\alpha/\beta}</span>. Here <span
+class="math inline">X=\sqrt{0.04/4}=0.1</span>.</p>
+<p>The central flow has an oscillation of variance <span
+class="math inline">\sigma^2=2\alpha/\beta=0.01</span>, the square of
+the fixed point. The average of the loss exceeds the loss at the
+averaged weights by <span class="math inline">\sigma^2/\eta=0.02</span>,
+the oscillation’s own contribution <span
+class="math inline">\tfrac12S\sigma^2</span> at <span
+class="math inline">S=2/\eta</span>. The source marks the mechanism as a
+heuristic.</p>
+</details>
+</section>
+<section id="flows-in-depth" class="level3" data-kind="compute">
+<h3 data-kind="compute">Flows in depth</h3>
+<div class="study-meta">
+<span class="study-kind">compute</span> <a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-correlation-map-of-a-random-tanh-network">9.1
+The correlation map of a random tanh network ↗</a>
+</div>
+<p>On the critical line of a tanh network, what decides the approach of
+the correlation to 1? For bias variance <span
+class="math inline">0.05</span> the page finds the coefficient <span
+class="math inline">a=0.324</span>: estimate <span
+class="math inline">1-c</span> after 100 layers. For a ReLU network with
+<span class="math inline">\sigma_w^2=1.6</span> and <span
+class="math inline">\sigma_b^2=0.1</span>, find the multiplier of the
+variance map and the variance it contracts to. At the critical point of
+ReLU, estimate the angle between two inputs after 100 layers.</p>
+<details class="answer"><summary>Answer</summary>
+<p>Near <span class="math inline">c=1</span>, with <span
+class="math inline">\varepsilon=1-c</span>, the map is <span
+class="math inline">\varepsilon&#39;=\chi_1\varepsilon+\dots</span> On
+the critical line <span class="math inline">\chi_1=1</span>, so the
+linear term does nothing and the next term decides: <span
+class="math inline">\varepsilon&#39;=\varepsilon-\tfrac
+a2\varepsilon^2+\dots</span>, whose solution is <span
+class="math inline">\varepsilon_\ell\approx2/(a\,\ell)</span>. The
+approach is a power law. After 100 layers <span
+class="math inline">1-c\approx2/32.4=0.062</span>. That step is the
+page’s own.</p>
+<p>For ReLU the Gaussian integral is exact and linear, so <span
+class="math inline">q&#39;=\tfrac12\sigma_w^2\,q+\sigma_b^2</span> with
+multiplier <span class="math inline">\chi=\sigma_w^2/2</span>. At <span
+class="math inline">\sigma_w^2=1.6</span> the multiplier is <span
+class="math inline">0.8</span>, and the variance contracts to <span
+class="math inline">\sigma_b^2/(1-\chi)=0.5</span>.</p>
+<p>At <span class="math inline">\sigma_w^2=2</span> and <span
+class="math inline">\sigma_b^2=0</span> every <span
+class="math inline">q</span> is a fixed point, which is the critical
+initialization. There the angle obeys <span
+class="math inline">\psi&#39;=\psi-\psi^2/(3\pi)+\dots</span> for small
+angles, so <span class="math inline">\psi_\ell\approx3\pi/\ell</span>:
+about <span class="math inline">0.094</span> radians, or <span
+class="math inline">5.4</span> degrees, after 100 layers.</p>
+</details>
+</section>
+<section id="the-four-point-function" class="level3" data-kind="derive">
+<h3 data-kind="derive">The four-point function</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-four-point-function-of-a-deep-linear-network">9.3
+The four-point function of a deep linear network ↗</a>
+</div>
+<p>For a deep linear network with Gaussian weights of variance <span
+class="math inline">C_W/N</span>, derive the recursion for the fourth
+moments from one fact about a layer given the layer before. Evaluate the
+excess over the Gaussian value at width 50 and depth 26, against the
+estimates <span class="math inline">2(\ell-1)/N</span> and <span
+class="math inline">e^{2r}-1</span>. Where does the factor come
+from?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The fact: given <span class="math inline">z^{(\ell)}</span>, the
+vector <span class="math inline">z^{(\ell+1)}</span> is Gaussian with
+independent components of variance <span class="math inline">C_W\lvert
+z^{(\ell)}\rvert^2/N</span>. By symmetry the fourth moments of a layer
+are <span
+class="math inline">(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk})\,G_4</span>,
+so <span class="math inline">\mathbb E[z_i^4]=3G_4</span> and <span
+class="math inline">\mathbb E[z_i^2z_j^2]=G_4</span> for <span
+class="math inline">i\ne j</span>. A Gaussian of variance <span
+class="math inline">s</span> has fourth moment <span
+class="math inline">3s^2</span>, so <span
+class="math inline">3\,G_4^{(\ell+1)}=3\,C_W^2\,\mathbb E\bigl[\lvert
+z^{(\ell)}\rvert^4\bigr]/N^2</span>, and <span
+class="math inline">\mathbb E\bigl[\lvert
+z\rvert^4\bigr]=3N\,G_4+N(N-1)\,G_4=N(N+2)\,G_4</span>. Hence <span
+class="math display">G_4^{(\ell+1)}=C_W^2\Bigl(1+\frac2N\Bigr)G_4^{(\ell)},\qquad
+G_2^{(\ell+1)}=C_W\,G_2^{(\ell)}.</span> The first layer acts on a fixed
+input and is exactly Gaussian, so <span
+class="math inline">G_4^{(\ell)}/(G_2^{(\ell)})^2-1=(1+\tfrac2N)^{\ell-1}-1</span>.</p>
+<p>At <span class="math inline">N=50</span> and <span
+class="math inline">\ell=26</span> the excess is <span
+class="math inline">1.04^{25}-1=1.67</span>, against <span
+class="math inline">2(\ell-1)/N=1.0</span> and <span
+class="math inline">e^{2r}-1=e^{1.04}-1=1.83</span> with <span
+class="math inline">r=26/50</span>.</p>
+<p>The squared norm of a layer of <span class="math inline">N</span>
+Gaussians fluctuates by a relative amount of order <span
+class="math inline">1/\sqrt N</span>, each layer multiplies the next
+layer’s scale by that fluctuating norm, and the fluctuations
+compound.</p>
+</details>
+</section>
+<section id="two-formulas-behind-three-thresholds" class="level3"
+data-kind="state">
+<h3 data-kind="state">Two formulas behind three thresholds</h3>
+<div class="study-meta">
+<span class="study-kind">state</span> <a
+href="/notes/how-far-the-data-reaches-mathematics.html#a-teacher-that-squares">10.
+A teacher that squares ↗</a>
+</div>
+<p>Two formulas of Barbier et al. stand behind the thresholds <span
+class="math inline">1/2</span>, <span class="math inline">1</span> and
+<span class="math inline">1.128</span> of phase retrieval. What does
+each give? How are the two related, and how is each threshold read off
+them?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The first is the limit of the free entropy, the logarithm of the
+posterior’s normalizing constant per weight: <span
+class="math display">\frac1n\ln\mathcal Z\ \to\ \sup_{q\in[0,\rho]}\
+\inf_{r\ge0}\ f_{\rm RS}(q,r).</span> The maximizer <span
+class="math inline">q^*</span> is the overlap between the teacher and a
+sample from the posterior, and the best possible errors follow from
+it.</p>
+<p>The second is the state evolution of message passing, a recursion
+that tracks the overlap between the teacher and the algorithm’s estimate
+after <span class="math inline">t</span> steps.</p>
+<p>The fixed points of the recursion are the critical points of <span
+class="math inline">f_{\rm RS}</span>, so message passing is optimal
+when it converges to the maximizer and suboptimal otherwise. Below <span
+class="math inline">1/2</span> the fixed point <span
+class="math inline">q=0</span> of the recursion is stable. From 1 on,
+the maximizer is <span class="math inline">q^*=\rho</span>. Above <span
+class="math inline">1.128</span> the recursion reaches <span
+class="math inline">q=\rho</span>.</p>
+<p>The theorem for the first formula needs Gaussian noise of positive
+variance in the labels, and the authors evaluate the formulas
+numerically without noise.</p>
+</details>
+</section>
+<section id="what-a-fixed-kernel-sees-of-the-teacher" class="level3"
+data-kind="derive">
+<h3 data-kind="derive">What a fixed kernel sees of the teacher</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/how-far-the-data-reaches-mathematics.html#what-a-fixed-kernel-sees-of-the-teacher">10.1
+What a fixed kernel sees of the teacher ↗</a>
+</div>
+<p>Show that on the sphere <span class="math inline">\lVert
+x\rVert^2=d</span> the teacher <span class="math inline">(w^*\cdot
+x)^2</span> has a mean, a part of degree exactly 2, and nothing of
+degree 1. For <span class="math inline">d=100</span> give the dimensions
+of the spaces of degree 1 and of degree 2. What follows for a kernel
+that depends on <span class="math inline">x\cdot x&#39;</span> alone,
+when <span class="math inline">n</span> is proportional to <span
+class="math inline">d</span>?</p>
+<details class="answer"><summary>Answer</summary>
+<p>On the sphere <span class="math display">(w^*\cdot
+x)^2=1+\Bigl((w^*\cdot x)^2-\frac{\lVert x\rVert^2}{d}\Bigr).</span> The
+bracket is a homogeneous polynomial of degree 2, and its Laplacian is
+<span class="math inline">2\lVert w^*\rVert^2-2=0</span>. A homogeneous
+harmonic polynomial restricts to the sphere as a spherical harmonic of
+its degree, so the bracket is orthogonal, under the uniform
+distribution, to the constants and to every linear function.</p>
+<p>The space of degree 1 has dimension <span
+class="math inline">d=100</span>, and the space of degree 2 has
+dimension <span class="math inline">d(d+1)/2-1=5{,}049</span>.</p>
+<p>Such a kernel has the spherical harmonics for eigenfunctions, one
+eigenvalue for each degree. By the theorem of Ghorbani et al., with
+<span class="math inline">n\le d^{2-\delta}</span> samples its test
+error is at least the squared norm of the part of the target above
+degree 1, which for this teacher is the bracket. So with <span
+class="math inline">n</span> proportional to <span
+class="math inline">d</span> it predicts no better than the mean label.
+The argument is the page’s own, and the theorem is stated for inputs
+uniform on the sphere.</p>
+</details>
+</section>
+<section id="where-the-cells-come-from" class="level3"
+data-kind="compute">
+<h3 data-kind="compute">Where the cells come from</h3>
+<div class="study-meta">
+<span class="study-kind">compute</span> <a
+href="/notes/how-far-the-data-reaches-mathematics.html#rules-and-facts">10.3
+Rules and facts ↗</a>
+</div>
+<p>A kernel <span class="math inline">K(x\cdot x&#39;/d)</span> enters
+the rules-and-facts model through <span
+class="math inline">\mu_1^2=K&#39;(0)</span> and <span
+class="math inline">\mu_\star^2=K(1)-K(0)-K&#39;(0)</span>. Compute the
+angle <span class="math inline">\gamma=\arctan(\mu_1/\mu_\star)</span>
+for <span class="math inline">K(t)=e^t</span>. At its best ridge a
+kernel recalls every fact exactly when its angle is at most <span
+class="math display">\gamma^{\rm
+opt}(\varepsilon)=\arctan\Bigl[\Bigl(\frac{\pi}{2(1-\varepsilon)^2}-1\Bigr)^{-1/2}\Bigr].</span>
+Evaluate it at <span class="math inline">\varepsilon=0.02</span> and at
+<span class="math inline">\varepsilon=0.5</span>, and say what this
+kernel does in each case. Where do the cells come from?</p>
+<details class="answer"><summary>Answer</summary>
+<p><span class="math inline">\mu_1^2=1</span> and <span
+class="math inline">\mu_\star^2=e-2=0.718</span>, so <span
+class="math inline">\gamma=\arctan(1/0.848)\approx49.7^\circ</span>.</p>
+<p><span class="math inline">\gamma^{\rm
+opt}(0.02)=\arctan(0.636^{-1/2})\approx51.4^\circ</span> and <span
+class="math inline">\gamma^{\rm
+opt}(0.5)=\arctan(5.283^{-1/2})\approx23.5^\circ</span>. With one label
+in fifty a fact, the kernel’s angle is below the best one: it keeps the
+facts, and its error on the rule is higher than it need be. With half
+the labels facts its angle is above the best one: the best ridge is
+positive and some facts are lost. The formulas are transcribed from the
+paper.</p>
+<p>For Gaussian inputs and <span class="math inline">n</span>
+proportional to <span class="math inline">d</span>, the off-diagonal
+arguments <span class="math inline">x_a\cdot x_b/d</span> are of order
+<span class="math inline">1/\sqrt d</span> and the diagonal ones are
+close to 1. Expanding <span class="math inline">K</span> to first order
+off the diagonal, the Gram matrix is that of a linear kernel of strength
+<span class="math inline">\mu_1^2</span>, plus a constant, plus <span
+class="math inline">\mu_\star^2</span> times the identity. The identity
+term is a feature that is nonzero at one training point and nowhere
+else, whose coefficient can be set to fit that point’s label at no cost
+to any other prediction. Those features are the cells. The reading is
+the page’s own.</p>
+</details>
+</section>
+<section id="weight-decay-on-the-factors" class="level3"
+data-kind="derive">
+<h3 data-kind="derive">Weight decay on the factors</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/how-far-the-data-reaches-mathematics.html#weight-decay-on-the-factors">11.2
+Weight decay on the factors ↗</a>
+</div>
+<p>Prove that the nuclear norm of <span class="math inline">M</span> is
+the least value of <span class="math inline">\tfrac12(\lVert
+A\rVert_F^2+\lVert B\rVert_F^2)</span> over factorizations <span
+class="math inline">M=A^\top B</span>, and check the claim on <span
+class="math inline">M=\operatorname{diag}(4,1)</span> with the balanced
+factors and with <span class="math inline">A=M</span>, <span
+class="math inline">B=I</span>. Then observe a symmetric matrix with
+eigenvalues <span class="math inline">3</span>, <span
+class="math inline">1</span> and <span class="math inline">0.2</span>
+directly, and apply a penalty <span
+class="math inline">\lambda\operatorname{tr}S</span> with <span
+class="math inline">S\succeq0</span>, and a penalty <span
+class="math inline">\tfrac\lambda2\lVert S\rVert_F^2</span>, at <span
+class="math inline">\lambda=0.5</span>.</p>
+<details class="answer"><summary>Answer</summary>
+<p>The nuclear norm is dual to the operator norm: <span
+class="math inline">\lVert M\rVert_*=\max_{\lVert C\rVert_{\rm
+op}\le1}\operatorname{tr}(C^\top M)</span>. For any factorization and
+any such <span class="math inline">C</span>, <span
+class="math display">\operatorname{tr}(C^\top A^\top B)=\langle
+AC,B\rangle\le\lVert AC\rVert_F\,\lVert B\rVert_F\le\lVert
+A\rVert_F\,\lVert B\rVert_F\le\tfrac12\bigl(\lVert A\rVert_F^2+\lVert
+B\rVert_F^2\bigr),</span> so the nuclear norm is at most the right side.
+For equality take the singular value decomposition <span
+class="math inline">M=U\Sigma V^\top</span> and the factors <span
+class="math inline">A=\Sigma^{1/2}U^\top</span>, <span
+class="math inline">B=\Sigma^{1/2}V^\top</span>, each with squared norm
+<span class="math inline">\operatorname{tr}\Sigma</span>.</p>
+<p>For <span class="math inline">\operatorname{diag}(4,1)</span> the
+nuclear norm is 5. The balanced factors <span
+class="math inline">A=B=\operatorname{diag}(2,1)</span> give <span
+class="math inline">\tfrac12(5+5)=5</span>. The factors <span
+class="math inline">A=M</span>, <span class="math inline">B=I</span>
+give <span class="math inline">\tfrac12(17+2)=9.5</span>.</p>
+<p>Minimizing <span class="math inline">\tfrac12\lVert
+S-A\rVert_F^2</span> plus either penalty is done one eigenvalue at a
+time. The trace penalty gives <span
+class="math inline">s_i=\max(a_i-\lambda,0)</span>: <span
+class="math inline">2.5</span>, <span class="math inline">0.5</span> and
+<span class="math inline">0</span>. It charges <span
+class="math inline">\lambda</span> for each unit of eigenvalue, and an
+eigenvalue below <span class="math inline">\lambda</span> is not worth
+its price. The other gives <span
+class="math inline">s_i=a_i/(1+\lambda)</span>: <span
+class="math inline">2</span>, <span class="math inline">0.67</span> and
+<span class="math inline">0.13</span>. It keeps the same fraction of
+every eigenvalue and sets none to zero.</p>
+</details>
+</section>
+<section id="a-spike-in-noise" class="level3" data-kind="compute">
+<h3 data-kind="compute">A spike in noise</h3>
+<div class="study-meta">
+<span class="study-kind">compute</span> <a
+href="/notes/how-far-the-data-reaches-mathematics.html#a-spike-in-noise">11.4
+A spike in noise ↗</a>
+</div>
+<p>A signal <span class="math inline">s\,vv^\top</span> of rank one is
+added to noise <span class="math inline">\delta Z</span> whose
+eigenvalues fill <span class="math inline">[-2\delta,2\delta]</span>.
+Where does the largest eigenvalue sit, and how much does its eigenvector
+overlap <span class="math inline">v</span>? Evaluate both at <span
+class="math inline">\delta=0.5</span> for <span
+class="math inline">s=0.8</span> and for <span
+class="math inline">s=0.4</span>. Joined with the recipe <span
+class="math inline">\eta\,\operatorname{ReLU}(S_0+\delta Z-\epsilon
+I)</span> for the learned weights, when has the student learned an
+eigenvalue of the teacher?</p>
+<details class="answer"><summary>Answer</summary>
+<p>For <span class="math inline">s&gt;\delta</span> the largest
+eigenvalue converges to <span class="math inline">s+\delta^2/s</span>
+and the squared overlap to <span
+class="math inline">1-\delta^2/s^2</span>. For <span
+class="math inline">s\le\delta</span> they converge to <span
+class="math inline">2\delta</span> and <span
+class="math inline">0</span>.</p>
+<p>At <span class="math inline">s=0.8</span> the eigenvalue is <span
+class="math inline">0.8+0.25/0.8=1.11</span>, above the edge of the bulk
+at <span class="math inline">1</span>, and the squared overlap is <span
+class="math inline">1-0.25/0.64=0.61</span>. At <span
+class="math inline">s=0.4</span> the spike is weaker than the noise and
+leaves no trace: the top eigenvalue sits at the edge, <span
+class="math inline">1.0</span>, and its eigenvector is unrelated to
+<span class="math inline">v</span>.</p>
+<p>The spike must exceed <span class="math inline">\delta</span>, and
+its outlier must clear the threshold, <span
+class="math inline">s+\delta^2/s&gt;\epsilon</span>. The learned value
+is then <span class="math inline">\eta\,(s+\delta^2/s-\epsilon)</span>,
+in a direction whose squared overlap with the teacher’s is <span
+class="math inline">1-\delta^2/s^2</span>. The joining is the page’s
+own.</p>
+</details>
+</section>
+<section id="the-width-as-a-cut-in-rank" class="level3"
+data-kind="compute">
+<h3 data-kind="compute">The width as a cut in rank</h3>
+<div class="study-meta">
+<span class="study-kind">compute</span> <a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-width-as-a-cut-in-rank">11.6
+The width as a cut in rank ↗</a>
+</div>
+<p>The teacher’s eigenvalues are proportional to <span
+class="math inline">i^{-\gamma}</span>, and the student has <span
+class="math inline">p</span> hidden units. Estimate the best error of
+rank <span class="math inline">p</span>, and evaluate it at <span
+class="math inline">\gamma=1</span> and <span
+class="math inline">p=20</span>. Which width balances that error against
+<span class="math inline">\Delta\,pd/n</span>, and what rate
+results?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The matrix of rank <span class="math inline">p</span> nearest to the
+teacher’s in Frobenius norm keeps the <span class="math inline">p</span>
+largest eigenvalues and their directions, and the squared distance is
+the tail <span class="math display">\sum_{i&gt;p}i^{-2\gamma}\ \approx\
+\int_p^\infty x^{-2\gamma}\,dx=\frac{p^{\,1-2\gamma}}{2\gamma-1}.</span>
+At <span class="math inline">\gamma=1</span> and <span
+class="math inline">p=20</span> the estimate is <span
+class="math inline">1/20=0.05</span>, and the sum itself is <span
+class="math inline">0.049</span>.</p>
+<p>The two terms balance at <span class="math inline">p^{2\gamma}\sim
+n/d</span>, the best width. The error there is of order <span
+class="math inline">(n/d)^{-1+1/(2\gamma)}</span> up to the noise
+factor, which is the rate at the best weight decay. The balancing is the
+page’s own arithmetic.</p>
+</details>
+</section>
+<section id="ours-transcribed-cited" class="level3" data-kind="limits">
+<h3 data-kind="limits">Ours, transcribed, cited</h3>
+<div class="study-meta">
+<span class="study-kind">limits</span>
+</div>
+<p>Which arguments does the page call its own? Which results does it
+transcribe or cite without rederiving them? Which step is not proved in
+the theory of learnability, and which in the account of the edge of
+stability?</p>
+<details class="answer"><summary>Answer</summary>
+<ul>
+<li><em>Its own.</em> The argument from random labels to the Rademacher
+complexity, the interpolant of least displacement, the comparison of
+early stopping with a ridge, the estimate of a resolved head and a long
+tail, the Wilsonian step without the field theory, the power law at
+criticality, the derivation of the four-point recursion, the application
+of the theorem of Ghorbani et al. to the teacher that squares, the
+reading of the cells, and the joining of the spike with the recipe for
+the learned weights.</li>
+<li><em>Not rederived.</em> The constancy of the kernel is a sketch of
+the argument of Lee et al., whose estimates the page did not check. The
+thresholds of phase retrieval are quoted. The formulas of the
+rules-and-facts model are transcribed from a paper that derives them by
+the replica method. The spike in noise and El Karoui’s expansion of a
+kernel matrix are cited from memory and were checked by simulation.</li>
+<li><em>Not proved.</em> That the thresholds of all modes are one
+number. At the edge of stability the coupling of gradient descent to a
+constrained trajectory is a theorem that is local and assumes
+progressive sharpening. The central flow is derived by informal
+averaging and checked against experiments on small networks.</li>
+</ul>
+</details>
+</section>
+</section>
+<section id="terms" class="level2">
+<h2>Terms</h2>
+<p>Introduced in this essay:</p>
+<ul>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-count-and-the-order">weighted
+union bound</a>: a budget of failure probability spent unevenly over the
+hypotheses, with the order as the spending plan.</li>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-count-and-the-order">Rademacher
+complexity</a>: how well a class can correlate with random signs placed
+on the sample.</li>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-count-and-the-order">spectral
+norm</a>: the largest singular value of a matrix, the largest factor by
+which it can stretch a vector.</li>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#decimation-of-the-ising-chain">decimation</a>:
+summing out every second spin, which leaves a chain of the same form
+with a new coupling.</li>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#decimation-of-the-ising-chain">correlation
+length</a>: the distance over which correlations fall by a factor e; one
+step of the flow halves it.</li>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-central-limit-theorem-as-a-fixed-point">cumulant</a></li>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-kernel-as-a-prior">interpolant
+of least displacement</a>: of the weights that fit the linearized
+network to the data, gradient descent reaches the one nearest the
+initial weights; the change it makes to the function is a posterior mean
+under the tangent kernel.</li>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#three-roles-of-the-gram-matrix">three
+roles of the Gram matrix</a>: over the number of samples, its smallest
+eigenvalue is the PL constant, its eigenvalues are the rates of
+training, and its largest is the sharpness.</li>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-sum-rule">sum
+rule for learnability</a>: the learnabilities of all modes sum to the
+trace of the hat matrix, which is at most the number of samples whatever
+the features.</li>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#one-mode-removed">cavity
+step for a kernel mode</a>: take one mode out of the Gram matrix; its
+learnability is exactly its eigenvalue over its eigenvalue plus a
+threshold of its own.</li>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-test-error">overfitting
+factor</a>: the test error on pure noise of unit variance, which
+multiplies the unlearned part of the target and the noise.</li>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#a-peak-in-the-number-of-samples-and-benign-overfitting">effective
+rank of the tail</a>: the squared sum of the tail eigenvalues over the
+sum of their squares; fitting noise is cheap when it is much larger than
+the sample.</li>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#one-wilsonian-step">Wilsonian
+step</a>: integrate out a thin shell of modes; what remains is the same
+regression with the ridge grown by the eigenvalues removed.</li>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-divergence-of-the-posterior-from-the-prior">divergence
+of the posterior from the prior</a>: for Gaussian-process regression, a
+function of the Gram eigenvalues, the total learnability and the norm of
+the fit; the complexity term of a PAC-Bayes bound.</li>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-edge-of-stability">modified
+loss of a small step</a>: to second order, gradient descent with a small
+step follows the gradient flow of the loss plus a quarter of the step
+times the squared gradient.</li>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-correlation-map-of-a-random-tanh-network">correlation
+map</a>: the correlation between two signals after a layer as a function
+of the correlation before it, in the mean-field approximation.</li>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-four-point-function-of-a-deep-linear-network">four-point
+function</a>: the fourth moments of a layer’s signals, whose excess over
+the Gaussian value compounds from layer to layer.</li>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#a-teacher-that-squares">free
+entropy and state evolution</a>: the two formulas behind the thresholds
+of phase retrieval. The best learner’s overlap maximizes a scalar
+function, and a recursion tracks the overlap of message passing, with
+fixed points at that function’s critical points.</li>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#rules-and-facts">cells
+of a kernel in high dimension</a>: features that are nonzero at one
+training point and nowhere else, which arise because everything in the
+kernel above first order collapses into the identity on the training
+points.</li>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#a-flat-rate-and-a-proportional-one">flat
+and proportional shrinkage</a>: a penalty on the trace lowers each
+eigenvalue by a constant and cuts at zero; a penalty on the squared norm
+keeps the same fraction of every eigenvalue.</li>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#a-spike-in-noise">spike
+in noise</a>: an eigenvalue of the signal shows above the bulk of the
+noise only if it exceeds the noise strength, and its eigenvector is
+tilted from the signal’s.</li>
+<li><a
+href="/notes/how-far-the-data-reaches-mathematics.html#the-width-as-a-cut-in-rank">width
+as a cut in rank</a>: a student with fewer hidden units than the
+dimension holds at most that many of the teacher’s directions, and its
+best error is the tail of squared eigenvalues.</li>
+</ul>
+<p>From other essays:</p>
+<ul>
+<li>description-length bound (<a
+href="/notes/how-far-the-data-reaches.html#the-order-that-survived-and-the-spectrum-beside-it"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>order over hypotheses (<a
+href="/notes/how-far-the-data-reaches.html#the-order-that-survived-and-the-spectrum-beside-it"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>relevant, marginal and irrelevant parameters (<a
+href="/notes/how-far-the-data-reaches.html#a-step-that-can-be-repeated"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>tangent kernel (<a
+href="/notes/how-far-the-data-reaches.html#the-solved-case-a-network-that-is-a-kernel"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>kernel as a prior (<a
+href="/notes/how-far-the-data-reaches.html#the-solved-case-a-network-that-is-a-kernel"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>learnability (of an eigenmode) (<a
+href="/notes/how-far-the-data-reaches.html#what-n-samples-can-resolve"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>threshold κ (<a
+href="/notes/how-far-the-data-reaches.html#what-n-samples-can-resolve"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>effective ridge (<a
+href="/notes/how-far-the-data-reaches.html#what-n-samples-can-resolve"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>effective dimension (<a
+href="/notes/how-far-the-data-reaches.html#the-order-that-survived-and-the-spectrum-beside-it"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>benign overfitting (<a
+href="/notes/how-far-the-data-reaches.html#the-order-that-survived-and-the-spectrum-beside-it"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>peak along the number of samples (<a
+href="/notes/how-far-the-data-reaches.html#what-n-samples-can-resolve"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>sharpness (<a
+href="/notes/how-far-the-data-reaches.html#the-step-size-is-a-cutoff-too"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>edge of stability (<a
+href="/notes/how-far-the-data-reaches.html#the-step-size-is-a-cutoff-too"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>central flow (<a
+href="/notes/how-far-the-data-reaches.html#the-step-size-is-a-cutoff-too"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>ordered and chaotic phases (<a
+href="/notes/how-far-the-data-reaches.html#width-against-depth"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>depth-to-width ratio (<a
+href="/notes/how-far-the-data-reaches.html#width-against-depth"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>hard phase (<a
+href="/notes/how-far-the-data-reaches.html#data-from-a-teacher"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>approximate message passing (<a
+href="/notes/how-far-the-data-reaches.html#data-from-a-teacher"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>rules and facts (<a
+href="/notes/how-far-the-data-reaches.html#data-from-a-teacher"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>weight decay as a nuclear-norm penalty (<a
+href="/notes/how-far-the-data-reaches.html#a-spectrum-that-is-learned"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>spectral outliers and bulk (<a
+href="/notes/how-far-the-data-reaches.html#a-spectrum-that-is-learned"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>scaling law (<a
+href="/notes/how-far-the-data-reaches.html#a-spectrum-that-is-learned"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>Polyak–Łojasiewicz condition (<a
+href="/notes/the-demon-is-a-learner.html#aristotle-was-right-about-a-regime"><em>The
+Demon Is a Learner</em></a>)</li>
+<li>mean field and the cavity method (<a
+href="/notes/the-demon-is-a-learner-mathematics.html#mean-field-and-the-cavity"><em>The
+Demon Is a Learner: The Mathematics</em></a>)</li>
+</ul>
+</section>
+</article>
+<section class="study-link"><p><em>From the study questions back to the essay: 
+<a href="/notes/how-far-the-data-reaches-mathematics.html">how-far-the-data-reaches-mathematics.html &rarr;</a></em></p></section>
+<script src="/assets/theme-toggle.js"></script>
+</body>
+</html>

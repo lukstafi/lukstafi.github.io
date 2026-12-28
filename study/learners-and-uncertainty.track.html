@@ -190,9 +190,11 @@ three parts</a>).</p>
 </section>
 <section id="heat-and-search" class="level2">
 <h2>Heat and search</h2>
-<p>Questions whose answers draw on more than one of <em>The Demon Is a
-Learner</em>, its mathematics page and <em>Before the Search
-Settles</em>. Attempt them after the last of the three.</p>
+<p>Questions whose answers draw on more than one essay of the stage. The
+first four draw on <em>The Demon Is a Learner</em>, its mathematics page
+and <em>Before the Search Settles</em>. Attempt them after the last of
+the three. The five that follow also draw on <em>How Far the Data
+Reaches</em> and its mathematics page.</p>
 <section id="one-presumption-four-places" class="level3"
 data-kind="connect">
 <h3 data-kind="connect">One presumption, four places</h3>
@@ -334,6 +336,190 @@ correction <span class="math inline">2T\,\nabla\ln(\rho_t/\pi)</span>,
 which depends on <span class="math inline">\rho_t</span>, and a
 diffusion model learns that dependence from data as the score (<a
 href="/notes/the-demon-is-a-learner-mathematics.html#reversing-a-diffusion">§12.10</a>).</p>
+</details>
+</section>
+<section id="program-length-for-a-sequence-and-for-a-sample"
+class="level3" data-kind="connect">
+<h3 data-kind="connect">Program length, for a sequence and for a
+sample</h3>
+<div class="study-meta">
+<span class="study-kind">connect</span>
+</div>
+<p><em>Before the Search Settles</em> gives Solomonoff’s prior a
+guarantee of dominance. <em>How Far the Data Reaches</em> gives the
+description-length bound, which Wilson uses with a Solomonoff prior. In
+what sense are the two one weighting read two ways? Evaluate each for a
+hypothesis with a program of 1,000 bits: the extra log loss over a whole
+sequence, and the capacity term for a sample of 50,000 examples at <span
+class="math inline">\delta=0.05</span>. What does neither say?</p>
+<details class="answer"><summary>Answer</summary>
+<p>Both weight a hypothesis by <span
+class="math inline">2^{-\ell}</span>, with <span
+class="math inline">\ell</span> the length of a program for it.
+Dominance charges the length against a sequence: the total log loss of
+<span class="math inline">M</span> exceeds that of any computable <span
+class="math inline">\mu</span> by at most <span
+class="math inline">K(\mu)</span> bits, plus a constant (<a
+href="/notes/before-the-search-settles.html#a-prior-over-theories">the
+box</a>). The bound charges it against a sample: with probability more
+than <span class="math inline">1-\delta</span>, every hypothesis has
+true error at most its training error plus <span
+class="math inline">\sqrt{(|h|+\ln(2/\delta))/(2n)}</span> (<a
+href="/notes/how-far-the-data-reaches.html#the-order-that-survived-and-the-spectrum-beside-it">the
+order that survived</a>). In the later essay’s words the bound “is the
+same weighting by program length, read for a sample where dominance
+reads it for a sequence.”</p>
+<p>For 1,000 bits the extra loss is at most 1,000 bits in total, however
+long the sequence. The capacity term is <span
+class="math inline">\sqrt{(1{,}000+3.7)/100{,}000}=0.10</span>.</p>
+<p>Neither says which hypothesis will be found. Solomonoff’s prior must
+run every program to the end, which no computer can do. And a bound
+“certifies a short hypothesis once training has found one. It does not
+say why training finds one.”</p>
+</details>
+</section>
+<section id="the-constant-behind-the-convergence" class="level3"
+data-kind="connect">
+<h3 data-kind="connect">The constant behind the convergence</h3>
+<div class="study-meta">
+<span class="study-kind">connect</span>
+</div>
+<p><em>The Demon Is a Learner</em> states the Polyak–Łojasiewicz
+condition, under which the excess loss shrinks at least as fast as <span
+class="math inline">e^{-2\mu t}</span>. What is the constant <span
+class="math inline">\mu</span> in the lazy regime of <em>How Far the
+Data Reaches</em>? Derive it. Then check the two essays’ rates against
+each other on the slowest mode.</p>
+<details class="answer"><summary>Answer</summary>
+<p>In the lazy regime, where the tangent kernel stays constant, the
+constant is <span class="math inline">\mu_n/n</span>: the smallest
+eigenvalue of the kernel’s Gram matrix on the sample, over the number of
+samples. No larger constant works (<a
+href="/notes/how-far-the-data-reaches.html#the-solved-case-a-network-that-is-a-kernel">the
+solved case</a>).</p>
+<p>The condition is <span class="math inline">\tfrac12|\nabla
+L|^2\ge\mu\,(L-L^*)</span> (<a
+href="/notes/the-demon-is-a-learner.html#aristotle-was-right-about-a-regime">Aristotle
+was right about a regime</a>). With residual <span
+class="math inline">r</span> and Gram matrix <span
+class="math inline">K</span> the gradient of the squared loss satisfies
+<span class="math display">\tfrac12|\nabla L|^2=\frac{r^\top Kr}{2n^2}\
+\ge\ \frac{\mu_n}{n}\,L,</span> with equality when <span
+class="math inline">r</span> is the bottom eigenvector of <span
+class="math inline">K</span> (<a
+href="/notes/how-far-the-data-reaches-mathematics.html#three-roles-of-the-gram-matrix">§4.4</a>).</p>
+<p>The rates agree. With a constant kernel the residual along the
+slowest mode decays as <span class="math inline">e^{-\mu_nt/n}</span>.
+The loss is its square, <span class="math inline">e^{-2\mu_nt/n}</span>,
+which is the bound <span class="math inline">e^{-2\mu t}</span> met with
+equality.</p>
+</details>
+</section>
+<section id="a-lyapunov-function-up-to-the-edge" class="level3"
+data-kind="connect">
+<h3 data-kind="connect">A Lyapunov function, up to the edge</h3>
+<div class="study-meta">
+<span class="study-kind">connect</span>
+</div>
+<p><em>The Demon Is a Learner</em> says of gradient descent that the
+loss “serves as a Lyapunov function, and the flow has no cycles.” For
+which dynamics does <em>How Far the Data Reaches</em> let the claim
+stand, and where does it fail? What takes the place of the loss there,
+and how firmly is that established?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The claim is true of gradient flow, and of descent with a small
+enough step. For a quadratic loss the step is small enough when the
+sharpness, the largest curvature, is below <span
+class="math inline">2/\eta</span>. In full-batch training the sharpness
+rises until it reaches <span class="math inline">2/\eta</span> and then
+stays, at the edge of stability. There the iterate oscillates across the
+valley along its sharpest direction, and the loss of the actual iterates
+goes up and down (<a
+href="/notes/how-far-the-data-reaches.html#the-step-size-is-a-cutoff-too">the
+step size is a cutoff too</a>).</p>
+<p>Averaged over the oscillations, the trajectory is tracked by the
+central flow, which is gradient flow held inside the region where the
+sharpness is at most <span class="math inline">2/\eta</span>. Along it a
+monotone quantity is recovered, and it is the loss at the time-averaged
+weights. The time-averaged loss is a different and larger quantity.</p>
+<p>The central flow is supported by experiment and not yet proved, and
+it does not yet cover stochastic training or momentum.</p>
+</details>
+</section>
+<section id="the-cavity-three-more-times" class="level3"
+data-kind="connect">
+<h3 data-kind="connect">The cavity, three more times</h3>
+<div class="study-meta">
+<span class="study-kind">connect</span>
+</div>
+<p>The Demon’s mathematics page introduces the cavity method on a graph:
+remove a site, and its neighbors become independent, which is exact on
+trees. <em>How Far the Data Reaches</em> uses the method and its
+relatives in three places. For each, say what is taken out or assumed,
+and what the status of the result is.</p>
+<details class="answer"><summary>Answer</summary>
+<ul>
+<li><em>A kernel mode.</em> Remove one mode from the kernel. Its
+learnability then has the form <span
+class="math inline">\lambda_i/(\lambda_i+\text{threshold})</span>
+exactly, with a threshold of its own. The assumption is that all the
+thresholds agree, and it is not proved (<a
+href="/notes/how-far-the-data-reaches.html#what-n-samples-can-resolve">what
+<span class="math inline">n</span> samples can resolve</a>).</li>
+<li><em>A teacher’s weights.</em> The weights are the spins, and the
+random data are the disorder the spins live in. Approximate message
+passing subtracts the echo of the previous round’s corrections, so that
+the errors of successive rounds stay nearly independent. Its recursion
+for the overlap is proved, and the formula for the best possible learner
+is proved for labels that carry at least a little noise (<a
+href="/notes/how-far-the-data-reaches.html#data-from-a-teacher">data
+from a teacher</a>).</li>
+<li><em>Training, step by step.</em> The dynamical cavity method derives
+how gradient descent and message passing evolve from one step to the
+next. It “has remained largely non-rigorous”, and for any fixed number
+of steps it now has a proof. The proof does not reach the predictions
+for the minimum of a loss (<a
+href="/notes/how-far-the-data-reaches.html#a-spectrum-that-is-learned">a
+spectrum that is learned</a>).</li>
+</ul>
+</details>
+</section>
+<section id="what-is-discarded-and-what-comes-back" class="level3"
+data-kind="connect">
+<h3 data-kind="connect">What is discarded, and what comes back</h3>
+<div class="study-meta">
+<span class="study-kind">connect</span>
+</div>
+<p>In <em>The Demon Is a Learner</em> a description that keeps one ball
+at a time discards the correlations among the balls. What licenses that?
+In <em>How Far the Data Reaches</em> a sample cannot resolve the weak
+modes of a kernel. What do they leave behind? The Demon also calls each
+layer of a stack of stochastic layers a coarse graining, and cites a
+match to the renormalization group. What does the later essay make of
+that match?</p>
+<details class="answer"><summary>Answer</summary>
+<ul>
+<li><em>The gas.</em> Boltzmann’s assumption says the description may
+discard the correlations, because none of them will come back as an
+incoming pair. In a gas prepared by ordinary means that is true (<a
+href="/notes/the-demon-is-a-learner.html#a-gas-of-balls">a gas of
+balls</a>).</li>
+<li><em>The kernel.</em> The values of the unresolved modes are nearly
+uncorrelated from one sample point to the next, so together they add to
+the Gram matrix nearly the identity times the sum of their eigenvalues.
+That is a ridge on the modes the sample can resolve (<a
+href="/notes/how-far-the-data-reaches.html#what-n-samples-can-resolve">what
+<span class="math inline">n</span> samples can resolve</a>).</li>
+<li><em>The layers.</em> The later essay takes the content of the match
+to be that such layers form a Markov chain, as the Demon says (<a
+href="/notes/the-demon-is-a-learner.html#what-forgetting-costs">what
+forgetting costs</a>), and goes no further. A renormalization group
+needs a space of descriptions that the step maps to itself, a rescaling,
+and a criterion for what is kept. For the layers of a network the three
+are missing: “A network’s depth is not a scale in its data.” (<a
+href="/notes/how-far-the-data-reaches.html#a-step-that-can-be-repeated">a
+step that can be repeated</a>).</li>
+</ul>
 </details>
 </section>
 </section>
