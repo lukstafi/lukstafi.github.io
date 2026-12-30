@@ -118,6 +118,14 @@ tracks:
               reviewed.
           - slug: how-far-the-data-reaches-mathematics
             depth: optional
+          - slug: what-a-representation-keeps
+            assumes: How Far the Data Reaches, whose solved model of a learned spectrum it uses twice.
+            check: >
+              Added 31 Dec 2026. The placement follows How Far the Data
+              Reaches and is as provisional as that one. The essay links
+              A Parser Without a Grammar, in structure-in-networks. Its
+              sidecar was written by Claude at publication and has not been
+              reviewed.
     cross-track:
       - the-standard-of-motion        # prerequisite of The Demon Is a Learner
       - the-standard-of-motion-mathematics  # prerequisite of the Demon's mathematics page
@@ -128,6 +136,9 @@ tracks:
       - who-teaches-the-weights
       - every-layer-a-store           # softmax and interference, cited by How Far the Data Reaches
       - algebraic-mind-meets-neural-world  # Pinker's rule and memory, cited by How Far the Data Reaches
+      - what-a-description-answers-to # axes real for training and idle in computation, cited by What a Representation Keeps
+      - a-parser-without-a-grammar    # cited by What a Representation Keeps
+      - which-world-model             # defines belief states, used by What a Representation Keeps
 
   - id: which-intelligence
     title: Which intelligence

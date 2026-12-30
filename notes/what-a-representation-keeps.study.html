@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="description" content="Recall questions for the essay “What a Representation Keeps”.">
+  <meta property="og:title" content="Study notes: What a Representation Keeps">
+  <meta property="og:description" content="Recall questions for the essay “What a Representation Keeps”.">
+  <meta property="og:url" content="https://lukstafi.github.io/notes/what-a-representation-keeps.study.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="lukstafi&#x27;s blog">
+  <meta name="twitter:card" content="summary">
+  <title>Study notes: What a Representation Keeps</title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <link rel="stylesheet" href="/assets/tufte.css">
+  <link rel="stylesheet" href="/assets/pandoc-tufte.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css" />
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  <script>(function(){var t=localStorage.getItem('theme-preference');if(t)document.documentElement.setAttribute('data-theme',t);})()</script>
+</head>
+<body>
+<nav class="site-nav">
+  <a href="/">Home</a> &middot; <a href="/study/">Study Guide</a> &middot; <a href="/about.html">About</a> &middot; <a href="https://lukstafi.substack.com">Substack</a>
+</nav>
+<div class="theme-toggle">
+  <button id="theme-btn" aria-label="Toggle dark mode">&#9788;</button>
+</div>
+<article>
+<header>
+<h1 class="title">Study notes: What a Representation Keeps</h1>
+</header>
+<p>Recall questions for <a
+href="/notes/what-a-representation-keeps.html"><em>What a Representation
+Keeps</em></a>. Answer each from memory, then open the answer to
+compare. The link under a question leads to the section it draws on.</p>
+<section id="before-reading" class="level2">
+<h2>Before reading</h2>
+<p>The essay and these questions assume:</p>
+<ul>
+<li><a
+href="/notes/how-far-the-data-reaches.html#a-spectrum-that-is-learned"><em>How
+Far the Data Reaches</em>, “A spectrum that is learned”</a>: the wide
+student of squaring units, and the outliers and bulk of its learned
+spectrum.</li>
+</ul>
+<p>Helpful, not required:</p>
+<ul>
+<li><a
+href="/notes/every-layer-a-store.html#the-outer-product-store"><em>Every
+Layer a Store</em>, “The outer-product store”</a>: interference between
+stored keys.</li>
+<li><a
+href="/notes/what-a-description-answers-to.html#whose-interventions"><em>What
+a Description Answers To</em>, “Whose interventions?”</a>: axes that are
+real for one process and idle in another.</li>
+<li><a href="/notes/which-world-model.html"><em>Which World
+Model?</em></a>: belief states in a model that plans.</li>
+</ul>
+</section>
+<section id="questions" class="level2">
+<h2>Questions</h2>
+<p>The answers keep the essay’s marks of what is proved, what was
+measured on small networks, and what is its authors’ own reading. The
+numerical checks and the pilot are in the repository under
+<code>notes/research/</code>.</p>
+<section id="a-difference-worth-keeping" class="level3"
+data-kind="explain">
+<h3 data-kind="explain">A difference worth keeping</h3>
+<div class="study-meta">
+<span class="study-kind">explain</span>
+</div>
+<p>A machine prints a coin toss, a second coin toss, then 1 if they
+differed and 0 if not, and starts over. After the first bit, why may
+someone who guesses only the next bit forget it? Why does a good guesser
+keep it?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The second bit is a coin toss whatever the first was, so for the next
+guess a 0 and a 1 are the same. The third bit is certain to anyone who
+remembers both tosses, and a coin toss to anyone who has lost
+either.</p>
+<p>What has to be kept is settled by the future, and by more of it than
+the next step.</p>
+</details>
+</section>
+<section id="revising-a-belief" class="level3" data-kind="compute">
+<h3 data-kind="compute">Revising a belief</h3>
+<div class="study-meta">
+<span class="study-kind">compute</span> <a
+href="/notes/what-a-representation-keeps.html#beliefs">Beliefs ↗</a>
+</div>
+<p>A source has three hidden states. At each step it stays where it is
+with chance 0.9 and moves to either other state with chance 0.05 each.
+It then prints the name of its new state with chance 0.85, and either
+other name with chance 0.075. You start with equal probabilities and see
+a 1. What is your belief? What is the chance that the next token is also
+a 1?</p>
+<details class="answer"><summary>Answer</summary>
+<p>From equal probabilities the move leaves equal probabilities, so the
+belief is proportional to the chance of printing 1 from each state:
+<span class="math inline">(0.85,\ 0.075,\ 0.075)</span>, which already
+adds up to 1.</p>
+<p>After the next move the chance of state 1 is <span
+class="math inline">0.85\times0.9+0.15\times0.05=0.7725</span>, and the
+other two share <span class="math inline">0.2275</span>. The chance of a
+1 is <span
+class="math display">0.7725\times0.85+0.2275\times0.075\approx0.674
+.</span></p>
+</details>
+</section>
+<section id="why-the-belief-is-enough" class="level3" data-kind="state">
+<h3 data-kind="state">Why the belief is enough</h3>
+<div class="study-meta">
+<span class="study-kind">state</span> <a
+href="/notes/what-a-representation-keeps.html#beliefs">Beliefs ↗</a>
+</div>
+<p>In what sense is a belief “a sufficient statistic for the past
+history”? When may two pasts be treated as one, and what does it cost a
+predictor to merge two that lead to different beliefs?</p>
+<details class="answer"><summary>Answer</summary>
+<p>Once you have the belief, going back over everything you saw tells
+you nothing more about the present state, and so nothing more about what
+comes next.</p>
+<p>Two pasts that lead to the same belief can be treated as one. Two
+that lead to different beliefs give different odds to some future,
+unless the hidden states themselves are redundant. A predictor that
+merged them would sooner or later pay for it.</p>
+</details>
+</section>
+<section id="every-future-at-once" class="level3" data-kind="derive">
+<h3 data-kind="derive">Every future at once</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/what-a-representation-keeps.html#why-a-linear-form-is-natural">Why
+a linear form is natural ↗</a>
+</div>
+<p>Let <span class="math inline">b</span> be the belief as a row vector
+and let <span class="math inline">(T_x)_{ij}</span> be the chance of
+moving from state <span class="math inline">i</span> to state <span
+class="math inline">j</span> while printing <span
+class="math inline">x</span>. Derive the chance that the string <span
+class="math inline">xy</span> comes next, and generalize. What does the
+result say about a network that contains the belief up to a linear map?
+What does it not say?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The chance of printing <span class="math inline">x</span> and landing
+in <span class="math inline">j</span> is <span
+class="math inline">(bT_x)_j</span>. Printing <span
+class="math inline">y</span> from there and landing anywhere gives <span
+class="math inline">P(xy\mid b)=b\,T_xT_y\mathbf 1</span>. For any
+string <span class="math inline">w</span>, with <span
+class="math inline">T_w</span> the product of its matrices, <span
+class="math inline">P(w\mid b)=b\,T_w\mathbf 1</span>, which is linear
+in <span class="math inline">b</span>.</p>
+<p>Such a network holds the odds of every future one matrix
+multiplication away. This makes the linear form convenient. It does not
+show that training will find it, and the end of the network is an
+exception, since it has to produce logarithms of probabilities.</p>
+</details>
+</section>
+<section id="dropping-the-hidden-states" class="level3"
+data-kind="explain">
+<h3 data-kind="explain">Dropping the hidden states</h3>
+<div class="study-meta">
+<span class="study-kind">explain</span> <a
+href="/notes/what-a-representation-keeps.html#whose-hidden-states">Whose
+hidden states? ↗</a>
+</div>
+<p>Why does “the belief a network ought to hold” not yet name one thing?
+What do Littman, Sutton and Singh put in its place, and what do they
+prove about its size?</p>
+<details class="answer"><summary>Answer</summary>
+<p>A belief is a probability for each hidden state, and different
+mechanisms can print the same tokens with the same frequencies. An
+observer who knows only what is printed has no reason to prefer the
+hidden states of one of them.</p>
+<p>They let the state be a list of predictions: the odds, given the
+past, of a few well-chosen futures, from which the odds of every other
+future follow by a linear formula. The list never needs to be longer
+than the number of states in the smallest hidden mechanism.</p>
+</details>
+</section>
+<section id="fixed-up-to-a-linear-map" class="level3"
+data-kind="derive">
+<h3 data-kind="derive">Fixed up to a linear map</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/what-a-representation-keeps.html#whose-hidden-states">Whose
+hidden states? ↗</a>
+</div>
+<p>Let the table of pasts and futures have rank <span
+class="math inline">r</span>, and suppose <span
+class="math inline">D=PU=P&#39;U&#39;</span>, where <span
+class="math inline">P</span> and <span class="math inline">P&#39;</span>
+assign each past <span class="math inline">r</span> numbers and <span
+class="math inline">U</span> and <span class="math inline">U&#39;</span>
+turn them into odds. Show that <span
+class="math inline">P&#39;=PA</span> for an invertible <span
+class="math inline">A</span>. What does the source fix about the state,
+and what does it leave open?</p>
+<details class="answer"><summary>Answer</summary>
+<p>Since <span class="math inline">D</span> has rank <span
+class="math inline">r</span>, the matrix <span
+class="math inline">P</span> has independent columns and so a left
+inverse <span class="math inline">L</span>, with <span
+class="math inline">LP=I</span>. Then <span
+class="math inline">U=LP&#39;U&#39;=AU&#39;</span> with <span
+class="math inline">A=LP&#39;</span>. Substituting, <span
+class="math inline">PAU&#39;=P&#39;U&#39;</span>. The rows of <span
+class="math inline">U&#39;</span> are independent, so <span
+class="math inline">PA=P&#39;</span>. Both <span
+class="math inline">P</span> and <span class="math inline">P&#39;</span>
+have rank <span class="math inline">r</span>, so <span
+class="math inline">A</span> is invertible.</p>
+<p>The source fixes the space in which the state lives, and which pasts
+lie where relative to one another, up to a linear map. It does not fix
+the axes, so no coordinate has a meaning of its own that the source
+could vouch for.</p>
+</details>
+</section>
+<section id="the-sharper-test" class="level3" data-kind="argue">
+<h3 data-kind="argue">The sharper test</h3>
+<div class="study-meta">
+<span class="study-kind">argue</span> <a
+href="/notes/what-a-representation-keeps.html#what-networks-hold">What
+networks hold ↗</a>
+</div>
+<p>Shai and colleagues tested a source with a fractal of beliefs and the
+three-bit machine. Why is the second the sharper test of whether a
+network keeps more than its next guess needs? What did they find there,
+and what did no single layer show?</p>
+<details class="answer"><summary>Answer</summary>
+<p>For the three-bit machine many different beliefs give the same odds
+for the next bit. If the network kept only what its next guess needs,
+pasts with equal next-bit odds would lie close together. They do not:
+distances between the network’s states follow distances between beliefs
+much more closely than distances between next-token predictions.</p>
+<p>No single layer held the belief. It appeared when the activations of
+all layers were read together, and by the last layer it was gone, since
+the last layer needs only the next token.</p>
+</details>
+</section>
+<section id="from-toy-sources-to-language-models" class="level3"
+data-kind="limits">
+<h3 data-kind="limits">From toy sources to language models</h3>
+<div class="study-meta">
+<span class="study-kind">limits</span> <a
+href="/notes/what-a-representation-keeps.html#what-networks-hold">What
+networks hold ↗</a>
+</div>
+<p>What did Balcells and colleagues add to the finding, and how do we
+know the models were using what the probe found? Name two reasons for
+caution.</p>
+<details class="answer"><summary>Answer</summary>
+<p>They prompted six open language models with outputs of forty small
+sources the models had not been trained on. The models learned to
+predict them within the prompt, and the beliefs could be read off by a
+linear map. Overwriting the state with an unrelated belief spoiled the
+predictions, so the models were using it.</p>
+<p>The sources were chosen to be easy to predict and to have beliefs of
+a distinctive shape. And a linear fit can find structure where there is
+none, as the authors say.</p>
+</details>
+</section>
+<section id="paid-for-two-bits" class="level3" data-kind="distinguish">
+<h3 data-kind="distinguish">Paid for two bits</h3>
+<div class="study-meta">
+<span class="study-kind">distinguish</span> <a
+href="/notes/what-a-representation-keeps.html#when-the-task-is-to-act">When
+the task is to act ↗</a>
+</div>
+<p>How do the differences an agent needs compare with those a predictor
+needs? Use the three-bit machine. Then name the three things that can
+happen to a difference the reward ignores, and say which is rare.</p>
+<details class="answer"><summary>Answer</summary>
+<p>A predictor needs every difference that bears on any future. An agent
+needs those that bear on its reward, and those it needs to keep its own
+state up to date. If only the guesses of the two coin tosses are paid,
+remembering the first bit is a waste.</p>
+<p>The difference can be erased. It can stay in the representation while
+decisions stop depending on it. Or it can stay and be used at a smaller
+amplitude. Li and colleagues found erasure to be the rare case. It took
+strong weight decay over ten times the usual number of steps.</p>
+</details>
+</section>
+<section id="found-and-used" class="level3" data-kind="distinguish">
+<h3 data-kind="distinguish">Found and used</h3>
+<div class="study-meta">
+<span class="study-kind">distinguish</span> <a
+href="/notes/what-a-representation-keeps.html#when-the-task-is-to-act">When
+the task is to act ↗</a>
+</div>
+<p>After long training with weight decay, a probe still recovered the
+differences that show in the next token’s odds. What else was measured
+about the ignored differences, and what distinction does the essay draw
+from the two together?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The network’s decisions hardly depended on them, and together they
+took up about a five-hundredth of their former share of the
+variance.</p>
+<p>A probe that finds something shows that it is there to be found. It
+does not show that the network still has a use for it. For that one has
+to ask how strongly the network itself reads it.</p>
+</details>
+</section>
+<section id="two-sides-of-one-matrix" class="level3"
+data-kind="compute">
+<h3 data-kind="compute">Two sides of one matrix</h3>
+<div class="study-meta">
+<span class="study-kind">compute</span> <a
+href="/notes/what-a-representation-keeps.html#what-a-layer-reads">What a
+layer reads ↗</a>
+</div>
+<p>A layer has <span
+class="math inline">W=\begin{pmatrix}3&amp;0\\0&amp;0\end{pmatrix}</span>
+and computes <span class="math inline">z=Wh</span>. Compute <span
+class="math inline">W^\top W</span> and <span
+class="math inline">WW^\top</span>. Which input direction is ignored,
+and which output direction is never written? In general, what is the
+farthest an input of length one can push the output along a unit
+direction <span class="math inline">u</span>?</p>
+<details class="answer"><summary>Answer</summary>
+<p>Both products are <span
+class="math inline">\begin{pmatrix}9&amp;0\\0&amp;0\end{pmatrix}</span>.
+The second input coordinate is ignored, and the second output coordinate
+is never written.</p>
+<p>In general <span class="math inline">u\cdot Wh=(W^\top u)\cdot
+h</span>. Over inputs of length one this is largest when <span
+class="math inline">h</span> points along <span
+class="math inline">W^\top u</span>, and the largest value is <span
+class="math inline">\lVert W^\top u\rVert</span>, whose square is <span
+class="math inline">u^\top WW^\top u</span>. Here it is 3 along the
+first output coordinate.</p>
+</details>
+</section>
+<section id="what-is-read-at-the-end-of-training" class="level3"
+data-kind="derive">
+<h3 data-kind="derive">What is read at the end of training</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/what-a-representation-keeps.html#what-a-layer-reads">What a
+layer reads ↗</a>
+</div>
+<p>The loss is <span
+class="math inline">\frac1n\sum_i\ell_i+\frac\lambda2\lVert
+W\rVert^2</span>, the layer computes <span
+class="math inline">z_i=Wh_i</span>, and the gradient with respect to
+<span class="math inline">W</span> vanishes. Derive the formula for
+<span class="math inline">\lambda W^\top W</span>, and say in words what
+it means.</p>
+<details class="answer"><summary>Answer</summary>
+<p>The gradient of <span class="math inline">\ell_i</span> with respect
+to <span class="math inline">W</span> is <span
+class="math inline">\frac{\partial\ell_i}{\partial z_i}h_i^\top</span>,
+so the balance is <span class="math inline">\lambda
+W=-\frac1n\sum_i\frac{\partial\ell_i}{\partial z_i}h_i^\top</span>.
+Multiply by <span class="math inline">W^\top</span> on the left and use
+the chain rule, <span
+class="math inline">W^\top\frac{\partial\ell_i}{\partial
+z_i}=\frac{\partial\ell_i}{\partial h_i}</span>: <span
+class="math display">\lambda W^\top
+W=-\frac1n\sum_i\frac{\partial\ell_i}{\partial h_i}h_i^\top .</span></p>
+<p>A layer reads a direction exactly as strongly as the loss responds to
+the activations along it. Decay wears every connection down, and a
+connection survives when something further on keeps renewing it.</p>
+</details>
+</section>
+<section id="neighbors-agree" class="level3" data-kind="derive">
+<h3 data-kind="derive">Neighbors agree</h3>
+<div class="study-meta">
+<span class="study-kind">derive</span> <a
+href="/notes/what-a-representation-keeps.html#what-a-layer-reads">What a
+layer reads ↗</a>
+</div>
+<p>Show that between two linear layers <span
+class="math inline">W_{l+1}^\top W_{l+1}=W_lW_l^\top</span> at the end
+of training. Then put a ReLU between them, and show that only the
+diagonals have to agree.</p>
+<details class="answer"><summary>Answer</summary>
+<p>Multiply the balance of layer <span class="math inline">l</span> by
+<span class="math inline">W_l^\top</span> on the right: <span
+class="math inline">\lambda
+W_lW_l^\top=-\frac1n\sum_i\frac{\partial\ell_i}{\partial
+z_i}z_i^\top</span>. Layer <span class="math inline">l+1</span> has
+<span class="math inline">\lambda W_{l+1}^\top
+W_{l+1}=-\frac1n\sum_i\frac{\partial\ell_i}{\partial h_i}h_i^\top</span>
+with <span class="math inline">h_i</span> its own input. Between linear
+layers that input is <span class="math inline">z_i</span>, so the two
+sums are the same.</p>
+<p>With a ReLU the input is <span class="math inline">a=\phi(z)</span>.
+For neuron <span class="math inline">k</span>, <span
+class="math inline">\frac{\partial\ell}{\partial
+z_k}z_k=\frac{\partial\ell}{\partial
+a_k}\phi&#39;(z_k)z_k=\frac{\partial\ell}{\partial a_k}a_k</span>,
+because <span class="math inline">\phi&#39;(z)z=\phi(z)</span>. So the
+diagonal entries agree. For a pair <span class="math inline">j\neq
+k</span> the entries are <span
+class="math inline">\frac{\partial\ell}{\partial
+a_j}\phi&#39;(z_j)z_k</span> and <span
+class="math inline">\frac{\partial\ell}{\partial a_j}\phi(z_k)</span>,
+which differ in general.</p>
+</details>
+</section>
+<section id="two-neurons" class="level3" data-kind="compute">
+<h3 data-kind="compute">Two neurons</h3>
+<div class="study-meta">
+<span class="study-kind">compute</span> <a
+href="/notes/what-a-representation-keeps.html#what-a-layer-reads">What a
+layer reads ↗</a>
+</div>
+<p>A network computes <span class="math inline">[x_1]_++[x_2]_+</span>
+with one ReLU neuron per input and output weights of 1. Compute what the
+first layer writes and what the second reads. Where do they agree?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The first layer is the identity, so it writes <span
+class="math inline">\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}</span>:
+two neurons with nothing in common. The second layer is <span
+class="math inline">(1\ \ 1)</span>, so it reads <span
+class="math inline">\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}</span>:
+it adds the neurons and cares only about their sum.</p>
+<p>The diagonals agree. Off the diagonal the layers have different views
+of the same pair.</p>
+</details>
+</section>
+<section id="one-recipe" class="level3" data-kind="limits">
+<h3 data-kind="limits">One recipe</h3>
+<div class="study-meta">
+<span class="study-kind">limits</span> <a
+href="/notes/what-a-representation-keeps.html#what-a-layer-reads">What a
+layer reads ↗</a>
+</div>
+<p>What does the formula assume about training that is false of language
+models? What happened to the match between neighbors when the essay’s
+authors trained small networks with AdamW, and what survived?</p>
+<details class="answer"><summary>Answer</summary>
+<p>It assumes weight decay as a penalty in the loss, and training until
+the gradient vanishes. AdamW rescales the step for every weight
+separately and applies its decay outside the loss, and language models
+are not trained until the gradient vanishes.</p>
+<p>With plain gradient descent the match held to within 2 percent. With
+AdamW it failed, even one neuron at a time. What mostly survived is the
+weaker statement that layers stop reading directions of the input that
+carry nothing.</p>
+</details>
+</section>
+<section id="could-the-axes-be-turned" class="level3"
+data-kind="distinguish">
+<h3 data-kind="distinguish">Could the axes be turned?</h3>
+<div class="study-meta">
+<span class="study-kind">distinguish</span> <a
+href="/notes/what-a-representation-keeps.html#one-neuron-or-many">One
+neuron or many ↗</a>
+</div>
+<p>For each, say whether the axes can be turned without changing the
+function, and why: queries and keys, a layer of ReLU neurons, squaring
+units whose squares are simply added up, squaring units whose squares
+are added with separate weights for each of many answers.</p>
+<details class="answer"><summary>Answer</summary>
+<ul>
+<li><em>Queries and keys:</em> yes. They meet only through their inner
+product, which a common rotation preserves. Rotary position codes take
+away part of the freedom.</li>
+<li><em>ReLU neurons:</em> no. Each decides for itself whether to pass
+its value on. Only reordering and rescaling leave the function
+alone.</li>
+<li><em>Squares added up:</em> yes. The sum is <span
+class="math inline">\lVert Wx\rVert^2</span>, a squared length, and
+<span class="math inline">\lVert QWx\rVert=\lVert Wx\rVert</span> for a
+rotation <span class="math inline">Q</span>.</li>
+<li><em>Squares with weights for each answer:</em> in general no.
+Turning the axes would spoil the weighted sums.</li>
+</ul>
+</details>
+</section>
+<section id="two-qualifications" class="level3" data-kind="limits">
+<h3 data-kind="limits">Two qualifications</h3>
+<div class="study-meta">
+<span class="study-kind">limits</span> <a
+href="/notes/what-a-representation-keeps.html#one-neuron-or-many">One
+neuron or many ↗</a>
+</div>
+<p>Give one case in which axes are special although the function would
+let them be turned, and one in which neurons are special and features
+still fail to line up with them.</p>
+<details class="answer"><summary>Answer</summary>
+<ul>
+<li>Certain coordinates stand out in a part of the transformer that
+could be turned freely. Elhage and colleagues provisionally blame Adam,
+which rescales each coordinate separately. Such axes are real for the
+training and idle in the computation.</li>
+<li>Zhou and Klindt trained small ReLU encoders on data with five known
+latent variables. Without weight decay 3 of 10 runs ended with neurons
+matching the variables, and with enough of it all 10 did. The
+information was the same. The recipe decided whether it could be found
+neuron by neuron.</li>
+</ul>
+</details>
+</section>
+<section id="three-solved-cases" class="level3" data-kind="recall">
+<h3 data-kind="recall">Three solved cases</h3>
+<div class="study-meta">
+<span class="study-kind">recall</span> <a
+href="/notes/what-a-representation-keeps.html#three-representations-derived-from-their-data">Three
+representations derived from their data ↗</a>
+</div>
+<p>For topics, clocks and trees, name the structure in the data and the
+form the representation takes. What does each case leave unproved or
+simplified?</p>
+<details class="answer"><summary>Answer</summary>
+<ul>
+<li><em>Topics.</em> A matrix of how often words occur together,
+compared with chance. Training finds its eigenvectors one after another,
+the strongest first. The solution takes a word’s two vectors to be the
+same, and one step is a conjecture.</li>
+<li><em>Clocks.</em> Addition with a remainder. Numbers become angles,
+and each neuron carries a single frequency. The proof is for one hidden
+layer of enough squaring units and for the widest margin.</li>
+<li><em>Trees.</em> A hierarchy of rules. Beliefs are passed up and
+predictions down, one step per layer. Trained transformers agree with
+this approximately.</li>
+</ul>
+</details>
+</section>
+<section id="why-train-again" class="level3" data-kind="argue">
+<h3 data-kind="argue">Why train again</h3>
+<div class="study-meta">
+<span class="study-kind">argue</span> <a
+href="/notes/what-a-representation-keeps.html#kept-by-mistake">Kept by
+mistake ↗</a>
+</div>
+<p>Why can the formula for what a layer reads not separate what a
+network learned about its source from what it picked up from its sample?
+What does training again show, and by what rule?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The loss in the formula is the loss on the sample, and the network
+uses both kinds. In the solved model one knows what the spectrum of pure
+noise looks like and can see the large eigenvalues stand out. For most
+networks nobody knows that.</p>
+<p>Whatever stays the same when one ingredient is changed was not put
+there by that ingredient. Under a fresh sample the directions of the
+teacher come back slightly tilted, and the bulk comes back
+different.</p>
+</details>
+</section>
+<section id="mouths-and-bats" class="level3" data-kind="distinguish">
+<h3 data-kind="distinguish">Mouths and bats</h3>
+<div class="study-meta">
+<span class="study-kind">distinguish</span> <a
+href="/notes/what-a-representation-keeps.html#not-enough-room">Not
+enough room ↗</a>
+</div>
+<p>Tell polysemy from homonymy with a word for each. Which of the two
+did the founding definition of a “polysemantic neuron” describe? How
+could retraining tell them apart, and what reason did the toy models
+give for doubt?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The mouth of a river and of a face are related senses: polysemy. The
+bat that flies and the bat that hits a ball share a word by accident:
+homonymy. Olah and colleagues meant neurons that respond to “multiple
+unrelated inputs”, which is homonymy.</p>
+<p>Unrelated features that share a neuron by accident should be
+separated by another start, and related ones should meet again. But
+features might share a neuron because they seldom occur together and so
+seldom disturb one another. Then the same odd couples would form every
+time.</p>
+</details>
+</section>
+<section id="what-the-pilot-showed" class="level3" data-kind="limits">
+<h3 data-kind="limits">What the pilot showed</h3>
+<div class="study-meta">
+<span class="study-kind">limits</span> <a
+href="/notes/what-a-representation-keeps.html#not-enough-room">Not
+enough room ↗</a>
+</div>
+<p>State what the pilot found for unrelated and for related senses.
+Which part of the rule “polysemy returns and homonymy scatters” does it
+support? For each of the two main doubts, say which row of the table it
+touches and in which direction.</p>
+<details class="answer"><summary>Answer</summary>
+<p>Unrelated senses almost never shared a neuron again. Related senses
+did so more often than equally related pairs taken from different
+neurons, and most of them did not either. The rule is right about
+homonymy. Relatedness raises the odds and does not compel.</p>
+<ul>
+<li>Many senses were not found in the same layer of the copy and may
+have moved to another. That makes all the rates too low.</li>
+<li>Some related pairs may be one sense that the grouping cut in two.
+That makes the row of related pairs too high, and leaves the first row
+alone.</li>
+</ul>
+</details>
+</section>
+<section id="shape-without-directions" class="level3"
+data-kind="connect">
+<h3 data-kind="connect">Shape without directions</h3>
+<div class="study-meta">
+<span class="study-kind">connect</span> <a
+href="/notes/what-a-representation-keeps.html#the-same-shape-in-other-coordinates">The
+same shape in other coordinates ↗</a>
+</div>
+<p>Why does the table of pasts and futures lead one to expect that two
+networks can agree in shape and share no directions? What produced each
+kind of agreement in Doshi and colleagues’ languages? What do the chess
+networks suggest about the word “reality”?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The table fixes the space of the state up to a linear map, and each
+network is free to choose its own.</p>
+<p>Shared upper rules were enough for sentences and their translations
+to have similar neighbors, even in networks trained apart. Shared
+directions needed training data that mix the two languages.</p>
+<p>Two networks trained on games between machines grew more alike, while
+one of them grew less like a network trained to imitate people. The
+first two model the game, and the third models people playing it. What
+networks converge on seems to be what their sources have in common.</p>
+</details>
+</section>
+<section id="book-open-or-book-closed" class="level3"
+data-kind="object">
+<h3 data-kind="object">Book open or book closed</h3>
+<div class="study-meta">
+<span class="study-kind">object</span> <a
+href="/notes/what-a-representation-keeps.html#what-would-change-my-mind">What
+would change my mind ↗</a>
+</div>
+<p>How could a transformer guess the three-bit machine perfectly and
+hold no belief in any vector? What two observations would reveal it?
+Which result reported in the essay already leans this way?</p>
+<details class="answer"><summary>Answer</summary>
+<p>Attention reaches every earlier token, so the network could let the
+first bit go by without a trace and fetch it at the moment the third is
+due.</p>
+<p>A probe between the two moments would find nothing, and blocking
+attention to the first bit at the last moment would ruin the guess.</p>
+<p>For this very machine no single layer held the belief. If networks
+treat rich sources so, what the past says about the future is kept by
+the network together with its text, and by no vector inside it.</p>
+</details>
+</section>
+</section>
+<section id="terms" class="level2">
+<h2>Terms</h2>
+<p>Introduced in this essay:</p>
+<ul>
+<li><a
+href="/notes/what-a-representation-keeps.html#whose-hidden-states">predictive
+state</a>: a state made of the odds that the past gives to a few
+well-chosen futures, from which the odds of every other future follow
+linearly.</li>
+<li><a
+href="/notes/what-a-representation-keeps.html#whose-hidden-states">table
+of pasts and futures</a>: a row for every past, a column for every
+future, and in each cell the chance of that future after that past; its
+rank is the size of the smallest linear state.</li>
+<li><a
+href="/notes/what-a-representation-keeps.html#what-a-layer-reads">reading
+and writing strength (of a layer)</a>: for a layer z = Wh, the matrix
+WᵀW says how strongly each input direction is read and WWᵀ how strongly
+each output direction is written.</li>
+<li><a
+href="/notes/what-a-representation-keeps.html#what-a-layer-reads">Features
+at Convergence Theorem</a>: at the end of training with weight decay, a
+layer reads a direction exactly as strongly as the loss responds to the
+activations along it.</li>
+<li><a
+href="/notes/what-a-representation-keeps.html#what-a-layer-reads">balance
+between neighboring layers</a>: what one layer writes equals what the
+next reads, as whole matrices between linear layers and one neuron at a
+time across a ReLU.</li>
+<li><a
+href="/notes/what-a-representation-keeps.html#one-neuron-or-many">special
+axes</a>: coordinates that cannot be turned into others without changing
+the function, or that the optimizer favors although they could.</li>
+<li><a
+href="/notes/what-a-representation-keeps.html#kept-by-mistake">sample
+and source</a>: the examples a network was trained on, and what produced
+them; the network cannot tell what is peculiar to the first from what
+belongs to the second.</li>
+<li><a
+href="/notes/what-a-representation-keeps.html#not-enough-room">polysemy
+and homonymy of neurons</a>: a neuron whose several senses are related,
+as the mouth of a river and of a face, or unrelated, as the two
+bats.</li>
+<li><a
+href="/notes/what-a-representation-keeps.html#not-enough-room">seed
+test</a>: retrain from another start and ask whether the senses that
+shared a neuron share one again.</li>
+<li><a
+href="/notes/what-a-representation-keeps.html#the-same-shape-in-other-coordinates">Platonic
+representation hypothesis</a>: Huh and colleagues’ claim that networks
+trained on different data are converging on a shared statistical model
+of reality.</li>
+<li><a
+href="/notes/what-a-representation-keeps.html#the-same-shape-in-other-coordinates">shared
+shape and shared directions</a>: two networks can agree on which inputs
+are close to which and still represent them along different
+directions.</li>
+</ul>
+<p>From other essays:</p>
+<ul>
+<li>belief state (<a href="/notes/which-world-model.html"><em>Which
+World Model?</em></a>)</li>
+<li>interference between stored keys (<a
+href="/notes/every-layer-a-store.html#the-outer-product-store"><em>Every
+Layer a Store</em></a>)</li>
+<li>teacher and student (<a
+href="/notes/how-far-the-data-reaches.html#data-from-a-teacher"><em>How
+Far the Data Reaches</em></a>)</li>
+<li>spectral outliers and bulk (<a
+href="/notes/how-far-the-data-reaches.html#a-spectrum-that-is-learned"><em>How
+Far the Data Reaches</em></a>)</li>
+</ul>
+</section>
+</article>
+<section class="study-link"><p><em>From the study questions back to the essay: 
+<a href="/notes/what-a-representation-keeps.html">what-a-representation-keeps.html &rarr;</a></em></p></section>
+<script src="/assets/theme-toggle.js"></script>
+</body>
+</html>

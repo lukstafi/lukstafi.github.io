@@ -153,3 +153,26 @@ In *The Demon Is a Learner* a description that keeps one ball at a time discards
 - *The kernel.* The values of the unresolved modes are nearly uncorrelated from one sample point to the next, so together they add to the Gram matrix nearly the identity times the sum of their eigenvalues. That is a ridge on the modes the sample can resolve ([what $n$ samples can resolve](/notes/how-far-the-data-reaches.html#what-n-samples-can-resolve)).
 - *The layers.* The later essay takes the content of the match to be that such layers form a Markov chain, as the Demon says ([what forgetting costs](/notes/the-demon-is-a-learner.html#what-forgetting-costs)), and goes no further. A renormalization group needs a space of descriptions that the step maps to itself, a rescaling, and a criterion for what is kept. For the layers of a network the three are missing: "A network's depth is not a scale in its data." ([a step that can be repeated](/notes/how-far-the-data-reaches.html#a-step-that-can-be-repeated)).
 :::
+
+### Weight decay in two roles {kind=connect}
+
+*How Far the Data Reaches* shows what weight decay on the factors does to their product. *What a Representation Keeps* shows what it does to each layer. State both results. How are they related for two linear layers?
+
+::: answer
+- On the factors of a product $M=W_2W_1$, weight decay acts as a penalty on the sum of the singular values of $M$. It charges a flat rate for each unit of each singular value, and sets the small ones to zero ([a spectrum that is learned](/notes/how-far-the-data-reaches.html#a-spectrum-that-is-learned)).
+- At the end of training a layer reads a direction exactly as strongly as the loss responds to it, and between linear layers $W_2^\top W_2=W_1W_1^\top$ ([what a layer reads](/notes/what-a-representation-keeps.html#what-a-layer-reads)).
+
+The second gives the first its price. When the two sides are balanced, each singular value $s$ of $M$ is split evenly, $\sqrt s$ in each factor. The penalty $\frac12(\lVert W_1\rVert^2+\lVert W_2\rVert^2)$ is then the sum of the singular values, which is the least that builds $M$.
+:::
+
+### Kept by mistake, twice {kind=connect}
+
+*How Far the Data Reaches* finds spurious directions in the bulk of a learned spectrum. *What a Representation Keeps* finds unrelated senses sharing a neuron. In each case, what chose them, and what experiment shows it?
+
+::: answer
+- The noise of one finite sample chose the bulk. A fresh sample gives a different bulk and returns the outliers slightly tilted ([kept by mistake](/notes/what-a-representation-keeps.html#kept-by-mistake)).
+- The course of one training chose the pairs of unrelated senses. In the pilot they almost never shared a neuron again, after a new random start or a new order of the same data ([not enough room](/notes/what-a-representation-keeps.html#not-enough-room)).
+
+Both follow one rule: what changes when an ingredient is changed was put there by it, or at least depended on it.
+:::
+

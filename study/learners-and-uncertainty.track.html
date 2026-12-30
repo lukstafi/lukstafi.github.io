@@ -522,6 +522,65 @@ step that can be repeated</a>).</li>
 </ul>
 </details>
 </section>
+<section id="weight-decay-in-two-roles" class="level3"
+data-kind="connect">
+<h3 data-kind="connect">Weight decay in two roles</h3>
+<div class="study-meta">
+<span class="study-kind">connect</span>
+</div>
+<p><em>How Far the Data Reaches</em> shows what weight decay on the
+factors does to their product. <em>What a Representation Keeps</em>
+shows what it does to each layer. State both results. How are they
+related for two linear layers?</p>
+<details class="answer"><summary>Answer</summary>
+<ul>
+<li>On the factors of a product <span
+class="math inline">M=W_2W_1</span>, weight decay acts as a penalty on
+the sum of the singular values of <span class="math inline">M</span>. It
+charges a flat rate for each unit of each singular value, and sets the
+small ones to zero (<a
+href="/notes/how-far-the-data-reaches.html#a-spectrum-that-is-learned">a
+spectrum that is learned</a>).</li>
+<li>At the end of training a layer reads a direction exactly as strongly
+as the loss responds to it, and between linear layers <span
+class="math inline">W_2^\top W_2=W_1W_1^\top</span> (<a
+href="/notes/what-a-representation-keeps.html#what-a-layer-reads">what a
+layer reads</a>).</li>
+</ul>
+<p>The second gives the first its price. When the two sides are
+balanced, each singular value <span class="math inline">s</span> of
+<span class="math inline">M</span> is split evenly, <span
+class="math inline">\sqrt s</span> in each factor. The penalty <span
+class="math inline">\frac12(\lVert W_1\rVert^2+\lVert
+W_2\rVert^2)</span> is then the sum of the singular values, which is the
+least that builds <span class="math inline">M</span>.</p>
+</details>
+</section>
+<section id="kept-by-mistake-twice" class="level3" data-kind="connect">
+<h3 data-kind="connect">Kept by mistake, twice</h3>
+<div class="study-meta">
+<span class="study-kind">connect</span>
+</div>
+<p><em>How Far the Data Reaches</em> finds spurious directions in the
+bulk of a learned spectrum. <em>What a Representation Keeps</em> finds
+unrelated senses sharing a neuron. In each case, what chose them, and
+what experiment shows it?</p>
+<details class="answer"><summary>Answer</summary>
+<ul>
+<li>The noise of one finite sample chose the bulk. A fresh sample gives
+a different bulk and returns the outliers slightly tilted (<a
+href="/notes/what-a-representation-keeps.html#kept-by-mistake">kept by
+mistake</a>).</li>
+<li>The course of one training chose the pairs of unrelated senses. In
+the pilot they almost never shared a neuron again, after a new random
+start or a new order of the same data (<a
+href="/notes/what-a-representation-keeps.html#not-enough-room">not
+enough room</a>).</li>
+</ul>
+<p>Both follow one rule: what changes when an ingredient is changed was
+put there by it, or at least depended on it.</p>
+</details>
+</section>
 </section>
 </article>
 <section class="study-link"><p><em>Back to the tracks: 
