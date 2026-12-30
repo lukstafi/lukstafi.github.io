@@ -41,6 +41,13 @@ class ExportTest(unittest.TestCase):
         self.assertNotIn('^(*)', text)
         self.assertNotIn('^(′)', text)
 
+    def test_transposes_and_letter_subscripts(self):
+        from publish_to_substack import latex_to_unicode, polish_unicode_math
+        for tex, want in ((r"W^\top W", "WᵀW"), (r"u\cdot Wh=(W^\top u)\cdot h", "u ⋅ Wh = (Wᵀu) ⋅ h"),
+                          (r"z_i=Wh_i", "zᵢ = Whᵢ"), (r"T_w", "T_w"), (r"R^2", "R²")):
+            got = ' '.join(polish_unicode_math(latex_to_unicode(tex)).split())
+            self.assertEqual(got, want)
+
     def test_fallback_and_block_structure(self):
         source = self.convert_text(r'- Before $G_t=\sum_{k=t}^{T-1}r_k$ after.')
         with contextlib.redirect_stderr(io.StringIO()) as log:

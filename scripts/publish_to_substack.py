@@ -69,6 +69,21 @@ _OPERATORS = ("argmax|argmin|log|ln|exp|min|max|sup|inf|lim|det|arg|sinh|cosh|ta
               "sin|cos|tan|gcd|deg|dim|ker|Pr")
 
 
+# Letters that Unicode can write as subscripts.
+_SUBSCRIPT = str.maketrans("aehijklmnoprstuvx", "ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ")
+
+
+def _raise_and_lower(text: str) -> str:
+    """Write a transpose as Wᵀ and a one-letter subscript as hᵢ.
+
+    A subscript of more than one letter or sign keeps its underscore, and so
+    does a letter that has no subscript form (T_w)."""
+    text = re.sub(r"\s?\^\s?⊤\s?(?=\w)", "ᵀ", text)
+    text = re.sub(r"\s?\^\s?⊤", "ᵀ", text)
+    return re.sub(r"_([aehijklmnoprstuvx])(?![\w(+−-])",
+                  lambda m: m[1].translate(_SUBSCRIPT), text)
+
+
 def polish_unicode_math(text: str) -> str:
     """Tidy texmath's plain-text math: script grouping and operator spacing.
 
@@ -87,7 +102,7 @@ def polish_unicode_math(text: str) -> str:
     text = re.sub(r"\b([A-Za-z]{2,})[ \u2006]\(", r"\1(", text)
     # A grouped script runs into what follows it (^(T − 1)r_k); space it off.
     text = re.sub(r"([_^]\([^()]*\))(?=[A-Za-z0-9\u0370-\u03ff])", r"\1 ", text)
-    return text
+    return _raise_and_lower(text)
 
 
 def _group(text: str, start: int) -> tuple[str, int]:
