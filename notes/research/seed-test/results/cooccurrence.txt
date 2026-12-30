@@ -1,0 +1,21 @@
+correlation of relatedness and co-occurrence 0.292
+ws1 log-odds per s.d.: relatedness 0.92 [0.72,1.13]  co-occurrence 0.02 [-0.35,0.25] recurring 57 of 2335
+    low co-occurrence unrelated: 0.003 (n=684) middle: 0.022 (n=269) related: 0.056 (n=214)
+    high co-occurrence unrelated: 0.006 (n=316) middle: 0.015 (n=388) related: 0.062 (n=464)
+ds1 log-odds per s.d.: relatedness 1.17 [1.00,1.37]  co-occurrence 0.04 [-0.17,0.22] recurring 121 of 2335
+    low co-occurrence unrelated: 0.004 (n=684) middle: 0.033 (n=269) related: 0.103 (n=214)
+    high co-occurrence unrelated: 0.006 (n=316) middle: 0.044 (n=388) related: 0.147 (n=464)
+all new order minus new start: 0.027 [0.018,0.037] rates 0.024 0.052
+related new order minus new start: 0.072 [0.044,0.102] rates 0.06 0.133
+unrelated recurring in ws1
+   73 0.09 . _  ||  / x × times
+   570 0.01 mr ms . dr ator mrs  ||  atus oides ipes opus us a
+   1643 0.07 do did doing does done  ||  his her their its our
+   1784 0.08 6 12 5 92 60 21  ||  8 285 134 97 72 342
+unrelated recurring in ds1
+   1982 0.02 > * t [] collection ref  ||  ou ных le ých νο ka
+   2093 0.07 don isn aren wasn doesn won  ||  holds held hold holding of led
+   2164 0.01 shape inform en end lines shocked  ||  as called this the a call
+   2390 0.08 gun ile range olev ol 8  ||  from in of istas northern to
+   2958 0.09 operating rying grinding charging asing rotating  ||  dependent ated lected ivated specific centered
+threshold 0.3: a sense is carried by some neuron 0.677; neurons per sense 2.08

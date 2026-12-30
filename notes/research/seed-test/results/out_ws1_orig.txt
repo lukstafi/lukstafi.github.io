@@ -1,0 +1,17 @@
+== ws1 -> orig: 2253 neurons with 2+ senses
+threshold 0.3: a sense is carried by some neuron 0.613; neurons per sense 1.92
+  unrelated <.10                   n=1025 recur 0.004  matched control 0.001  difference +0.003 [+0.000,+0.007]
+  unrelated <.10 no shared word    n= 991 recur 0.003  matched control 0.001  difference +0.002 [-0.001,+0.006]
+  middle .10-.25                   n= 639 recur 0.023  matched control 0.008  difference +0.016 [+0.005,+0.028]
+  middle .10-.25 no shared word    n= 578 recur 0.024  matched control 0.008  difference +0.016 [+0.004,+0.029]
+  related >.25                     n= 409 recur 0.039  matched control 0.017  difference +0.022 [+0.006,+0.040]
+  related >.25 no shared word      n= 346 recur 0.040  matched control 0.017  difference +0.023 [+0.006,+0.045]
+  given both senses exist in dst:  unrelated <.10: 0.010 (n=421) middle .10-.25: 0.056 (n=266) related >.25: 0.195 (n=159)
+threshold 0.2: a sense is carried by some neuron 0.848; neurons per sense 4.40
+  unrelated <.10                   n=1025 recur 0.009  matched control 0.005  difference +0.004 [-0.001,+0.010]
+  middle .10-.25                   n= 638 recur 0.049  matched control 0.027  difference +0.021 [+0.006,+0.038]
+  related >.25                     n= 434 recur 0.143  matched control 0.072  difference +0.071 [+0.041,+0.105]
+threshold 0.5: a sense is carried by some neuron 0.267; neurons per sense 0.55
+  unrelated <.10                   n=1026 recur 0.001  matched control 0.000  difference +0.001 [-0.000,+0.003]
+  middle .10-.25                   n= 638 recur 0.005  matched control 0.001  difference +0.003 [-0.001,+0.009]
+  related >.25                     n= 415 recur 0.000  matched control 0.000  difference -0.000 [-0.000,+0.000]

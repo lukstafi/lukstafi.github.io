@@ -1,0 +1,42 @@
+== orig -> ws1: 2335 neurons with 2+ senses
+threshold 0.3: a sense is carried by some neuron 0.621; neurons per sense 1.99
+  unrelated <.10                   n= 991 recur 0.004  matched control 0.001  difference +0.003 [-0.000,+0.007]
+  unrelated <.10 no shared word    n= 957 recur 0.004  matched control 0.001  difference +0.003 [-0.000,+0.007]
+  middle .10-.25                   n= 651 recur 0.018  matched control 0.006  difference +0.012 [+0.004,+0.023]
+  middle .10-.25 no shared word    n= 571 recur 0.019  matched control 0.006  difference +0.013 [+0.003,+0.025]
+  related >.25                     n= 456 recur 0.064  matched control 0.016  difference +0.048 [+0.027,+0.070]
+  related >.25 no shared word      n= 390 recur 0.064  matched control 0.015  difference +0.049 [+0.027,+0.073]
+  given both senses exist in dst:  unrelated <.10: 0.009 (n=445) middle .10-.25: 0.046 (n=260) related >.25: 0.215 (n=191)
+  -- RECUR, unrelated 4
+     570 0.01 mr ms . dr ator mrs  ||  atus oides ipes opus us a
+     1784 0.08 6 12 5 92 60 21  ||  8 285 134 97 72 342
+     1643 0.07 do did doing does done  ||  his her their its our
+     73 0.09 . _  ||  / x × times
+  -- SCATTER, unrelated 422
+     2696 0.02   ||  different three same two separate similar
+     1913 -0.03 ung ak at san iang im  ||  2 b ), ( )
+     2338 0.05 of  ||  ii lib bot pe spread j
+     1641 0.03 years year 1922 half day time  ||   49 * 178 93 87
+     2852 0.09 that is which to was has  ||  of away removed overlooked identified discard
+     2975 -0.03 6 2 24 12 3 19  ||  than without as
+     1988 0.01 comes come brought came coming heading  ||  :// /
+     3010 0.03 of  ||  . is has contains to
+     2053 0.06 font padding data width border background  ||  
+  -- RECUR, related 37
+     2531 0.27 , of & ., ( at  ||  - <
+     97 0.38 that  ||  where which how did como time
+     222 0.56 read us writing hesis writer weather  ||  the in you open his many
+     973 0.49 es names types cars vers les  ||  s systems ones groups databases devices
+     2932 0.28 report , study . invention proposal  ||  no patent ep ser publication 2007
+     2726 0.42 together sides share same equal other  ||  one two at time in single
+     2635 0.4 ers browns b rams k ks  ||  masses web movement field west right
+     1887 0.26 etc g inc e jr st  ||  m s p d u t
+     2292 0.28 .</ .^[@ < </ \[[@ .[@  ||  … \ ..." &# ," .."
+threshold 0.2: a sense is carried by some neuron 0.851; neurons per sense 4.50
+  unrelated <.10                   n= 992 recur 0.013  matched control 0.005  difference +0.008 [+0.001,+0.015]
+  middle .10-.25                   n= 647 recur 0.054  matched control 0.027  difference +0.027 [+0.011,+0.045]
+  related >.25                     n= 492 recur 0.177  matched control 0.066  difference +0.110 [+0.079,+0.143]
+threshold 0.5: a sense is carried by some neuron 0.278; neurons per sense 0.56
+  unrelated <.10                   n= 993 recur 0.000  matched control 0.000  difference -0.000 [-0.000,-0.000]
+  middle .10-.25                   n= 643 recur 0.003  matched control 0.001  difference +0.002 [-0.001,+0.007]
+  related >.25                     n= 471 recur 0.000  matched control 0.000  difference +0.000 [+0.000,+0.000]
