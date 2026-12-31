@@ -2,7 +2,7 @@
 title: "Study notes: What the Chess Engine Lacks"
 essay: what-the-chess-engine-lacks
 track: mind-and-experience
-reviewed-against: "4b2bb2f"
+reviewed-against: "4d2d847"
 requires:
   - {at: is-the-chess-engine-minded#parts-that-do-not-hear-back, for: "the engine's tables, the state that the parts of a mind have in common, and the verdict of a sliver of a mind"}
   - {at: what-makes-an-experience-lived#what-a-field-requires, for: "the five conditions on a field, which this essay denies the engine and then asks the use of"}
@@ -16,7 +16,7 @@ introduces:
   - {term: two concepts and one referent, at: why-no-hardware-would-help, gloss: "the reply to Michał's distinction between what a system does with an experience and that the experience occurs: the distinction is accepted, and that the two have one referent, as water and H2O do, is the author's claim and burden", related: ["identity proposal", "conditional about the kind", "constraint and field"]}
   - {term: experiential hardware, at: why-no-hardware-would-help, gloss: "Michał Wójcik's device for keeping the occurrence of experience apart from cognition: a physical system on which a mind without experience would gain it; offered as vocabulary and not as a claim about nature", related: ["esse", "two concepts and one referent"]}
   - {term: legibility to nature, at: why-no-hardware-would-help, gloss: "Michał's demand that an organization belong to physical reality whoever reads it; met when a system's own parts respond to one another at a grain, so that no observer chooses the grain", related: ["respect", "a system's own typing", "operational individuation", "grain at which the carrier is corrected"]}
-  - {term: correction by fit, at: why-no-hardware-would-help, gloss: "how the contents of an experience respond to one another: each is kept or changed as it fits with the rest; it supposes contents, and is neither knowledge nor intelligence", related: ["tracking, assessment and intervention", "revision that answers to fit", "binding regulation", "legibility to nature"]}
+  - {term: correction by fit, at: why-no-hardware-would-help, gloss: "how the vehicles of an experience respond to one another: each is kept or changed as it fits with the rest; it supposes vehicles, which are what they are by their role in representing, and is neither knowledge nor intelligence", related: ["tracking, assessment and intervention", "revision that answers to fit", "binding regulation", "legibility to nature"]}
   - {term: vehicle without ordinary content, at: why-no-hardware-would-help, gloss: "the extreme case the account allows: the regulation that makes a state a vehicle malfunctions and keeps in the field a state with no content in the system's ordinary space of representations; an analyst would have to extend the space to say what it carried", related: ["vehicle role without determinate content", "correction by fit"]}
   - {term: time scale of a field, at: why-no-hardware-would-help, gloss: "how long it takes before there is much of an experience depends on how many corrections the vehicles undergo and not on the clock; in people a change is grasped as a whole within about a third of a second to a second and a half, which is enough for a single moment to be for someone", related: ["thickness", "two sides of undergone", "persistent carrier"]}
   - {term: experiential zombie, at: the-identity-and-the-bit, gloss: "a system with a field and no experience; the creature that is possible if the identity of fields and experiences is false", related: ["constraint and field", "identity proposal", "the bit"]}
@@ -98,9 +98,9 @@ What the account requires is that the regulation which makes a state a vehicle i
 Michał complains that the account puts the terms of cognition into the physical occurrence of experience. Reconstruct the reply, which starts from a demand of his own. What does it assume without deriving it, and where does Michał hold back?
 
 ::: answer
-An experience has a definite character, and on the essay's account that character is an organization at some grain. One occurrence can be described at many grains, and an observer can read almost any organization into it. So the organization has to be what Michał once asked of computation, "physically legible to mindless nature herself". Thomas found what makes it so: "A coarse variable earns reality when interventions and interactions repeatedly respect it." The grain is the system's own when its parts respond to one another at that grain. In an experience the parts are contents, and they respond by correction: each is kept or changed as it fits with the rest. That much is cognitive, and it is neither knowledge nor intelligence.
+An experience has a definite character, and on the essay's account that character is an organization at some grain. One occurrence can be described at many grains, and an observer can read almost any organization into it. So the organization has to be what Michał once asked of computation, "physically legible to mindless nature herself". Thomas found what makes it so: "A coarse variable earns reality when interventions and interactions repeatedly respect it." The grain is the system's own when its parts respond to one another at that grain. In an experience the parts are vehicles, and they respond by correction: each is kept or changed as it fits with the rest. That much is cognitive, and it is neither knowledge nor intelligence.
 
-The reply assumes the identity of an experience with an organized occurrence, and it takes an experience to be made of contents, which is the essay's account of experience and is not derived. Michał lets interactions fix the grain of other things and does not grant that this is enough for an experience.
+The reply assumes the identity of an experience with an organized occurrence, and it takes an experience to be made of vehicles, each of which is what it is by its role in representing, even where it fails to represent. That is the essay's account of experience, and it is not derived. Michał lets interactions fix the grain of other things and does not grant that this is enough for an experience.
 :::
 
 ### Unity and closure are not enough {kind=object at=why-no-hardware-would-help}
@@ -238,7 +238,7 @@ The other is how determinate it is that our concept of experience applies. The c
 Where does the essay say that its position is not derived? What could move the author from the identity? Name two further things that it says it has not explained.
 
 ::: answer
-He says of himself and Michał that "Neither of us has derived his position." The account takes an experience to be made of contents, and that is not derived. That an experience needs a mind rests on a premise assumed in *What Makes an Experience Lived*, that what is lived is lived in an inner life.
+He says of himself and Michał that "Neither of us has derived his position." The account takes an experience to be made of vehicles, and that is not derived. That an experience needs a mind rests on a premise assumed in *What Makes an Experience Lived*, that what is lived is lived in an inner life.
 
 What could move him is an argument: an alternative that is none of the three, or something other than a system's own corrections that fixes the grain of an experience.
 
