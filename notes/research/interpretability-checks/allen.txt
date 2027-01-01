@@ -1,0 +1,11 @@
+31588 rows 16269 columns 518150 ones 16.40338103077118 per row
+10540: 54 rows critic centre favour colour behaviour programme neighbour defence honour offence centres metres programmes recognised Defence neighbourhood realised Colour recognise expenditure Programme flavour Organisation analyse offences misdemean fibre coloured travellers criticised neighbouring titre fulfil analysed authorised Initialise harbour fraternity Behaviour favourable apologise metre personalised cosy traveller organising practise specialised Aluminium endeavour honoured favoured FileType minimise
+UK US shared UK-only US-only 10540-in-UK 10540-in-US
+colour color 10 9 6 True False
+centre center 12 9 6 True False
+favour favor 13 7 4 True False
+behaviour behavior 11 5 5 True False
+defence defense 12 6 4 True False
+programme program 7 10 8 True False
+honour honor 8 11 9 True False
+neighbour neighbor 10 8 7 True False
