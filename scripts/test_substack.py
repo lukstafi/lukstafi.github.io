@@ -44,7 +44,8 @@ class ExportTest(unittest.TestCase):
     def test_transposes_and_letter_subscripts(self):
         from publish_to_substack import latex_to_unicode, polish_unicode_math
         for tex, want in ((r"W^\top W", "WᵀW"), (r"u\cdot Wh=(W^\top u)\cdot h", "u ⋅ Wh = (Wᵀu) ⋅ h"),
-                          (r"z_i=Wh_i", "zᵢ = Whᵢ"), (r"T_w", "T_w"), (r"R^2", "R²")):
+                          (r"z_i=Wh_i", "zᵢ = Whᵢ"), (r"T_w", "T_w"), (r"R^2", "R²"),
+                          (r"v_i^\top x", "vᵢᵀx"), (r"E^\top Q_j^\top K_j", "EᵀQⱼᵀKⱼ")):
             got = ' '.join(polish_unicode_math(latex_to_unicode(tex)).split())
             self.assertEqual(got, want)
 

@@ -80,7 +80,8 @@ def _raise_and_lower(text: str) -> str:
     does a letter that has no subscript form (T_w)."""
     text = re.sub(r"\s?\^\s?⊤\s?(?=\w)", "ᵀ", text)
     text = re.sub(r"\s?\^\s?⊤", "ᵀ", text)
-    return re.sub(r"_([aehijklmnoprstuvx])(?![\w(+−-])",
+    # A transpose may follow the subscript (Q_j^⊤ has become Q_jᵀ by now).
+    return re.sub(r"_([aehijklmnoprstuvx])(?![(+−-]|(?!ᵀ)\w)",
                   lambda m: m[1].translate(_SUBSCRIPT), text)
 
 
