@@ -217,6 +217,18 @@ positions to look at. It puts 41 percent of its attention on one of
 them, the successor of the first occurrence. When the second half of the
 string is unrelated to the first, the same position gets 1.5
 percent.</p>
+<p>[<em>Added January 2027.</em> These strings went in bare, without the
+start-of-text token the model was trained with, and so did every other
+run on this model. On bare strings the right token gains on the others,
+but the model’s top guess is right only once in two hundred. With the
+token in front, its top guess is right 53 percent of the time, and that
+is the model the opening describes. Head 0.3 then puts 51 percent of its
+attention one place back. Head 1.6 puts 63 percent on the successor, and
+0.7 when the second half is unrelated. The later findings hold with the
+token as well, with larger numbers. One changes, and a note under it
+says how. <a
+href="https://github.com/lukstafi/lukstafi.github.io/blob/main/notes/research/interpretability-checks/README.md#with-the-start-token-and-how-often-the-top-guess-is-right-2-january-2027">The
+runs with the token</a> are recorded beside the others.]</p>
 </section>
 <section id="the-head-the-weights-overrated" class="level3">
 <h3>The head the weights overrated</h3>
@@ -495,6 +507,14 @@ and not others. The first route proposes it whenever a token recurs, and
 the second weighs whether the context calls for it. In a model with more
 behaviors to choose among, checks of the second kind would help apply
 each one only where it fits.</p>
+<p>[<em>Added January 2027.</em> With the start token in front, head 1.6
+puts 64.5 percent of its attention on the successor on exact repeats,
+and 38.0 with 0.0 cut from its keys. On shuffled strings it puts 27.6
+percent, ten points less than the cut leaves, and cutting 0.0 raises
+that to 31.7. So the second route does more there than fall silent.
+Where the tokens before do not agree, it counts against the successor.
+The prediction was written for bare strings and tested on them
+only.]</p>
 </section>
 <section id="choosing-a-name" class="level3">
 <h3>Choosing a name</h3>
@@ -1260,7 +1280,7 @@ measure. A better explanation is one that lets a shorter proof guarantee
 more.</p>
 <p><em>Sources.</em> Copying in a repeated string: Elhage et al., “A
 Mathematical Framework for Transformer Circuits”, Transformer Circuits
-Thread (2021), with its correction of 2023; the model is
+Thread (2021), with its later correction; the model is
 <code>Attn_Only_2L512W_C4_Code</code>, released by Neel Nanda. The name
 task: Wang et al., arXiv 2211.00593. Patching: Makelov, Lange and Nanda,
 arXiv 2311.17030. Dictionaries and neurons: Chanin et al., arXiv
