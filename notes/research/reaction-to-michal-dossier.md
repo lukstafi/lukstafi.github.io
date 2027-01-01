@@ -599,6 +599,42 @@ What the author changed in the drafts, with his reasons:
 
 No reply essay is planned for this dialogue.
 
+**Their reaction to the comment** (the same file, Summalectons 22–26, 19 December, 14:57–15:21). The comment was posted under *Fix the Language of Mechanics* and marked as co-authored with Claude. Not answered.
+
+Michał's own turns:
+
+- "The Dalmatian is a sensual example where the concept of dog is present as a constraint. I batter him with a variety of counterexamples but he likes to defend his maxims using his favorite canonical examples."
+- On blindfold chess, which he notes the comment ignored: the player "relies on geometry in the sense that the board is perfectly vertical horizontal, one side is at the bottom, the board is a square. It's not an abstract graph totally. Perhaps that's enough to satisfy him."
+- "If X constrains the stuff of experience X need not undergo any 'correction'. Apparently we are conscious only of such qualia that change during the episode."
+
+The chatbot's points:
+
+- *What the comment achieved* (S22). The hard-problem motive is retired: "Our earlier speculation on that point can be retired." The dispute "is becoming a dispute about cognitive architecture and the mobility of representational roles".
+- *A constraint can become a content* (S22). The associative law constrains a calculation, and a mathematician can then study the law itself. "Today's constraint is tomorrow's operand."
+- *Concept and vehicle* (S22). "A concept is not a vehicle" proves little, since a colour is not a vehicle either. The question is whether a vehicle that carries conceptual content can take part in the regulation. Recognizing this dog is a particular occurrence, whatever the generality of the concept.
+- *"Nothing further"* (S22, S26). Meaning need not be a further ingredient. Nobody finds a melody among the single notes. Understanding may be a property of how the voice, the image and the feeling are organized, which a structuralist should like.
+- *A criterion is owed* (S23): one stated in the vocabulary of organization, by which an engineer could tell a conceptual vehicle from one that can be in a field "without first knowing whether its contents are sensory or conceptual".
+- *Zugzwang* (S24). Blindfold chess keeps geometry and may count as imagery. Zugzwang does not: the predicament "consists in the organization of possibilities". The five conditions do not separate spatial relations from logical or strategic ones.
+- *Admission against the comment* (S25). The Admission condition admits a content whose vehicle is one of the terms the others are checked *against*. The comment excludes concepts for not being *corrected*. A steady red wall or a pedal note is experienced and need not change. If being open to correction is enough, a conjecture is open to it too.
+- *Variables and parameters* (S25). In F(x, θ) = 0 the system adjusts x with θ fixed, and in another phase revises θ. "What was a constraint parameter at one temporal grain becomes a variable at another."
+- *Further* (S26). The choice of constraint is itself uncertain and is revised by the material (dog or goat). A constraint can be rewritten as a variable (a Lagrange multiplier), so the distinction needs a criterion that does not depend on the description. One vehicle may carry a knight's place, mobility and weakness at once, and "his theory of admission operates on vehicles, whereas his exclusion of concepts operates on types of content". Absences are experienced through the constraint: the missing step of a proof.
+
+Where the positions of 19 December already answer (Claude's reading, not confirmed):
+
+- *Changing qualia.* To be under correction is not to change. A steady colour is held through changes in what realizes it, and keeps passing the check. *Experience, Selfhood* has this in the cup seen while the eyes move.
+- *Admission against the comment.* The conditions are joint, which was the author's answer of 17 December. A content is in the field when its vehicle is a term that the others are checked against and is itself corrected. On the account of seeing-as a concept is the constraint and not one of the terms, so it meets neither.
+- *Variables and parameters.* This is the author's own remark, that "concepts evolve (on a slower timescale than experience)". The essays already say where a standing concept sits: "Its weights are mechanism" (*A Mind, and One Mind*), "mechanism, and they are fixed" at inference (*What Makes an Experience Lived*). By the author's decision of 2 December weights also fail the same-format condition. So x is activity and θ is mechanism. That is a difference in the system and not in its description, which also answers the Lagrange multiplier: a multiplier that the system itself updates with the others, in their format, would be a vehicle.
+- *"Why can't a constraint become a content?"* The author, the same day: "Does much bear on [this] while we said that it does?" Claude answered that little does, since the comment says that "what gets into the seeing is what the constraint supplies". The author then put it more exactly: "I was loose denying the claim, we do support a variant of the claim where the constraint lies on the side of the concept (a universal), but it's better to think of the constraint as the process." So there are two readings of "constraint". Taken as the requirement, it is on the side of the concept and is a universal, and in that reading it does not become a content: no experience is of a universal. Taken as the process, it is the checking and correcting that goes on among the vehicles, and that is the better reading. A process is neither a vehicle nor a content. It fixes the content, as the author said of the regulation earlier the same day. *What Makes an Experience Lived* has both readings in one sentence: "What does the assessing I will call a *constraint*: a requirement on what goes with what". Claude's applications, not confirmed: the comment's "The concept is general and works as a constraint" is the first reading. On the second, a law that is studied is a representation of the process, carried by words or symbols (the democracy case), while the process goes on being used. And which processes run in a system is a fact about the system and not about its description, which meets the objection from the Lagrange multiplier.
+- *Blindfold chess.* Michał's own answer is ours.
+
+What the later essay on concepts has to answer, with no position taken here:
+
+1. The criterion of S23. The materials are format, timescale and the line between mechanism and activity. It would settle the open question 2 above.
+2. The token. An occurrent state that says "dog" of this thing is a particular and an activity. Is it a term of the field? This is the graded high-level code left open on 19 December.
+3. Selection from below. Which constraint is in force is settled by how well the material fits, so the material bears on the concept within the episode. Is that correction of the constraint, or only selection?
+4. Organization and no ingredient. The melody objection is the account of seeing-as turned on thinking. The essays can grant that an episode of thinking is shaped by what is understood, as far as the understanding constrains vehicles that are present together, as a trained eye's does. What has to be said is why inference over time is not such a constraint. FIX's answer to the seven coordinates is a difficulty here: there, what bears on the corrections over a longer span belongs to the organization at that span, "and the field is larger than a short span showed".
+5. Zugzwang, as the case with no geometry.
+
 ### Outside the scope
 
 *Conservancy* (3 December, a 2025 dialogue on economics) does not concern us. A few comments are sociable and need no reply (BASIC on the ZX Spectrum, inertial motion, "Isn't it material for several simpler essays?" under *The Demon Is a Learner*, which the user answered).
