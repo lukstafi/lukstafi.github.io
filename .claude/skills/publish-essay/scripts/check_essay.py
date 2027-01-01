@@ -1,18 +1,35 @@
 #!/usr/bin/env python3
 """Checks an essay in notes/ before publication. Reads only; prints what deserves a look.
 
-usage: python3 check_essay.py notes/<slug>.md
+usage: python3 check_essay.py notes/<slug>.md [--part N]
+
+With --part N the essay is going out one part at a time and part N is the one being sent: the
+phrase checks and the word count cover that part, a part that is not the last may not point ahead,
+and the study page is not expected before the last part.
 """
+import argparse
 import html
 import pathlib
 import re
 import sys
 
-md = pathlib.Path(sys.argv[1]).resolve()
+ap = argparse.ArgumentParser()
+ap.add_argument("md")
+ap.add_argument("--part", type=int)
+args = ap.parse_args()
+md = pathlib.Path(args.md).resolve()
 root, slug, text = md.parent.parent, md.stem, md.read_text()
 parts = text.split("---", 2)
 front, body = (parts[1], parts[2]) if text.startswith("---") and len(parts) == 3 else ("", text)
-prose = re.split(r"\n\*Sources\.\*", body)[0]
+sent, later = body, []
+if args.part:
+    heads = list(re.finditer(r"^## (Part \S+)\.", body, re.M))
+    if len(heads) < 2 or not 1 <= args.part <= len(heads):
+        sys.exit(f"the essay has {len(heads)} headings of the form '## Part I. Title'; part {args.part} is not among them")
+    start = 0 if args.part == 1 else heads[args.part - 1].start()
+    sent = body[start:heads[args.part].start() if args.part < len(heads) else len(body)]
+    later = [h[1] for h in heads[args.part:]]
+prose = re.split(r"\n\*Sources\.\*", sent)[0]
 problems = 0
 
 
@@ -36,6 +53,9 @@ if at >= 0:
     report("no Draft mark", "Draft</span>" not in entry)
     for kind in ("prompts", "study"):
         exists = (md.parent / f"{slug}.{kind}.md").exists()
+        if kind == "study" and later and not exists:
+            print("wait  study page and its link: after the last part has been read")
+            continue
         report(f"{kind} page and its link", exists and f"{slug}.{kind}.html" in entry)
 
 for target, anchor in sorted(set(re.findall(r"(?:lukstafi\.github\.io/notes|\]\(/notes)/([\w.-]+)\.html(?:#([\w-]+))?", body))):
@@ -48,8 +68,9 @@ for image in re.findall(r"\]\((images/[^)\s]+)\)", body):
         report("image", False, image)
 
 plain = re.sub(r"\$\$.*?\$\$|\$[^$\n]*\$|\]\([^)]*\)", " ", prose, flags=re.S)
-for pattern in (r"this (essay|section|post)", r"as we (saw|have seen)", r"later section", r"it (must|should) be (said|noted|stated)",
+ahead = [re.escape(name) + r"\b" for name in later] + ([r"\b(next|second|third|later|following) part\b"] if later else [])
+for pattern in (*ahead, r"this (essay|section|post)", r"as we (saw|have seen)", r"later section", r"it (must|should) be (said|noted|stated)",
                 r"worth noting", r"\bthis (year|month|week|spring|summer|autumn|winter)\b", r"\brecently\b"):
     for m in re.finditer(pattern, plain, re.I):
         report("phrase", False, "..." + " ".join(plain[max(0, m.start() - 40):m.end() + 40].split()) + "...")
-print(f"      words: {len(re.findall(r'[^\W_]+', plain))}, em dashes: {plain.count('—')}; {problems} to look at")
+print(f"      {'part ' + str(args.part) + ', ' if args.part else ''}words: {len(re.findall(r'[^\W_]+', plain))}, em dashes: {plain.count('—')}; {problems} to look at")
