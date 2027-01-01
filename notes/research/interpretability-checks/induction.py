@@ -12,6 +12,7 @@ from torch.nn.functional import layer_norm
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("model", type=Path)
+parser.add_argument("--start", type=int, default=None, help="token id to put in front of every string")
 parser.add_argument("--reference", action="store_true", help="also compare with TransformerLens 3.9")
 args = parser.parse_args()
 path = args.model
@@ -22,6 +23,8 @@ torch.set_printoptions(precision=4, linewidth=110, sci_mode=False)
 E, P, U = (p[k].float() for k in ("embed.W_E", "pos_embed.W_pos", "unembed.W_U"))
 D = E.shape[1]
 N = 32
+OFF = 0 if args.start is None else 1
+T = 2*N + OFF
 rng = torch.Generator().manual_seed(1234)
 permutation = torch.randperm(len(E), generator=rng)
 sample = permutation[:4096]
@@ -87,7 +90,9 @@ def writes(layer, pattern, v):
 
 def experiment(tokens, second, repeat):
     ids = tokens[:, :N].repeat(1, 2) if repeat else tokens
-    h = E[ids] + P[:2*N]
+    if OFF:
+        ids = torch.cat([torch.full((len(ids), 1), args.start), ids], 1)
+    h = E[ids] + P[:T]
     q, k, v = (project(norm(h, "blocks.0.ln1"), 0, a) for a in "QKV")
     a0 = attention(q, k)
     first_writes = writes(0, a0, v)
@@ -97,10 +102,10 @@ def experiment(tokens, second, repeat):
     a1 = attention(q, k)
     t = torch.arange(N - 1)
     print("Repeated" if repeat else "Distinct")
-    print("Previous mass", a0[:, :, 1+ t, t].mean((0, 2)))
-    print("Successor mass", a1[:, :, N+t, t+1].mean((0, 2)))
+    print("Previous mass", a0[:, :, OFF+1+t, OFF+t].mean((0, 2)))
+    print("Successor mass", a1[:, :, OFF+N+t, OFF+t+1].mean((0, 2)))
     # Always score the successor from the first half against another first-half token.
-    direction = (U[:, ids[:, t+1]] - U[:, ids[:, (t+2) % N]]).permute(1, 2, 0)
+    direction = (U[:, ids[:, OFF+t+1]] - U[:, ids[:, OFF+(t+2) % N]]).permute(1, 2, 0)
     denom = (h.var(-1, unbiased=False, keepdim=True) + 1e-5).sqrt()
     for remove in [None, *range(len(attn(0, "W_O")))]:
         a = a1.clone()
@@ -112,9 +117,9 @@ def experiment(tokens, second, repeat):
         out = h + writes(1, a, v).sum(1) + attn(1, "b_O")
         if remove is None and args.reference and repeat:
             compare_reference(ids[:4], a0[:4], a1[:4], out[:4])
-        margin = (norm(out[:, N+t], "ln_final") * direction).sum(-1).mean()
+        margin = (norm(out[:, OFF+N+t], "ln_final") * direction).sum(-1).mean()
         print("remove", remove, "mass %.5f margin %.4f" %
-              (a[:, second, N+t, t+1].mean(), margin))
+              (a[:, second, OFF+N+t, OFF+t+1].mean(), margin))
 
 
 @torch.no_grad()

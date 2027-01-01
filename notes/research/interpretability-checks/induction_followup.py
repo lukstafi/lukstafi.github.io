@@ -18,7 +18,9 @@ from torch.nn.functional import layer_norm
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("model", type=Path)
-path = parser.parse_args().model
+parser.add_argument("--start", type=int, default=None)
+args = parser.parse_args()
+path = args.model
 assert hashlib.sha256(path.read_bytes()).hexdigest() == "abeea8cd21bd9d910808e81e869f403bee26d47153ca9aa43d95a332e557d257"
 p = {k: v.float() for k, v in torch.load(path, weights_only=True, map_location="cpu").items()}
 torch.set_num_threads(8)
@@ -30,9 +32,14 @@ rng = torch.Generator().manual_seed(1234)
 permutation = torch.randperm(len(E), generator=rng)
 sample = permutation[:4096]
 tokens = permutation[len(sample):len(sample)+64*2*N].reshape(64, 2*N)
+OFF = 0 if args.start is None else 1
+T = 2*N + OFF
 ids = tokens[:, :N].repeat(1, 2)
+if OFF:
+    ids = torch.cat([torch.full((len(ids), 1), args.start), ids], 1)
 t = torch.arange(N - 1)
-qpos = N + t
+qpos = OFF + N + t
+s1, s0, fpos = OFF + t + 1, OFF + t, OFF + (t + 2) % N
 
 
 def attn(i, name):
@@ -80,7 +87,7 @@ def margin_of(out):
 
 
 # Intact run.
-h0 = E[ids] + P[:2*N]
+h0 = E[ids] + P[:T]
 q0, k0, v0 = (project(norm(h0, "blocks.0.ln1"), 0, a) for a in "QKV")
 a0 = attention(q0, k0)
 w0 = writes(0, a0, v0)
@@ -88,17 +95,17 @@ h1 = h0 + w0.sum(1) + attn(0, "b_O")
 den0, den1 = scale(h0), scale(h1)
 q1, k1, v1, a1, out = second_layer(h1)
 denf = scale(out)
-direction = (U[:, ids[:, t+1]] - U[:, ids[:, (t+2) % N]]).permute(1, 2, 0)
+direction = (U[:, ids[:, s1]] - U[:, ids[:, fpos]]).permute(1, 2, 0)
 margin = margin_of(out)
-print("Intact: mass of 1.%d on successor %.5f, margin %.4f" % (SECOND, a1[:, SECOND, qpos, t+1].mean(), margin.mean()))
+print("Intact: mass of 1.%d on successor %.5f, margin %.4f" % (SECOND, a1[:, SECOND, qpos, s1].mean(), margin.mean()))
 
 # 1a. Where each second-layer head looks from the second copy.
 print("\n1a. Attention of second-layer heads from the second copy, mean share by key")
-succ, same = a1[:, :, qpos, t+1], a1[:, :, qpos, t]
+succ, same = a1[:, :, qpos, s1], a1[:, :, qpos, s0]
 own, prev = a1[:, :, qpos, qpos], a1[:, :, qpos, qpos-1]
-start = a1[:, :, qpos, 0] * (t > 0)
-half1 = a1[:, :, qpos, :N].sum(-1) - succ - same - start
-half2 = a1[:, :, qpos, N:].sum(-1) - own - prev
+start = a1[:, :, qpos, 0] * ((t > 0) | bool(OFF))
+half1 = a1[:, :, qpos, :OFF+N].sum(-1) - succ - same - start
+half2 = a1[:, :, qpos, OFF+N:].sum(-1) - own - prev
 names = ["successor in copy 1", "same token in copy 1", "position 0", "rest of copy 1",
          "query itself", "one before query", "rest of copy 2"]
 table = torch.stack([x.mean((0, 2)) for x in (succ, same, start, half1, own, prev, half2)])
@@ -107,25 +114,25 @@ for name, row in zip(names, table):
 
 # 1b. Why: split the key of each candidate into the terms of the residual stream.
 print("\n1b. Advantage of the successor key over the mean of the other allowed keys, in score units")
-kterm = {"token": E[ids], "position": P[:2*N].expand(len(ids), -1, -1)}
+kterm = {"token": E[ids], "position": P[:T].expand(len(ids), -1, -1)}
 kterm.update({"write of 0.%d" % i: w0[:, i] for i in range(H)})
-kterm["output bias of layer 0"] = attn(0, "b_O").expand(len(ids), 2*N, -1)
-allowed = torch.arange(2*N) <= qpos[:, None]
+kterm["output bias of layer 0"] = attn(0, "b_O").expand(len(ids), T, -1)
+allowed = torch.arange(T) <= qpos[:, None]
 others = allowed.clone()
-others[t, t+1] = False
+others[t, s1] = False
 
 
 def advantage(scores):
     # scores [batch, query, key]. Target minus the mean over the other allowed keys.
     rest = (scores * others).sum(-1) / others.sum(-1)
-    return scores[:, t, t+1] - rest
+    return scores[:, t, s1] - rest
 
 
 for j in (SECOND, RUNNER):
     total = (q1[:, j, qpos] @ k1[:, j].transpose(-1, -2)) / 8
     adv = advantage(total)
     competition = total.masked_fill(~others, -torch.inf).logsumexp(-1) - (total * others).sum(-1) / others.sum(-1)
-    mass = a1[:, j, qpos, t+1]
+    mass = a1[:, j, qpos, s1]
     torch.testing.assert_close(adv - competition, mass.logit(), atol=2e-3, rtol=1e-3)
     print("Head 1.%d: advantage %.3f, cost of competition %.3f, log odds of the successor %.3f (mean mass %.4f)"
           % (j, adv.mean(), competition.mean(), (adv - competition).mean(), mass.mean()))
@@ -178,7 +185,7 @@ for j in (SECOND, RUNNER):
     a[:, j] = attention(q1[:, j], k1[:, j] - change @ attn(1, "W_K")[j])
     cut = h1 + writes(1, a, v1).sum(1) + attn(1, "b_O")
     print("Head 1.%d: its mass on the successor %.4f -> %.4f, margin %.4f -> %.4f"
-          % (j, a1[:, j, qpos, t+1].mean(), a[:, j, qpos, t+1].mean(), margin.mean(), margin_of(cut).mean()))
+          % (j, a1[:, j, qpos, s1].mean(), a[:, j, qpos, s1].mean(), margin.mean(), margin_of(cut).mean()))
 
 # 2. Frozen attention patterns and normalization scales: the margin as a sum over paths.
 print("\n2. Paths to the margin with attention and normalization scales frozen")
@@ -212,14 +219,14 @@ print("  second-layer heads reading first-layer ones %8.4f   by head" % m(Dpath.
 print("  biases (zero-input run)                     %8.4f" % m(constant))
 six = C[:, SECOND]
 print("Head 1.%d reading the embedding at the successor %.4f, at the foil %.4f, elsewhere %.4f"
-      % (SECOND, m(six[:, t, t+1]), m(six[:, t, (t+2) % N]),
-         m(six.sum(-1) - six[:, t, t+1] - six[:, t, (t+2) % N])))
+      % (SECOND, m(six[:, t, s1]), m(six[:, t, fpos]),
+         m(six.sum(-1) - six[:, t, s1] - six[:, t, fpos])))
 print("Head 1.%d reading first-layer writes, by first-layer head" % SECOND, Dpath[:, :, SECOND].mean((0, 2)))
 through = B[:, FIRST] + Dpath[:, FIRST].sum(1)
 print("Everything passing through 0.%d: direct %.4f, through second-layer values %.4f, total %.4f"
       % (FIRST, m(B[:, FIRST]), m(Dpath[:, FIRST].sum(1)), m(through)))
 print("By source position, all paths from an embedding through a second-layer value: successor %.4f, foil %.4f"
-      % (m(C.sum(1)[:, t, t+1]), m(C.sum(1)[:, t, (t+2) % N])))
+      % (m(C.sum(1)[:, t, s1]), m(C.sum(1)[:, t, fpos])))
 
 print("\nThe same question asked by intervention")
 a = a1.clone()
@@ -229,13 +236,13 @@ print("Remove 0.%d from the keys of 1.%d only: margin %.4f -> %.4f, change %.4f"
       % (FIRST, SECOND, m(margin), m(cut), m(cut - margin)))
 *_, a_removed, out_removed = second_layer(h1 - w0[:, FIRST])
 print("Remove the write of 0.%d everywhere and recompute the second layer: margin %.4f, change %.4f, mass of 1.%d %.4f"
-      % (FIRST, m(margin_of(out_removed)), m(margin_of(out_removed) - margin), SECOND, a_removed[:, SECOND, qpos, t+1].mean()))
+      % (FIRST, m(margin_of(out_removed)), m(margin_of(out_removed) - margin), SECOND, a_removed[:, SECOND, qpos, s1].mean()))
 print("Frozen graph's answer to removing 0.%d: change %.4f" % (FIRST, -m(through)))
 
 # 1e. What do the first-layer writes carry? Split each write of 0.0 and 0.3 by how far back
 # its source lies and by token against position, with the first attention pattern and scale frozen.
 print("\n1e. The successor's advantage in 1.%d by source of the first-layer writes" % SECOND)
-positions = P[:2*N].expand(len(ids), -1, -1)
+positions = P[:T].expand(len(ids), -1, -1)
 
 
 def source_terms(i):
@@ -246,7 +253,7 @@ def source_terms(i):
         for d in range(4):
             shifted = torch.zeros_like(val)
             weight_d = a0[:, i].diagonal(offset=-d, dim1=-2, dim2=-1)
-            shifted[:, d:] = weight_d[..., None] * val[:, :2*N-d]
+            shifted[:, d:] = weight_d[..., None] * val[:, :T-d]
             out["%s %d back" % (label, d)] = shifted
             explicit = explicit + shifted
         out["%s further back" % label] = whole - explicit
@@ -271,7 +278,7 @@ for kh in (0, FIRST):
         print("  %7.3f  query: %-34s key: 0.%d wrote %s" % (value, qn, kh, kn))
 print("Mean attention of first-layer heads by distance back (0 to 3), heads 0.0 and 0.%d" % FIRST)
 for i in (0, FIRST):
-    print("  0.%d" % i, torch.stack([a0[:, i].diagonal(offset=-d, dim1=-2, dim2=-1)[:, N:].mean() for d in range(4)]))
+    print("  0.%d" % i, torch.stack([a0[:, i].diagonal(offset=-d, dim1=-2, dim2=-1)[:, OFF+N:].mean() for d in range(4)]))
 
 # 3. A prediction from 1e. If the route through 0.0 matches the tokens before the query against
 # the tokens before a key, it should fail when a token recurs after different predecessors.
@@ -306,13 +313,15 @@ conditions = {"exact repeat": u.expand(len(ids), -1), "shuffled repeat": perm}
 for name, order in conditions.items():
     seq = torch.cat([first_half, first_half[rows, order]], 1)
     before_query = seq[:, N-1:2*N-1]
+    if OFF:
+        seq = torch.cat([torch.full((len(seq), 1), args.start), seq], 1)
     before_first = first_half[rows, (order - 1).clamp(min=0)]
     same_context = (before_query == before_first) & (order > 0)
     valid = order < N - 1
     valid = valid & same_context if name == "exact repeat" else valid & ~same_context
-    target, foil = (order + 1).clamp(max=N-1), first_half[rows, (order + 2) % N]
+    target, foil = OFF + (order + 1).clamp(max=N-1), first_half[rows, (order + 2) % N]
     print("%s, %d queries" % (name, valid.sum()))
     for cut in (None, 0, FIRST):
         print("  remove %s from the keys of 1.%d: its mass on the successor %.4f, mass of 1.%d %.4f, margin %.4f"
-              % ("nothing" if cut is None else "0.%d" % cut, SECOND, *run(seq, N + u.expand(len(ids), -1), target, foil, valid, cut)[:1],
-                 RUNNER, *run(seq, N + u.expand(len(ids), -1), target, foil, valid, cut)[1:]))
+              % ("nothing" if cut is None else "0.%d" % cut, SECOND, *run(seq, OFF + N + u.expand(len(ids), -1), target, foil, valid, cut)[:1],
+                 RUNNER, *run(seq, OFF + N + u.expand(len(ids), -1), target, foil, valid, cut)[1:]))

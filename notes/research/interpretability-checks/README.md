@@ -101,6 +101,44 @@ The shuffled strings give 20.5%, at the low end of the predicted range. The cut 
 
 The frozen sum shows what 1.6 copied and assigns nothing to the head that told it where to look. This is the attention-only analogue of a local replacement model. There are no MLPs, so there are no transcoder features or error nodes, and the paths are exact. The published method freezes the same quantities and its authors list the missing attention circuits among its limitations. The comparison shows the size of that omission on one task. It is no test of their graphs.
 
+### With the start token, and how often the top guess is right (2 January 2027)
+
+[Code](accuracy.py) · [output](accuracy.txt) · [first check with the token](induction_start.txt) · [follow-up with the token](induction_followup_start.txt)
+
+Every run above fed the model the bare strings. The model was trained with a start token in front of its text: `<|BOS|>`, id 1 in `NeelNanda/gpt-neox-tokenizer-digits` (`<|EOS|>` is 0, `<|PAD|>` is 2). The margin compares two tokens and is not accuracy, as the first section says. `accuracy.py` asks whether the successor is the model's top guess among all 48,262 tokens, on the same 64 strings, over the same 31 queries of the second half. Both earlier scripts now take `--start <id>`, which puts that token at position 0 and moves the string one place on. Without the option they reproduce `induction.txt` and `induction_followup.txt` exactly. Run on PyTorch 2.14.0, NumPy 2.5.3, Python 3.14.4.
+
+| On 32 random tokens, repeated once | Bare string | Start token in front |
+|---|---:|---:|
+| Top guess is the successor | 0.5% | 53.3% |
+| Mean probability of the successor | 0.3% | 19.5% |
+| Median rank of the successor (0 is the top) | 3,724 | 0 |
+| Successor scores highest among the string's own 32 tokens | 11.4% | 91.1% |
+| Head 0.3, attention one place back | 67.5% | 51.0% |
+| Head 1.6, attention on the successor | 41.1% | 63.5% |
+| The same with an unrelated second half | 1.5% | 0.7% |
+| Head 1.7, attention on the successor | 4.8% | 5.1% |
+| Margin | 3.893 | 10.561 |
+| Remove 0.3 → keys of 1.6: attention, margin | 7.5%, 0.137 | 12.4%, 1.701 |
+| Remove 0.0 → keys of 1.6: attention, margin | 22.8%, 2.117 | 37.5%, 7.134 |
+| Remove the write of 0.3 everywhere: change in the margin | −4.141 | −10.205 |
+| Advantage in 1.6 from the key written by 0.3, and in 1.7 | 2.83, 0.58 | 3.99, 0.82 |
+| Advantage in 1.6 from the key written by 0.0 | 1.28 | 1.97 |
+| The same, bare query token alone: key by 0.3, key by 0.0 | 3.15, 0.17 | 4.40, 0.29 |
+| Frozen sum: 1.6 reading the successor's embedding; all paths through 0.3 | 4.30, −0.006 | 10.23, −0.020 |
+| Exact repeat (1,920 queries): 1.6 intact, 0.0 cut, 0.3 cut | 42.4%, 23.5%, 7.7% | 64.5%, 38.0%, 12.7% |
+| Shuffled repeat: 1.6 intact, 0.0 cut, 0.3 cut | 20.5%, 20.1%, 2.4% | 27.6%, 31.7%, 2.4% |
+| Margin, exact and shuffled | 3.99, 1.78 | 10.70, 5.59 |
+
+**What holds with the token.** The static scores use no strings and are unchanged. The same pair of heads does the work. The cut of 0.3 from the keys of 1.6 takes most of the margin (8.86 of the 10.20 lost when 0.3 is removed everywhere, 87% against 91% on bare strings). Head 1.7 still puts a twelfth of the attention of 1.6 on the successor with a fifth of the advantage. The key written by 0.0 still adds about half of what the key written by 0.3 adds, again almost none of it through the bare query token, and the four largest pairs are the same four in the same order (0.65, 0.51, 0.39, 0.33). The frozen sum again gives everything to 1.6 and nothing to 0.3.
+
+**What differs.** The model copies. By query, the top guess is right 14% of the time at the first repeated token, 38% at the second, and between 42% and 67% from the third on. On a third copy it is right 71% of the time. With token ids below 2,000 in place of uniform draws it is right 79% of the time on the second copy. On bare strings the successor gains about four logits on a foil and rises from the middle of the vocabulary to about rank 3,700, which is far from a right guess. The first token of a bare string then stands where the start token should: the second-layer heads rest 49% to 88% of their attention on position 0 (1.6 and 1.7 excepted).
+
+On shuffled repeats the prediction of part 3 was written for bare strings and was not written again. Its analogue with the token would be the 38.0% that the cut of 0.0 leaves on exact repeats. The measured value is 27.6%, ten points lower, and the cut of 0.0 now raises the attention of 1.6 by four points where on bare strings it cost half a point. With the token the second route does more than fall silent when the context differs. It counts against the successor.
+
+**Other start tokens.** `<|PAD|>` in front works as well as `<|BOS|>` (top guess right 58.8%). `<|EOS|>` in front ends the copying: 1.6 puts 0.5% on the successor and the margin is 0.05.
+
+**Consequence for the essay.** Its numbers for Part I are those of the bare strings, and its opening ("its guesses come right") describes the model with the token. Reported to the author on 2 January 2027.
+
 ## Allen's spelling example
 
 [Code](allen.py) · [output](allen.txt) · [source and licence, CC BY 4.0](https://huggingface.co/datasets/carl-allen/qwen3-4b-lcm-codebook) · [loader](https://github.com/carl-allen/latent-concept-model/blob/main/lcm/codebook.py)

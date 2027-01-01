@@ -1,0 +1,22 @@
+no start token, 32 x 2             top guess right 0.005 | right token: mean prob 0.003, median rank  3724, top five 0.018 | best of the string's own 32 tokens 0.114
+                                   margin 3.893, attention of 1.6 on the successor 0.411, top guess is a token of the string 0.180, is the query token 0.019
+start token, 32 x 2                top guess right 0.533 | right token: mean prob 0.195, median rank     0, top five 0.702 | best of the string's own 32 tokens 0.911
+                                   margin 10.561, attention of 1.6 on the successor 0.635, top guess is a token of the string 0.534, is the query token 0.000
+start token, 32 x 3                top guess right 0.713 | right token: mean prob 0.316, median rank     0, top five 0.833 | best of the string's own 32 tokens 0.953
+                                   margin 12.020, attention of 1.6 on the successor 0.345, top guess is a token of the string 0.715, is the query token 0.000
+no start token, 32 x 4             top guess right 0.033 | right token: mean prob 0.014, median rank   439, top five 0.089 | best of the string's own 32 tokens 0.312
+                                   margin 6.692, attention of 1.6 on the successor 0.086, top guess is a token of the string 0.125, is the query token 0.008
+no start token, distinct halves    top guess right 0.000 | right token: mean prob 0.000, median rank 21619, top five 0.000 | best of the string's own 32 tokens 0.005
+                                   margin -0.373, attention of 1.6 on the successor 0.015, top guess is a token of the string 0.189, is the query token 0.000
+no start, ids in [2,2000), 32 x 2  top guess right 0.058 | right token: mean prob 0.024, median rank   208, top five 0.130 | best of the string's own 32 tokens 0.182
+                                   margin 3.669, attention of 1.6 on the successor 0.422, top guess is a token of the string 0.317, is the query token 0.024
+start, ids in [2,2000), 32 x 2     top guess right 0.787 | right token: mean prob 0.403, median rank     0, top five 0.885 | best of the string's own 32 tokens 0.931
+                                   margin 9.804, attention of 1.6 on the successor 0.686, top guess is a token of the string 0.795, is the query token 0.002
+no start, ids in [2,10000), 32 x 2 top guess right 0.032 | right token: mean prob 0.014, median rank   642, top five 0.072 | best of the string's own 32 tokens 0.184
+                                   margin 4.318, attention of 1.6 on the successor 0.450, top guess is a token of the string 0.213, is the query token 0.018
+start, ids in [2,10000), 32 x 2    top guess right 0.737 | right token: mean prob 0.329, median rank     0, top five 0.850 | best of the string's own 32 tokens 0.951
+                                   margin 10.701, attention of 1.6 on the successor 0.687, top guess is a token of the string 0.743, is the query token 0.001
+start token, 32 x 2 (by query)     top guess right 0.533 | right token: mean prob 0.195, median rank     0, top five 0.702 | best of the string's own 32 tokens 0.911
+                                   margin 10.561, attention of 1.6 on the successor 0.635, top guess is a token of the string 0.534, is the query token 0.000
+tensor([0.141, 0.375, 0.469, 0.453, 0.516, 0.469, 0.484, 0.516, 0.500, 0.500, 0.562, 0.516, 0.531, 0.562, 0.531, 0.641, 0.609, 0.547, 0.609, 0.578,
+        0.500, 0.641, 0.422, 0.672, 0.594, 0.531, 0.578, 0.594, 0.625, 0.578, 0.672])

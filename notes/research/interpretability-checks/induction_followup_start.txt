@@ -1,0 +1,91 @@
+Intact: mass of 1.6 on successor 0.63467, margin 10.5607
+
+1a. Attention of second-layer heads from the second copy, mean share by key
+successor in copy 1    tensor([0.005, 0.000, 0.001, 0.004, 0.000, 0.002, 0.635, 0.051])
+same token in copy 1   tensor([0.013, 0.000, 0.001, 0.004, 0.001, 0.002, 0.014, 0.020])
+position 0             tensor([0.415, 0.486, 0.440, 0.263, 0.502, 0.662, 0.205, 0.324])
+rest of copy 1         tensor([0.169, 0.056, 0.070, 0.178, 0.032, 0.092, 0.102, 0.437])
+query itself           tensor([0.133, 0.184, 0.201, 0.129, 0.282, 0.054, 0.013, 0.017])
+one before query       tensor([0.057, 0.092, 0.086, 0.075, 0.069, 0.036, 0.004, 0.015])
+rest of copy 2         tensor([0.208, 0.182, 0.201, 0.348, 0.114, 0.153, 0.026, 0.136])
+
+1b. Advantage of the successor key over the mean of the other allowed keys, in score units
+Head 1.6: advantage 6.540, cost of competition 5.906, log odds of the successor 0.634 (mean mass 0.6347)
+  spread of the other keys' scores (std) 1.855, best other key above their mean 5.237
+  by key term: token 0.013, position 0.173, write of 0.0 1.972, write of 0.1 0.137, write of 0.2 0.078, write of 0.3 3.990, write of 0.4 0.049, write of 0.5 0.023, write of 0.6 0.098, write of 0.7 -0.004, output bias of layer 0 0.009
+  key from 0.3, by query term: token 4.404, position 0.016, write of 0.0 -0.147, write of 0.1 0.012, write of 0.2 0.003, write of 0.3 0.045, write of 0.4 0.024, write of 0.5 0.010, write of 0.6 0.016, write of 0.7 -0.250, output bias of layer 0 0.032, constants -0.174
+  key from 0.0, by query term: token 0.287, position -0.065, write of 0.0 1.112, write of 0.1 0.023, write of 0.2 0.010, write of 0.3 0.715, write of 0.4 0.004, write of 0.5 0.010, write of 0.6 -0.022, write of 0.7 -0.056, output bias of layer 0 0.007, constants -0.052
+Head 1.7: advantage 1.323, cost of competition 4.546, log odds of the successor -3.222 (mean mass 0.0508)
+  spread of the other keys' scores (std) 0.980, best other key above their mean 3.373
+  by key term: token -0.005, position 0.041, write of 0.0 0.322, write of 0.1 0.050, write of 0.2 0.040, write of 0.3 0.821, write of 0.4 -0.215, write of 0.5 0.003, write of 0.6 0.046, write of 0.7 0.210, output bias of layer 0 0.011
+  key from 0.3, by query term: token 0.779, position 0.004, write of 0.0 0.007, write of 0.1 0.015, write of 0.2 0.009, write of 0.3 0.034, write of 0.4 -0.004, write of 0.5 -0.002, write of 0.6 0.004, write of 0.7 0.008, output bias of layer 0 0.007, constants -0.041
+  key from 0.0, by query term: token 0.153, position -0.001, write of 0.0 0.103, write of 0.1 0.016, write of 0.2 0.001, write of 0.3 0.068, write of 0.4 -0.013, write of 0.5 0.002, write of 0.6 0.000, write of 0.7 0.002, output bias of layer 0 -0.006, constants -0.004
+
+1c. Static match and copy without dividing by the norms (no sequences enter)
+Match with 0.3, cosine    tensor([ 0.037, -0.015, -0.060,  0.309, -0.089, -0.013,  0.857,  0.556])
+Match with 0.3, mean dot  tensor([ 0.003, -0.001, -0.004,  0.015, -0.007, -0.001,  0.245,  0.043])
+Match of 1.6 with each first-layer head, cosine   tensor([ 0.159, -0.004, -0.002,  0.857, -0.088,  0.130,  0.027, -0.033])
+Match of 1.6 with each first-layer head, mean dot tensor([ 0.047, -0.001, -0.000,  0.245, -0.026,  0.012,  0.002, -0.002])
+Norm of the query array   tensor([2.204, 2.220, 2.266, 1.880, 2.378, 2.411, 2.310, 1.695])
+Norm of the key array     tensor([0.254, 0.209, 0.240, 0.205, 0.247, 0.218, 0.988, 0.369])
+Copy, cosine              tensor([0.069, 0.006, 0.113, 0.039, 0.002, 0.043, 0.324, 0.291])
+Copy, mean dot            tensor([0.438, 0.035, 0.667, 0.227, 0.009, 0.264, 5.667, 6.047])
+
+1d. Remove 0.3 from the keys of one head, normalization scale held fixed
+Head 1.6: its mass on the successor 0.6347 -> 0.1237, margin 10.5607 -> 1.7008
+Head 1.7: its mass on the successor 0.0508 -> 0.0250, margin 10.5607 -> 10.1169
+
+2. Paths to the margin with attention and normalization scales frozen
+Check passed: the paths and the zero-input run sum to the margin on every query
+Margin 10.5607
+  embedding at the query, direct                0.0075
+  first-layer heads, direct                    -0.0298   by head tensor([-0.001, -0.007, -0.007,  0.013,  0.006, -0.023, -0.005, -0.004])
+  second-layer heads reading embeddings        10.3375   by head tensor([-0.007,  0.007,  0.010,  0.005,  0.000, -0.002,  9.839,  0.487])
+  second-layer heads reading first-layer ones   0.2983   by head tensor([ 0.009,  0.001, -0.002,  0.008, -0.004,  0.008,  0.257,  0.021])
+  biases (zero-input run)                      -0.0530
+Head 1.6 reading the embedding at the successor 10.2251, at the foil -0.3903, elsewhere 0.0039
+Head 1.6 reading first-layer writes, by first-layer head tensor([ 0.014,  0.086,  0.205, -0.035,  0.006,  0.024,  0.007, -0.050])
+Everything passing through 0.3: direct 0.0129, through second-layer values -0.0327, total -0.0198
+By source position, all paths from an embedding through a second-layer value: successor 11.1993, foil -0.8662
+
+The same question asked by intervention
+Remove 0.3 from the keys of 1.6 only: margin 10.5607 -> 1.7008, change -8.8599
+Remove the write of 0.3 everywhere and recompute the second layer: margin 0.3561, change -10.2046, mass of 1.6 0.0550
+Frozen graph's answer to removing 0.3: change 0.0198
+
+1e. The successor's advantage in 1.6 by source of the first-layer writes
+Key written by 0.0: total 1.972. Largest pairs of a query term and a key term:
+    0.649  query: 0.3 wrote token 1 back             key: 0.0 wrote token 2 back
+    0.508  query: 0.0 wrote token 1 back             key: 0.0 wrote token 2 back
+    0.388  query: 0.0 wrote token 2 back             key: 0.0 wrote token 3 back
+    0.333  query: bare token                         key: 0.0 wrote token 1 back
+    0.185  query: 0.0 wrote token 0 back             key: 0.0 wrote token 1 back
+    0.146  query: 0.0 wrote token 3 back             key: 0.0 wrote token further back
+   -0.068  query: everything else                    key: 0.0 wrote token 1 back
+    0.064  query: 0.0 wrote token further back       key: 0.0 wrote token further back
+    0.063  query: 0.3 wrote token 0 back             key: 0.0 wrote token 1 back
+    0.048  query: 0.3 wrote token 2 back             key: 0.0 wrote token 3 back
+Key written by 0.3: total 3.990. Largest pairs of a query term and a key term:
+    4.450  query: bare token                         key: 0.3 wrote token 1 back
+   -0.244  query: everything else                    key: 0.3 wrote token 1 back
+   -0.140  query: 0.0 wrote token 0 back             key: 0.3 wrote token 1 back
+   -0.069  query: everything else                    key: 0.3 wrote position 1 back
+   -0.040  query: 0.0 wrote token 1 back             key: 0.3 wrote token 2 back
+   -0.038  query: everything else                    key: 0.3 wrote position 0 back
+    0.035  query: 0.3 wrote token 1 back             key: 0.3 wrote token 2 back
+    0.032  query: 0.3 wrote token 0 back             key: 0.3 wrote token 1 back
+   -0.032  query: everything else                    key: 0.3 wrote token 0 back
+   -0.027  query: bare token                         key: 0.3 wrote token 0 back
+Mean attention of first-layer heads by distance back (0 to 3), heads 0.0 and 0.3
+  0.0 tensor([0.084, 0.188, 0.233, 0.152])
+  0.3 tensor([0.063, 0.509, 0.062, 0.004])
+
+3. Second half shuffled: each token recurs, its predecessors do not
+exact repeat, 1920 queries
+  remove nothing from the keys of 1.6: its mass on the successor 0.6451, mass of 1.7 0.0507, margin 10.6963
+  remove 0.0 from the keys of 1.6: its mass on the successor 0.3803, mass of 1.7 0.0507, margin 7.2142
+  remove 0.3 from the keys of 1.6: its mass on the successor 0.1267, mass of 1.7 0.0507, margin 1.7220
+shuffled repeat, 1920 queries
+  remove nothing from the keys of 1.6: its mass on the successor 0.2764, mass of 1.7 0.0398, margin 5.5933
+  remove 0.0 from the keys of 1.6: its mass on the successor 0.3167, mass of 1.7 0.0398, margin 6.0604
+  remove 0.3 from the keys of 1.6: its mass on the successor 0.0237, mass of 1.7 0.0398, margin 0.3248
