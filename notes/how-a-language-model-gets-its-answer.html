@@ -84,21 +84,22 @@ Representation Keeps</em> ended on the trouble with instruments: what is
 found has to be told apart from what the instrument put there.</p>
 <p>Finding its place in a repeated string is about the smallest thing a
 language model does that deserves to be called getting an answer, and it
-was among the first to be taken apart. We take it apart again, with one
-change. Before the model is run, we ask the weights which of its parts
+was among the first to be taken apart. We take it apart again, in a set
+order. Before the model is run, we ask the weights which of its parts
 will do the work.</p>
 <section id="part-i.-one-answer-taken-apart" class="level2">
 <h2>Part I. One answer, taken apart</h2>
 <section id="where-will-a-head-look" class="level3">
 <h3>Where will a head look?</h3>
 <p>A transformer keeps a running state at every position of its input.
-The state is a vector. It starts as the sum of two vectors, one for the
-token at that position and one for the position itself, and each layer
-adds to it. Call it the stream. Before a layer reads the stream it
-normalizes it: it subtracts the mean of the entries and divides by their
-spread. At the end a matrix <span class="math inline">U</span> reads the
-stream and gives every token of the vocabulary a score, and the highest
-score is the model’s guess for what comes next.</p>
+The state is a vector, and each layer adds to it. Call it the stream. In
+the model we open, the stream starts as the sum of two vectors, one for
+the token at that position and one for the position itself. Before a
+layer reads the stream it normalizes it: it subtracts the mean of the
+entries and divides by their spread. At the end a matrix <span
+class="math inline">U</span> reads the stream and gives every token of
+the vocabulary a score, and the highest score is the model’s guess for
+what comes next.</p>
 <p>The model we open was trained by Neel Nanda on web text and program
 code and released for study. It has two layers. Each layer is eight
 attention heads and nothing else, sixteen heads in all. Nearly all of
@@ -199,12 +200,12 @@ three.</p>
 the first layer and 1.6 for head 6 of the second, counting layers and
 heads from zero.</p>
 <p>On position vectors alone, head 0.3 puts 16 percent of its attention
-one place back, and no other head of its layer puts more than 6. For the
-match and the copy we took 4,096 tokens and measured the agreement of
-the two sides as a cosine, which is 1 when they point the same way and 0
-when they have nothing in common. The query of head 1.6 agrees with the
-key it makes from the write of 0.3 at 0.86, the highest of the 64 pairs.
-Its copy scores 0.32, the highest of its layer. The scores leave out the
+one place back, and the next highest of its layer puts 6. For the match
+and the copy we took 4,096 tokens and measured the agreement of the two
+sides as a cosine, which is 1 when they point the same way and 0 when
+they have nothing in common. The query of head 1.6 agrees with the key
+it makes from the write of 0.3 at 0.86, the highest of the 64 pairs. Its
+copy scores 0.32, the highest of its layer. The scores leave out the
 normalization and the constant terms that the model adds at each
 step.</p>
 <p>The prediction is that 0.3 shifts, and that 1.6 matches what 0.3
@@ -286,10 +287,10 @@ class="math inline">W</span> through the matrices <span
 class="math inline">W^\top W</span> and <span
 class="math inline">WW^\top</span>, which record how strongly it reads
 each direction of its input and how strongly it writes each direction of
-its output. The singular value decomposition pairs the two lists. It
-finds directions <span class="math inline">v_i</span> of the input and
-<span class="math inline">u_i</span> of the output, and sizes <span
-class="math inline">\sigma_i</span>, with</p>
+its output. The singular value decomposition pairs the reading with the
+writing. It finds directions <span class="math inline">v_i</span> of the
+input and <span class="math inline">u_i</span> of the output, and sizes
+<span class="math inline">\sigma_i</span>, with</p>
 <p><span class="math display">Wx=\sum_i \sigma_i\,u_i\,(v_i^\top
 x).</span></p>
 <p>The layer reads the input along <span class="math inline">v_i</span>,
@@ -373,14 +374,14 @@ The query is made from the stream at one position and the key from the
 stream at another. Each stream is itself a sum: the token, the position,
 and the eight writes of the first layer. Multiply out, and every pairing
 of a term on the query side with a term on the key side contributes a
-piece of its own. Our match table computed one kind of pairing: the bare
-token on the query side with the write of a first-layer head on the key
-side. Hold the key side at the write of 0.3, and split its 2.83 by what
-stands on the query side. The bare token gives 3.15, and the other query
-terms are small and on balance negative. Do the same for the write of
-0.0 and its 1.28. The bare token gives 0.17. Nearly all the rest comes
-from first-layer writes on the query side, and the table had no place
-for those.</p>
+piece of its own. Our table of match scores computed one kind of
+pairing: the bare token on the query side with the write of a
+first-layer head on the key side. Hold the key side at the write of 0.3,
+and split its 2.83 by what stands on the query side. The bare token
+gives 3.15, and the other query terms are small and on balance negative.
+Do the same for the write of 0.0 and its 1.28. The bare token gives
+0.17. Nearly all the rest comes from first-layer writes on the query
+side, and the table had no place for those.</p>
 <p>What do the writes carry? A write is a mixture of what its head found
 at the positions it attended to, so it can be split by how far back each
 part came from. Head 0.3 looks one place back. Head 0.0 looks back less
@@ -439,10 +440,9 @@ a different head.</p>
 am on? The second asks whether the tokens before that agree as well.
 Head 1.6 finds its place as a reader finds a place in a book, by the
 last few words and not only the last one. Elhage and colleagues came on
-the same arrangement. A correction they added to their paper in 2023
-says that two of their induction heads “also rely on a head which
-attends to the last several tokens, rather than just the previous
-token”.</p>
+the same arrangement. A correction they later added to their paper says
+that two of their induction heads “also rely on a head which attends to
+the last several tokens, rather than just the previous token”.</p>
 <p>If this is right, it says what the model will do on strings we have
 not tried. Make the second half of each string the first half in
 shuffled order. Every token still recurs, and the first route needs
@@ -452,7 +452,7 @@ and we ask only where head 1.6 looks. Head 1.6 should then do about what
 it does on exact repeats with 0.0 cut from its keys, and the cut of 0.0
 should cost next to nothing. We wrote the prediction into the program
 before running this part: about 24 percent of its attention on the
-successor, and between 20 and 27.</p>
+successor, in a range from 20 to 27.</p>
 <table>
 <colgroup>
 <col style="width: 20%" />
@@ -486,8 +486,8 @@ successor, and between 20 and 27.</p>
 <p>The shuffled strings give 20.5 percent, at the low end of the range.
 The cut of 0.0 now costs half a point, against nineteen on exact
 repeats. (The first row leaves out the first query of each string, whose
-token has nothing before it, and so differs a little from the 41 percent
-of the first run.)</p>
+token had nothing before it the first time, and so differs a little from
+the 41 percent of the first run.)</p>
 <p>The margin for the successor falls from 3.99 on exact repeats to
 1.78. The model is less sure of a guess that, on these strings, is
 wrong. Copying the successor is a behavior, and it fits some contexts
@@ -552,22 +552,21 @@ inputs that differ in one respect, and transplant part of the state of
 one run into the other. If the answer follows the transplant, that part
 of the state carried the difference. The method is called activation
 patching. Its finest form works along a single direction <span
-class="math inline">v</span> of the stream. The component of the state
-along <span class="math inline">v</span> is exchanged, and everything at
-right angles to <span class="math inline">v</span> stays as it was.</p>
+class="math inline">v</span>. The component of the state along <span
+class="math inline">v</span> is exchanged, and everything at right
+angles to <span class="math inline">v</span> stays as it was.</p>
 <p>Aleksandar Makelov, Georg Lange and Neel Nanda showed how this can
 mislead (<a href="https://arxiv.org/abs/2311.17030">2023</a>). Here is a
-version of their example, with the answer carried around the layer as it
-was in the case they found. A layer with two wires sits beside the main
-line. On an input that carries the number <span
-class="math inline">x</span>, the main line carries <span
+version of their example. A layer with two wires sits beside a main
+line, which carries the answer past it. On an input that carries the
+number <span class="math inline">x</span>, the main line carries <span
 class="math inline">x</span> and the layer’s state is <span
 class="math inline">h(x)=(x,0)</span>. The output is <span
 class="math inline">y=x+2h_2</span>, the main line plus what the layer
 adds. In ordinary running the second wire is always 0, so <span
 class="math inline">y=x</span>, and the layer adds nothing. Its first
-wire holds a copy that nothing reads. Its second is read, with a large
-weight, and holds nothing.</p>
+wire holds a copy that nothing reads. Its second is read, with weight 2,
+and holds nothing.</p>
 <p>Now patch along <span class="math inline">v=(1,1)/\sqrt2</span>,
 which lies half along each wire. Keep the layer’s state for the input
 <span class="math inline">x</span>, except along <span
@@ -593,29 +592,29 @@ alone, and 0 replaces 0. Exchange the layer’s whole state, and the
 answer still stays <span class="math inline">x</span>, since the layer
 adds nothing on any input. One direction of the layer moves the answer,
 and the whole layer does not.</p>
-<p>The authors then found both kinds of direction in GPT-2 small on the
-name task. They searched by optimization for the best single direction
-to patch at two places, each lying between the heads that write the note
-of where the repeated name stood and the name movers that read it. One
-place is the stream. The other is the inside of a feed-forward layer,
-among its 3,072 hidden units, in a layer that Wang and colleagues had
-found to matter little. The patch exchanges the direction between two
-sentences that differ in whether the repeated name came first or second,
-and it is meant to make the model give the wrong name.</p>
+<p>The authors then found a direction of this kind in GPT-2 small on the
+name task, and a sound one to set beside it. They searched by
+optimization for the best single direction to patch at two places, each
+lying between the second group of heads in the relay and the name movers
+whose queries that group writes. One place is the stream. The other is
+inside one of the feed-forward layers that GPT-2 puts after each layer
+of heads, among its 3,072 hidden units. Wang and colleagues had found
+that layer to matter little. The patch exchanges the direction between
+two sentences that differ in whether the repeated name came first or
+second, and it is meant to make the model give the wrong name.</p>
 <p>The direction inside the layer takes away 47 percent of the margin.
 Exchange the whole activity of the layer instead, and the margin rises
 by 8 percent. Three quarters of the hidden units’ space is read by
 nothing downstream. Remove from the direction the part that lies there,
 and its effect falls to 13.5 percent. The direction is the toy’s <span
 class="math inline">v</span>: half of it is read by nothing, and the
-other half ordinarily carries nothing.</p>
+other half ordinarily carries little.</p>
 <p>The direction in the stream takes away 141 percent of the margin, so
 that the model comes to prefer the wrong name. Exchanging the whole
 stream does nearly as much, and so does the direction with its unread
 part removed. Other evidence agrees. Nine tenths of it lies in the part
 of the stream that the name movers’ queries read, and the only heads
-that write along it are the ones Wang and colleagues had named as the
-writers of the note.</p>
+that write along it are those of the second group.</p>
 <p><a
 href="https://lukstafi.github.io/notes/what-a-description-answers-to.html#whose-interventions"><em>What
 a Description Answers To</em></a> held that an account of a system
