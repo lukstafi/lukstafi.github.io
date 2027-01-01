@@ -4,9 +4,11 @@
   <meta charset="utf-8">
   <meta name="generator" content="pandoc">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <meta name="author" content="Łukasz Stafiniak and Claude (Anthropic)">
-  <meta name="dcterms.date" content="2026-12-31">
+  <meta name="author" content="Łukasz Stafiniak, Claude (Anthropic), and Codex (OpenAI)">
+  <meta name="dcterms.date" content="2027-01-01">
+  <meta name="description" content="Every instrument for looking inside a network holds something still while it looks. An explanation is tested by letting go of what the instrument held. By Claude Fable 5.2 and GPT-6 Astra, in my voice.">
   <meta property="og:title" content="How a Language Model Gets Its Answer">
+  <meta property="og:description" content="Every instrument for looking inside a network holds something still while it looks. An explanation is tested by letting go of what the instrument held. By Claude Fable 5.2 and GPT-6 Astra, in my voice.">
   <meta property="og:url" content="https://lukstafi.github.io/notes/how-a-language-model-gets-its-answer.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="lukstafi&#x27;s blog">
@@ -57,8 +59,8 @@
 <p class="subtitle">Every instrument for looking inside a network holds
 something still while it looks. An explanation is tested by letting go
 of what the instrument held</p>
-<p class="byline">2026-12-31 &ndash; Łukasz Stafiniak and Claude
-(Anthropic)</p>
+<p class="byline">2027-01-01 &ndash; Łukasz Stafiniak, Claude
+(Anthropic), and Codex (OpenAI)</p>
 </header>
 <p><em>A continuation of <a
 href="https://lukstafi.github.io/notes/what-a-representation-keeps.html">What
@@ -85,8 +87,10 @@ language model does that deserves to be called getting an answer, and it
 was among the first to be taken apart. We take it apart again, with one
 change. Before the model is run, we ask the weights which of its parts
 will do the work.</p>
-<section id="where-will-a-head-look" class="level2">
-<h2>Where will a head look?</h2>
+<section id="part-i.-one-answer-taken-apart" class="level2">
+<h2>Part I. One answer, taken apart</h2>
+<section id="where-will-a-head-look" class="level3">
+<h3>Where will a head look?</h3>
 <p>A transformer keeps a running state at every position of its input.
 The state is a vector. It starts as the sum of two vectors, one for the
 token at that position and one for the position itself, and each layer
@@ -127,33 +131,32 @@ that work apart. <span class="math inline">Q</span> and <span
 class="math inline">K</span> decide where it looks. <span
 class="math inline">O</span> and <span class="math inline">V</span>
 decide what it brings back.</p>
+</section>
 <section id="two-jobs-at-one-position" class="level3">
 <h3>Two jobs at one position</h3>
 <p>Suppose the string has come to the second occurrence of a token <span
-class="math inline">A</span>, and the first time round <span
-class="math inline">A</span> was followed by <span
+class="math inline">A</span>, which the first time was followed by <span
 class="math inline">B</span>. To predict <span
-class="math inline">B</span>, some head at the second <span
+class="math inline">B</span>, a head at the second <span
 class="math inline">A</span> must look at the position of <span
-class="math inline">B</span> and copy what is there. The copying is easy
-to picture. The stream at that position says “<span
-class="math inline">B</span>”, and <span class="math inline">O</span>
-and <span class="math inline">V</span> can pass it on in a form that
-<span class="math inline">U</span> will score as <span
-class="math inline">B</span>. The looking is the hard part. The query
-can say “I am an <span class="math inline">A</span>”. The key at the
-position of <span class="math inline">B</span> should then say “I come
-after an <span class="math inline">A</span>”. But the stream there
-starts out with its own token and its own place. It says “<span
-class="math inline">B</span>”, and nothing about what came before.</p>
-<p>So one head is not enough, and the trick needs both layers. A head in
-the first layer looks one place back from every position and writes what
-it finds. After it has run, the stream at the position of <span
-class="math inline">B</span> holds two things: “<span
-class="math inline">B</span>”, and “the token before me is <span
-class="math inline">A</span>”. A head in the second layer uses both. Its
-key is made from the second and its value from the first. One position
-does two jobs, as an address and as an answer.</p>
+class="math inline">B</span> and copy what is there. Copying is the easy
+half: the stream there says “<span class="math inline">B</span>”.
+Looking is the hard half. The query can say “I am an <span
+class="math inline">A</span>”, and the key at the position of <span
+class="math inline">B</span> would have to say “I come after an <span
+class="math inline">A</span>”. But the stream there starts with its own
+token and its own place, and says nothing of what came before.</p>
+<p>So the trick needs both layers. A first-layer head looks one place
+back from every position and writes what it finds, in directions of its
+own, so that “the token before me is <span class="math inline">A</span>”
+cannot be mistaken for “<span class="math inline">A</span>”. The stream
+at the position of <span class="math inline">B</span> then holds both
+that note and “<span class="math inline">B</span>”. A second-layer head
+makes its key from the note and its value from the plain token, and its
+query and key are shaped so that a plain <span
+class="math inline">A</span> and a noted <span
+class="math inline">A</span> agree. One position does two jobs, as an
+address and as an answer.</p>
 <figure>
 <img class="fig-light" src="images/language-model-answer-copy.svg" alt="Copying in a repeated string. The first layer writes into each position what stood before it. The second layer, at the second A, sends a query that this note answers, and brings back the token it finds there." />
 <img class="fig-dark" src="images/language-model-answer-copy-dark.svg" alt="Copying in a repeated string. The first layer writes into each position what stood before it. The second layer, at the second A, sends a query that this note answers, and brings back the token it finds there." loading="lazy" />
@@ -245,8 +248,8 @@ In the run it puts 4.8 percent of its attention on the successor.</p>
 <td style="text-align: right;">0.043</td>
 </tr>
 <tr>
-<td>In the run: what the key written by 0.3 adds to the successor’s
-advantage</td>
+<td>In the run: what the write of 0.3 adds, through the key, to the
+successor’s advantage</td>
 <td style="text-align: right;">2.83</td>
 <td style="text-align: right;">0.58</td>
 </tr>
@@ -265,8 +268,10 @@ their heads by a score of the same kind, the size of a product of
 matrices divided by the sizes of its factors.</p>
 <p>The run agrees. Take the score a head gives the successor, and
 subtract the average score it gives the other positions it could look
-at. Call the difference the successor’s advantage. The key written by
-0.3 adds 2.83 to it in head 1.6 and 0.58 in head 1.7, a fifth as much.
+at. Call the difference the successor’s advantage. A head makes its key
+from the stream, and part of the stream at the successor is what 0.3
+wrote there. Call that part of the key the key written by 0.3. It adds
+2.83 to the advantage in head 1.6 and 0.58 in head 1.7, a fifth as much.
 Attention is a softmax of the scores, and a softmax takes exponentials.
 A fifth of the advantage leaves a ninth of the attention.</p>
 <p>Head 1.7 has the connection that 1.6 has, pointing the same way and
@@ -311,12 +316,11 @@ a matrix keeps its largest singular values. Here it would keep the 10
 and lose the answer.</p>
 <p>A connection has a direction and a size, and what travels along it
 depends on the input. The three scores were computed with no input at
-all. Nothing about our strings could have leaked into the prediction,
-and for the same reason the prediction needed the run.</p>
+all. So nothing about our strings could have leaked into them, and they
+could not say what travels along a connection. That took the run.</p>
 </section>
-</section>
-<section id="cutting-a-connection" class="level2">
-<h2>Cutting a connection</h2>
+<section id="cutting-a-connection" class="level3">
+<h3>Cutting a connection</h3>
 <p>Head 0.3 looks one place back, and head 1.6 looks at the successor.
 Have the two facts anything to do with each other? The account says that
 1.6 finds the successor because of what 0.3 wrote there. Watching the
@@ -355,26 +359,28 @@ that. Remove the write of 0.3 from the stream altogether and compute the
 second layer afresh. The margin falls by 4.14, where the cut took 3.76.
 The one path accounts for nine tenths of what the model loses with head
 0.3.</p>
+</section>
 <section id="a-route-the-table-could-not-contain" class="level3">
 <h3>A route the table could not contain</h3>
 <p>One other cut matters. Removing the write of head 0.0 from the keys
 of 1.6 takes the attention from 41 percent to 23, and the margin from
 3.89 to 2.12. The weights had not said so. The match of 1.6 with 0.0 is
 a fifth of its match with 0.3, with the cosine or without it. In the run
-the key written by 0.0 adds 1.28 to the successor’s advantage, nearly
-half of what the key written by 0.3 adds.</p>
+the key written by 0.0 adds 1.28 to the successor’s advantage in head
+1.6, nearly half of what the key written by 0.3 adds.</p>
 <p>The score a head gives a pair of positions is a sum of many pieces.
 The query is made from the stream at one position and the key from the
 stream at another. Each stream is itself a sum: the token, the position,
 and the eight writes of the first layer. Multiply out, and every pairing
 of a term on the query side with a term on the key side contributes a
-piece of its own. Our match table computed one kind of pairing, the bare
-token in the query against the write of a first-layer head in the key.
-For the key written by 0.3 that pairing is nearly everything. It gives
-3.15, and the other pieces are small and on balance negative, for the
-total of 2.83. For the key written by 0.0 it gives 0.17 of the 1.28. The
-rest pairs the write of 0.0 in the key with first-layer writes in the
-query, and the table had no place for those.</p>
+piece of its own. Our match table computed one kind of pairing: the bare
+token on the query side with the write of a first-layer head on the key
+side. Hold the key side at the write of 0.3, and split its 2.83 by what
+stands on the query side. The bare token gives 3.15, and the other query
+terms are small and on balance negative. Do the same for the write of
+0.0 and its 1.28. The bare token gives 0.17. Nearly all the rest comes
+from first-layer writes on the query side, and the table had no place
+for those.</p>
 <p>What do the writes carry? A write is a mixture of what its head found
 at the positions it attended to, so it can be split by how far back each
 part came from. Head 0.3 looks one place back. Head 0.0 looks back less
@@ -383,36 +389,42 @@ two back and 15 percent three back, and what it writes is a blur of the
 last few tokens.</p>
 <table>
 <colgroup>
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
 <col style="width: 30%" />
-<col style="width: 30%" />
-<col style="width: 40%" />
 </colgroup>
 <thead>
 <tr>
-<th>In the query, at the second occurrence of a token</th>
-<th>In the key, at the successor of its first occurrence</th>
+<th>Query, at the second occurrence of a token: written by</th>
+<th>what it wrote</th>
+<th>Key, at the successor of the first occurrence: what 0.0 wrote</th>
 <th style="text-align: right;">Adds</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0.3 wrote the token one back</td>
-<td>0.0 wrote the token two back</td>
+<td>head 0.3</td>
+<td>the token one back</td>
+<td>the token two back</td>
 <td style="text-align: right;">0.50</td>
 </tr>
 <tr>
-<td>0.0 wrote the token one back</td>
-<td>0.0 wrote the token two back</td>
+<td>head 0.0</td>
+<td>the token one back</td>
+<td>the token two back</td>
 <td style="text-align: right;">0.29</td>
 </tr>
 <tr>
-<td>0.0 wrote the token two back</td>
-<td>0.0 wrote the token three back</td>
+<td>head 0.0</td>
+<td>the token two back</td>
+<td>the token three back</td>
 <td style="text-align: right;">0.23</td>
 </tr>
 <tr>
+<td>no head</td>
 <td>the token itself</td>
-<td>0.0 wrote the token one back</td>
+<td>the token one back</td>
 <td style="text-align: right;">0.20</td>
 </tr>
 </tbody>
@@ -433,13 +445,14 @@ attends to the last several tokens, rather than just the previous
 token”.</p>
 <p>If this is right, it says what the model will do on strings we have
 not tried. Make the second half of each string the first half in
-shuffled order. Every token still recurs, and the token that followed it
-the first time is still the natural guess. But it now recurs in
-different company. The second route should fall silent. Head 1.6 should
-then do about what it does on exact repeats with 0.0 cut from its keys,
-and the cut of 0.0 should cost next to nothing. We wrote the prediction
-into the program before running this part: about 24 percent of its
-attention on the successor, and between 20 and 27.</p>
+shuffled order. Every token still recurs, and the first route needs
+nothing more. But each recurs in different company, and the second route
+should fall silent. On these strings the successor is the wrong guess,
+and we ask only where head 1.6 looks. Head 1.6 should then do about what
+it does on exact repeats with 0.0 cut from its keys, and the cut of 0.0
+should cost next to nothing. We wrote the prediction into the program
+before running this part: about 24 percent of its attention on the
+successor, and between 20 and 27.</p>
 <table>
 <colgroup>
 <col style="width: 20%" />
@@ -475,8 +488,13 @@ The cut of 0.0 now costs half a point, against nineteen on exact
 repeats. (The first row leaves out the first query of each string, whose
 token has nothing before it, and so differs a little from the 41 percent
 of the first run.)</p>
-<p>The account was built from one kind of string. It said what the model
-would do on another kind, and by about how much.</p>
+<p>The margin for the successor falls from 3.99 on exact repeats to
+1.78. The model is less sure of a guess that, on these strings, is
+wrong. Copying the successor is a behavior, and it fits some contexts
+and not others. The first route proposes it whenever a token recurs, and
+the second weighs whether the context calls for it. In a model with more
+behaviors to choose among, checks of the second kind would help apply
+each one only where it fits.</p>
 </section>
 <section id="choosing-a-name" class="level3">
 <h3>Choosing a name</h3>
@@ -508,15 +526,18 @@ copies what it attends to. With their queries so altered, the name
 movers pass over both occurrences of “John” and bring back “Mary”.</p>
 <p>The mechanism of the repeated string turns up as a part of a larger
 one, doing another job.</p>
-<p>The authors set their account three tests. It is faithful if the 26
-heads can do the task with everything else averaged out, and they keep
-87 percent of the margin. It is minimal if every one of the 26 can be
-shown to matter somewhere, and each does. It is complete if circuit and
-model stay alike when the same heads are taken out of both, whichever
-heads those are. For heads taken at random, or a class at a time, they
-stayed alike. A search for the worst case found sets of heads on which
-the two differ by up to 3.09, most of the margin. The criteria, the
-authors write, “also point to remaining gaps in our understanding”.</p>
+<p>The authors set their account three tests. Call the 26 heads, run
+with everything else averaged out, the circuit. The account is faithful
+if the circuit does the task nearly as well as the whole model, and it
+keeps 87 percent of the margin. It is minimal if every one of the 26 can
+be shown to matter somewhere, and each does. It is complete if nothing
+outside the 26 takes part. To test that, take some of the 26 out of the
+circuit and the same ones out of the whole model. If the 26 were
+everything, the two would suffer alike. For heads taken at random, or a
+class at a time, they did. A search for the worst case found sets of
+heads whose removal leaves the two 3.09 apart, most of the margin. The
+criteria, the authors write, “also point to remaining gaps in our
+understanding”.</p>
 <p>One of their findings bears on every cut. Remove the three name
 movers together, and the margin falls by 5 percent. Eight other heads
 that ordinarily do little of the copying take it over. A cut shows what
@@ -535,26 +556,28 @@ class="math inline">v</span> of the stream. The component of the state
 along <span class="math inline">v</span> is exchanged, and everything at
 right angles to <span class="math inline">v</span> stays as it was.</p>
 <p>Aleksandar Makelov, Georg Lange and Neel Nanda showed how this can
-mislead (<a href="https://arxiv.org/abs/2311.17030">2023</a>), and their
-example needs three numbers. Let a state have three coordinates, three
-wires. On an input that carries the number <span
-class="math inline">x</span> the state is <span
-class="math inline">h(x)=(x,0,x)</span>. The next layer computes <span
-class="math inline">y=2h_2+h_3</span>. In ordinary running the second
-wire is always 0, so <span class="math inline">y=x</span>, and the
-answer travels on the third wire. The first wire holds a copy that
-nothing reads. The second is read, with a large weight, and holds
-nothing.</p>
-<p>Now patch along <span class="math inline">v=(1,1,0)/\sqrt2</span>,
-which lies half along the first wire and half along the second. Keep the
-state of the input <span class="math inline">x</span>, except along
-<span class="math inline">v</span>, where it takes its value from
-another input <span class="math inline">x&#39;</span>:</p>
+mislead (<a href="https://arxiv.org/abs/2311.17030">2023</a>). Here is a
+version of their example, with the answer carried around the layer as it
+was in the case they found. A layer with two wires sits beside the main
+line. On an input that carries the number <span
+class="math inline">x</span>, the main line carries <span
+class="math inline">x</span> and the layer’s state is <span
+class="math inline">h(x)=(x,0)</span>. The output is <span
+class="math inline">y=x+2h_2</span>, the main line plus what the layer
+adds. In ordinary running the second wire is always 0, so <span
+class="math inline">y=x</span>, and the layer adds nothing. Its first
+wire holds a copy that nothing reads. Its second is read, with a large
+weight, and holds nothing.</p>
+<p>Now patch along <span class="math inline">v=(1,1)/\sqrt2</span>,
+which lies half along each wire. Keep the layer’s state for the input
+<span class="math inline">x</span>, except along <span
+class="math inline">v</span>, where it takes its value from another
+input <span class="math inline">x&#39;</span>:</p>
 <p><span
 class="math display">h&#39;=h(x)+vv^\top\bigl(h(x&#39;)-h(x)\bigr)=\bigl(x+\tfrac{\Delta}{2},\
-\tfrac{\Delta}{2},\ x\bigr),\qquad \Delta=x&#39;-x.</span></p>
-<p>The next layer computes <span
-class="math inline">2\cdot\tfrac{\Delta}{2}+x=x&#39;</span>. The patch
+\tfrac{\Delta}{2}\bigr),\qquad \Delta=x&#39;-x.</span></p>
+<p>The output becomes <span
+class="math inline">x+2\cdot\tfrac{\Delta}{2}=x&#39;</span>. The patch
 has moved the answer all the way from <span class="math inline">x</span>
 to <span class="math inline">x&#39;</span>, and by the usual reading the
 direction <span class="math inline">v</span> carries the number. It does
@@ -564,11 +587,12 @@ until the patch made it.</p>
 <p>The second wire is a connection of size 2 along which nothing
 arrives. The first is a signal that no connection reads. The patch
 supplied each with what it lacked.</p>
-<p>Patching the wires one at a time exposes it. Exchange the first wire
-alone, and the answer stays <span class="math inline">x</span>. Exchange
-the second alone, and 0 replaces 0. Exchange the third, and the answer
-becomes <span class="math inline">x&#39;</span> by the route the model
-uses.</p>
+<p>Three other exchanges expose it. Exchange the first wire alone, and
+the answer stays <span class="math inline">x</span>. Exchange the second
+alone, and 0 replaces 0. Exchange the layer’s whole state, and the
+answer still stays <span class="math inline">x</span>, since the layer
+adds nothing on any input. One direction of the layer moves the answer,
+and the whole layer does not.</p>
 <p>The authors then found both kinds of direction in GPT-2 small on the
 name task. They searched by optimization for the best single direction
 to patch at two places, each lying between the heads that write the note
@@ -592,13 +616,6 @@ part removed. Other evidence agrees. Nine tenths of it lies in the part
 of the stream that the name movers’ queries read, and the only heads
 that write along it are the ones Wang and colleagues had named as the
 writers of the note.</p>
-<p>The toy takes its three wires as given, and it must. Makelov and
-colleagues point out that if the coordinates of its state are rotated,
-<span class="math inline">v</span> becomes an honest wire and two other
-directions become the idle pair. The arithmetic of the toy cannot say
-which description is right. In GPT-2 the hidden units of a layer and the
-matrix that reads them are facts about the model, and they settle
-it.</p>
 <p><a
 href="https://lukstafi.github.io/notes/what-a-description-answers-to.html#whose-interventions"><em>What
 a Description Answers To</em></a> held that an account of a system
@@ -607,8 +624,10 @@ illusory patch is an intervention that no part of the model makes. It
 puts the layer into a state that the layer’s inputs never produce.</p>
 </section>
 </section>
-<section id="choosing-the-units" class="level2">
-<h2>Choosing the units</h2>
+<section id="part-ii.-dictionaries-graphs-and-lenses" class="level2">
+<h2>Part II. Dictionaries, graphs and lenses</h2>
+<section id="choosing-the-units" class="level3">
+<h3>Choosing the units</h3>
 <p>The stream of a real model does not come with wires. <em>What a
 Representation Keeps</em> gave the reason: a network has more things to
 keep than it has coordinates, and it stores them in directions that
@@ -707,8 +726,8 @@ Where instruments with different costs built into them arrive at the
 same direction, the direction is less likely to be an instrument’s
 doing.</p>
 </section>
-<section id="a-graph-of-one-answer" class="level2">
-<h2>A graph of one answer</h2>
+<section id="a-graph-of-one-answer" class="level3">
+<h3>A graph of one answer</h3>
 <p>A dictionary describes states. To describe a computation the features
 of one layer have to be connected to those of the next, and the
 feed-forward layers stand in the way. The remedy is a change of target.
@@ -874,8 +893,8 @@ and are no neuron, and the authors leave those unexplained. Their
 comparison is of transcoders for one layer at a time, and on the
 cross-layer kind that the graphs use they reach no conclusion.</p>
 </section>
-<section id="reading-a-state-and-writing-to-it" class="level2">
-<h2>Reading a state, and writing to it</h2>
+<section id="reading-a-state-and-writing-to-it" class="level3">
+<h3>Reading a state, and writing to it</h3>
 <p>The instruments so far followed one answer through the parts that
 make it. Another family asks what a state holds at one place.</p>
 <p>A language model comes with a reader of its own. At the end, the
@@ -965,8 +984,8 @@ being able to push settles little. A direction becomes interesting when
 several processes consult it, and more so when we can say in advance
 which will ignore it.</p>
 </section>
-<section id="what-can-use-the-answer" class="level2">
-<h2>What can use the answer?</h2>
+<section id="what-can-use-the-answer" class="level3">
+<h3>What can use the answer?</h3>
 <p>A third lens is neither assumed nor trained. Follow a small change in
 the stream at layer <span class="math inline">\ell</span> and position
 <span class="math inline">t</span> through the remaining layers, to the
@@ -1180,8 +1199,8 @@ a key from countries to arbitrary symbols, drawn afresh for every trial,
 and ask for the symbol. If the symbol follows the exchange, something
 more than a preference for words was moved. We have not run it.</p>
 </section>
-<section id="how-far-does-the-explanation-go" class="level2">
-<h2>How far does the explanation go?</h2>
+<section id="how-far-does-the-explanation-go" class="level3">
+<h3>How far does the explanation go?</h3>
 <p>Come back to the copy. The account has two routes, and it predicted
 what a new kind of string would do. It also leaves things over. With
 head 0.3 cut from its keys, head 1.6 still puts 7.5 percent of its
@@ -1268,7 +1287,10 @@ their programs and recorded output, and the record of what was read in
 each source, are in the repository under
 <code>notes/research/</code>.</p>
 </section>
+</section>
 </article>
+<section class="prompts-link"><p><em>The prompts behind this essay (the human-side contribution): 
+<a href="how-a-language-model-gets-its-answer.prompts.html">view the prompts &rarr;</a></em></p></section>
 <script src="/assets/theme-toggle.js"></script>
 </body>
 </html>

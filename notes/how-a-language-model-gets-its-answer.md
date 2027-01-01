@@ -1,8 +1,8 @@
 ---
 title: "How a Language Model Gets Its Answer"
 subtitle: "Every instrument for looking inside a network holds something still while it looks. An explanation is tested by letting go of what the instrument held"
-author: "Łukasz Stafiniak and Claude (Anthropic)"
-date: 2026-12-31
+author: "Łukasz Stafiniak, Claude (Anthropic), and Codex (OpenAI)"
+date: 2027-01-01
 header-includes:
   - |
     <style>
@@ -20,7 +20,9 @@ How does it find its place? Nothing in the model is hidden. It is a list of numb
 
 Finding its place in a repeated string is about the smallest thing a language model does that deserves to be called getting an answer, and it was among the first to be taken apart. We take it apart again, with one change. Before the model is run, we ask the weights which of its parts will do the work.
 
-## Where will a head look?
+## Part I. One answer, taken apart
+
+### Where will a head look?
 
 A transformer keeps a running state at every position of its input. The state is a vector. It starts as the sum of two vectors, one for the token at that position and one for the position itself, and each layer adds to it. Call it the stream. Before a layer reads the stream it normalizes it: it subtracts the mean of the entries and divides by their spread. At the end a matrix $U$ reads the stream and gives every token of the vocabulary a score, and the highest score is the model's guess for what comes next.
 
@@ -34,9 +36,9 @@ The matrices $Q$ and $K$ make the query and the key, vectors of $d=64$ numbers. 
 
 ### Two jobs at one position
 
-Suppose the string has come to the second occurrence of a token $A$, and the first time round $A$ was followed by $B$. To predict $B$, some head at the second $A$ must look at the position of $B$ and copy what is there. The copying is easy to picture. The stream at that position says "$B$", and $O$ and $V$ can pass it on in a form that $U$ will score as $B$. The looking is the hard part. The query can say "I am an $A$". The key at the position of $B$ should then say "I come after an $A$". But the stream there starts out with its own token and its own place. It says "$B$", and nothing about what came before.
+Suppose the string has come to the second occurrence of a token $A$, which the first time was followed by $B$. To predict $B$, a head at the second $A$ must look at the position of $B$ and copy what is there. Copying is the easy half: the stream there says "$B$". Looking is the hard half. The query can say "I am an $A$", and the key at the position of $B$ would have to say "I come after an $A$". But the stream there starts with its own token and its own place, and says nothing of what came before.
 
-So one head is not enough, and the trick needs both layers. A head in the first layer looks one place back from every position and writes what it finds. After it has run, the stream at the position of $B$ holds two things: "$B$", and "the token before me is $A$". A head in the second layer uses both. Its key is made from the second and its value from the first. One position does two jobs, as an address and as an answer.
+So the trick needs both layers. A first-layer head looks one place back from every position and writes what it finds, in directions of its own, so that "the token before me is $A$" cannot be mistaken for "$A$". The stream at the position of $B$ then holds both that note and "$B$". A second-layer head makes its key from the note and its value from the plain token, and its query and key are shaped so that a plain $A$ and a noted $A$ agree. One position does two jobs, as an address and as an answer.
 
 ![Copying in a repeated string. The first layer writes into each position what stood before it. The second layer, at the second A, sends a query that this note answers, and brings back the token it finds there.](images/language-model-answer-copy.svg)
 
@@ -66,12 +68,12 @@ The scores said one thing more, and it was wrong. Head 1.7 came second on both. 
 |---|---:|---:|
 | Match with 0.3, as a cosine | 0.857 | 0.556 |
 | The same product, not divided by the sizes | 0.245 | 0.043 |
-| In the run: what the key written by 0.3 adds to the successor's advantage | 2.83 | 0.58 |
+| In the run: what the write of 0.3 adds, through the key, to the successor's advantage | 2.83 | 0.58 |
 | In the run: attention on the successor | 41.1% | 4.8% |
 
 The cosine was the mistake. It asks whether two things point the same way, and it is built to ignore how large they are. Compute the same product without dividing by the sizes, and 1.7 has a sixth of the match of 1.6. The division is a usual one. Elhage and colleagues picked out their heads by a score of the same kind, the size of a product of matrices divided by the sizes of its factors.
 
-The run agrees. Take the score a head gives the successor, and subtract the average score it gives the other positions it could look at. Call the difference the successor's advantage. The key written by 0.3 adds 2.83 to it in head 1.6 and 0.58 in head 1.7, a fifth as much. Attention is a softmax of the scores, and a softmax takes exponentials. A fifth of the advantage leaves a ninth of the attention.
+The run agrees. Take the score a head gives the successor, and subtract the average score it gives the other positions it could look at. Call the difference the successor's advantage. A head makes its key from the stream, and part of the stream at the successor is what 0.3 wrote there. Call that part of the key the key written by 0.3. It adds 2.83 to the advantage in head 1.6 and 0.58 in head 1.7, a fifth as much. Attention is a softmax of the scores, and a softmax takes exponentials. A fifth of the advantage leaves a ninth of the attention.
 
 Head 1.7 has the connection that 1.6 has, pointing the same way and much weaker. It copies as well as 1.6 does. The weights held the right answer all along. We threw it away when we normalized, and we learned that from the run.
 
@@ -89,9 +91,9 @@ Each term is a product of three numbers. The first, $r^\top u_i$, says how well 
 
 The opposite mistake is as easy to make. Let a layer multiply the first coordinate of its input by 10 and the second by 1, and let the reader want the second coordinate. On the input $(0,1)$ the large connection carries nothing, and the small one carries the whole answer. The standard way to simplify a matrix keeps its largest singular values. Here it would keep the 10 and lose the answer.
 
-A connection has a direction and a size, and what travels along it depends on the input. The three scores were computed with no input at all. Nothing about our strings could have leaked into the prediction, and for the same reason the prediction needed the run.
+A connection has a direction and a size, and what travels along it depends on the input. The three scores were computed with no input at all. So nothing about our strings could have leaked into them, and they could not say what travels along a connection. That took the run.
 
-## Cutting a connection
+### Cutting a connection
 
 Head 0.3 looks one place back, and head 1.6 looks at the successor. Have the two facts anything to do with each other? The account says that 1.6 finds the successor because of what 0.3 wrote there. Watching the two heads does not show it.
 
@@ -107,24 +109,24 @@ The cut held a great deal still: the normalization, the queries and values of 1.
 
 ### A route the table could not contain
 
-One other cut matters. Removing the write of head 0.0 from the keys of 1.6 takes the attention from 41 percent to 23, and the margin from 3.89 to 2.12. The weights had not said so. The match of 1.6 with 0.0 is a fifth of its match with 0.3, with the cosine or without it. In the run the key written by 0.0 adds 1.28 to the successor's advantage, nearly half of what the key written by 0.3 adds.
+One other cut matters. Removing the write of head 0.0 from the keys of 1.6 takes the attention from 41 percent to 23, and the margin from 3.89 to 2.12. The weights had not said so. The match of 1.6 with 0.0 is a fifth of its match with 0.3, with the cosine or without it. In the run the key written by 0.0 adds 1.28 to the successor's advantage in head 1.6, nearly half of what the key written by 0.3 adds.
 
-The score a head gives a pair of positions is a sum of many pieces. The query is made from the stream at one position and the key from the stream at another. Each stream is itself a sum: the token, the position, and the eight writes of the first layer. Multiply out, and every pairing of a term on the query side with a term on the key side contributes a piece of its own. Our match table computed one kind of pairing, the bare token in the query against the write of a first-layer head in the key. For the key written by 0.3 that pairing is nearly everything. It gives 3.15, and the other pieces are small and on balance negative, for the total of 2.83. For the key written by 0.0 it gives 0.17 of the 1.28. The rest pairs the write of 0.0 in the key with first-layer writes in the query, and the table had no place for those.
+The score a head gives a pair of positions is a sum of many pieces. The query is made from the stream at one position and the key from the stream at another. Each stream is itself a sum: the token, the position, and the eight writes of the first layer. Multiply out, and every pairing of a term on the query side with a term on the key side contributes a piece of its own. Our match table computed one kind of pairing: the bare token on the query side with the write of a first-layer head on the key side. Hold the key side at the write of 0.3, and split its 2.83 by what stands on the query side. The bare token gives 3.15, and the other query terms are small and on balance negative. Do the same for the write of 0.0 and its 1.28. The bare token gives 0.17. Nearly all the rest comes from first-layer writes on the query side, and the table had no place for those.
 
 What do the writes carry? A write is a mixture of what its head found at the positions it attended to, so it can be split by how far back each part came from. Head 0.3 looks one place back. Head 0.0 looks back less sharply. It puts 19 percent of its attention one place back, 24 percent two back and 15 percent three back, and what it writes is a blur of the last few tokens.
 
-| In the query, at the second occurrence of a token | In the key, at the successor of its first occurrence | Adds |
-|---|---|---:|
-| 0.3 wrote the token one back | 0.0 wrote the token two back | 0.50 |
-| 0.0 wrote the token one back | 0.0 wrote the token two back | 0.29 |
-| 0.0 wrote the token two back | 0.0 wrote the token three back | 0.23 |
-| the token itself | 0.0 wrote the token one back | 0.20 |
+| Query, at the second occurrence of a token: written by | what it wrote | Key, at the successor of the first occurrence: what 0.0 wrote | Adds |
+|---|---|---|---:|
+| head 0.3 | the token one back | the token two back | 0.50 |
+| head 0.0 | the token one back | the token two back | 0.29 |
+| head 0.0 | the token two back | the token three back | 0.23 |
+| no head | the token itself | the token one back | 0.20 |
 
 The key sits at the successor of the first occurrence. Two back from there is the token before the first occurrence. So in the first two rows both sides come from the same token of the string, the one before the repeated token, and in the third row from the one before that. The fourth row is the match we started with, on the token itself, by way of a different head.
 
 The first route asks of a position: is the token before you the one I am on? The second asks whether the tokens before that agree as well. Head 1.6 finds its place as a reader finds a place in a book, by the last few words and not only the last one. Elhage and colleagues came on the same arrangement. A correction they added to their paper in 2023 says that two of their induction heads "also rely on a head which attends to the last several tokens, rather than just the previous token".
 
-If this is right, it says what the model will do on strings we have not tried. Make the second half of each string the first half in shuffled order. Every token still recurs, and the token that followed it the first time is still the natural guess. But it now recurs in different company. The second route should fall silent. Head 1.6 should then do about what it does on exact repeats with 0.0 cut from its keys, and the cut of 0.0 should cost next to nothing. We wrote the prediction into the program before running this part: about 24 percent of its attention on the successor, and between 20 and 27.
+If this is right, it says what the model will do on strings we have not tried. Make the second half of each string the first half in shuffled order. Every token still recurs, and the first route needs nothing more. But each recurs in different company, and the second route should fall silent. On these strings the successor is the wrong guess, and we ask only where head 1.6 looks. Head 1.6 should then do about what it does on exact repeats with 0.0 cut from its keys, and the cut of 0.0 should cost next to nothing. We wrote the prediction into the program before running this part: about 24 percent of its attention on the successor, and between 20 and 27.
 
 | Strings | Attention of 1.6 on the successor | With 0.0 cut from its keys | With 0.3 cut |
 |---|---:|---:|---:|
@@ -133,7 +135,7 @@ If this is right, it says what the model will do on strings we have not tried. M
 
 The shuffled strings give 20.5 percent, at the low end of the range. The cut of 0.0 now costs half a point, against nineteen on exact repeats. (The first row leaves out the first query of each string, whose token has nothing before it, and so differs a little from the 41 percent of the first run.)
 
-The account was built from one kind of string. It said what the model would do on another kind, and by about how much.
+The margin for the successor falls from 3.99 on exact repeats to 1.78. The model is less sure of a guess that, on these strings, is wrong. Copying the successor is a behavior, and it fits some contexts and not others. The first route proposes it whenever a token recurs, and the second weighs whether the context calls for it. In a model with more behaviors to choose among, checks of the second kind would help apply each one only where it fits.
 
 ### Choosing a name
 
@@ -145,7 +147,7 @@ They found 26 heads that do most of the work, in a relay of three stages. At the
 
 The mechanism of the repeated string turns up as a part of a larger one, doing another job.
 
-The authors set their account three tests. It is faithful if the 26 heads can do the task with everything else averaged out, and they keep 87 percent of the margin. It is minimal if every one of the 26 can be shown to matter somewhere, and each does. It is complete if circuit and model stay alike when the same heads are taken out of both, whichever heads those are. For heads taken at random, or a class at a time, they stayed alike. A search for the worst case found sets of heads on which the two differ by up to 3.09, most of the margin. The criteria, the authors write, "also point to remaining gaps in our understanding".
+The authors set their account three tests. Call the 26 heads, run with everything else averaged out, the circuit. The account is faithful if the circuit does the task nearly as well as the whole model, and it keeps 87 percent of the margin. It is minimal if every one of the 26 can be shown to matter somewhere, and each does. It is complete if nothing outside the 26 takes part. To test that, take some of the 26 out of the circuit and the same ones out of the whole model. If the 26 were everything, the two would suffer alike. For heads taken at random, or a class at a time, they did. A search for the worst case found sets of heads whose removal leaves the two 3.09 apart, most of the margin. The criteria, the authors write, "also point to remaining gaps in our understanding".
 
 One of their findings bears on every cut. Remove the three name movers together, and the margin falls by 5 percent. Eight other heads that ordinarily do little of the copying take it over. A cut shows what the rest of the model does without a part. That is not always what the part was doing. Our own cut changed what the keys of one head received, in a model with no later layer where anything could respond.
 
@@ -153,17 +155,17 @@ One of their findings bears on every cut. Remove the three name movers together,
 
 A cut removes. A gentler instrument exchanges. Run the model on two inputs that differ in one respect, and transplant part of the state of one run into the other. If the answer follows the transplant, that part of the state carried the difference. The method is called activation patching. Its finest form works along a single direction $v$ of the stream. The component of the state along $v$ is exchanged, and everything at right angles to $v$ stays as it was.
 
-Aleksandar Makelov, Georg Lange and Neel Nanda showed how this can mislead ([2023](https://arxiv.org/abs/2311.17030)), and their example needs three numbers. Let a state have three coordinates, three wires. On an input that carries the number $x$ the state is $h(x)=(x,0,x)$. The next layer computes $y=2h_2+h_3$. In ordinary running the second wire is always 0, so $y=x$, and the answer travels on the third wire. The first wire holds a copy that nothing reads. The second is read, with a large weight, and holds nothing.
+Aleksandar Makelov, Georg Lange and Neel Nanda showed how this can mislead ([2023](https://arxiv.org/abs/2311.17030)). Here is a version of their example, with the answer carried around the layer as it was in the case they found. A layer with two wires sits beside the main line. On an input that carries the number $x$, the main line carries $x$ and the layer's state is $h(x)=(x,0)$. The output is $y=x+2h_2$, the main line plus what the layer adds. In ordinary running the second wire is always 0, so $y=x$, and the layer adds nothing. Its first wire holds a copy that nothing reads. Its second is read, with a large weight, and holds nothing.
 
-Now patch along $v=(1,1,0)/\sqrt2$, which lies half along the first wire and half along the second. Keep the state of the input $x$, except along $v$, where it takes its value from another input $x'$:
+Now patch along $v=(1,1)/\sqrt2$, which lies half along each wire. Keep the layer's state for the input $x$, except along $v$, where it takes its value from another input $x'$:
 
-$$h'=h(x)+vv^\top\bigl(h(x')-h(x)\bigr)=\bigl(x+\tfrac{\Delta}{2},\ \tfrac{\Delta}{2},\ x\bigr),\qquad \Delta=x'-x.$$
+$$h'=h(x)+vv^\top\bigl(h(x')-h(x)\bigr)=\bigl(x+\tfrac{\Delta}{2},\ \tfrac{\Delta}{2}\bigr),\qquad \Delta=x'-x.$$
 
-The next layer computes $2\cdot\tfrac{\Delta}{2}+x=x'$. The patch has moved the answer all the way from $x$ to $x'$, and by the usual reading the direction $v$ carries the number. It does not. The patch took the difference from a wire that nothing reads and laid it on a wire that nothing writes. The path it tested was not there until the patch made it.
+The output becomes $x+2\cdot\tfrac{\Delta}{2}=x'$. The patch has moved the answer all the way from $x$ to $x'$, and by the usual reading the direction $v$ carries the number. It does not. The patch took the difference from a wire that nothing reads and laid it on a wire that nothing writes. The path it tested was not there until the patch made it.
 
 The second wire is a connection of size 2 along which nothing arrives. The first is a signal that no connection reads. The patch supplied each with what it lacked.
 
-Patching the wires one at a time exposes it. Exchange the first wire alone, and the answer stays $x$. Exchange the second alone, and 0 replaces 0. Exchange the third, and the answer becomes $x'$ by the route the model uses.
+Three other exchanges expose it. Exchange the first wire alone, and the answer stays $x$. Exchange the second alone, and 0 replaces 0. Exchange the layer's whole state, and the answer still stays $x$, since the layer adds nothing on any input. One direction of the layer moves the answer, and the whole layer does not.
 
 The authors then found both kinds of direction in GPT-2 small on the name task. They searched by optimization for the best single direction to patch at two places, each lying between the heads that write the note of where the repeated name stood and the name movers that read it. One place is the stream. The other is the inside of a feed-forward layer, among its 3,072 hidden units, in a layer that Wang and colleagues had found to matter little. The patch exchanges the direction between two sentences that differ in whether the repeated name came first or second, and it is meant to make the model give the wrong name.
 
@@ -171,11 +173,11 @@ The direction inside the layer takes away 47 percent of the margin. Exchange the
 
 The direction in the stream takes away 141 percent of the margin, so that the model comes to prefer the wrong name. Exchanging the whole stream does nearly as much, and so does the direction with its unread part removed. Other evidence agrees. Nine tenths of it lies in the part of the stream that the name movers' queries read, and the only heads that write along it are the ones Wang and colleagues had named as the writers of the note.
 
-The toy takes its three wires as given, and it must. Makelov and colleagues point out that if the coordinates of its state are rotated, $v$ becomes an honest wire and two other directions become the idle pair. The arithmetic of the toy cannot say which description is right. In GPT-2 the hidden units of a layer and the matrix that reads them are facts about the model, and they settle it.
-
 [*What a Description Answers To*](https://lukstafi.github.io/notes/what-a-description-answers-to.html#whose-interventions) held that an account of a system answers to the interventions its own parts make on one another. The illusory patch is an intervention that no part of the model makes. It puts the layer into a state that the layer's inputs never produce.
 
-## Choosing the units
+## Part II. Dictionaries, graphs and lenses
+
+### Choosing the units
 
 The stream of a real model does not come with wires. *What a Representation Keeps* gave the reason: a network has more things to keep than it has coordinates, and it stores them in directions that share. Before a cut or a patch can be read, someone has to say what the units are.
 
@@ -201,7 +203,7 @@ A census points the same way. Curt Tigges and colleagues at Goodfire went throug
 
 A third road to units uses neither a dictionary nor the neurons. Sida Liu and colleagues noticed that the directions people find readable share a mark in the model's own activity ([2026](https://arxiv.org/abs/2606.11722)). Along a random direction the states of a stream are spread like a bell curve. Along a dictionary feature, a neuron, or a direction built by hand for a concept, most contexts sit in a narrow heap and a few stand far out in one tail. So the authors searched three models directly for the directions with the heaviest tails. The search reconstructs nothing and charges nothing for an active unit. Many of the directions it finds have a near twin in a dictionary for the same layer, and others have none. It can return no more directions than the stream has dimensions, and the authors offer it as "a compact first lens" and not as a replacement. Where instruments with different costs built into them arrive at the same direction, the direction is less likely to be an instrument's doing.
 
-## A graph of one answer
+### A graph of one answer
 
 A dictionary describes states. To describe a computation the features of one layer have to be connected to those of the next, and the feed-forward layers stand in the way. The remedy is a change of target. A transcoder is a sparse dictionary that reads the input of a feed-forward layer and reconstructs the layer's output. With one in the place of each such layer, a feature of an earlier layer writes into the stream and a feature of a later layer reads from it, and the contribution of the one to the other is
 
@@ -246,7 +248,7 @@ How much of a transcoder is the model's? Stepan Shabalin and Mateusz Piotrowski 
 
 A dictionary holds its own training fixed, and here is what a second training leaves in place. It does not show that the rest is unreal. Transcoders trained by a different rule keep many features that recur and are no neuron, and the authors leave those unexplained. Their comparison is of transcoders for one layer at a time, and on the cross-layer kind that the graphs use they reach no conclusion.
 
-## Reading a state, and writing to it
+### Reading a state, and writing to it
 
 The instruments so far followed one answer through the parts that make it. Another family asks what a state holds at one place.
 
@@ -274,7 +276,7 @@ The example is a favorable one. Averaged over their test questions, adding the s
 
 A model can be pushed toward agreeing. Did it consult, in ordinary running, a quantity that says how much to agree? The two wires show why being able to push settles little. A direction becomes interesting when several processes consult it, and more so when we can say in advance which will ignore it.
 
-## What can use the answer?
+### What can use the answer?
 
 A third lens is neither assumed nor trained. Follow a small change in the stream at layer $\ell$ and position $t$ through the remaining layers, to the final states at that position and the later ones. To first order the effect is a linear map, different for each prompt and each pair of positions. Average the maps:
 
@@ -330,7 +332,7 @@ Another instrument divides the same tasks. In some recent models part of the mem
 
 One experiment would say whether the two instruments have found the same joint. On a model with both kinds of memory, replace the recurrent state after the passage and exchange the lens coordinates during the question. If the two act separately, opposed interventions should give a continuation in Spanish and a currency in francs. A rival account says that the exchange merely favors French words. Against it, give the model a key from countries to arbitrary symbols, drawn afresh for every trial, and ask for the symbol. If the symbol follows the exchange, something more than a preference for words was moved. We have not run it.
 
-## How far does the explanation go?
+### How far does the explanation go?
 
 Come back to the copy. The account has two routes, and it predicted what a new kind of string would do. It also leaves things over. With head 0.3 cut from its keys, head 1.6 still puts 7.5 percent of its attention on the successor, five times what it puts there when nothing repeats. The pieces of the score that we did not trace are small, and they are not zero. And every number was measured on strings of random tokens, on a response chosen in advance. Nothing here says what else either head does when the model reads English.
 
